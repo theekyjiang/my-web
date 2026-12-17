@@ -1,19 +1,777 @@
-<!doctype html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.nh-sort .gpan{width:100%;background:#fff;border:1px solid var(--nh-line);border-radius:14px;padding:10px 14px;margin-top:4px}
+.nh-sort .gph{margin:0 0 4px;font-size:12.5px;color:var(--nh-sub)}
+.nh-sort .gck{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--nh-line);cursor:pointer}
+.nh-sort .gck:first-of-type{border-top:0}
+.nh-sort .gck input{width:20px;height:20px;accent-color:var(--nh-ink);flex:none}
+.nh-sort .gck span{flex:1}.nh-sort .gck b{display:block;font-size:15px}.nh-sort .gck small{font-size:12px;color:var(--nh-sub)}
+.nh-sort .gck i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--nh-ink);color:#fff;font-size:12px;font-weight:700}
+.nh-sort .gact{display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--nh-line)}
+.nh-sort .gact button{background:none;border:0;min-height:40px;padding:0 14px;font-size:14px;color:var(--nh-sub)}.nh-sort .gact .ok{background:var(--nh-ink);color:#fff;border-radius:999px;font-weight:700}
+.nh-sort .gsel{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--nh-sub)}
+.nh-sort .gsel select{min-height:40px;padding:0 30px 0 12px;border-radius:999px;border:1px solid var(--nh-line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;color:var(--nh-ink)}
+.nh-sort .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:6px}
+.nh-sort .gbar>span{font-size:13px;color:var(--nh-sub);margin-right:2px}
+.nh-sort .gchip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--nh-line);background:#fff;font-size:13.5px;color:var(--nh-ink)}
+.nh-sort .gchip[aria-pressed=true]{background:var(--nh-ink);border-color:var(--nh-ink);color:#fff}
+.nh-sort .gchip i{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:var(--nh-ink);font-size:11px;font-weight:700}
+.nh-sort .gclr{min-height:34px;padding:0 6px;font-size:13px;color:var(--nh-sub);text-decoration:underline}
+.nh-gb.nh-g1,.nh-gb.nh-g2,.nh-st .nh-gb{margin-left:0}
+.nh-yh.nh-g1 b,.nh-yh.nh-g2 b{font-size:24px}
+.nh-yh.nh-pl b{font-family:var(--serif);font-weight:800;font-style:normal}
+.nh-st.nh-g1 h3,.nh-st.nh-g2 h3{font-size:15px;border-bottom-width:1px}
+.fpanel .fhd{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.fpanel .fhd b{font-size:16px}.fpanel .fhd span{font-size:12.5px;color:var(--nh-sub,#777)}
+.fpanel fieldset.fg{border:0;margin:0;padding:10px 0;border-top:1px solid rgba(0,0,0,.08)}
+.fpanel legend.fl2{padding:0;margin-bottom:8px}
+.fpanel .opt .ck{display:inline-block;width:16px;height:16px;border:1.5px solid currentColor;border-radius:4px;margin-right:6px;vertical-align:-3px;opacity:.6}
+.fpanel .opt[aria-pressed=true] .ck{opacity:1;background:currentColor;box-shadow:inset 0 0 0 2.5px #fff}
+.fpanel .clr[disabled]{opacity:.4}
+.fbtn .fnum{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:currentColor;margin-left:6px;font-size:12px}
+.fbtn .fnum{color:inherit}.fbtn .fnum{background:#2B2A27;color:#fff}
+.ap.clrall{background:none;border:0;text-decoration:underline}
+#lv2 .fbar{flex-wrap:wrap}
+#lv2 .fbar .nh-sort{display:contents}
+#lv2 .fbar .fap{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+#lv2 .fbar .fap:empty{display:none}
+.nh-sort .qk{display:inline-flex;border:1px solid var(--nh-line,#ccc);border-radius:999px;overflow:hidden;background:#fff}
+.nh-sort .qk button{min-height:40px;padding:0 14px;font-size:14px;font-weight:600;background:none;border:0;color:inherit}
+.nh-sort .qk button+button{border-left:1px solid var(--nh-line,#ccc)}
+.nh-sort .qk button[aria-pressed=true]{background:#2B2A27;color:#fff}
+.twguide{display:flex;flex-direction:column;gap:2px;margin:4px 0 14px;padding:14px 16px;border-radius:14px;background:#B0472F;color:#fff;text-decoration:none}.twguide b{font-size:17px}.twguide span{font-size:13px;opacity:.9}
+</style><script src="map/js/themes.js"></script>
+</head><body>
+<!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅行入口</title>
-<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f4efe4;color:#2a2724}main{width:min(720px,100%);margin:auto;padding:32px 16px 48px}h1{margin:0 0 8px;font-size:32px}p{margin:0 0 24px;color:#6e665c}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}a{display:block;min-height:52px;padding:13px 14px;border:1px solid #dcd2c1;border-radius:14px;background:#fffcf6;color:inherit;text-decoration:none;font-weight:700}a:hover,a:focus-visible{border-color:#a9432f;outline:2px solid #a9432f;outline-offset:2px}</style>
-</head><body><main><h1>旅行入口</h1><p>選擇要開啟的旅行或工具頁面。</p><nav aria-label="旅行與工具頁面">
-<a href="travel-map.html">旅行地圖</a><a href="taiwan-travel.html">台灣旅行手冊</a><a href="decade-travel-2027-2037.html">十年旅行 2027–2037</a>
-<a href="okinawa-8899.html">2027 沖繩行程</a><a href="busan-2027.html">2027 釜山行程</a><a href="tokyo-2027.html">2027 東京行程</a>
-<a href="yilan-2026.html">2026 宜蘭行程</a><a href="keihan-2026.html">2026 京阪行程</a>
-<a href="aomori-2028.html">2028 青森行程</a><a href="guam-2028.html">2028 關島行程</a><a href="phuquoc-2028.html">2028 富國島行程</a><a href="seoul-jan-2028.html">2028 首爾（1月）行程</a><a href="seoul-oct-2028.html">2028 首爾（10月）行程</a>
-<a href="danang-2029.html">2029 峴港行程</a><a href="hiroshima-okayama-2029.html">2029 廣島岡山行程</a><a href="nagoya-2029.html">2029 名古屋行程</a>
-<a href="fukuoka-2030.html">2030 福岡行程</a><a href="melbourne-2030.html">2030 墨爾本行程</a><a href="singapore-2030.html">2030 新加坡行程</a>
-<a href="hokkaido-2031.html">2031 北海道行程</a>
-<a href="bangkok-huahin-2032.html">2032 曼谷華欣行程</a><a href="kanazawa-2032.html">2032 金澤行程</a><a href="seoul-busan-2032.html">2032 首爾釜山行程</a>
-<a href="jeju-busan-2033.html">2033 濟州釜山行程</a><a href="sydney-2033.html">2033 雪梨行程</a><a href="tokyo-2033.html">2033 東京行程</a>
-<a href="msc-2034.html">2034 郵輪行程</a><a href="nz-north-2034.html">2034 紐西蘭北島行程</a><a href="sendai-2034.html">2034 仙台行程</a><a href="zao-2034.html">2034 藏王行程</a>
-<a href="bangkok-2035.html">2035 曼谷行程</a><a href="italy-north-2035.html">2035 義大利北部行程</a><a href="osaka-kyoto-2035.html">2035 大阪京都行程</a>
-<a href="okinawa-2036.html">2036 沖繩行程</a><a href="osaka-kyoto-2036.html">2036 大阪京都行程</a><a href="portugal-2036.html">2036 葡萄牙行程</a>
-<a href="gyeongju-2037.html">2037 慶州行程</a><a href="nz-south-2037.html">2037 紐西蘭南島行程</a><a href="osaka-pick-2037.html">2037 大阪選擇頁</a><a href="tokyo-pick-2037.html">2037 東京選擇頁</a>
-</nav></main></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的旅行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4EFE4;--card:#FFFCF6;--ink:#2A2724;--sub:#6E665C;--line:#DCD2C1;--accent:#A9432F;--soon:#2F5D50;
+  --serif:"Noto Serif TC","Songti TC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;--it:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* 刊頭 */
+.mast{padding:22px 0 10px}
+.mast small{display:block;font:italic 500 15px var(--it);letter-spacing:.06em;color:var(--sub)}
+.mast h1{margin:0;font:800 32px/1.2 var(--serif);letter-spacing:.04em}
+
+/* 搜尋（首頁與國家頁共用；黏在上方） */
+.sbar{position:sticky;top:0;z-index:6;margin:0 -16px;padding:8px 16px 10px;background:rgba(244,239,228,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sbox{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px 0 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--card)}
+.sbox svg{flex:none;color:var(--sub)}
+.sbox input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;padding:10px 0}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.sbox input::placeholder{color:#9A9184}
+.sbox .x{flex:none;width:40px;height:40px;border:0;background:none;border-radius:10px;font-size:18px;color:var(--sub)}
+.sbox .x[hidden]{display:none}
+
+/* 區塊標題 */
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:5px;margin-bottom:4px}
+.sec-h h2{margin:0;font:800 19px var(--serif);letter-spacing:.06em}
+.sec-h em{font:italic 500 15px var(--it);color:var(--sub)}
+.sec-h a{margin-left:auto;font-size:13.5px;color:var(--accent);min-height:44px;display:inline-flex;align-items:center}
+
+/* 旅行列：資訊優先，圖片只是小縮圖 */
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);min-height:64px}
+.row.th{grid-template-columns:56px 1fr auto}
+.row .tn{grid-row:span 2;width:56px;height:56px;border-radius:10px;overflow:hidden;background:#E6DECF}
+.row .tn img{width:100%;height:100%;object-fit:cover;display:block}
+.row b{display:block;font:700 16px/1.35 var(--serif);overflow-wrap:anywhere}
+.row .meta{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row .tag{grid-row:span 2;align-self:center;font-size:12px;white-space:nowrap;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.tag.soon{color:var(--soon);border-color:rgba(47,93,80,.4)}.tag.now{color:#fff;background:var(--accent);border-color:var(--accent)}.tag.plan{border-style:dashed}
+.row .no{font:italic 500 17px var(--it);color:var(--sub)}
+.row.idx{grid-template-columns:30px minmax(0,1fr);gap:1px 8px;align-items:start}
+.row.idx.th{grid-template-columns:30px minmax(0,1fr) 44px}
+.row.idx .no{grid-column:1;grid-row:1/span 3;padding-top:1px}
+.row.idx>span:nth-child(2){grid-column:2;grid-row:1}
+.row.idx .meta{grid-column:2;grid-row:2}
+.row.idx .tag{grid-column:2;grid-row:3;justify-self:start;margin-top:3px}
+.row.idx .tn{grid-column:3;grid-row:1/span 2;width:44px;height:44px;border-radius:8px}
+.empty{padding:14px 0;color:var(--sub);font-size:14px}
+
+/* 我的足跡：國家索引 */
+.ctry{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:0 10px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ctry .fl{font-size:24px;line-height:1}
+.ctry b{display:block;font:700 17px var(--serif);letter-spacing:.04em}
+.ctry b i{font:italic 500 14px var(--it);color:var(--sub);margin-left:6px;letter-spacing:0}
+.ctry span{font-size:13px;color:var(--sub)}
+.ctry .chev{color:var(--sub);font-size:20px}
+
+/* 第二層：返回列＋篩選 */
+.backbar{display:flex;align-items:center;gap:10px;margin:0 -16px;padding:4px 16px 0}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;margin-left:-6px;border:0;background:none;font-weight:600;color:var(--accent);border-radius:10px}
+.back:active{background:rgba(169,67,47,.08)}
+.lv2 h1{margin:4px 0 0;font:800 28px/1.25 var(--serif);letter-spacing:.04em;overflow-wrap:anywhere}
+.lv2 h1 i{font:italic 500 18px var(--it);color:var(--sub);margin-left:8px;letter-spacing:0}
+.lv2 .cnt{font-size:13.5px;color:var(--sub);margin:2px 0 0}
+.flt{margin-top:10px}
+.flt .lab{font-size:12px;letter-spacing:.1em;color:var(--sub);margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.one{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips.one::-webkit-scrollbar{display:none}.chips.one .chip{flex:none}
+.chip{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#FFFCF6;border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:3px;font-size:12px}
+.yr{display:flex;align-items:baseline;gap:8px;margin:20px 0 0;padding-bottom:4px;border-bottom:1.5px solid var(--ink);font:800 20px var(--serif)}
+.yr span{font:400 12.5px var(--sans);color:var(--sub)}
+.more{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.fbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;letter-spacing:.06em}
+.fbtn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .2s}
+.fbtn[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:3px}
+.fap{display:contents}
+.ap{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13.5px}
+.ap span{color:var(--sub);font-size:15px}
+.fpanel{margin-top:10px;padding:4px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.fg{padding:10px 0;border-bottom:1px solid var(--line)}
+.fl2{font-size:12px;letter-spacing:.12em;color:var(--sub);margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:14px}
+.opt small{margin-left:5px;font-size:12px;color:var(--sub)}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#FFFCF6}
+.opt[aria-pressed="true"] small{color:rgba(255,252,246,.75)}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5}
+.fact{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.fact button{min-height:44px;padding:0 14px;border-radius:12px;font-size:14px}
+.fact .clr{border:0;background:none;color:var(--accent);padding-left:0}
+.fact .done{border:1px solid var(--ink);background:var(--ink);color:#FFFCF6}
+.tag.upcoming{color:var(--soon);border-color:rgba(47,93,80,.4)}.tag.upcoming.now{color:#fff;background:var(--accent);border-color:var(--accent)}.tag.planning{border-style:dashed}
+.tag.cancelled{color:#8C857B;background:#EEE9DF;border-color:#E2DBCE}
+.row.off b{color:#7D766C}
+.mng{display:flex;align-items:center;min-height:48px;margin-top:14px;font-size:14px;color:var(--accent)}
+.tset{display:grid;gap:4px;margin:14px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tset b{font:700 18px/1.35 var(--serif)}.tset .meta{font-size:13px;color:var(--sub)}.tset .tag{justify-self:start;font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.act{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:14px;border:1px solid var(--ink);border-radius:12px;background:var(--card);font-size:15px;font-weight:600}
+.act.warn{border-color:#8C857B;color:#5E574E}
+.act[disabled]{opacity:.45}
+.ok{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#EAF0EA;color:var(--soon);font-size:14px}
+.cfm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(42,39,36,.38)}
+.cbox{width:min(400px,100%);padding:20px 18px 14px;border-radius:18px;background:var(--card);box-shadow:0 12px 40px rgba(42,39,36,.25)}
+.cbox b{display:block;font:700 18px/1.4 var(--serif)}.cbox p{margin:8px 0 0;font-size:14.5px;color:var(--sub)}
+.cbtn{display:flex;gap:10px;margin-top:16px}.cbtn button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:15px;font-weight:600}
+.cbtn .warn{background:#5E574E;border-color:#5E574E;color:#fff}.cbtn .pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.qbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -8px 2px 0;border:0;border-radius:12px;background:none;color:var(--ink)}
+.qbtn[aria-expanded="true"]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.h1row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.h1row .qbtn{margin-top:2px}
+.lv2 .sbox{margin-top:6px}
+.mapent{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:0 12px;min-height:72px;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.mapent .mi{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.mapent b{display:block;font:700 17px var(--serif);letter-spacing:.04em}.mapent b i{font:italic 500 14px var(--it);color:var(--sub);margin-left:6px;letter-spacing:0}
+.mapent span.d{display:block;margin-top:2px;font-size:13px;color:var(--sub);line-height:1.45}
+.mapent .chev{color:var(--sub);font-size:20px}
+.tag.can{display:inline-flex;align-items:center;gap:3px;cursor:pointer;min-height:28px}
+.tag.can i{font-style:normal;font-size:10px;opacity:.7}
+.tag.can{position:relative}.tag.can::after{content:"";position:absolute;inset:-9px -6px}
+.spick{display:grid;gap:8px;margin-top:14px}
+.spick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left}
+.spick button span{font-size:15.5px;font-weight:700}.spick button small{font-size:12.5px;color:var(--sub)}
+.spick button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--card)}
+.cbox .mng{justify-content:center;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:999px;background:var(--ink);color:#FFFCF6;font-size:14px}
+[hidden]{display:none!important}
+
+/* 與「我的旅行地圖」共用的視覺：同一組紙色、墨色與深石板藍，卡片與底部導覽也對齊 */
+:root{--paper:var(--background,#F4F0E8);--card:var(--surface,#FBF8F2);--ink:var(--text,#26231F);--sub:var(--text-secondary,#655C52);--line:var(--border,#DDD4C6);--accent:var(--primary,#24495A);--soon:var(--success,#5C7F58);--muted:var(--text-muted,#968C80);--sea:var(--map,#C7D6D8);--primary-soft:var(--primary-soft,#E1E3E0);--shadow:0 1px 2px rgba(0,0,0,.06),0 3px 12px rgba(0,0,0,.05)}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.mast small{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-secondary,var(--primary));font-style:normal}
+.mast h1{font-weight:700}
+.sbox{border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.sbox svg{color:var(--sub)}
+.sec-h{border-bottom:1px solid var(--line)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:10px;padding:12px 14px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.tabbar a{display:grid;justify-items:center;gap:3px;font-size:12px;color:var(--muted);text-decoration:none;padding:4px 0}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:var(--accent);font-weight:600}
+.tabbar a.on::after{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px;margin-top:2px}
+
+/* ===== 我的旅行：新版視覺（原型） ===== */
+:root{--nh-bg:#F3F1EE;--nh-paper:#FBFAF8;--nh-ink:#2B3138;--nh-sub:#6F7680;--nh-faint:#9AA0A7;--nh-line:#DDD8D1;--nh-brass:#9C7B45;--nh-clay:#EEE8E2;--nh-tx:#2B3138}
+body{background:var(--nh-bg);color:var(--nh-tx)}
+.wrap{padding-bottom:20px}
+#home>.mast{display:none}
+.nh-full{margin:0 -16px;padding:0 16px}
+.nh-mast{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:26px}
+.nh-top{display:flex;align-items:flex-end;justify-content:space-between}
+.nh-top small{display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--nh-brass)}
+.nh-top h1{margin:6px 0 0;font:800 32px/1.15 var(--serif);color:var(--nh-ink);letter-spacing:.04em}
+.nh-next{display:block;margin-top:18px;border-radius:22px;overflow:hidden;background:var(--nh-paper);box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -22px rgba(43,49,56,.45)}
+.nh-next .im{aspect-ratio:16/10;background:#E6E2DC center/cover no-repeat}
+.nh-next .bd{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:end;padding:16px 18px 18px;border-top:3px solid var(--tc)}
+.nh-next .n{font:500 68px/.82 var(--it);color:var(--tc)}
+.nh-next .n small{display:block;font:600 11.5px var(--sans);letter-spacing:.12em;color:var(--nh-sub);margin-top:8px}
+.nh-next .lb{font:600 11px var(--sans);letter-spacing:.18em;color:var(--nh-faint)}
+.nh-next b{display:block;font:800 20px/1.3 var(--serif);color:var(--nh-ink);margin-top:2px}
+.nh-next .m{font-size:13px;color:var(--nh-sub);margin-top:2px}
+.nh-sec{padding-top:26px;padding-bottom:26px}
+.nh-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--nh-line)}
+.nh-h h2{margin:0;font:800 20px var(--serif);letter-spacing:.04em;color:var(--nh-ink)}
+.nh-h em{font:italic 500 16px var(--it);color:var(--nh-sub)}
+.nh-h a{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--nh-brass);min-height:40px;display:inline-flex;align-items:center}
+.nh-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+.nh-rail::-webkit-scrollbar{display:none}
+.nh-card{flex:0 0 200px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--nh-paper);color:var(--nh-ink);display:flex;flex-direction:column;box-shadow:0 10px 24px -20px rgba(43,49,56,.5)}
+.nh-card .im{aspect-ratio:4/3;background:#E6E2DC center/cover no-repeat}
+.nh-card .bd{padding:11px 13px 13px;display:flex;flex-direction:column;gap:2px;flex:1}
+.nh-card b{font:800 15.5px/1.35 var(--serif)}
+.nh-card .m{font-size:12.5px;color:var(--nh-sub)}
+.nh-card .d{margin-top:auto;padding-top:8px;font:500 28px/1 var(--it);color:var(--tc)}
+.nh-card .d small{font:500 12px var(--sans);margin-left:4px;color:var(--nh-sub)}
+.nh-recent{background:var(--nh-clay)}
+.nh-recent .nh-h{border-bottom-color:#D9CFC5}
+.nh-done{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.nh-done .im{aspect-ratio:1;border-radius:16px;background:#ccc center/cover no-repeat;filter:saturate(.8)}
+.nh-done b{display:block;font:800 18px/1.35 var(--serif)}
+.nh-done .m{font-size:13px;color:var(--nh-sub);margin-top:2px}
+.nh-done .t{display:inline-block;margin-top:8px;font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid #C9BCAF;color:#6D6157}
+.nh-stat{display:flex;gap:26px;margin:2px 0 16px}
+.nh-stat div{font:500 50px/1 var(--it);color:var(--nh-ink)}
+.nh-stat small{display:block;font:500 12.5px var(--sans);color:var(--nh-sub);margin-top:4px}
+.nh-cl a{display:grid;grid-template-columns:12px 1fr auto 14px;gap:0 12px;align-items:center;min-height:52px;border-bottom:1px solid var(--nh-line);color:inherit}
+.nh-cl i{width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.nh-cl b{font:700 16px var(--serif);letter-spacing:.04em}
+.nh-cl b em{font:italic 500 14px var(--it);color:var(--nh-sub);margin-left:6px;letter-spacing:0}
+.nh-cl span{font-size:13px;color:var(--nh-sub);font-variant-numeric:tabular-nums}
+.nh-cl s{text-decoration:none;color:var(--nh-faint);font-size:18px}
+.nh-ends{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:8px}
+.nh-end{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:170px;padding:16px;border-radius:18px;color:var(--nh-ink);position:relative;overflow:hidden;border-top:3px solid var(--k)}
+.nh-end.map{background:#ECEFF1;--k:#7D93A6}
+.nh-end.dec{background:#F2ECEA;--k:#B08A84}
+.nh-end .k{font:600 10.5px var(--sans);letter-spacing:.16em;color:var(--nh-sub)}
+.nh-end b{display:block;font:800 17px/1.35 var(--serif);margin-top:4px}
+.nh-end .big{font:500 22px/1.1 var(--it);color:var(--k)}
+.nh-end p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--nh-sub)}
+.nh-end svg{position:absolute;right:-16px;bottom:-12px;opacity:.35}
+.tabbar{background:var(--nh-paper);border-top:1px solid var(--nh-line)}
+.tabbar a.on{color:var(--nh-ink)}
+.tabbar a.on::after{background:var(--nh-brass)}
+/* 即將出發／全部／國家：淺底、大年份、細線 */
+#lv2{background:var(--nh-bg)}
+.lv2 .sbar{background:rgba(243,241,238,.95)!important}
+.lv2 .back{color:var(--nh-brass)}
+.lv2 .fpanel{background:var(--nh-paper)}
+.nh-lvhead{padding-bottom:8px}
+.nh-yb{padding:22px 0 4px}
+.nh-yh{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--nh-ink)}
+.nh-yh b{font:500 44px/1 var(--it);color:var(--nh-ink)}
+.nh-yh span{font-size:13px;color:var(--nh-sub)}
+.nh-yh i{margin-left:auto;display:flex;gap:4px}
+.nh-yh i u{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.nh-row{display:grid;grid-template-columns:70px 1fr;gap:3px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--nh-line);color:inherit}
+.nh-row:last-child{border-bottom:0}
+.nh-row .im{grid-row:1/4;width:70px;height:70px;border-radius:14px;background:#E6E2DC center/cover no-repeat}
+.nh-row .no{font:italic 500 14px var(--it);color:var(--nh-faint)}
+.nh-row b{font:800 16px/1.35 var(--serif);color:var(--nh-tx)}
+.nh-row .m{font-size:12.5px;color:var(--nh-sub);line-height:1.45}
+.nh-row .pl{justify-self:start;display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tc);color:#fff}
+.nh-row .pl.done{background:transparent;color:var(--nh-sub);box-shadow:inset 0 0 0 1px var(--nh-line)}
+.nh-row .pl.off{background:transparent;color:#8C857B;box-shadow:inset 0 0 0 1px #C9C2B6}
+.nh-row.off b{color:#8C857B;text-decoration:line-through}
+
+
+/* ===== 第三版：入口頁，清楚好找；顏色只在封面與小標記 ===== */
+:root{--nh-bg:#F4F2EF;--nh-paper:#FFFFFF;--nh-ink:#2B3138;--nh-sub:#6B727B;--nh-faint:#9AA0A7;--nh-line:#E0DBD4;--nh-brass:#8E6F3E;--nh-clay:#F0EBE5}
+body{background:var(--nh-bg);color:var(--nh-ink)}
+#home>.mast{display:flex!important;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.mast small{color:var(--nh-brass)}
+.mast h1{font-size:28px}
+#sbarH{margin-top:12px}
+#sbarH .sbox{background:var(--nh-paper);border-color:var(--nh-line);box-shadow:none}
+.nh-blk{margin-top:26px}
+.nh-h3{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.nh-h3 h2{margin:0;font:800 18px var(--serif);letter-spacing:.04em}
+.nh-h3 a{font-size:13.5px;font-weight:600;color:var(--nh-brass);min-height:40px;display:inline-flex;align-items:center}
+/* 下一趟：封面中等大小，資訊在右，一眼看完 */
+.nh-hero{display:grid;grid-template-columns:44% 1fr;background:var(--nh-paper);border-radius:18px;overflow:hidden;border:1px solid var(--nh-line);color:inherit}
+.nh-hero .im{min-height:190px;background:#E7E3DD center/cover no-repeat}
+.nh-hero .bd{display:flex;flex-direction:column;gap:3px;padding:14px 14px 12px 16px;border-left:3px solid var(--tc)}
+.nh-hero b{font:800 18px/1.35 var(--serif)}
+.nh-hero .m{font-size:12.5px;color:var(--nh-sub);line-height:1.45}
+.nh-hero .cd{margin-top:auto;font-size:13px;color:var(--nh-sub)}
+.nh-hero .cd em{font:500 40px/1 var(--it);color:var(--tc);margin-right:4px;font-style:normal}
+.nh-hero .go{font-size:13px;font-weight:700;color:var(--tc);margin-top:4px}
+/* 接下來：4 列縮圖清單，比橫滑好掃 */
+.nh-next4 a{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--nh-line);color:inherit}
+.nh-next4 a:last-child{border-bottom:0}
+.nh-next4 .im{width:56px;height:56px;border-radius:12px;background:#E7E3DD center/cover no-repeat}
+.nh-next4 b{display:block;font:700 15.5px/1.35 var(--serif)}
+.nh-next4 .m{font-size:12.5px;color:var(--nh-sub)}
+.nh-next4 .d{font:500 24px/1 var(--it);color:var(--tc);text-align:right}
+.nh-next4 .d small{display:block;font:500 11px var(--sans);color:var(--nh-faint);margin-top:2px}
+/* 最近旅行：低飽和陶土底的小區塊 */
+.nh-recent3{background:var(--nh-clay);border-radius:18px;padding:14px 14px 6px}
+.nh-done3{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:8px 0;color:inherit}
+.nh-done3+.nh-done3{border-top:1px solid #E2D8CE}
+.nh-done3 .im{width:48px;height:48px;border-radius:10px;background:#ccc center/cover no-repeat;filter:saturate(.8)}
+.nh-done3 b{display:block;font:700 15px/1.35 var(--serif)}
+.nh-done3 .m{font-size:12.5px;color:var(--nh-sub)}
+.nh-done3 .t{font-size:11.5px;color:#6D6157;border:1px solid #CDBFB1;border-radius:999px;padding:1px 9px}
+/* 我的足跡：大數字＋國家小標籤 */
+.nh-stat3{display:flex;gap:22px;margin:0 0 12px}
+.nh-stat3 span{font-size:13px;color:var(--nh-sub)}
+.nh-stat3 b{font:500 40px/1 var(--it);color:var(--nh-ink);margin-right:4px}
+.nh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nh-chips a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--nh-paper);border:1px solid var(--nh-line);font-size:14.5px;font-weight:600;color:var(--nh-ink)}
+.nh-chips i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.nh-chips span{font-size:12.5px;font-weight:500;color:var(--nh-faint)}
+/* 地圖、十年：兩個等寬入口 */
+.nh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nh-two a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--nh-paper);border:1px solid var(--nh-line);color:inherit;min-height:104px}
+.nh-two svg{color:var(--nh-brass);margin-bottom:4px}
+.nh-two b{font:700 16px var(--serif)}
+.nh-two span{font-size:12.5px;color:var(--nh-sub);line-height:1.45}
+.tabbar{background:var(--nh-paper)}
+/* 列表：排序列 */
+.nh-sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.nh-sort .sbtn,.nh-sort .ebtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--nh-line);background:var(--nh-paper);font-size:14px;font-weight:600;color:var(--nh-ink)}
+.nh-sort .ebtn{border-color:var(--nh-ink)}
+.nh-sort .gsw{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--nh-sub);min-height:40px}
+.nh-sort .gsw input{width:18px;height:18px;accent-color:var(--nh-ink)}
+.nh-lvhead{padding-bottom:6px}
+.nh-st{margin-top:18px}
+.nh-st h3{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font:800 17px var(--serif);padding-bottom:6px;border-bottom:2px solid var(--nh-ink)}
+.nh-st h3 span{font:500 12.5px var(--sans);color:var(--nh-sub)}
+.nh-st-now h3{color:#2E6B4F;border-color:#2E6B4F}
+.nh-st-cancelled h3{color:#8C857B;border-color:#C9C2B6}
+.nh-yh{display:flex;align-items:baseline;gap:8px;padding:14px 0 2px;border-bottom:1px solid var(--nh-line)}
+.nh-yh b{font:500 30px/1 var(--it);color:var(--nh-ink)}
+.nh-yh span{font-size:12.5px;color:var(--nh-sub)}
+.nh-row{display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto auto;gap:2px 12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--nh-line);color:inherit;position:relative}
+.nh-row .im{grid-row:1/4;width:64px;height:64px;border-radius:12px;background:#E7E3DD center/cover no-repeat}
+.nh-row b{font:700 15.5px/1.35 var(--serif)}
+.nh-row .m{font-size:12.5px;color:var(--nh-sub);line-height:1.45}
+.nh-row .ft{display:flex;align-items:center;gap:8px;margin-top:3px}
+.nh-row .pl{display:inline-flex;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tc);color:#fff}
+.nh-row .pl.done{background:transparent;color:var(--nh-sub);box-shadow:inset 0 0 0 1px var(--nh-line)}
+.nh-row .pl.off{background:transparent;color:#8C857B;box-shadow:inset 0 0 0 1px #C9C2B6}
+.nh-row.off b{color:#8C857B;text-decoration:line-through}
+.nh-row .upd{font-size:12px;color:var(--nh-faint)}
+.nh-row.edit{padding-right:96px}
+.nh-row .mv{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:6px}
+.nh-row .mv button{width:42px;height:42px;border-radius:12px;border:1px solid var(--nh-line);background:var(--nh-paper);font-size:18px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 第一層：首頁＝找到旅行 -->
+  <div id="home">
+    <header class="mast"><div><small>My Travel Archive</small><h1>我的旅行</h1></div><button type="button" class="qbtn" id="qbtn" aria-label="搜尋我的旅行" aria-expanded="false" aria-controls="sbarH"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></header>
+    <div class="sbar" id="sbarH" hidden><label class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" enterkeyhint="search" placeholder="搜尋旅行名稱・國家・城市・年份" aria-label="搜尋我的旅行"><button class="x" id="qx" type="button" aria-label="清除搜尋" hidden>✕</button></label></div>
+    <div id="results" hidden></div>
+    <div id="hsecs">
+      <section class="sec" id="s-up"></section>
+      <section class="sec" id="s-recent"></section>
+      <section class="sec" id="s-foot"></section>
+      <section class="sec" id="s-map"></section>
+    </div>
+  </div>
+  <!-- 第二層：某個國家，或全部旅行 -->
+  <div id="lv2" class="lv2" hidden></div>
+</div>
+
+<!--
+  旅行索引：入口只放「找到旅行」需要的摘要；旅行內容都在各自的頁面。
+  新增一趟旅行＝在 trips 加一筆；新增國家＝在 countries 加一筆。
+  id：沿用該旅行頁本身的頁面編號。entry：該旅行頁網址（只寫在這裡）。
+  region：該國的地區（用來篩選）。cities：可以多個。沒有日期的旅行＝規劃中。
+  cover：各旅行頁目前封面的截圖（縮圖用）。
+-->
+<script type="application/json" id="data">{"countries": {"TW": {"zh": "台灣", "en": "Taiwan", "flag": "🇹🇼"}, "JP": {"zh": "日本", "en": "Japan", "flag": "🇯🇵"}, "KR": {"zh": "韓國", "en": "Korea", "flag": "🇰🇷"}, "US": {"zh": "美國", "en": "United States", "flag": "🇺🇸"}, "TH": {"zh": "泰國", "en": "Thailand", "flag": "🇹🇭"}, "VN": {"zh": "越南", "en": "Vietnam", "flag": "🇻🇳"}, "SG": {"zh": "新加坡", "en": "Singapore", "flag": "🇸🇬"}, "FR": {"zh": "法國", "en": "France", "flag": "🇫🇷"}, "AU": {"zh": "澳洲", "en": "Australia", "flag": "🇦🇺"}, "NZ": {"zh": "紐西蘭", "en": "New Zealand", "flag": "🇳🇿"}, "IT": {"zh": "義大利", "en": "Italy", "flag": "🇮🇹"}, "PT": {"zh": "葡萄牙", "en": "Portugal", "flag": "🇵🇹"}}, "trips": [{"id": "2e797e0b-f159-465f-b41c-cec8b2bf56f9", "name": "京阪五日員工旅遊", "country": "JP", "region": "關西", "cities": ["京都", "大阪"], "start": "2026-12-06", "end": "2026-12-10", "entry": "trips/2026/keihan/index.html", "cover": "./images/cover-2026-keihan.jpg", "updated": "2026-12-07", "tc": "#9C3D2E"}, {"id": "52d91e7c-2545-408c-9e2b-e7cb0ecbdb53", "name": "沖繩 5 日小旅行", "country": "JP", "region": "沖繩", "cities": ["沖繩"], "start": "2027-03-11", "end": "2027-03-15", "entry": "trips/2027/okinawa/index.html", "cover": "./images/cover-2027-okinawa.jpg", "updated": "2026-12-14", "tc": "#2D7C8C"}, {"id": "12bf4923-e0b7-4e14-b439-714b39fc1cd2", "name": "東京 4 天 3 夜・日光表參道與六本木", "country": "JP", "region": "關東", "cities": ["東京", "日光", "表參道"], "start": "2027-05-26", "end": "2027-05-29", "entry": "trips/2027/tokyo/index.html", "cover": "./images/cover-2027-tokyo.jpg", "updated": "2026-12-14", "tc": "#2E6B4F"}, {"id": "d8f59dea-7b22-4bd7-b8fe-17b80316eb2e", "name": "宜蘭三天兩夜", "country": "TW", "region": "宜蘭", "cities": ["礁溪", "羅東"], "start": "2026-12-24", "end": "2026-12-26", "entry": "trips/2026/yilan/index.html", "cover": "./images/cover-2026-yilan.jpg", "updated": "2026-12-07", "tc": "#D94430"}, {"id": "1c987218-89c4-4e88-8c23-39866972b347", "name": "首爾 5 日雪季逛街行", "country": "KR", "region": "首爾", "cities": ["首爾"], "start": "2030-01-26", "end": "2030-01-30", "entry": "trips/2028/seoul-jan/index.html", "cover": "./images/cover-2028-seoul-jan.jpg", "updated": "2026-12-14", "tc": "#2F4FC8"}, {"id": "51351f6f-1e9b-4ca8-9c2e-65cc1df40572", "name": "關島五日自駕度假", "country": "US", "region": "關島", "cities": ["杜夢灣", "南島"], "start": "2028-03-11", "end": "2028-03-15", "entry": "trips/2028/guam/index.html", "cover": "./images/cover-2028-guam.jpg", "updated": "2026-12-13", "tc": "#196A83"}, {"id": "3dbe1647-0bc3-4144-80c0-cbcdad6f2ad2", "name": "釜山 4 日初秋海港行", "country": "KR", "region": "釜山", "cities": ["釜山", "金海"], "start": "2027-09-25", "end": "2027-09-28", "entry": "trips/2027/busan/index.html", "cover": "./images/cover-2027-busan.jpg", "updated": "2026-12-14", "tc": "#1A6296"}, {"id": "WhNF3NQFCFUgApf8jRCtj9", "name": "名古屋 5 日親子賞楓行", "country": "JP", "region": "中部", "cities": ["名古屋", "犬山", "香嵐溪"], "start": "2029-11-17", "end": "2029-11-21", "entry": "trips/2029/nagoya/index.html", "cover": "./images/cover-2029-nagoya.jpg", "updated": "2026-12-12", "tc": "#AD4631"}, {"id": "96TLTSoYx5PKVnvgWtTCvQ", "name": "青森｜夏季睡魔祭｜兩人", "country": "JP", "region": "東北", "cities": ["青森", "弘前"], "start": "2028-08-06", "end": "2028-08-10", "entry": "trips/2028/aomori/index.html", "cover": "./images/cover-2028-aomori.jpg", "updated": "2026-12-14", "tc": "#1E2A5C"}, {"id": "Jy3LyRHJ1m4PQ8TfzFsfte", "name": "廣島＋岡山｜獨旅", "country": "JP", "region": "中國地方", "cities": ["廣島", "宮島", "岡山", "倉敷"], "start": "2029-03-12", "end": "2029-03-17", "entry": "trips/2029/hiroshima-okayama/index.html", "cover": "./images/cover-2029-hiroshima-okayama.jpg", "updated": "2026-12-14", "tc": "#4E6A7C"}, {"id": "plan-t2028-phuquoc", "name": "富國島 5 日親子海島行", "country": "VN", "region": "越南南部・富國島", "cities": ["北島", "南島"], "start": "2028-12-12", "end": "2028-12-16", "plan": true, "entry": "trips/2028/phuquoc/index.html", "whenText": "2028.12.12 — 12.16（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2028-phuquoc.jpg", "tc": "#3C5C51"}, {"id": "Ct5UrgSR7wRkmbn111wY7x", "name": "峴港＋會安｜兩人", "country": "VN", "region": "越南中部", "cities": ["峴港", "會安"], "start": "2029-05-27", "end": "2029-05-31", "entry": "trips/2029/danang/index.html", "cover": "./images/cover-2029-danang.jpg", "updated": "2026-12-14", "tc": "#BE4754"}, {"id": "G338KqxKzKXvYXr4dm2tbt", "name": "福岡＋由布院｜家人旅行", "country": "JP", "region": "九州", "cities": ["福岡", "由布院"], "start": "2030-11-12", "end": "2030-11-17", "entry": "trips/2030/fukuoka/index.html", "cover": "./images/cover-2030-fukuoka.jpg", "updated": "2026-12-12", "tc": "#293656"}, {"id": "TEmw4WKEyUpzSbPkT2tQZD", "name": "北海道｜冬季親子", "country": "JP", "region": "北海道", "cities": ["函館", "札幌"], "start": "2031-01-20", "end": "2031-01-25", "entry": "trips/2031/hokkaido/index.html", "cover": "./images/cover-2031-hokkaido.jpg", "updated": "2026-12-12", "tc": "#3F4759"}, {"id": "seoul-2028-autumn", "name": "首爾 5 日楓葉親子行", "country": "KR", "region": "首爾", "cities": ["首爾"], "start": "2038-10-16", "end": "2038-10-20", "entry": "trips/2028/seoul-oct/index.html", "cover": "./images/cover-2028-seoul-oct.jpg", "updated": "2026-12-14", "tc": "#9C351B"}, {"id": "plan-t2028-singapore", "name": "新加坡 5 日親子行", "country": "SG", "region": "新加坡", "cities": ["新加坡"], "start": "2030-06-11", "end": "2030-06-15", "plan": true, "entry": "trips/2030/singapore/index.html", "whenText": "2030.06.11 — 06.15（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2030-singapore.jpg", "tc": "#8C4E73"}, {"id": "plan-t2029-jeju-busan", "name": "濟州＋釜山 5 日春天親子行", "country": "KR", "region": "韓國", "cities": ["濟州", "釜山"], "start": "2039-04-11", "end": "2039-04-15", "plan": true, "entry": "trips/2033/jeju-busan/index.html", "whenText": "2039.04.11 — 04.15（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2033-jeju-busan.jpg", "tc": "#C1633F"}, {"id": "plan-t2030-melbourne", "name": "墨爾本 8 日春天親子行", "country": "AU", "region": "澳洲", "cities": ["墨爾本", "大洋路", "菲利普島"], "start": "2031-10-19", "end": "2031-10-26", "plan": true, "entry": "trips/2030/melbourne/index.html", "whenText": "2031.10.19 — 10.26（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2030-melbourne.jpg", "tc": "#2E5E58"}, {"id": "plan-t2032-bangkok-huahin", "name": "曼谷＋華欣 6 日涼季度假", "country": "TH", "region": "泰國", "cities": ["曼谷", "華欣"], "start": "2032-01-06", "end": "2032-01-11", "plan": true, "entry": "trips/2032/bangkok-huahin/index.html", "whenText": "2032.01.06 — 01.11（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2032-bangkok-huahin.jpg", "tc": "#0E4D52"}, {"id": "plan-t2032-seoul-busan", "name": "首爾＋釜山 6 日暑假親子行", "country": "KR", "region": "韓國", "cities": ["首爾", "釜山"], "start": "2032-07-06", "end": "2032-07-11", "plan": true, "entry": "trips/2032/seoul-busan/index.html", "whenText": "2032.07.06 — 07.11（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2032-seoul-busan.jpg", "tc": "#8E4849"}, {"id": "plan-t2033-sydney", "name": "雪梨 8 日夏天家庭旅行", "country": "AU", "region": "澳洲", "cities": ["雪梨", "藍山"], "start": "2033-01-20", "end": "2033-01-27", "plan": true, "entry": "trips/2033/sydney/index.html", "whenText": "2033.01.20 — 01.27（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2033-sydney.jpg", "tc": "#0C5E8E"}, {"id": "plan-t2033-tokyo", "name": "東京 6 日暑假親子行", "country": "JP", "region": "日本", "cities": ["東京"], "start": "2033-07-21", "end": "2033-07-26", "plan": true, "entry": "trips/2033/tokyo/index.html", "whenText": "2033.07.21 — 07.26（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2033-tokyo.jpg", "tc": "#24406F"}, {"id": "plan-t2034-nz-north", "name": "紐西蘭北島 8 日夏天親子行", "country": "NZ", "region": "紐西蘭", "cities": ["奧克蘭", "羅托魯瓦", "瑪塔瑪塔（哈比屯）"], "start": "2040-01-21", "end": "2040-01-28", "plan": true, "entry": "trips/2034/nz-north/index.html", "whenText": "2040.01.21 — 01.28（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2034-nz-north.jpg", "tc": "#196B3B"}, {"id": "plan-t2034-osaka-kyoto", "name": "京都＋大阪 7 日 12 月親子行", "country": "JP", "region": "日本", "cities": ["京都", "奈良", "宇治", "大阪"], "start": "2035-12-08", "end": "2035-12-14", "plan": true, "entry": "trips/2035/osaka-kyoto/index.html", "whenText": "2035.12.08 — 12.14（建議日期）", "updated": "2026-12-13", "cover": "./images/cover-2035-osaka-kyoto.jpg", "tc": "#8C4A30"}, {"id": "plan-t2035-italy-north", "name": "義大利北部 11 日家庭旅行", "country": "IT", "region": "義大利北部", "cities": ["米蘭", "科莫湖", "多洛米蒂", "維洛納", "威尼斯"], "start": "2035-07-10", "end": "2035-07-20", "plan": true, "entry": "trips/2035/italy-north/index.html", "whenText": "2035.07.10 — 07.20（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2035-italy-north.jpg", "tc": "#2B5C8A"}, {"id": "plan-t2035-bangkok", "name": "曼谷 5 日輕旅行", "country": "TH", "region": "泰國", "cities": ["曼谷"], "start": "2035-01-25", "end": "2035-01-29", "plan": true, "entry": "trips/2035/bangkok/index.html", "whenText": "2035.01.25 — 01.29（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2035-bangkok.jpg", "tc": "#3A2E5C"}, {"id": "plan-t2036-osaka-kyoto", "name": "大阪 × 京都 6 日冬天行", "country": "JP", "region": "日本", "cities": ["大阪", "京都"], "start": "2039-01-16", "end": "2039-01-21", "plan": true, "entry": "trips/2036/osaka-kyoto/index.html", "whenText": "2039.01.16 — 01.21（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2036-osaka-kyoto.jpg", "tc": "#151D34"}, {"id": "plan-t2036-okinawa", "name": "沖繩 6 日海上活動", "country": "JP", "region": "日本", "cities": ["那霸", "恩納", "本部"], "start": "2036-07-08", "end": "2036-07-13", "plan": true, "entry": "trips/2036/okinawa/index.html", "whenText": "2036.07.08 — 07.13（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2036-okinawa.jpg", "tc": "#117A92"}, {"id": "plan-t2036-portugal", "name": "葡萄牙 10 日家庭旅行", "country": "PT", "region": "葡萄牙", "cities": ["里斯本", "辛特拉", "波爾圖"], "start": "2036-09-14", "end": "2036-09-23", "plan": true, "entry": "trips/2036/portugal/index.html", "whenText": "2036.09.14 — 09.23（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2036-portugal.jpg", "tc": "#144497"}, {"id": "plan-t2037-nz-south", "name": "紐西蘭南島 10 日夏天自駕", "country": "NZ", "region": "紐西蘭", "cities": ["皇后鎮", "瓦納卡", "蒂卡波", "庫克山", "米佛峽灣"], "start": "2037-01-12", "end": "2037-01-21", "plan": true, "entry": "trips/2037/nz-south/index.html", "whenText": "2037.01.12 — 01.21（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2037-nz-south.jpg", "tc": "#3D5A7D"}, {"id": "plan-t2037-tokyo-or-osaka", "name": "東京或大阪 6 日（小沐一起選）", "country": "JP", "region": "日本", "cities": ["東京 或 大阪"], "start": "2037-07-21", "end": "2037-07-26", "plan": true, "entry": "trips/2037/tokyo-pick/index.html", "whenText": "2037.07.21 — 07.26（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2037-tokyo-pick.jpg", "tc": "#B5473A"}, {"id": "plan-t2031-msc", "name": "MSC 基隆出發郵輪（日本＋韓國）", "country": "JP", "region": "日本＋韓國", "cities": ["基隆", "福岡", "釜山", "佐世保"], "start": "2034-07-22", "end": "2034-07-28", "plan": true, "whenText": "2034.07.22 — 07.28（參考，暑假）", "entry": "trips/2034/msc/index.html", "updated": "2026-12-12", "cover": "./images/cover-2034-msc.jpg", "tc": "#3B485D"}, {"id": "plan-t2032-kanazawa", "name": "金澤＋白川鄉 4 日獨旅", "country": "JP", "region": "北陸", "cities": ["金澤", "白川鄉"], "start": "2032-03-11", "end": "2032-03-14", "plan": true, "entry": "trips/2032/kanazawa/index.html", "whenText": "2032.03.11 — 03.14（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2032-kanazawa.jpg", "tc": "#4F5D5A"}, {"id": "plan-t2034-sendai", "name": "仙台・松島・秋保 4 日獨旅", "country": "JP", "region": "東北", "cities": ["仙台", "松島", "秋保"], "start": "2034-11-07", "end": "2034-11-10", "plan": true, "entry": "trips/2034/sendai/index.html", "whenText": "2034.11.02 — 11.05（建議日期）", "updated": "2026-12-12", "cover": "./images/cover-2034-sendai.jpg", "tc": "#2B2F55"}, {"id": "plan-t2037-gyeongju", "name": "慶州 4 日獨旅", "country": "KR", "region": "慶尚北道", "cities": ["慶州"], "start": "2037-03-26", "end": "2037-03-29", "plan": true, "entry": "trips/2037/gyeongju/index.html", "whenText": "2037.03.26 — 03.29（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2037-gyeongju.jpg", "tc": "#263052"}, {"id": "plan-t2034-zao", "name": "藏王樹冰 6 日・一家三口", "country": "JP", "region": "山形", "cities": ["藏王溫泉", "仙台", "白石"], "start": "2034-02-08", "end": "2034-02-13", "plan": true, "entry": "trips/2034/zao/index.html", "whenText": "2034.02.08 — 02.13（建議日期）", "updated": "2026-12-14", "cover": "./images/cover-2034-zao.jpg", "tc": "#15203A"}]}</script>
+<script>
+(function(){
+  var DATA = window.__TRIPDATA || JSON.parse(document.getElementById('data').textContent);
+  var C = DATA.countries, T = DATA.trips;
+  var $ = function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function dt(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var dd=function(a,b){return Math.round((b-a)/864e5)};
+  function cty(t){return C[t.country]||{zh:t.country,en:'',flag:'🌏'}}
+
+  /* ── 旅行狀態：upcoming（會出發，顯示倒數）／completed（日期過了）／cancelled（手動取消） ──
+     cancelled 是人工狀態（存在 db 的 trips/status，或索引裡的 status），日期到了也不會變；
+     點旅行列上的狀態標籤就能改：會出發／取消；取消後也可以再改回來。 */
+  var OV={};      // 使用者在「旅行設定」改過的狀態：{ tripId: 'cancelled' }
+  var STL={upcoming:'即將出發',completed:'已完成',cancelled:'已取消'};
+  var SORDER=['upcoming','completed','cancelled'];
+  function manual(t){var v=Object.prototype.hasOwnProperty.call(OV,t.id)?OV[t.id]:(t.status==='cancelled'?'cancelled':null);return v==='cancelled'?'cancelled':null}
+  /* 預設＝會出發（顯示倒數）；只有手動取消才是已取消；日期過了自動變已完成 */
+  function status(t){
+    if(manual(t)==='cancelled') return {k:'cancelled',txt:'已取消'};
+    if(!t.start) return {k:'upcoming',txt:'日期未定'};
+    var s=dt(t.start), e=dt(t.end||t.start);
+    if(today>e) return {k:'completed',txt:'已完成'};
+    if(today>=s) return {k:'upcoming',txt:'旅行中',now:1};
+    var n=dd(today,s);return {k:'upcoming',txt:n===1?'明天出發':n+' 天後'};
+  }
+  function live(t){return status(t).k!=='cancelled'}
+  function year(t){return t.start?t.start.slice(0,4):'未定'}
+  function range(t){
+    if(!t.start) return '日期未定';
+    if(t.whenText) return t.whenText;
+    if(t.approx){var q=dt(t.start);return q.getFullYear()+' 年 '+(q.getMonth()+1)+' 月（十年規劃・建議月份）'}
+    var s=dt(t.start), e=dt(t.end||t.start), p=function(n){return String(n).padStart(2,'0')};
+    var a=s.getFullYear()+'.'+p(s.getMonth()+1)+'.'+p(s.getDate());
+    if(+e===+s) return a;
+    return a+' — '+(e.getFullYear()!==s.getFullYear()?e.getFullYear()+'.':'')+p(e.getMonth()+1)+'.'+p(e.getDate());
+  }
+  function hay(t){var c=cty(t);return [t.name,c.zh,c.en,t.region,(t.cities||[]).join(' '),(t.places||[]).join(' '),year(t),t.start||'',status(t).txt,STL[status(t).k]].join(' ').toLowerCase()}
+  function match(t,q){return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){return hay(t).indexOf(w)>=0})}
+  function byStartDesc(a,b){return (b.start||'9999').localeCompare(a.start||'9999')}
+
+  function row(t,opt){
+    opt=opt||{};var st=status(t),c=cty(t),thumb=opt.thumb&&t.cover;
+    var meta=(opt.noCountry?'':c.flag+' '+c.zh+'・')+esc((t.cities||[]).join('／')||t.region||'')+'　'+range(t);
+    var tag='<span class="tag '+st.k+(st.now?' now':'')+(OWNER?' can':'')+'"'+(OWNER?' role="button" tabindex="0" data-st="'+esc(t.id)+'" aria-label="狀態：'+esc(st.txt)+'，點一下更改"':'')+'>'+esc(st.txt)+(OWNER?'<i aria-hidden="true">▾</i>':'')+'</span>';
+    var cls=st.k==='cancelled'?' off':'';
+    if(opt.no!=null) return '<a class="row idx'+cls+(thumb?' th':'')+'" href="'+esc(t.entry)+'" rel="noopener"><span class="no">'+String(opt.no).padStart(2,'0')+'</span><span><b>'+esc(t.name)+'</b></span>'+
+      (thumb?'<span class="tn"><img src="'+esc(t.cover)+'" alt="" loading="lazy" decoding="async" width="56" height="56" onerror="this.remove()"></span>':'')+'<span class="meta">'+meta+'</span>'+(st.k!=='completed'?tag:'')+'</a>';
+    return '<a class="row'+cls+(thumb?' th':'')+'" href="'+esc(t.entry)+'" rel="noopener">'+(thumb?'<span class="tn"><img src="'+esc(t.cover)+'" alt="" loading="lazy" decoding="async" width="56" height="56" onerror="this.remove()"></span>':'')+
+      '<span><b>'+esc(t.name)+'</b></span>'+tag+'<span class="meta">'+meta+'</span></a>';
+  }
+  function byYear(list,opt){
+    var g={},order=[];list.slice().sort(opt&&opt.asc?function(x,y){return byStartDesc(y,x)}:byStartDesc).forEach(function(t){var y=year(t);if(!g[y]){g[y]=[];order.push(y)}g[y].push(t)});
+    var cur=String(new Date().getFullYear());order=order.filter(function(y){return y===cur}).concat(order.filter(function(y){return y!==cur}).sort());
+    var n=0;return order.map(function(y){return '<div class="yr">'+esc(y)+'<span>'+g[y].length+' 趟</span></div>'+g[y].map(function(t){n++;return row(t,{no:n,thumb:opt&&opt.thumb,noCountry:opt&&opt.noCountry})}).join('')}).join('');
+  }
+
+  /* ── 首頁：已取消不出現在即將出發、最近旅行、我的足跡 ── */
+  function home(){
+    var L=T.filter(live);
+    var up=L.filter(function(t){return status(t).k==='upcoming'&&t.start}).sort(function(a,b){return a.start.localeCompare(b.start)});
+    var done=L.filter(function(t){return status(t).k==='completed'}).sort(function(a,b){return (b.end||b.start).localeCompare(a.end||a.start)});
+    $('s-up').innerHTML='<div class="sec-h"><h2>即將出發</h2><em>Upcoming</em>'+(up.length>3?'<a href="#upcoming">全部 '+up.length+' 趟 →</a>':'')+'</div>'+
+      (up.length?up.slice(0,3).map(function(t){return row(t,{thumb:1})}).join(''):'<p class="empty">目前沒有排定的旅行。</p>');
+    $('s-recent').innerHTML='<div class="sec-h"><h2>最近旅行</h2><em>Recent</em>'+(done.length>3?'<a href="#all">全部旅行 →</a>':'')+'</div>'+
+      (done.length?done.slice(0,3).map(function(t){return row(t,{thumb:1})}).join(''):'<p class="empty">還沒有已完成的旅行；回來之後會出現在這裡。</p>');
+    var g={};L.forEach(function(t){(g[t.country]=g[t.country]||[]).push(t)});
+    var codes=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||(cty({country:a}).zh).localeCompare(cty({country:b}).zh,'zh-Hant')});
+    $('s-foot').innerHTML='<div class="sec-h"><h2>我的足跡</h2><em>By Country</em><a href="#all">全部 '+L.length+' 趟 →</a></div>'+codes.map(function(code){
+      var L2=g[code],c=C[code]||{zh:code,en:'',flag:'🌏'},cities={};L2.forEach(function(t){(t.cities&&t.cities.length?t.cities:[t.region]).forEach(function(x){if(x)cities[x]=1})});
+      var ys=L2.filter(function(t){return t.start}).map(year).sort(),span=ys.length?(ys[0]===ys[ys.length-1]?ys[0]:ys[0]+'–'+ys[ys.length-1]):'';
+      return '<a class="ctry" href="#country-'+code.toLowerCase()+'"><span class="fl" aria-hidden="true">'+c.flag+'</span><span><b>'+esc(c.zh)+'<i>'+esc(c.en)+'</i></b><span>'+L2.length+' 趟旅行・'+Object.keys(cities).length+' 個城市／地區'+(span?'・'+span:'')+'</span></span><span class="chev" aria-hidden="true">›</span></a>';
+    }).join('');
+    mapEntry();
+  }
+  var MAPURL='map/index.html';
+  function mapEntry(){
+    $('s-map').innerHTML='<div class="sec-h"><h2>我的旅行地圖</h2><em>My Travel Map</em></div>'+
+      '<a class="mapent" href="'+MAPURL+'" rel="noopener"><span class="mi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg></span>'+
+      '<span><b>打開地圖<i>Places &amp; Notes</i></b><span class="d">每趟旅行用到的地點、去過的地方、心得與下次想做的事，都累積在這裡。</span></span><span class="chev" aria-hidden="true">›</span></a>'+
+      '<div class="sec-h" style="margin-top:22px"><h2>十年旅行</h2><em>2027 → 2037</em></div>'+
+      '<a class="mapent" href="decade.html"><span class="mi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M8 3.5v17M11 8h6M11 11.5h6M11 15h4"/></svg></span>'+
+      '<span><b>我們一家三口的十年旅行<i>My 10-Year Travel</i></b><span class="d">每一年去哪裡、為什麼是那一年、小沐幾歲；十年地圖與資料盤點。</span></span><span class="chev" aria-hidden="true">›</span></a>';
+  }
+  /* 從旅行地圖帶著 #decade-… 回來時，打開十年旅行那一頁 */
+  (function(){var h=location.hash||'';if(/^#decade/.test(h)){var t=h.replace(/^#decade-?/,'');location.replace('decade.html'+(t?'#'+t:''))}})();
+  function search(){
+    var q=$('q').value.trim();$('qx').hidden=!q;
+    if(!q){$('results').hidden=true;$('hsecs').hidden=false;return}
+    var r=T.filter(function(t){return live(t)&&match(t,q)});
+    $('hsecs').hidden=true;$('results').hidden=false;
+    $('results').innerHTML='<div class="sec"><div class="sec-h"><h2>搜尋結果</h2><em>'+r.length+' 趟</em></div>'+(r.length?byYear(r,{}):'<p class="empty">找不到「'+esc(q)+'」。可以試試國家、城市或年份，例如「沖繩 2025」。</p>')+'</div>';
+  }
+
+  /* ── 第二層：國家／全部／即將出發。篩選＝精簡列＋點開才出現的面板 ── */
+  var F={y:[],c:[],s:[],n:[],d:[],q:''}, P=false, LV=null, G=null;
+  function seas(t){if(!t.start)return '';var m=+t.start.slice(5,7);return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'}
+  function dlen(t){if(!t.start)return '';var n=Math.round((new Date(t.end||t.start)-new Date(t.start))/864e5)+1;return n<=4?'s':n<=7?'m':'l'}
+  var SNL={spring:'春天（3–5 月）',summer:'夏天（6–8 月）',autumn:'秋天（9–11 月）',winter:'冬天（12–2 月）'},SNO=['spring','summer','autumn','winter'],DLL={s:'4 天內',m:'5–7 天',l:'8 天以上'},DLO=['s','m','l'];
+  function lv2(kind,code){
+    LV={kind:kind,code:code};
+    var base=kind==='country'?T.filter(function(t){return t.country===code}):kind==='upcoming'?T.filter(function(t){var k=status(t).k;return k==='upcoming'||k==='cancelled'}):T;
+    var cf=kind==='country'?'region':'country';   // 國家頁改用「地區」
+    var c=kind==='country'?(C[code]||{zh:code,en:'',flag:'🌏'}):null;
+    var title=kind==='country'?c.flag+' '+esc(c.zh)+'<i>'+esc(c.en)+'</i>':kind==='upcoming'?'即將出發<i>Upcoming</i>':'全部旅行<i>All Trips</i>';
+    function ckey(t){return cf==='region'?t.region:t.country}
+    function clab(k){return cf==='region'?k:(C[k]?C[k].zh:k)}
+    function pass(t,skip,S){S=S||F;
+      if(skip!=='y'&&S.y.length&&S.y.indexOf(year(t))<0)return false;
+      if(skip!=='c'&&S.c.length&&S.c.indexOf(ckey(t))<0)return false;
+      if(F.dom&&(F.dom==='in')!==(t.country==='TW'))return false;
+      if(skip!=='n'&&S.n.length&&S.n.indexOf(seas(t))<0)return false;
+      if(skip!=='d'&&S.d.length&&S.d.indexOf(dlen(t))<0)return false;
+      var k=status(t).k;
+      if(skip!=='s'){if(S.s.length){if(S.s.indexOf(k)<0)return false}else if(k==='cancelled')return false}
+      if(F.q&&!match(t,F.q))return false;return true}
+    function opts(f,keys,lab,count){return keys.map(function(k){var on=G[f].indexOf(k)>=0;return '<button type="button" class="opt" data-f="'+f+'" data-v="'+esc(k)+'" aria-pressed="'+on+'"><span class="ck" aria-hidden="true"></span>'+esc(lab(k))+'<small>'+(count[k]||0)+'</small></button>'}).join('')}
+    function cnt(fn,skip){var m={};base.forEach(function(t){var k=fn(t);if(k==null||k==='')return;if(!(k in m))m[k]=0;if(pass(t,skip,G))m[k]++});return m}
+    function panel(){
+      var ym=cnt(year,'y'),cm=cnt(ckey,'c'),nm=cnt(seas,'n'),dm=cnt(dlen,'d'),sm={};SORDER.forEach(function(k){sm[k]=0});
+      base.forEach(function(t){if(pass(t,'s',G))sm[status(t).k]++});
+      var yk=Object.keys(ym).sort(),ck=Object.keys(cm).sort(function(a,b){return cm[b]-cm[a]||String(a).localeCompare(String(b),'zh-Hant')});
+      var any=G.y.length+G.c.length+G.s.length+G.n.length+G.d.length,res=base.filter(function(t){return pass(t,null,G)}).length;
+      function sec(t,f,keys,lab,count,hint){return '<fieldset class="fg"><legend class="fl2">'+t+'</legend><div class="opts">'+opts(f,keys,lab,count)+'</div>'+(hint?'<p class="hint">'+hint+'</p>':'')+'</fieldset>'}
+      return '<div class="fhd"><b>篩選旅行</b><span>可以複選；不同類別要同時符合</span></div>'+
+        sec('旅行狀態','s',SORDER,function(k){return STL[k]},sm,'都不勾＝即將出發＋已完成；已取消要勾了才會出現。')+
+        (ck.length>1||G.c.length?sec(cf==='region'?'地區':'國家／地區','c',ck,clab,cm):'')+
+        (yk.length>1||G.y.length?sec('出發年份','y',yk,function(k){return k},ym):'')+
+        sec('季節','n',SNO,function(k){return SNL[k]},nm)+
+        sec('旅程天數','d',DLO,function(k){return DLL[k]},dm)+
+        '<div class="fact"><button type="button" class="clr" data-clear'+(any?'':' disabled')+'>清除全部</button><button type="button" class="done" data-done>套用（'+res+' 趟）</button></div>';
+    }
+    function applied(){var h='';
+      F.y.forEach(function(v){h+='<button type="button" class="ap" data-rm="y" data-v="'+esc(v)+'" aria-label="移除 '+esc(v)+'">'+esc(v)+'<span aria-hidden="true">×</span></button>'});
+      F.c.forEach(function(v){h+='<button type="button" class="ap" data-rm="c" data-v="'+esc(v)+'" aria-label="移除 '+esc(clab(v))+'">'+esc(clab(v))+'<span aria-hidden="true">×</span></button>'});
+      F.s.forEach(function(v){h+='<button type="button" class="ap" data-rm="s" data-v="'+esc(v)+'" aria-label="移除 '+esc(STL[v])+'">'+esc(STL[v])+'<span aria-hidden="true">×</span></button>'});
+      F.n.forEach(function(v){h+='<button type="button" class="ap" data-rm="n" data-v="'+v+'" aria-label="移除 '+SNL[v]+'">'+SNL[v].replace(/（.*）/,'')+'<span aria-hidden="true">×</span></button>'});
+      F.d.forEach(function(v){h+='<button type="button" class="ap" data-rm="d" data-v="'+v+'" aria-label="移除 '+DLL[v]+'">'+DLL[v]+'<span aria-hidden="true">×</span></button>'});
+      var nn=F.y.length+F.c.length+F.s.length+F.n.length+F.d.length;if(nn>1)h+='<button type="button" class="ap clrall" data-clearall>清除全部</button>';
+      return h}
+    function draw(){
+      var list=base.filter(function(t){return pass(t)});
+      var norm=base.filter(live).length;
+      $('fbtn').setAttribute('aria-expanded',String(P));
+      var nsel=F.y.length+F.c.length+F.s.length+F.n.length+F.d.length;$('fbtn').innerHTML='篩選'+(nsel?'<span class="fnum">'+nsel+'</span>':'');
+      $('fap').innerHTML=applied();
+      $('fpanel').hidden=!P;if(P)$('fpanel').innerHTML=panel();
+      $('lv2list').innerHTML=((kind==='country'&&code==='TW')||(F.dom==='in')?'<a class="twguide" href="taiwan/index.html"><b>台灣旅行手冊</b><span>地區、美食、交通、季節和住宿，一本整理好</span></a>':'')+'<p class="cnt">'+list.length+' 趟'+(list.length!==norm?'（共 '+norm+' 趟）':'')+'</p>'+(list.length?byYear(list,{thumb:list.length<=12,noCountry:kind==='country',asc:kind==='upcoming'}):'<p class="empty">沒有符合條件的旅行。</p>')+
+        '<a class="mng" href="#manage">旅行設定・更改狀態／取消旅行 ›</a>';
+    }
+    $('lv2').innerHTML='<div class="sbar"><div class="backbar"><button class="back" type="button" data-back>‹ 我的旅行</button></div>'+
+      '<label class="sbox" id="sbox2" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" enterkeyhint="search" placeholder="'+(kind==='country'?'在'+esc(c.zh)+'裡搜尋旅行・城市・年份':'搜尋旅行・國家・城市・年份')+'" aria-label="搜尋"></label></div>'+
+      '<div class="h1row"><h1>'+title+'</h1><button type="button" class="qbtn" id="qbtn2" aria-label="搜尋" aria-expanded="false" aria-controls="sbox2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="fbar"><button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel">篩選</button><span class="fap" id="fap"></span></div><div class="fpanel" id="fpanel" hidden></div><div id="lv2list"></div>';
+    $('lv2').onclick=function(e){
+      if(e.target.closest('[data-back]')){goHome();return}
+      if(e.target.closest('#qbtn2')){var sb=$('sbox2'),op=sb.hidden;sb.hidden=!op;$('qbtn2').setAttribute('aria-expanded',String(op));if(op)$('q2').focus();else{$('q2').value='';F.q='';draw()}return}
+      if(e.target.closest('#fbtn')){P=!P;if(P)G=JSON.parse(JSON.stringify(F));draw();return}
+      if(e.target.closest('[data-done]')){['y','c','s','n','d'].forEach(function(k){F[k]=G[k].slice()});P=false;draw();$('fbtn').focus();return}
+      if(e.target.closest('[data-clear]')){G.y=[];G.c=[];G.s=[];G.n=[];G.d=[];draw();return}
+      if(e.target.closest('[data-clearall]')){F.y=[];F.c=[];F.s=[];F.n=[];F.d=[];draw();return}
+      var o=e.target.closest('.opt');if(o){var a=G[o.dataset.f],i=a.indexOf(o.dataset.v);if(i<0)a.push(o.dataset.v);else a.splice(i,1);var fv=o.dataset.f,vv=o.dataset.v;draw();var nb=document.querySelector('#fpanel .opt[data-f="'+fv+'"][data-v="'+vv+'"]');if(nb)nb.focus();return}
+      var r=e.target.closest('[data-rm]');if(r){var b=F[r.dataset.rm],j=b.indexOf(r.dataset.v);if(j>=0)b.splice(j,1);draw();return}
+    };
+    $('q2').oninput=function(){F.q=this.value.trim();draw()};
+    LV.draw=draw;draw();
+  }
+
+  /* ── 旅行設定：取消／恢復（不刪資料，只改狀態），一定要二次確認 ── */
+  var DB=null, OWNER=false, READY=false;
+  function manage(id){
+    var head='<div class="sbar"><div class="backbar"><button class="back" type="button" data-back>‹ 我的旅行</button></div></div>';
+    if(!id){
+      $('lv2').innerHTML=head+'<h1>旅行設定<i>Trip Settings</i></h1><p class="cnt">選一趟旅行，取消或恢復。資料都會保留，只改變狀態。</p>'+
+        T.slice().sort(byStartDesc).map(function(t){var st=status(t);return '<a class="row" href="#trip-'+esc(t.id)+'"><span><b>'+esc(t.name)+'</b></span><span class="tag '+st.k+'">'+esc(STL[st.k])+'</span><span class="meta">'+range(t)+'</span></a>'}).join('');
+      $('lv2').onclick=function(e){if(e.target.closest('[data-back]'))goHome()};return}
+    var t=T.filter(function(x){return x.id===id})[0];
+    if(!t){$('lv2').innerHTML=head+'<p class="empty">找不到這趟旅行。</p>';$('lv2').onclick=function(e){if(e.target.closest('[data-back]'))goHome()};return}
+    function draw(msg){var st=status(t),c=cty(t),can=OWNER&&DB;
+      $('lv2').innerHTML=head+'<h1>旅行設定<i>Trip Settings</i></h1>'+
+        '<div class="tset"><b>'+esc(t.name)+'</b><span class="meta">'+c.flag+' '+esc(c.zh)+'・'+esc((t.cities||[]).join('／'))+'　'+range(t)+'</span><span class="tag '+st.k+'">'+esc(STL[st.k])+'</span></div>'+
+        (msg?'<p class="ok" role="status">'+esc(msg)+'</p>':'')+
+
+        (st.k==='cancelled'?'<button type="button" class="act" data-act="restore"'+(can?'':' disabled')+'>恢復旅行</button><p class="hint">恢復後依旅行日期重新判斷：日期未到→即將出發、日期已過→已完成。</p>':
+          '<button type="button" class="act warn" data-act="cancel"'+(can?'':' disabled')+'>取消這趟旅行</button><p class="hint">取消後標記為「已取消」，行程、住宿、航班、預約、花費、備註都保留，不會刪除；日期到了也不會變成已完成。</p>')+
+        (can?'':'<p class="hint">'+(READY?'只有擁有者可以變更狀態。':'正在讀取狀態…')+'</p>')+
+        '<a class="mng" href="'+esc(t.entry)+'" rel="noopener">打開旅行頁 ›</a><a class="mng" href="#manage">其他旅行的設定 ›</a>';
+    }
+    function confirmBox(kind){
+      var cancel=kind==='cancel';
+      var d=document.createElement('div');d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+      d.innerHTML='<div class="cbox"><b>'+(cancel?'確定要取消這趟旅行嗎？':'要恢復這趟旅行嗎？')+'</b><p>'+(cancel?'取消後，這趟旅行會標記為「已取消」，原有行程與資料都會保留，不會刪除。':'恢復後會依旅行日期重新判斷狀態。')+'</p><div class="cbtn"><button type="button" data-no>返回</button><button type="button" class="'+(cancel?'warn':'pri')+'" data-yes>'+(cancel?'確認取消':'確認恢復')+'</button></div></div>';
+      document.body.appendChild(d);d.querySelector('[data-no]').focus();
+      d.onclick=function(e){if(e.target===d||e.target.closest('[data-no]')){d.remove();return}
+        if(e.target.closest('[data-yes]')){var b=e.target.closest('[data-yes]');b.disabled=true;b.textContent='儲存中…';
+          var next=Object.assign({},OV);if(cancel)next[t.id]='cancelled';else next[t.id]=null;
+          DB.doc('trips/status').set({statuses:next}).then(function(){OV=next;d.remove();draw(cancel?'已標記為「已取消」。':'已恢復，狀態：'+STL[status(t).k]+'。')})
+          .catch(function(){b.disabled=false;b.textContent='沒有存成功，再試一次'})}};
+    }
+    $('lv2').onclick=function(e){if(e.target.closest('[data-back]')){goHome();return}var a=e.target.closest('[data-act]');if(a&&!a.disabled)confirmBox(a.dataset.act);};
+    LV={kind:'trip',draw:draw};draw();
+  }
+
+  /* ── 點狀態標籤：會出發（顯示倒數）／取消這趟旅行，都可以再改回來 ── */
+  function openStatus(id){
+    var t=T.filter(function(x){return x.id===id})[0];if(!t)return;
+    if(!DB){alert0('還在讀取，請稍後再點一次。');return}
+    var st=status(t),off=st.k==='cancelled';
+    var d=document.createElement('div');d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','更改旅行狀態');
+    function ui(step){
+      if(step==='pick') d.innerHTML='<div class="cbox"><b>'+esc(t.name)+'</b><p>'+range(t)+'・目前：'+esc(st.txt)+'</p><div class="spick">'+
+        '<button type="button" data-v="go" aria-pressed="'+(!off)+'"><span>會出發</span><small>'+(off?'恢復這趟旅行，依日期顯示倒數':'顯示倒數日（目前）')+'</small></button>'+
+        '<button type="button" data-v="cancel" aria-pressed="'+off+'"><span>取消這趟旅行</span><small>'+(off?'已取消（目前）':'標記為已取消，資料都保留')+'</small></button></div>'+
+        '<div class="cbtn"><button type="button" data-no>關閉</button></div><a class="mng" href="#trip-'+esc(t.id)+'">更多：旅行設定 ›</a></div>';
+      else if(step==='cancel') d.innerHTML='<div class="cbox"><b>確定要取消這趟旅行嗎？</b><p>取消後，這趟旅行會標記為「已取消」，原有行程與資料都會保留，不會刪除。</p><div class="cbtn"><button type="button" data-no>返回</button><button type="button" class="warn" data-yes="cancel">確認取消</button></div></div>';
+      else d.innerHTML='<div class="cbox"><b>要恢復這趟旅行嗎？</b><p>恢復後會依旅行日期顯示倒數。</p><div class="cbtn"><button type="button" data-no>返回</button><button type="button" class="pri" data-yes="go">確認恢復</button></div></div>';
+      var f=d.querySelector('[data-v],[data-yes]');if(f)f.focus()}
+    ui('pick');document.body.appendChild(d);
+    d.onclick=function(e){
+      if(e.target===d||e.target.closest('[data-no]')){d.remove();return}
+      if(e.target.closest('.mng')){d.remove();return}
+      var v=e.target.closest('[data-v]');if(v){var w=v.dataset.v;if((w==='go')===!off){d.remove();return}ui(w==='cancel'?'cancel':'restore');return}
+      var y=e.target.closest('[data-yes]');if(y){y.disabled=true;y.textContent='儲存中…';var nx=Object.assign({},OV);nx[t.id]=y.dataset.yes==='cancel'?'cancelled':null;
+        DB.doc('trips/status').set({statuses:nx}).then(function(){OV=nx;d.remove();refresh();toast(y.dataset.yes==='cancel'?'已標記為「已取消」':'已恢復：'+status(t).txt)}).catch(function(){y.disabled=false;y.textContent='沒有存成功，再試一次'})}};
+    d.onkeydown=function(e){if(e.key==='Escape')d.remove()};
+  }
+  function toast(m){var x=document.createElement('div');x.className='toast';x.setAttribute('role','status');x.textContent=m;document.body.appendChild(x);setTimeout(function(){x.remove()},2400)}
+  function alert0(m){toast(m)}
+  document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-st]');if(!g)return;e.preventDefault();e.stopPropagation();openStatus(g.dataset.st)},true);
+  document.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('[data-st]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openStatus(g.dataset.st)}},true);
+
+  /* ── 路由（#country-jp、#all、#upcoming、#manage、#trip-<id>） ── */
+  var homeY=0, fromHome=false, booted=false;
+  function goHome(){if(fromHome)history.back();else{location.hash='';route()}}
+  function route(){
+    var h=location.hash.replace('#','');var m=/^country-([a-z]{2})$/.exec(h),tr=/^trip-(.+)$/.exec(h);
+    if(m||tr||h==='all'||h==='upcoming'||h==='manage'){
+      if(!$('lv2').hidden&&$('lv2').dataset.r===h)return;
+      if($('lv2').hidden)homeY=window.scrollY;
+      fromHome=!$('home').hidden&&booted;F={y:[],c:[],s:[],n:[],d:[],q:'',dom:''};P=false;$('home').hidden=true;$('lv2').hidden=false;$('lv2').dataset.r=h;
+      if(tr||h==='manage')manage(tr?decodeURIComponent(tr[1]):null);else lv2(m?'country':h,m?m[1].toUpperCase():null);window.scrollTo(0,0);
+    }else{
+      fromHome=false;LV=null;$('lv2').hidden=true;$('lv2').dataset.r='';$('home').hidden=false;window.scrollTo(0,homeY);
+    }
+  }
+  function refresh(){home();if($('q').value.trim())search();if(LV&&LV.draw)LV.draw()}
+  $('q').addEventListener('input',search);
+  $('qx').onclick=function(){$('q').value='';search();$('q').focus()};
+  $('qbtn').onclick=function(){var open=$('sbarH').hidden;$('sbarH').hidden=!open;this.setAttribute('aria-expanded',String(open));
+    if(open){$('q').focus()}else{$('q').value='';search()}};
+  window.addEventListener('hashchange',route);
+  /* 離開到旅行頁或旅行地圖前記住位置；從那邊按「‹ 我的旅行」回來時，回到原本的頁面與捲動位置（30 分鐘內有效） */
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="trips/"],a[href^="map/"],a[href^="decade.html"]');if(!l)return;
+    try{localStorage.setItem('mt.ret',JSON.stringify({h:location.hash.replace('#',''),y:Math.round(window.scrollY),t:Date.now()}))}catch(_){}},true);
+  var RET=null;try{RET=JSON.parse(localStorage.getItem('mt.ret')||'null');localStorage.removeItem('mt.ret')}catch(_){}
+  if(RET&&Date.now()-RET.t<30*60*1000&&!location.hash&&RET.h&&!/^trip-|^manage$/.test(RET.h)){try{history.replaceState(null,'','#'+RET.h)}catch(_){}}
+
+  /* ===== 第三版原型：入口頁的資訊順序＋一致的排序（只改呈現與排序，原始資料與日期不變） ===== */
+  var TCF='#7D8B96';
+  function tcOf(t){return t.tc||TCF}
+  function bg(t){return t.cover?'background-image:url('+esc(t.cover)+')':''}
+  function daysLeft(t){var st=status(t);if(st.k!=='upcoming'||!t.start)return null;if(st.now)return 0;return dd(today,dt(t.start))}
+  function stTag(t){var st=status(t);return OWNER?' data-st="'+esc(t.id)+'" role="button" tabindex="0" aria-label="狀態：'+esc(st.txt)+'，點一下更改"':''}
+  function skey(t){var st=status(t);return st.k==='cancelled'?'cancelled':st.k==='completed'?'completed':st.now?'now':'upcoming'}
+  var SKL={now:'旅行中',upcoming:'即將出發',completed:'已完成',cancelled:'已取消'},SKO=['now','upcoming','completed','cancelled'];
+
+  /* 排序設定：每種列表各自記住（全部／即將出發／國家），規則相同 */
+  var SORTS=[['year','依年份（預設）','依出發年份分組，同一年裡近到遠'],['status','依狀態','旅行中→即將出發（近到遠）→已完成（最近完成在前）'],['asc','出發日期：近到遠','最早出發的在最上面'],['desc','出發日期：遠到近','最晚出發的在最上面'],['updated','最近更新','最近改過內容的在最上面'],['manual','手動順序','自己排；新增的旅程接在最後']];
+  var SS={},MO=null,EDIT=false;
+  try{SS=JSON.parse(localStorage.getItem('mt.sort2')||'{}')}catch(_){}
+  try{MO=JSON.parse(localStorage.getItem('mt.order')||'null')}catch(_){}
+  function sk(){return LV&&LV.kind?(LV.kind==='country'?'country':LV.kind):'all'}
+  function cfg(){var c=SS[sk()]||{};var o={s:c.s||'year',g:c.g!==false};if(Array.isArray(c.gs))o.gs=c.gs;return o}
+  function setCfg(p){var c=cfg();for(var k in p)c[k]=p[k];SS[sk()]=c;try{localStorage.setItem('mt.sort2',JSON.stringify(SS))}catch(_){}}
+  function d0(t){return t.start||'9999-99-99'}
+  function e0(t){return t.end||t.start||'0000'}
+  function byAsc(a,b){return d0(a).localeCompare(d0(b))||e0(a).localeCompare(e0(b))||a.name.localeCompare(b.name,'zh-Hant')}
+  function byDesc(a,b){if(!a.start!==!b.start)return a.start?-1:1;return d0(b).localeCompare(d0(a))||a.name.localeCompare(b.name,'zh-Hant')}
+  function byDone(a,b){return e0(b).localeCompare(e0(a))}
+  function byUpd(a,b){return (b.updated||'').localeCompare(a.updated||'')||byAsc(a,b)}
+  function manualList(){var ids=T.map(function(t){return t.id});var o=(MO||[]).filter(function(id){return ids.indexOf(id)>=0});T.slice().sort(byAsc).forEach(function(t){if(o.indexOf(t.id)<0)o.push(t.id)});return o}
+  function byMan(a,b){var o=manualList();return o.indexOf(a.id)-o.indexOf(b.id)}
+
+  function nhRow(t,no,extra){var st=status(t),c=cty(t),n=daysLeft(t),s=cfg().s;
+    var pl=st.k==='completed'?'<span class="pl done"'+stTag(t)+'>已完成</span>':st.k==='cancelled'?'<span class="pl off"'+stTag(t)+'>已取消</span>':'<span class="pl"'+stTag(t)+'>'+(st.now?'旅行中':n==null?'日期未定':n+' 天後')+'</span>';
+    var up=s==='updated'&&t.updated?'<span class="upd">更新 '+t.updated.slice(5).replace('-','/')+'</span>':'';
+    var mv=EDIT&&s==='manual'?'<span class="mv"><button type="button" data-mv="-1" data-id="'+esc(t.id)+'" aria-label="往上移">↑</button><button type="button" data-mv="1" data-id="'+esc(t.id)+'" aria-label="往下移">↓</button></span>':'';
+    return '<a class="nh-row'+(st.k==='cancelled'?' off':'')+(mv?' edit':'')+'" href="'+esc(t.entry)+'" style="--tc:'+tcOf(t)+'"><span class="im" style="'+bg(t)+'"></span><span class="tt"><b>'+esc(t.name)+'</b></span><span class="m">'+c.flag+' '+esc(c.zh)+'・'+esc((t.cities||[]).join('／')||t.region||'')+'<br>'+range(t)+'</span><span class="ft">'+pl+up+'</span>'+mv+'</a>'}
+  function groupYears(list,sorter){var g={},order=[];list.slice().sort(sorter).forEach(function(t){var y=year(t);if(!g[y]){g[y]=[];order.push(y)}g[y].push(t)});
+    return order.map(function(y){return '<div class="nh-yh"><b>'+esc(y)+'</b><span>'+g[y].length+' 趟</span></div>'+g[y].map(function(t){return nhRow(t)}).join('')}).join('')}
+  function flat(list,sorter){return list.slice().sort(sorter).map(function(t){return nhRow(t)}).join('')}
+
+  /* ── 分組：可複選（狀態／年份／國家或地區），依勾選順序一層一層分 ── */
+  var GDEF=[['status','狀態','即將出發／已完成／已取消'],['year','年份','2027、2028…'],['place','國家','日本、韓國…'],['season','季節','春、夏、秋、冬'],['len','天數','4 天以內／5–7 天／8 天以上']];var GP=false;
+  function gsOf(c){return c.s==='status'?['status']:c.s==='year'?['year']:[]}
+  function nd(t){if(!t.start)return 0;var e=t.end||t.start;return Math.round((new Date(e)-new Date(t.start))/864e5)+1}
+  function gkey(k,t){if(k==='status')return skey(t);if(k==='year')return year(t);if(k==='place'){return (LV&&LV.kind==='country')?(t.region||'其他'):cty(t).zh}
+    if(k==='season'){if(!t.start)return '日期未定';var m=+t.start.slice(5,7);return m>=3&&m<=5?'春天':m<=8&&m>=6?'夏天':m>=9&&m<=11?'秋天':'冬天'}
+    if(k==='len'){var n=nd(t);return !n?'日期未定':n<=4?'4 天以內':n<=7?'5–7 天':'8 天以上'}return ''}
+  var GORD={season:['春天','夏天','秋天','冬天','日期未定'],len:['4 天以內','5–7 天','8 天以上','日期未定']};
+  function glab(k,v){return k==='status'?SKL[v]:v}
+  function byStat(a,b){var d=SKO.indexOf(skey(a))-SKO.indexOf(skey(b));if(d)return d;return skey(a)==='completed'?byDone(a,b):byAsc(a,b)}
+  function gtree(list,keys,sorter,lv){
+    if(!keys.length)return flat(list,sorter);
+    var k=keys[0],rest=keys.slice(1),g={},order=[];
+    list.slice().sort(sorter).forEach(function(t){var v=gkey(k,t);if(!g[v]){g[v]=[];order.push(v)}g[v].push(t)});
+    if(k==='status')order.sort(function(x,y){return SKO.indexOf(x)-SKO.indexOf(y)});if(GORD[k])order.sort(function(x,y){return GORD[k].indexOf(x)-GORD[k].indexOf(y)});
+    return order.map(function(v){var L=g[v],srt=(k==='status'&&v==='completed')?byDone:sorter;
+      var head=k==='status'?'<h3>'+esc(glab(k,v))+'<span>'+L.length+' 趟</span></h3>':'<div class="nh-yh nh-g'+lv+(k==='place'?' nh-pl':'')+'"><b>'+esc(glab(k,v))+'</b><span>'+L.length+' 趟</span></div>';
+      var body=gtree(L,rest,srt,lv+1);
+      return k==='status'?'<section class="nh-st nh-st-'+v+' nh-g'+lv+'">'+head+body+'</section>':'<div class="nh-gb nh-g'+lv+'">'+head+body+'</div>'}).join('')}
+  byYear=function(list,opt){var c=cfg(),s=c.s,gs=gsOf(c);
+    var sorter=s==='status'?byStat:(s==='asc'||s==='year')?byAsc:s==='desc'?byDesc:s==='updated'?byUpd:byMan;
+    if(gs.indexOf('status')>=0)return gtree(list,gs,sorter,0);
+    var mixed=list.some(function(t){return skey(t)==='cancelled'})&&list.some(function(t){return skey(t)!=='cancelled'});
+    var live2=mixed?list.filter(function(t){return skey(t)!=='cancelled'}):list,can=mixed?list.filter(function(t){return skey(t)==='cancelled'}):[];
+    return gtree(live2,gs,sorter,0)+(can.length?'<section class="nh-st nh-st-cancelled"><h3>已取消<span>'+can.length+' 趟</span></h3>'+gtree(can,gs.filter(function(x){return x!=='status'}),sorter,1)+'</section>':'')};
+
+  function sortBar(){var c=cfg(),lab=SORTS.filter(function(x){return x[0]===c.s})[0][1],gs=gsOf(c);
+        return '<button type="button" class="sbtn" id="sbtn" aria-haspopup="dialog">排序：'+esc(lab.replace('（預設）',''))+'</button>'+(c.s==='manual'&&OWNER_OR_PROTO()?'<button type="button" class="ebtn" id="ebtn">'+(EDIT?'完成':'調整順序')+'</button>':'')+(LV&&LV.kind!=='country'?'<span class="qk" role="group" aria-label="快速篩選"><button type="button" data-dom="in" aria-pressed="'+(F.dom==='in')+'">國內</button><button type="button" data-dom="out" aria-pressed="'+(F.dom==='out')+'">國外</button></span>':'')}
+  function OWNER_OR_PROTO(){return !!OWNER}
+  function sortSheet(){var c=cfg(),d=document.createElement('div');d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','排序方式');
+    d.innerHTML='<div class="cbox"><b>排序方式</b><p>只改變列表的順序，不會改動旅程的日期或資料。已取消的旅程一律分開放在最後。</p><div class="spick">'+SORTS.map(function(x){return '<button type="button" data-sort="'+x[0]+'" aria-pressed="'+(c.s===x[0])+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>'}).join('')+'</div><div class="cbtn"><button type="button" data-no>關閉</button></div></div>';
+    document.body.appendChild(d);d.querySelector('[aria-pressed=true]').focus();
+    d.onclick=function(e){if(e.target===d||e.target.closest('[data-no]')){d.remove();return}var b=e.target.closest('[data-sort]');if(b){setCfg({s:b.dataset.sort});EDIT=false;d.remove();redraw()}};
+    d.onkeydown=function(e){if(e.key==='Escape')d.remove()}}
+  function redraw(){if(LV&&LV.draw){LV.draw();var sb=$('nhsort');if(sb)sb.innerHTML=sortBar()}}
+
+  var _lv2=lv2;
+  lv2=function(kind,code){EDIT=false;_lv2(kind,code);var fb=document.querySelector('#lv2 .fbar');if(!fb)return;
+    var s=document.createElement('div');s.className='nh-sort';s.id='nhsort';s.innerHTML=sortBar();fb.insertBefore(s,$('fap'));
+    s.onclick=function(e){if(e.target.closest('#sbtn')){sortSheet();return}if(e.target.closest('#ebtn')){EDIT=!EDIT;redraw();return}var qd=e.target.closest('[data-dom]');if(qd){F.dom=F.dom===qd.dataset.dom?'':qd.dataset.dom;redraw();return}if(e.target.closest('#gbtn')){GP=!GP;redraw();return}if(e.target.closest('[data-gok]')){GP=false;redraw();return}if(e.target.closest('[data-gclr]')){setCfg({gs:[]});redraw();return}};
+    s.onchange=function(e){var k=e.target.dataset&&e.target.dataset.g;if(k){var gs=gsOf(cfg()),i=gs.indexOf(k);if(e.target.checked&&i<0)gs.push(k);if(!e.target.checked&&i>=0)gs.splice(i,1);setCfg({gs:gs});redraw();var n=document.querySelector('#gpan input[data-g="'+k+'"]');if(n)n.focus()}}};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mv]');if(!b)return;e.preventDefault();e.stopPropagation();
+    var o=manualList(),i=o.indexOf(b.dataset.id),j=i+(+b.dataset.mv);if(j<0||j>=o.length)return;
+    /* 只在目前看得到的旅程之間換位置 */
+    var vis=[].map.call(document.querySelectorAll('#lv2list [data-mv="1"]'),function(x){return x.dataset.id}),vi=vis.indexOf(b.dataset.id),vj=vi+(+b.dataset.mv);if(vj<0||vj>=vis.length)return;
+    var a=o.indexOf(vis[vi]),c=o.indexOf(vis[vj]);o[a]=vis[vj];o[c]=vis[vi];MO=o;try{localStorage.setItem('mt.order',JSON.stringify(MO))}catch(_){}if(DB&&OWNER){DB.doc('trips/order').set({ids:MO}).catch(function(){toast('順序沒有存成功，再試一次')})}redraw();
+    var nb=document.querySelector('#lv2list [data-id="'+vis[vi]+'"][data-mv="'+b.dataset.mv+'"]');if(nb)nb.focus()},true);
+
+  /* ── 首頁：搜尋 → 下一趟（或旅行中）→ 接下來 → 最近旅行 → 我的足跡 → 地圖／十年 ── */
+  home=function(){
+    var mq=$('home').querySelector('.mast');
+    var L=T.filter(live);
+    var now=L.filter(function(t){return skey(t)==='now'}),up=L.filter(function(t){return skey(t)==='upcoming'&&t.start}).sort(byAsc);
+    var done=L.filter(function(t){return skey(t)==='completed'}).sort(byDone);
+    var hero=now[0]||up[0],rest=now[0]?up:up.slice(1);
+    if(mq){mq.classList.add('nh-mast3')}
+    $('sbarH').hidden=false;$('qbtn').hidden=true;
+    var h='';
+    if(hero){var n=daysLeft(hero),c=cty(hero);h='<div class="nh-h3"><h2>'+(now[0]?'旅行中':'下一趟旅行')+'</h2></div><a class="nh-hero" href="'+esc(hero.entry)+'" style="--tc:'+tcOf(hero)+'"><span class="im" style="'+bg(hero)+'"></span><span class="bd"><b>'+esc(hero.name)+'</b><span class="m">'+c.flag+' '+esc(c.zh)+'・'+esc((hero.cities||[]).join('／'))+'</span><span class="m">'+range(hero)+'</span><span class="cd">'+(n===0?'<em>今天</em>旅行中':'<em>'+n+'</em> 天後出發')+'</span><span class="go">打開旅程 ›</span></span></a>'}
+    $('s-up').className='nh-blk';$('s-up').innerHTML=h;
+    $('s-recent').className='nh-blk';
+    $('s-recent').innerHTML='<div class="nh-h3"><h2>接下來的旅行</h2><a href="#upcoming">全部 '+(rest.length+(hero&&!now[0]?1:0))+' 趟 ›</a></div><div class="nh-next4">'+rest.slice(0,4).map(function(t){var n=daysLeft(t),c=cty(t);return '<a href="'+esc(t.entry)+'" style="--tc:'+tcOf(t)+'"><span class="im" style="'+bg(t)+'"></span><span class="tx"><b>'+esc(t.name)+'</b><span class="m">'+c.flag+' '+esc(c.zh)+'・'+esc((t.start||'').slice(0,7).replace('-','.'))+'</span></span><span class="d">'+n+'<small>天後</small></span></a>'}).join('')+'</div>';
+    var g={};L.forEach(function(t){(g[t.country]=g[t.country]||[]).push(t)});
+    var codes=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||(cty({country:a}).zh).localeCompare(cty({country:b}).zh,'zh-Hant')});
+    var cities={};L.forEach(function(t){(t.cities||[]).forEach(function(x){cities[x]=1})});
+    var rec=done.length?done.slice(0,2).map(function(t){var c=cty(t);return '<a class="nh-done3" href="'+esc(t.entry)+'"><span class="im" style="'+bg(t)+'"></span><span class="tx"><b>'+esc(t.name)+'</b><span class="m">'+c.flag+' '+esc(c.zh)+'・'+range(t)+'</span></span><span class="t">已完成</span></a>'}).join(''):'<p class="empty">還沒有已完成的旅行。</p>';
+    $('s-foot').className='nh-blk';
+    $('s-foot').innerHTML='<div class="nh-recent3"><div class="nh-h3"><h2>最近旅行</h2>'+(done.length>2?'<a href="#all">全部已完成 ›</a>':'')+'</div>'+rec+'</div>'+
+      '<div class="nh-h3" style="margin-top:30px"><h2>我的足跡</h2><a href="#all">全部旅行 ›</a></div><div class="nh-stat3"><span><b>'+L.length+'</b>趟</span><span><b>'+codes.length+'</b>國</span><span><b>'+Object.keys(cities).length+'</b>城</span></div>'+
+      '<div class="nh-chips">'+codes.map(function(code){var L2=g[code].slice().sort(byDesc),c=C[code]||{zh:code};return '<a href="#country-'+code.toLowerCase()+'" style="--tc:'+tcOf(L2[0])+'"><i aria-hidden="true"></i>'+esc(c.zh)+'<span>'+L2.length+'</span></a>'}).join('')+'</div>';
+    $('s-map').className='nh-blk';
+    $('s-map').innerHTML='<div class="nh-two"><a href="'+MAPURL+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg><b>旅行地圖</b><span>地點、心得、下次想做的事</span></a><a href="decade.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M8 3.5v17M11 8h6M11 11.5h6"/></svg><b>十年旅行</b><span>2027 → 2037，每年去哪裡</span></a></div>';
+  };
+
+  (function waitDB(n){if(DB){try{DB.doc('trips/order').onSnapshot(function(s){var d=s.exists&&s.data()&&s.data().ids;if(d&&d.length){MO=d;if(cfg().s==='manual'&&LV&&LV.draw&&!EDIT)redraw()}},function(){})}catch(_){}return}if(n>0)setTimeout(function(){waitDB(n-1)},500)})(30);
+
+  home();route();booted=true;
+  if(RET&&Date.now()-RET.t<30*60*1000){var ry=RET.y;setTimeout(function(){window.scrollTo(0,ry)},60);setTimeout(function(){window.scrollTo(0,ry)},600)}
+
+  /* 讀取使用者改過的狀態（db），擁有者才能寫 */
+  (function(){var n=0;function go(){var c=window.claude;if(!c||!c.use){if(n++<40)return setTimeout(go,150);READY=true;refresh();return}
+    var timer=setTimeout(function(){READY=true;refresh()},10000);
+    c.use('user').then(function(u){OWNER=!!(u&&u.isOwner&&u.isOwner());return c.use('db')}).then(function(db){DB=db;
+      if(!db){clearTimeout(timer);READY=true;refresh();return}
+      db.doc('trips/status').onSnapshot(function(s){clearTimeout(timer);READY=true;var d=s.exists&&s.data()&&s.data().statuses||{};OV=Object.assign({},d);refresh()},function(){clearTimeout(timer);READY=true;refresh()})
+    }).catch(function(){clearTimeout(timer);READY=true;refresh()})}go()})();
+})();
+
+</script>
+</body>
+</html>
+
+<nav class="tabbar" aria-label="主要導覽"><a href="map/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>地圖</a><a class="on" href="my-portal-999.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="2"/></svg>旅行</a></nav>
+</body></html>
