@@ -1,0 +1,335 @@
+/* 我的旅行地圖 — Theme Component System（第二階段，2026-11-14）
+ *
+ * 第一階段只換了頁首；頁首以下的內容（區段標題、列表、地點頁區塊、按鈕、標籤、分頁、搜尋框、筆記、同行者、
+ * 空狀態、表單、日期選擇）在 8 個主題裡還是同一套樣子。這個檔案把這些「正文元件」也換成各國自己的設計語言。
+ *
+ * 範圍：[data-rtx="xx"]（<html> 或主題預覽容器）。只改視覺，不改 data-a 互動、不改 Safe Area 計算。
+ * 每個主題一個區塊，區塊內順序固定：Tokens → 區段標題 → 列表 → 地點區塊 → 按鈕 → 標籤 → 分頁 → 搜尋 → 卡片／筆記 → 我與同行者 → 空狀態 → 表單 → 日期
+ */
+
+/* ═════════ 共用：完整 Theme Token 名稱（對應既有的語意變數） ═════════ */
+[data-rtx]{--theme-bg:var(--background);--theme-surface:var(--surface);--theme-surface-alt:var(--surface-secondary,var(--surface));--theme-text:var(--text);--theme-text-muted:var(--text-muted);
+  --theme-primary:var(--primary);--theme-secondary:var(--accent-secondary,var(--primary-dark));--theme-accent:var(--accent);--theme-border:var(--border);
+  --theme-map-land:var(--map-land);--theme-map-water:var(--map);--theme-map-border:var(--map-border);--theme-highlight:var(--map-highlight)}
+[data-rtx] .ixl,[data-rtx] .list,[data-rtx] .fp,[data-rtx] .ds-page{counter-reset:ix}
+[data-rtx] .ix,[data-rtx] .list>.row{counter-increment:ix}
+[data-rtx] .rt-place,[data-rtx] .trip{counter-reset:dsec sec}
+[data-rtx] .jr-h{counter-increment:sec}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 01 台灣｜城市出版物：黑體＋明體對比、路線編號、公共指標色帶、資訊格、方角、中高密度
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="tw"]{--tw-iron:#2B2F33;--tw-teal:#1E5A5A}
+[data-rtx="tw"] .jr-h{border-top:3px solid var(--tw-iron);padding-top:8px;margin-top:22px}
+[data-rtx="tw"] .jr-h h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+[data-rtx="tw"] .jr-h h2 small{order:-1;background:var(--primary);color:#fff;font:800 10px/1 "Inter",sans-serif;letter-spacing:.08em;padding:4px 6px;border-radius:2px}
+[data-rtx="tw"] .jr-h h2 span{font:900 19px/1.2 "Noto Sans TC",sans-serif;color:var(--tw-iron)}
+[data-rtx="tw"] .jr-h h2::before{content:"S" counter(sec,decimal-leading-zero);font:800 10px "Inter",sans-serif;color:var(--tw-teal);border:1.5px solid var(--tw-teal);padding:2px 4px;border-radius:2px}
+[data-rtx="tw"] .ix,[data-rtx="tw"] .list>.row,[data-rtx="tw"] .bd-row{border-bottom:1px solid #CFC4B2;padding:9px 0}
+[data-rtx="tw"] .ix-n{width:30px;height:30px;border-radius:3px;background:var(--tw-iron);color:#fff;display:grid;place-items:center;flex:none}
+[data-rtx="tw"] .ix-n svg{color:#fff}
+[data-rtx="tw"] .ix-tx b,[data-rtx="tw"] .row .nm,[data-rtx="tw"] .bd-row b{font:800 15px/1.3 "Noto Sans TC",sans-serif}
+[data-rtx="tw"] .ix-tx small,[data-rtx="tw"] .row .meta,[data-rtx="tw"] .bd-row small{font-size:11.5px;color:#5F656A}
+[data-rtx="tw"] .dsec{counter-increment:dsec;border-bottom:1px solid #CFC4B2!important}
+[data-rtx="tw"] .dsec-h::before{content:"S" counter(dsec,decimal-leading-zero)!important;background:var(--tw-teal);color:#fff!important;font:800 10px/1 "Inter",sans-serif!important;padding:5px 5px;border-radius:2px;width:auto!important}
+[data-rtx="tw"] .dsec-h b{font:800 16px "Noto Sans TC",sans-serif}
+[data-rtx="tw"] .btn{border-radius:2px;border:2px solid var(--tw-iron);background:var(--surface);color:var(--tw-iron);font-weight:800}
+[data-rtx="tw"] .btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+[data-rtx="tw"] .btn.pri::after{content:" ▸";font-size:.8em}
+[data-rtx="tw"] .chip{border-radius:2px;border:1.5px solid var(--tw-teal);color:var(--tw-teal);background:transparent;font-weight:700}
+[data-rtx="tw"] .chip.on{background:var(--tw-teal);color:#fff}
+[data-rtx="tw"] .ds-tabs{border-bottom:3px solid var(--tw-iron)}
+[data-rtx="tw"] .ds-tabs button.on{background:var(--tw-iron);color:#fff}
+[data-rtx="tw"] .searchbox{border:2px solid var(--tw-iron);border-radius:2px;background:var(--surface);box-shadow:inset 40px 0 0 var(--tw-iron)}
+[data-rtx="tw"] .searchbox svg{color:#fff}
+[data-rtx="tw"] .jnote{border-left:6px solid var(--tw-teal);background:linear-gradient(var(--surface),var(--surface)) padding-box;border-radius:0}
+[data-rtx="tw"] .jnote-k::before{content:"NOTE ";font:800 10px "Inter",sans-serif;color:var(--tw-teal)}
+[data-rtx="tw"] .ent-av,[data-rtx="tw"] .ds-people{border:1px solid #CFC4B2;background:var(--surface);padding:8px 10px;border-radius:2px}
+[data-rtx="tw"] .ds-empty{border:2px dashed #B9AD99;border-radius:2px}
+[data-rtx="tw"] .sheet .field>label{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--tw-iron)}
+[data-rtx="tw"] .sheet .field>label::before{content:"";width:8px;height:8px;background:var(--primary)}
+[data-rtx="tw"] .dr-d.s,[data-rtx="tw"] .dr-d.e{border-radius:2px!important}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 02 日本｜檔案出版物：No. 編號、明朝體、細框、直橫混排、精準留白、朱紅只做重點
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="jp"] .jr-h{margin-top:30px;border:0;padding:0}
+[data-rtx="jp"] .jr-h h2{display:flex;align-items:baseline;gap:10px}
+[data-rtx="jp"] .jr-h h2::before{content:"No." counter(sec,decimal-leading-zero);font:500 10px "Inter",sans-serif;letter-spacing:.18em;color:var(--accent)}
+[data-rtx="jp"] .jr-h h2 small{display:none}
+[data-rtx="jp"] .jr-h h2 span{font:400 17px/1.4 "Noto Serif TC",serif;letter-spacing:.2em}
+[data-rtx="jp"] .jr-h h2::after{content:"";flex:1;height:1px;background:var(--text);opacity:.5;align-self:center}
+[data-rtx="jp"] .ix,[data-rtx="jp"] .list>.row,[data-rtx="jp"] .bd-row{border-bottom:1px dotted #B9B1A2;padding:10px 0}
+[data-rtx="jp"] .ix::before{content:counter(ix,decimal-leading-zero);font:500 10px "Inter",sans-serif;color:var(--accent);letter-spacing:.1em;width:22px;flex:none;align-self:flex-start;padding-top:3px}
+[data-rtx="jp"] .ix-n{background:none!important;border:1px solid var(--border);width:26px;height:26px;border-radius:0}
+[data-rtx="jp"] .ix-tx b,[data-rtx="jp"] .row .nm,[data-rtx="jp"] .bd-row b{font:500 15px/1.5 "Noto Serif TC",serif;letter-spacing:.06em}
+[data-rtx="jp"] .ix-tx small,[data-rtx="jp"] .row .meta{letter-spacing:.08em;font-size:11px}
+[data-rtx="jp"] .dsec{counter-increment:dsec}
+[data-rtx="jp"] .dsec-h::before{content:"§" counter(dsec)!important;color:var(--accent)!important;font:400 11px "Noto Serif TC",serif!important}
+[data-rtx="jp"] .dsec-h b{font:400 16px "Noto Serif TC",serif;letter-spacing:.18em}
+[data-rtx="jp"] .btn{border-radius:0;border:1px solid var(--text);background:transparent;color:var(--text);letter-spacing:.2em;font-weight:500}
+[data-rtx="jp"] .btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+[data-rtx="jp"] .chip{border-radius:0;border:1px solid var(--accent);color:var(--accent);background:transparent;letter-spacing:.1em;font-weight:500}
+[data-rtx="jp"] .chip.on{background:var(--accent);color:#fff}
+[data-rtx="jp"] .ds-tabs{border-bottom:1px solid var(--text)}
+[data-rtx="jp"] .ds-tabs button{letter-spacing:.2em;font-weight:400}
+[data-rtx="jp"] .ds-tabs button.on{font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+[data-rtx="jp"] .searchbox{border:0;border-bottom:1px solid var(--text);border-radius:0;background:none}
+[data-rtx="jp"] .jnote{border-left:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text);background:repeating-linear-gradient(transparent 0 27px,rgba(0,0,0,.08) 27px 28px);padding-left:26px;position:relative}
+[data-rtx="jp"] .jnote::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:var(--accent)}
+[data-rtx="jp"] .ent-av,[data-rtx="jp"] .ds-people{border:1px solid var(--border);padding:8px 10px;position:relative}
+[data-rtx="jp"] .ent-av::after{content:"ARCHIVE";position:absolute;right:8px;top:6px;font:500 8px "Inter",sans-serif;letter-spacing:.2em;color:var(--text-muted)}
+[data-rtx="jp"] .ds-empty{border:1px solid var(--border);margin:8px 0}
+[data-rtx="jp"] .sheet .field>label{letter-spacing:.2em;font-weight:500}
+[data-rtx="jp"] .dr-d.s,[data-rtx="jp"] .dr-d.e{border-radius:0!important}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 03 美國｜報紙＋公路帳本：粗壓縮標題、粗橫線、大數字、里程標、區塊、偏移陰影
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="us"] .jr-h{border-top:4px solid #16181D;margin-top:26px;padding-top:2px;box-shadow:0 -7px 0 -6px #16181D}
+[data-rtx="us"] .jr-h h2{display:flex;flex-direction:column;gap:0}
+[data-rtx="us"] .jr-h h2::before{content:"SECTION " counter(sec,upper-alpha);font:700 10px "Oswald",sans-serif;letter-spacing:.2em;color:var(--primary);margin-top:4px}
+[data-rtx="us"] .jr-h h2 small{display:none}
+[data-rtx="us"] .jr-h h2 span{font:700 24px/1.05 "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+[data-rtx="us"] .ix,[data-rtx="us"] .list>.row,[data-rtx="us"] .bd-row{border-bottom:1px solid #16181D;padding:9px 0}
+[data-rtx="us"] .ix::before{content:counter(ix)!important;opacity:1!important;font:700 13px/1 "Oswald",sans-serif;background:#1B2A4A;color:#fff;min-width:26px;height:26px;display:grid;place-items:center;flex:none}
+[data-rtx="us"] .ix-n{display:none}
+[data-rtx="us"] .ix-tx b,[data-rtx="us"] .row .nm,[data-rtx="us"] .bd-row b{font:700 16px/1.25 "Roboto Slab","Noto Serif TC",serif}
+[data-rtx="us"] .ix-tx small,[data-rtx="us"] .row .meta{font:600 11px "Oswald","Noto Sans TC",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5B5549}
+[data-rtx="us"] .dsec{counter-increment:dsec;border-bottom:2px solid #16181D!important}
+[data-rtx="us"] .dsec-h::before{content:counter(dsec)!important;font:700 26px/1 "Oswald",sans-serif!important;color:var(--primary)!important;width:30px!important}
+[data-rtx="us"] .dsec-h b{font:700 17px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase}
+[data-rtx="us"] .btn{border-radius:0;border:2px solid #16181D;background:var(--surface);color:#16181D;font:700 14px "Oswald","Noto Sans TC",sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:3px 3px 0 #1B2A4A}
+[data-rtx="us"] .btn.pri{background:var(--primary);color:#fff;border-color:#16181D}
+[data-rtx="us"] .chip{border-radius:0;border:2px solid #1B2A4A;color:#1B2A4A;background:transparent;font:700 12px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+[data-rtx="us"] .chip.on{background:#1B2A4A;color:#fff}
+[data-rtx="us"] .ds-tabs{border:2px solid #16181D;display:flex}
+[data-rtx="us"] .ds-tabs button{flex:1;font:700 13px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase;border-right:2px solid #16181D}
+[data-rtx="us"] .ds-tabs button:last-child{border-right:0}
+[data-rtx="us"] .ds-tabs button.on{background:#16181D;color:#fff}
+[data-rtx="us"] .searchbox{border:3px solid #16181D;border-radius:0;background:var(--surface)}
+[data-rtx="us"] .jnote{border:0;border-top:4px double #16181D;border-bottom:1px solid #16181D;background:none;padding:10px 0}
+[data-rtx="us"] .jnote-k{font:700 11px "Oswald",sans-serif!important;letter-spacing:.2em;text-transform:uppercase}
+[data-rtx="us"] .jnote-k::before{content:"EDITOR'S NOTE — "}
+[data-rtx="us"] .ent-av,[data-rtx="us"] .ds-people{border:2px solid #16181D;padding:8px 10px;background:var(--surface)}
+[data-rtx="us"] .ent-av b::before{content:"BY ";font:700 11px "Oswald",sans-serif;color:var(--primary)}
+[data-rtx="us"] .ds-empty{border:3px double #16181D}
+[data-rtx="us"] .sheet .field>label{font:700 12px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase;letter-spacing:.1em}
+[data-rtx="us"] .sheet .inp{border:2px solid #16181D;border-radius:0}
+[data-rtx="us"] .dr-d.s,[data-rtx="us"] .dr-d.e{border-radius:0!important;background:var(--primary)!important}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 04 韓國｜時尚 Lookbook：黑白高反差、超大字與大編號、無框、直排邊緣字、紅色只做一點
+ * ═════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 05 法國｜當代藝文雜誌：不對稱（左窄右寬的不規則欄）、大型襯線、現代無襯線正文、
+ *         註腳編號、圖說、頁碼、沿邊緣排列的出版資訊、細線
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="fr"]{--fr-col:22%;--fr-blue:#1F2E52}
+[data-rtx="fr"] .view{font-family:"Inter","Noto Sans TC",sans-serif}
+[data-rtx="fr"] .jr-h{margin-top:34px;border:0;padding:0;position:relative}
+[data-rtx="fr"] .jr-h h2{display:grid;grid-template-columns:var(--fr-col) 1fr;align-items:end}
+[data-rtx="fr"] .jr-h h2::before{content:"p. " counter(sec,lower-roman);white-space:nowrap;font:italic 400 11px "Playfair Display",serif;color:var(--text-muted);align-self:start;padding-top:8px;border-top:1px solid var(--text);margin-right:12px}
+[data-rtx="fr"] .jr-h h2 small{grid-column:2;font:500 9px "Inter",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--primary);order:-1}
+[data-rtx="fr"] .jr-h h2 span{grid-column:1/3;font:italic 400 30px/1.05 "Playfair Display","Noto Serif TC",serif;letter-spacing:-.01em;margin-top:6px}
+[data-rtx="fr"] .ix,[data-rtx="fr"] .list>.row,[data-rtx="fr"] .bd-row{border:0;border-top:1px solid #D4C9B6;padding:12px 0 12px var(--fr-col);position:relative}
+[data-rtx="fr"] .ix::before{content:counter(ix);position:absolute;left:0;top:12px;font:italic 400 22px/1 "Playfair Display",serif;color:var(--primary)}
+[data-rtx="fr"] .ix-n{display:none}
+[data-rtx="fr"] .ix-tx b,[data-rtx="fr"] .row .nm,[data-rtx="fr"] .bd-row b{font:400 18px/1.25 "Playfair Display","Noto Serif TC",serif}
+[data-rtx="fr"] .ix-tx small,[data-rtx="fr"] .row .meta,[data-rtx="fr"] .bd-row small{font:400 11px "Inter","Noto Sans TC",sans-serif;letter-spacing:.04em;color:#7A746C}
+[data-rtx="fr"] .ix-tx small::before{content:"— "}
+[data-rtx="fr"] .dsec{counter-increment:dsec;border-bottom:1px solid #D4C9B6!important}
+[data-rtx="fr"] .dsec-h::before{content:"fig. " counter(dsec)!important;font:italic 400 11px "Playfair Display",serif!important;color:var(--primary)!important;width:var(--fr-col)!important;flex:none}
+[data-rtx="fr"] .dsec-h b{font:italic 400 19px "Playfair Display","Noto Serif TC",serif}
+[data-rtx="fr"] .dsec-h small{font:400 10px "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+[data-rtx="fr"] .dsec-b{padding-left:var(--fr-col)!important}
+[data-rtx="fr"] .btn{border:0;border-radius:0;background:none;color:var(--text);font:italic 400 15px "Playfair Display","Noto Serif TC",serif;box-shadow:inset 0 -1px 0 var(--text);padding-left:0;padding-right:0}
+[data-rtx="fr"] .btn.pri{background:var(--fr-blue);color:#fff;box-shadow:none;padding:10px 16px;font-style:normal;font-family:"Inter","Noto Sans TC",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+[data-rtx="fr"] .chip{border:0;border-radius:0;background:none;color:var(--text-secondary);font:italic 400 14px "Playfair Display","Noto Serif TC",serif;padding:2px 2px}
+/* 法國選項：不再用「/」分隔（換行時第二行開頭會多一個「/」，看起來歪掉）；改成固定間距＋細底線 */
+[data-rtx="fr"] .chips{gap:6px 16px}
+[data-rtx="fr"] .chip{box-shadow:inset 0 -1px 0 transparent;padding:4px 0;white-space:nowrap}
+[data-rtx="fr"] .chip.on{color:var(--primary);box-shadow:inset 0 -1px 0 var(--primary)}
+[data-rtx="fr"] .ds-tabs{border:0;border-bottom:1px solid var(--text);padding-left:var(--fr-col)}
+[data-rtx="fr"] .ds-tabs button{font:italic 400 16px "Playfair Display","Noto Serif TC",serif}
+[data-rtx="fr"] .ds-tabs button.on::after{content:"•";color:var(--primary);vertical-align:super;font-size:10px;margin-left:2px}
+[data-rtx="fr"] .searchbox{border:0;border-bottom:1px solid var(--text);border-radius:0;background:none;margin-left:var(--fr-col);width:auto}
+[data-rtx="fr"] .jnote{border:0;border-left:1px solid var(--text);background:none;margin-left:var(--fr-col);width:auto;padding:4px 0 4px 14px}
+[data-rtx="fr"] .jnote-k{font:500 9px "Inter",sans-serif!important;letter-spacing:.28em;text-transform:uppercase;color:var(--primary)}
+[data-rtx="fr"] .jnote-k::before{content:"¹ Note de l’éditeur — "}
+[data-rtx="fr"] .jnote p{font:italic 400 16px/1.5 "Playfair Display","Noto Serif TC",serif}
+[data-rtx="fr"] .ent-av,[data-rtx="fr"] .ds-people{border:0;border-top:1px solid var(--text);padding:10px 0 10px var(--fr-col);position:relative}
+[data-rtx="fr"] .ent-av::before{content:"Portrait";position:absolute;left:0;top:12px;font:italic 400 11px "Playfair Display",serif;color:var(--text-muted)}
+[data-rtx="fr"] .ds-people::before{content:"Avec";position:absolute;left:0;top:12px;font:italic 400 11px "Playfair Display",serif;color:var(--text-muted)}
+[data-rtx="fr"] .ds-people .lbl{display:none}
+[data-rtx="fr"] .ds-empty{border:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text)}
+[data-rtx="fr"] .ds-empty b,[data-rtx="fr"] .ds-empty h3{font:italic 400 20px "Playfair Display","Noto Serif TC",serif}
+/* 沿右側邊緣直排的出版資訊＋頁碼（不擋內容：放在頁面內距裡） */
+[data-rtx="fr"] .rt-place,[data-rtx="fr"] .trip,[data-rtx="fr"] .ds-page{position:relative}
+[data-rtx="fr"] .rt-place::after,[data-rtx="fr"] .trip::after{content:"CARNET DE VOYAGE — ÉDITION 2026 — p. 14";position:absolute;right:-13px;top:340px;writing-mode:vertical-rl;font:500 8px "Inter",sans-serif;letter-spacing:.3em;color:var(--text-muted)}
+[data-rtx="fr"] .sheet .field>label{font:italic 400 13px "Playfair Display","Noto Serif TC",serif;color:var(--text-secondary)}
+[data-rtx="fr"] .dr-d.s,[data-rtx="fr"] .dr-d.e{border-radius:0!important;background:var(--fr-blue)!important}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 06 義大利｜時尚生活誌：置中、超大義式襯線、斜體、寬字距大寫、陶土色帶、戲劇性垂直對比
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="it"] .jr-h{margin-top:36px;text-align:center;border:0}
+[data-rtx="it"] .jr-h h2{display:flex;flex-direction:column;align-items:center}
+[data-rtx="it"] .jr-h h2::before{content:"S E Z I O N E   " counter(sec,upper-roman);white-space:pre;font:500 9px "Inter",sans-serif;letter-spacing:.4em;color:var(--accent)}
+[data-rtx="it"] .jr-h h2 small{display:none}
+[data-rtx="it"] .jr-h h2 span{font:italic 400 32px/1.05 "Bodoni Moda","Noto Serif TC",serif;color:var(--primary);margin-top:4px}
+[data-rtx="it"] .jr-h h2::after{content:"";width:46px;height:1px;background:var(--primary);margin-top:10px}
+[data-rtx="it"] .ixl .ix:nth-child(odd),[data-rtx="it"] .list>.row:nth-child(odd){background:color-mix(in srgb,var(--primary) 9%,transparent);margin:0 -16px;padding-left:16px;padding-right:16px;width:calc(100% + 32px)}
+[data-rtx="it"] .ix,[data-rtx="it"] .list>.row,[data-rtx="it"] .bd-row{border:0;padding:13px 0}
+[data-rtx="it"] .ix-n{display:none}
+[data-rtx="it"] .ix::before{content:counter(ix,upper-roman);font:italic 400 15px "Bodoni Moda",serif;color:var(--primary);width:30px;flex:none}
+[data-rtx="it"] .ix-tx b,[data-rtx="it"] .row .nm,[data-rtx="it"] .bd-row b{font:400 19px/1.2 "Bodoni Moda","Noto Serif TC",serif}
+[data-rtx="it"] .ix-tx small,[data-rtx="it"] .row .meta{font:500 10px "Inter","Noto Sans TC",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7C5E47}
+[data-rtx="it"] .dsec{counter-increment:dsec;border-bottom:1px solid var(--border)!important;text-align:center}
+[data-rtx="it"] .dsec-h{flex-direction:column;justify-content:center}
+[data-rtx="it"] .dsec-h::before{content:counter(dsec,upper-roman)!important;font:italic 400 13px "Bodoni Moda",serif!important;color:var(--accent)!important;width:auto!important}
+[data-rtx="it"] .dsec-h>span{align-items:center}
+[data-rtx="it"] .dsec-h b{font:italic 400 22px "Bodoni Moda","Noto Serif TC",serif;color:var(--primary)}
+[data-rtx="it"] .dsec-b{padding-left:0!important;text-align:left}
+[data-rtx="it"] .btn{border-radius:0;border:1px solid #3A2318;background:transparent;color:#3A2318;font:500 12px "Inter","Noto Sans TC",sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:12px 18px}
+[data-rtx="it"] .btn.pri{background:#3A2318;color:#F7E9D2;border-color:#3A2318}
+[data-rtx="it"] .chip{border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:transparent;font:500 11px "Inter","Noto Sans TC",sans-serif;letter-spacing:.16em}
+[data-rtx="it"] .chip.on{background:var(--accent);color:#F7E9D2}
+[data-rtx="it"] .ds-tabs{justify-content:center;border-bottom:1px solid var(--primary)}
+[data-rtx="it"] .ds-tabs button{font:500 11px "Inter","Noto Sans TC",sans-serif;letter-spacing:.24em}
+[data-rtx="it"] .ds-tabs button.on{font:italic 400 17px "Bodoni Moda","Noto Serif TC",serif;color:var(--primary);letter-spacing:0}
+[data-rtx="it"] .searchbox{border:1px solid var(--primary);border-radius:0;background:transparent}
+[data-rtx="it"] .jnote{border:0;background:none;text-align:center;padding:14px 8px}
+[data-rtx="it"] .jnote p{font:italic 400 21px/1.35 "Bodoni Moda","Noto Serif TC",serif;color:var(--primary)}
+[data-rtx="it"] .jnote p::before{content:"« "}[data-rtx="it"] .jnote p::after{content:" »"}
+[data-rtx="it"] .jnote-k{letter-spacing:.4em}
+[data-rtx="it"] .ent-av,[data-rtx="it"] .ds-people{border:0;border-top:1px solid var(--primary);border-bottom:1px solid var(--primary);padding:10px 0;justify-content:center}
+[data-rtx="it"] .ds-empty{background:color-mix(in srgb,var(--primary) 10%,transparent);margin:0 -16px}
+[data-rtx="it"] .sheet .field>label{font:500 10px "Inter","Noto Sans TC",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--primary)}
+[data-rtx="it"] .dr-d.s,[data-rtx="it"] .dr-d.e{background:#3A2318!important}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 07 瑞士｜地圖導視：嚴格網格、編號方塊、座標、黑白＋紅、粗黑線、箭頭、等寬數字
+ * ═════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 08 英國｜復古旅行指南：章節花飾、雙線、時刻表點線、古典襯線、小型大寫、賽車綠＋牛血紅＋芥末黃
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="uk"] .jr-h{margin-top:30px;text-align:center;border:0;padding-bottom:8px;border-bottom:3px double var(--text)}
+[data-rtx="uk"] .jr-h h2{display:flex;flex-direction:column;align-items:center}
+[data-rtx="uk"] .jr-h h2::before{content:"❦  CHAPTER " counter(sec,upper-roman) ".  ❦";white-space:pre;font:400 10px "Old Standard TT",serif;letter-spacing:.24em;color:var(--accent)}
+[data-rtx="uk"] .jr-h h2 small{display:none}
+[data-rtx="uk"] .jr-h h2 span{font:400 22px/1.2 "Old Standard TT","Noto Serif TC",serif;margin-top:4px}
+[data-rtx="uk"] .ix,[data-rtx="uk"] .list>.row,[data-rtx="uk"] .bd-row{border-bottom:1px dotted #8A7860;padding:10px 0}
+[data-rtx="uk"] .ix::before{content:counter(ix,upper-roman) ".";font:400 13px "Old Standard TT",serif;color:var(--accent);width:34px;flex:none;text-align:right;padding-right:8px}
+[data-rtx="uk"] .ix-n{display:none}
+[data-rtx="uk"] .ix-tx b,[data-rtx="uk"] .row .nm,[data-rtx="uk"] .bd-row b{font:400 17px/1.3 "Old Standard TT","Noto Serif TC",serif}
+[data-rtx="uk"] .ix-tx small,[data-rtx="uk"] .row .meta{font:italic 400 12px "Old Standard TT","Noto Serif TC",serif;color:#6B5A44}
+[data-rtx="uk"] .dsec{counter-increment:dsec;border:0!important;margin:8px 0!important;outline:1px solid var(--text);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--text)!important;padding:0 12px}
+[data-rtx="uk"] .dsec-h::before{content:counter(dsec,upper-roman) "."!important;font:400 13px "Old Standard TT",serif!important;color:var(--accent)!important}
+[data-rtx="uk"] .dsec-h b{font:400 17px "Old Standard TT","Noto Serif TC",serif;font-variant:small-caps;letter-spacing:.06em}
+[data-rtx="uk"] .btn{border-radius:0;border:3px double var(--primary);background:transparent;color:var(--primary);font:400 15px "Old Standard TT","Noto Serif TC",serif;font-variant:small-caps;letter-spacing:.06em}
+[data-rtx="uk"] .btn.pri{background:var(--primary);color:#F8F1DF;border-color:#F8F1DF;box-shadow:0 0 0 1px var(--primary)}
+[data-rtx="uk"] .chip{border-radius:999px;border:1px solid var(--primary);color:var(--primary);background:transparent;font:400 13px "Old Standard TT","Noto Serif TC",serif;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--primary)}
+[data-rtx="uk"] .chip.on{background:var(--primary);color:#F8F1DF}
+[data-rtx="uk"] .ds-tabs{justify-content:center;border-bottom:3px double var(--text)}
+[data-rtx="uk"] .ds-tabs button{font:400 15px "Old Standard TT","Noto Serif TC",serif;font-variant:small-caps}
+[data-rtx="uk"] .ds-tabs button.on{color:var(--accent)}
+[data-rtx="uk"] .ds-tabs button.on::after{content:" ❦";font-size:10px}
+[data-rtx="uk"] .searchbox{border:3px double var(--text);border-radius:0;background:var(--surface)}
+[data-rtx="uk"] .jnote{border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--text),inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--text);padding:16px 18px;text-align:center}
+[data-rtx="uk"] .jnote-k::before{content:"❧ "}[data-rtx="uk"] .jnote-k::after{content:" ❧"}
+[data-rtx="uk"] .jnote p{font:italic 400 15px "Old Standard TT","Noto Serif TC",serif}
+[data-rtx="uk"] .ent-av,[data-rtx="uk"] .ds-people{border:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text);box-shadow:0 -3px 0 -2px var(--text),0 3px 0 -2px var(--text);padding:8px 0}
+[data-rtx="uk"] .ds-empty{box-shadow:inset 0 0 0 1px var(--text),inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--text)}
+[data-rtx="uk"] .sheet .field>label{font:400 14px "Old Standard TT","Noto Serif TC",serif;font-variant:small-caps;letter-spacing:.06em}
+[data-rtx="uk"] .sheet .inp{border:1px solid var(--text);border-radius:0;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--border)}
+[data-rtx="uk"] .dr-d.s,[data-rtx="uk"] .dr-d.e{background:var(--primary)!important}
+
+/* 表單次要按鈕：深色主題也要看得清楚 */
+
+
+/* ── 法國：表單系統（頁面表單與 Bottom Sheet 共用同一套）2026-11-15 ──
+ * 修正前：sheet 裡第偶數個欄位被往右推 22px（欄位一左一右交錯）、搜尋框在 sheet 裡也被推到欄位線、
+ * 有的輸入是方框有的是底線、幣別選項換行時第二行開頭多出「/」。三份 CSS 各自覆寫同一個元件。
+ * 現在：所有欄位同一條左邊線；輸入、選單、日期、數量一律「細底線」；標籤 Playfair 斜體小字；選項是底線分隔的格狀清單。 */
+[data-rtx="fr"] .field>label,[data-rtx="fr"] .field .lbl{font:italic 400 13px "Playfair Display","Noto Serif TC",serif;color:var(--text-secondary);letter-spacing:.01em}
+[data-rtx="fr"] .field input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),[data-rtx="fr"] .field select,[data-rtx="fr"] .field textarea,[data-rtx="fr"] .inp,[data-rtx="fr"] .sel{border:0!important;border-bottom:1px solid var(--text)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0;padding-right:0}
+[data-rtx="fr"] .field textarea{border:1px solid var(--border-strong)!important;padding:8px 10px}
+[data-rtx="fr"] .field input:focus,[data-rtx="fr"] .field select:focus,[data-rtx="fr"] .field textarea:focus{outline:0;border-bottom-color:var(--primary)!important;box-shadow:inset 0 -1px 0 var(--primary)!important}
+[data-rtx="fr"] .field .chips{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--border);padding-top:2px}
+[data-rtx="fr"] .field .chips .chip{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:8px 0;min-width:44px;max-width:100%;text-align:left;justify-content:flex-start}
+[data-rtx="fr"] .field .chips .chip::before{content:none}
+[data-rtx="fr"] .field .chips .chip.on{box-shadow:inset 0 -2px 0 var(--primary)}
+[data-rtx="fr"] .sheet .searchbox{margin-left:0;width:100%}
+[data-rtx="fr"] .sheet .chips{gap:4px 14px}
+[data-rtx="fr"] :is(.view,.sheet) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),select,.df):not(.searchbox *){border:0!important;border-bottom:1px solid var(--text)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important}
+[data-rtx="fr"] :is(.view,.sheet) .flabel{font:italic 400 13px "Playfair Display","Noto Serif TC",serif;color:var(--text-secondary)}
+[data-rtx="fr"] .df b{font:400 15px "Playfair Display","Noto Serif TC",serif}

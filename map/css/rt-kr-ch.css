@@ -1,0 +1,590 @@
+/* 我的旅行地圖 — 韓國、瑞士主題重新設計（2026-11-15）
+ * 舊的「韓國高反差時尚」「瑞士地圖導視」規則已從其他 CSS 全部移除（不疊在舊規則上覆寫），這兩個主題的畫面規則只在這個檔案。
+ * 區塊順序：Tokens → 頁首 → 導覽列 → 區段標題 → 列表 → 按鈕／標籤／分頁／搜尋 → 卡片／筆記／空狀態 → 地球與圖例 → Sheet／表單 → 日期 → 新增旅行 → 旅行頁 → 地點頁 → 國家／城市頁 → 首頁 → 收藏 → 搜尋索引
+ * 共同 QA 規則：頁首按鈕在頁首第一列（不 absolute 壓標題）；裝飾都有固定尺寸、pointer-events:none；導覽列與其他 10 國同高（64＋1px 線）。
+ */
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 04 韓國｜Seoul Contemporary Magazine
+ * 首爾當代生活誌：暖白底、炭黑字；英文大標＋韓文＋中文三層；7／5、5／7 不對稱欄；頁碼、圖號、小色塊、編號圓點
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="kr"]{--kr-ink:#1E1E22;--kr-cherry:#D2405E;--kr-wine:#8E2340;--kr-blue:#2F5BD3;--kr-coral:#EE8A6A;--kr-cool:#EEF0F4;--kr-line:#D9D5CD;
+  --kr-en:"Inter","Helvetica Neue","Noto Sans KR","Noto Sans TC",sans-serif;--kr-ko:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+[data-rtx="kr"] .view{line-height:1.6;letter-spacing:-.005em}
+/* 頁首 */
+[data-rtx="kr"] .rtm>.rtm-act{position:static;display:flex;justify-content:flex-end;margin:0 0 6px}
+[data-rtx="kr"] .rtm-top{display:flex;justify-content:space-between;gap:8px;font:600 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-ink);border-bottom:1px solid var(--kr-ink);padding-bottom:6px}
+[data-rtx="kr"] .rtm-top span:last-child{color:var(--kr-cherry)}
+[data-rtx="kr"] .rtm-grid{display:grid;grid-template-columns:7fr 5fr;gap:12px;align-items:end;margin-top:14px}
+[data-rtx="kr"] .rtm-kr h1{font:800 40px/.98 var(--kr-en);letter-spacing:-.04em;color:var(--kr-ink);overflow-wrap:anywhere}
+[data-rtx="kr"] .rtm-ko{font:600 15px var(--kr-ko);letter-spacing:.02em;color:var(--kr-blue);margin-top:6px}
+[data-rtx="kr"] .rtm-r{border-left:1px solid var(--kr-ink);padding-left:10px;position:relative;min-width:0}
+[data-rtx="kr"] .rtm-dot{display:block;width:10px;height:10px;background:var(--kr-cherry);margin-bottom:8px;pointer-events:none}
+[data-rtx="kr"] .rtm-r .rtm-zh{font:800 17px/1.3 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.02em}
+[data-rtx="kr"] .rtm-r small{display:block;font:500 9.5px var(--kr-en);color:#8A8A93;margin-top:4px;font-variant-numeric:tabular-nums}
+[data-rtx="kr"] .rtm-kr .rtm-sub{margin-top:10px;color:#4A4A52}
+[data-rtx="kr"] .rtm-fig{display:grid;grid-template-columns:5fr 7fr;gap:12px;margin-top:14px;align-items:end}
+[data-rtx="kr"] .rtm-big{background:var(--kr-cool);padding:10px 12px}
+[data-rtx="kr"] .rtm-big b{display:block;font:800 52px/.9 var(--kr-en);letter-spacing:-.05em;color:var(--kr-ink)}
+[data-rtx="kr"] .rtm-big span{font:600 9.5px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry)}
+[data-rtx="kr"] .rtm-fig ul{list-style:none;margin:0;padding:0}
+[data-rtx="kr"] .rtm-fig li{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--kr-line);padding:5px 0;font:600 10px var(--kr-en);letter-spacing:.1em}
+[data-rtx="kr"] .rtm-fig li b{font:700 18px var(--kr-en);letter-spacing:-.02em;color:var(--kr-blue)}
+[data-rtx="kr"] .rtm-kr.cmp h1{font-size:30px}[data-rtx="kr"] .rtm-kr.cmp .rtm-grid{margin-top:10px}
+[data-rtx="kr"] .rtm .back{border-radius:2px;border:1px solid var(--kr-ink);background:transparent}
+[data-rtx="kr"] .rtm .ds-pill{border-radius:2px;border:1px solid var(--kr-ink);background:#fff;color:var(--kr-ink);font:600 12px var(--kr-en)}
+[data-rtx="kr"] .rtm-cap{font:600 10px var(--kr-en);letter-spacing:.12em;border-top:1px solid var(--kr-ink);padding-top:6px}
+[data-rtx="kr"] .rtm-trip h1{font-size:34px}
+/* 導覽列：暖白，使用中＝上方櫻桃小方塊＋炭黑字 */
+[data-rtx="kr"] .nav{background:#FAF7F2;border-top:1px solid var(--kr-ink)}
+[data-rtx="kr"] .nav button{font:600 10px var(--kr-en);letter-spacing:.04em;color:#8A8A93;position:relative}
+[data-rtx="kr"] .nav button.on{color:var(--kr-ink)}
+[data-rtx="kr"] .nav button.on::before{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--kr-cherry)}
+/* 區段標題：編號＋英文小標在右，細線；不是色塊、不是卡片 */
+[data-rtx="kr"] .jr-h{margin-top:28px;border-top:1px solid var(--kr-ink);padding-top:8px}
+[data-rtx="kr"] .jr-h h2{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline}
+[data-rtx="kr"] .jr-h h2::before{content:counter(sec,decimal-leading-zero);font:700 11px var(--kr-en);color:var(--kr-cherry)}
+[data-rtx="kr"] .jr-h h2 span{font:800 21px/1.15 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:-.01em}
+[data-rtx="kr"] .jr-h h2 small{font:600 9.5px var(--kr-en);letter-spacing:.14em;color:#8A8A93;text-transform:uppercase}
+[data-rtx="kr"] .sec h2{font:800 20px var(--kr-en);letter-spacing:-.02em}
+/* 列表：雜誌索引（小編號、名稱、右側細資訊），偶數列向右錯位 */
+[data-rtx="kr"] .ix,[data-rtx="kr"] .list>.row,[data-rtx="kr"] .bd-row,[data-rtx="kr"] .ds-row{border:0;border-bottom:1px solid var(--kr-line);padding:12px 0;background:transparent}
+[data-rtx="kr"] .ix::before{content:counter(ix,decimal-leading-zero);font:700 11px var(--kr-en);color:var(--kr-cherry);width:28px;flex:none}
+[data-rtx="kr"] .ix:nth-child(2n){padding-left:8%}
+[data-rtx="kr"] .ix-n{display:none}
+[data-rtx="kr"] .ix-tx b,[data-rtx="kr"] .row .nm,[data-rtx="kr"] .ds-row b{font:700 16px/1.3 "Noto Sans TC","PingFang TC",sans-serif}
+[data-rtx="kr"] .ix-tx small,[data-rtx="kr"] .row .meta,[data-rtx="kr"] .ds-row small{font:500 11.5px var(--kr-en);color:#8A8A93}
+[data-rtx="kr"] .dsec{border:0!important;border-top:1px solid var(--kr-ink)!important}
+[data-rtx="kr"] .dsec-h b{font:700 16px "Noto Sans KR","Noto Sans TC",sans-serif}
+/* 按鈕、標籤、分頁、搜尋 */
+[data-rtx="kr"] .btn{border-radius:2px;border:1px solid var(--kr-ink);background:#fff;color:var(--kr-ink);font:600 14px var(--kr-en)}
+[data-rtx="kr"] .btn.pri{background:var(--kr-ink);border-color:var(--kr-ink);color:#fff;box-shadow:inset 0 -3px 0 var(--kr-cherry)}
+[data-rtx="kr"] .chip{border-radius:2px;border:1px solid var(--kr-line);background:#fff;color:var(--kr-ink);font:500 12.5px var(--kr-en)}
+[data-rtx="kr"] .chip.on{border-color:var(--kr-blue);color:var(--kr-blue);box-shadow:inset 0 -2px 0 var(--kr-blue)}
+[data-rtx="kr"] .ds-pill,[data-rtx="kr"] .ds-cta{border-radius:2px}
+[data-rtx="kr"] .ds-tabs{border:0;border-bottom:1px solid var(--kr-ink);gap:16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+[data-rtx="kr"] .ds-tabs button{flex:0 0 auto;white-space:nowrap;font:600 13px var(--kr-en);color:#8A8A93;padding:8px 0}
+[data-rtx="kr"] .ds-tabs button.on{color:var(--kr-ink);box-shadow:inset 0 -3px 0 var(--kr-cherry)}
+[data-rtx="kr"] .seg3{border-radius:2px;border:1px solid var(--kr-ink)}[data-rtx="kr"] .seg3 button.on{background:var(--kr-ink);color:#fff}
+[data-rtx="kr"] .searchbox{border-radius:2px;border:0;border-bottom:2px solid var(--kr-ink);background:transparent}
+/* 卡片、筆記、空狀態 */
+[data-rtx="kr"] .jp{border:0!important;border-radius:0!important;background:transparent!important;padding:12px 0!important;display:grid!important;grid-template-columns:5fr 7fr;gap:12px;border-top:1px solid var(--kr-ink)!important}
+[data-rtx="kr"] .jp-name{font:800 24px/1.1 "Noto Sans KR","Noto Sans TC",sans-serif!important;letter-spacing:-.02em}
+[data-rtx="kr"] .jp-date{background:var(--kr-cool)!important;border:0!important;border-radius:0!important}[data-rtx="kr"] .jp-date b{color:var(--kr-ink)!important;font-family:var(--kr-en)!important}
+[data-rtx="kr"] .jnote{border:0;border-left:3px solid var(--kr-cherry);background:#fff;padding:12px 14px}
+[data-rtx="kr"] .jnote-k{font:600 10px var(--kr-en)!important;letter-spacing:.14em;color:var(--kr-cherry)}
+[data-rtx="kr"] .ent-av,[data-rtx="kr"] .ds-people{border:0;border-top:1px solid var(--kr-line);border-bottom:1px solid var(--kr-line);padding:10px 0}
+[data-rtx="kr"] .ds-empty{border:1px solid var(--kr-line);border-radius:0;background:#fff}
+[data-rtx="kr"] .ds-empty b,[data-rtx="kr"] .ds-empty h3{font:800 18px "Noto Sans KR","Noto Sans TC",sans-serif}
+[data-rtx="kr"] #fab{border-radius:2px;background:var(--kr-ink);box-shadow:4px 4px 0 var(--kr-cherry)}
+/* 地球與圖例：地圖是 FIG. 01，外框偏移一塊冷白色塊（雜誌圖版） */
+[data-rtx="kr"] .globehero{border-radius:0;background:var(--kr-cool);box-shadow:10px 10px 0 #fff,10px 10px 0 1px var(--kr-line)}
+[data-rtx="kr"] .globehero::after{display:none}
+[data-rtx="kr"] .ds-legend{justify-content:flex-start;gap:4px 12px;border-bottom:1px solid var(--kr-line);padding:6px 0;font:600 10px var(--kr-en);letter-spacing:.06em;margin-top:16px}
+[data-rtx="kr"] .ds-legend .lb{color:var(--kr-cherry)}
+[data-rtx="kr"] .jr-footline{font:500 11.5px var(--kr-en)}[data-rtx="kr"] .jr-more{color:var(--kr-blue);font-weight:700}
+/* Bottom Sheet／表單：雜誌式表單（英文欄名＋細線底、大字輸入） */
+[data-rtx="kr"] .sheet{border-radius:2px 2px 0 0;background:#FAF7F2}
+[data-rtx="kr"] .sheet .grab{width:28px;height:2px;border-radius:0;background:var(--kr-ink)}
+[data-rtx="kr"] .sheet .sh{border-bottom:1px solid var(--kr-ink);padding-bottom:10px}
+[data-rtx="kr"] .sheet .sh-k{font:600 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry)}
+[data-rtx="kr"] .sheet .sh h3{font:800 24px/1.1 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+[data-rtx="kr"] .field>label,[data-rtx="kr"] .flabel{font:600 10.5px var(--kr-en);letter-spacing:.12em;color:#8A8A93;text-transform:uppercase}
+[data-rtx="kr"] :is(.view,.sheet) :is(.inp,select,.df),[data-rtx="kr"] .field input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]){border:0;border-bottom:1px solid var(--kr-ink);border-radius:0;background:transparent;font-size:17px;padding-left:0}
+[data-rtx="kr"] .field textarea{border:1px solid var(--kr-line);border-radius:2px;background:#fff}
+[data-rtx="kr"] :is(.view,.sheet) :is(.inp,textarea,select,input):focus{outline:0;border-color:var(--kr-blue);box-shadow:inset 0 -2px 0 var(--kr-blue)}
+[data-rtx="kr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"]){counter-reset:fld}
+[data-rtx="kr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{counter-increment:fld;border-top:1px solid var(--kr-ink);padding-top:10px}
+[data-rtx="kr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child{display:flex;justify-content:space-between}
+[data-rtx="kr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::after{content:counter(fld,decimal-leading-zero);color:var(--kr-cherry);font-weight:700}
+/* 日期選擇器：月份大號數字＋英文月份，選取＝炭黑方塊，區間＝冷白，週末藍字 */
+[data-rtx="kr"] .dr-mh{display:flex;align-items:baseline;gap:8px;font:800 15px "Noto Sans KR","Noto Sans TC",sans-serif;border-bottom:1px solid var(--kr-ink);padding-bottom:4px}
+[data-rtx="kr"] .dr-mh::before{content:attr(data-mm);font:800 34px/1 var(--kr-en);letter-spacing:-.04em;order:-1}
+[data-rtx="kr"] .dr-mh::after{content:attr(data-en);margin-left:auto;font:600 9.5px var(--kr-en);letter-spacing:.16em;color:var(--kr-cherry)}
+[data-rtx="kr"] .dr-w{font:600 9.5px var(--kr-en);color:#8A8A93}
+[data-rtx="kr"] .dr-d{font:500 15px var(--kr-en);border-radius:0}
+[data-rtx="kr"] .dr-d.we{color:var(--kr-blue)}
+[data-rtx="kr"] .dr-d.s::before,[data-rtx="kr"] .dr-d.e::before{border-radius:0;background:var(--kr-ink)!important}
+[data-rtx="kr"] .dr-d.in{background:var(--kr-cool)!important}
+[data-rtx="kr"] .dr-d.today{box-shadow:inset 0 -2px 0 var(--kr-cherry)}
+[data-rtx="kr"] .dr-box{border:0;border-bottom:1px solid var(--kr-ink);border-radius:0;background:transparent}
+/* 新增旅行 */
+[data-rtx="kr"] .wiz-prog{gap:4px}[data-rtx="kr"] .wiz-prog i{height:2px;border-radius:0;background:var(--kr-line)}[data-rtx="kr"] .wiz-prog i.on{background:var(--kr-cherry);height:4px}[data-rtx="kr"] .wiz-prog i.done{background:var(--kr-ink)}
+[data-rtx="kr"] .wiz-h{border-top:1px solid var(--kr-ink);padding-top:8px}
+[data-rtx="kr"] .wiz-h::before{content:attr(data-no) " / 05";display:block;font:700 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry);margin-bottom:6px}
+[data-rtx="kr"] .wiz-h h2{font:800 26px/1.15 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+/* 旅行頁：路線 7／5、每日左右交錯 */
+[data-rtx="kr"] .rtr-kr .rtr-k{display:flex;align-items:center;gap:8px;font:600 10px var(--kr-en);letter-spacing:.14em}
+[data-rtx="kr"] .rtr-kr .rtr-k i{flex:1;height:1px;background:var(--kr-ink)}
+[data-rtx="kr"] .rtr-kr .rtr-cols{display:grid;grid-template-columns:7fr 5fr;gap:12px;margin-top:10px;align-items:start}
+[data-rtx="kr"] .rtr-kr ol{list-style:none;margin:0;padding:0}
+[data-rtx="kr"] .rtr-kr li{border-bottom:1px solid var(--kr-line);padding:8px 0}
+[data-rtx="kr"] .rtr-kr .rtr-go{display:grid;grid-template-columns:30px 1fr;gap:0 8px;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
+[data-rtx="kr"] .rtr-kr i{grid-row:1/3;font:700 11px var(--kr-en);font-style:normal;color:var(--kr-cherry);padding-top:4px}
+[data-rtx="kr"] .rtr-kr b{font:800 20px/1.15 "Noto Sans KR","Noto Sans TC",sans-serif}[data-rtx="kr"] .rtr-kr small{font:500 10.5px var(--kr-en);color:#8A8A93}
+[data-rtx="kr"] .rtr-kr figure{margin:0;background:var(--kr-cool);padding:6px}
+[data-rtx="kr"] .rtr-kr .rtr-map{width:100%;height:auto;aspect-ratio:4/5}
+[data-rtx="kr"] .rtr-map .ln{stroke:var(--kr-blue);stroke-width:1.4;fill:none}[data-rtx="kr"] .rtr-map .pt{fill:var(--kr-cherry)}
+[data-rtx="kr"] .rtr-kr figcaption{font:600 9px var(--kr-en);letter-spacing:.14em;margin-top:4px}
+[data-rtx="kr"] .rtd-kr{list-style:none;margin:0;padding:0}
+[data-rtx="kr"] .rtd-kr li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--kr-line)}
+[data-rtx="kr"] .rtd-kr li.r{grid-template-columns:minmax(0,1fr) 64px auto}[data-rtx="kr"] .rtd-kr li.r .no{order:2;text-align:right}[data-rtx="kr"] .rtd-kr li.r .tx{order:1;text-align:right}[data-rtx="kr"] .rtd-kr li.r>:last-child{order:3}
+[data-rtx="kr"] .rtd-kr .no{font:800 36px/.9 var(--kr-en);letter-spacing:-.05em}[data-rtx="kr"] .rtd-kr .no small{display:block;font:700 9px var(--kr-en);letter-spacing:.16em;color:var(--kr-cherry)}
+[data-rtx="kr"] .rtd-kr .tx small{display:block;font:500 10px var(--kr-en);color:#8A8A93}[data-rtx="kr"] .rtd-kr .tx b{display:block;font:700 15px/1.35 "Noto Sans KR","Noto Sans TC",sans-serif}[data-rtx="kr"] .rtd-kr .tx em{font:600 10px var(--kr-en);font-style:normal;color:var(--kr-blue)}
+[data-rtx="kr"] .rtd-kr li.none{opacity:.55}
+[data-rtx="kr"] .rtl-kr section{border-top:1px solid var(--kr-ink);padding-top:8px;margin-bottom:18px}
+[data-rtx="kr"] .rtl-kr h4{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font:600 10px var(--kr-en);letter-spacing:.12em}
+[data-rtx="kr"] .rtl-kr h4 b{font:800 22px var(--kr-en);letter-spacing:-.03em}[data-rtx="kr"] .rtl-kr h4 i{margin-left:auto;font-style:normal;color:var(--kr-cherry)}
+[data-rtx="kr"] .rtl-kr .rtl-go{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;background:none;border:0;padding:0 0 12px;text-align:left}
+[data-rtx="kr"] .rtl-kr .rtl-go:has(.ph){grid-template-columns:5fr 7fr}
+[data-rtx="kr"] .rtl-kr section .rtl-go:first-of-type:has(.ph){grid-template-columns:1fr}[data-rtx="kr"] .rtl-kr section .rtl-go:first-of-type .ph{aspect-ratio:4/5;margin-right:-16px}
+[data-rtx="kr"] .rtl-kr .ph{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--kr-cool)}[data-rtx="kr"] .rtl-kr .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+[data-rtx="kr"] .rtl-kr .x small{display:block;font:600 9.5px var(--kr-en);letter-spacing:.08em;color:var(--kr-cherry)}[data-rtx="kr"] .rtl-kr .x b{display:block;font:700 17px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif}[data-rtx="kr"] .rtl-kr .x em{display:block;font-style:normal;font-size:13px;color:#4A4A52}
+/* 地點頁：大圖＋資訊側欄＋編輯註記；下半部是編號索引，不是一區一張圓角卡 */
+[data-rtx="kr"] .rtp-top{display:flex;justify-content:space-between;gap:8px;font:600 10px var(--kr-en);letter-spacing:.14em;border-bottom:1px solid var(--kr-ink);padding-bottom:6px}
+[data-rtx="kr"] .rtp-top span:first-child{color:var(--kr-cherry)}
+[data-rtx="kr"] .rtp-kr .rtp-grid{display:grid;grid-template-columns:8fr 4fr;gap:12px;margin-top:12px;align-items:end}
+[data-rtx="kr"] .rtp-kr h1{font:800 30px/1.1 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+[data-rtx="kr"] .rtp-kr .rtp-path{font:500 11px var(--kr-en);color:#8A8A93;margin:6px 0 0}
+[data-rtx="kr"] .rtp-kr .rtp-r{border-left:1px solid var(--kr-ink);padding-left:10px}
+[data-rtx="kr"] .rtp-kr .rtp-r div{border-bottom:1px solid var(--kr-line);padding:3px 0}[data-rtx="kr"] .rtp-kr .rtp-r b{display:block;font:800 18px var(--kr-en);letter-spacing:-.02em}[data-rtx="kr"] .rtp-kr .rtp-r span{font:600 9px var(--kr-en);color:#8A8A93}
+[data-rtx="kr"] .rtp-kr .rtp-ph{margin:14px -16px 0 12%;aspect-ratio:4/5;max-height:420px;overflow:hidden}[data-rtx="kr"] .rtp-kr .rtp-ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+[data-rtx="kr"] .rtp-note{display:flex;align-items:center;gap:8px;font:500 11px var(--kr-en);color:#4A4A52;margin:10px 0 0}[data-rtx="kr"] .rtp-note i{width:8px;height:8px;background:var(--kr-blue);flex:none}
+[data-tpl="kr"]{counter-reset:dsec}
+[data-tpl="kr"] [data-k="photos"]{order:1}[data-tpl="kr"] .keep{order:5}[data-tpl="kr"] [data-k="basic"]{order:6}[data-tpl="kr"] [data-k="tags"]{order:7}[data-tpl="kr"] [data-k="comp"]{order:8}
+[data-tpl="kr"] .dsec{counter-increment:dsec;border:0!important;border-top:1px solid var(--kr-ink)!important;padding:4px 0!important}
+[data-tpl="kr"] .dsec-h b::before{content:counter(dsec,decimal-leading-zero) "  ";font:700 11px var(--kr-en);color:var(--kr-cherry)}
+[data-tpl="kr"] .dsec-h small{font:500 10.5px var(--kr-en);color:#8A8A93}
+[data-tpl="kr"] .dsec-b .row{border:0;border-bottom:1px solid var(--kr-line);border-radius:0}
+[data-tpl="kr"] .dsec-b .grade{border-radius:0;background:var(--kr-ink);color:#fff}
+[data-tpl="kr"] .dsec-b .kv{display:grid;grid-template-columns:5fr 7fr;border-bottom:1px solid var(--kr-line);padding:7px 0}[data-tpl="kr"] .dsec-b .kv .k{font:600 10px var(--kr-en);letter-spacing:.1em;color:#8A8A93}
+/* 國家／城市頁：Country index（01 SEOUL…）、地圖是 FIG. 02、照片＋文字錯位 */
+[data-rtx="kr"] .rt-node .rtc{order:1}[data-rtx="kr"] .rt-node .rt-cities{order:2}[data-rtx="kr"] .rt-node .rt-map{order:3}[data-rtx="kr"] .rt-node .rt-keep{order:4}[data-rtx="kr"] .rt-node .rt-more{order:5}
+[data-rtx="kr"] .rt-map{margin:6px 0 18px 10%;background:var(--kr-cool)}[data-rtx="kr"] .rt-map canvas{height:230px}
+[data-rtx="kr"] .rt-map figcaption{font:600 9.5px var(--kr-en);letter-spacing:.12em;padding:6px 8px}
+[data-rtx="kr"] .rt-cities .rt-rows{counter-reset:krc}
+[data-rtx="kr"] .rt-cities .rt-rows li{counter-increment:krc}
+[data-rtx="kr"] .rt-cities .rt-rows button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;border:0;border-bottom:1px solid var(--kr-line);padding:10px 0;background:none}
+[data-rtx="kr"] .rt-cities .rt-rows button::before{content:counter(krc,decimal-leading-zero);font:700 11px var(--kr-en);color:var(--kr-cherry)}
+[data-rtx="kr"] .rt-cities .rt-rows i{display:none}[data-rtx="kr"] .rt-cities .rt-rows b{font:800 20px "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+[data-rtx="kr"] .rt-keep .rt-rows button{border:0;border-bottom:1px solid var(--kr-line);padding:9px 0}
+[data-rtx="kr"] .rt-blk[data-b="places"]{order:1}[data-rtx="kr"] .rt-blk[data-b="trips"]{order:2}[data-rtx="kr"] .rt-blk[data-b="areas"]{order:3}[data-rtx="kr"] .rt-blk[data-b="lines"]{order:4}[data-rtx="kr"] .rt-blk[data-b="bd"]{order:5}[data-rtx="kr"] .rt-blk[data-b="switch"]{order:6}[data-rtx="kr"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="kr"] .rt-blk[data-b="areas"] .chips .chip{border:0;border-bottom:1px solid var(--kr-ink);border-radius:0;background:none;font:700 13px "Noto Sans KR","Noto Sans TC",sans-serif}
+[data-rtx="kr"] .rt-blk[data-b="trips"]{margin-right:12%}
+[data-rtx="kr"] .rt-blk[data-b="lines"] .jr-lines{display:grid;grid-template-columns:5fr 7fr;gap:0 12px}
+/* 封面（國家／城市）：刊頭列＋大標＋韓式三層小字＋偏移統計 */
+[data-rt-cover="seoul"] .rtc{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"kicker code" "title title" "en en" "line line" "stats stats" "coord acts";column-gap:12px;row-gap:4px;margin-bottom:14px}
+[data-rt-cover="seoul"] .rtc-kicker{grid-area:kicker;font:600 10px "Inter",sans-serif;letter-spacing:.14em;border-bottom:1px solid var(--text);padding-bottom:6px}
+[data-rt-cover="seoul"] .rtc-code{grid-area:code;justify-self:end;font:700 10px "Inter",sans-serif;letter-spacing:.14em;color:var(--primary);border-bottom:1px solid var(--text);padding-bottom:6px;width:100%;text-align:right}
+[data-rt-cover="seoul"] .rtc-no{display:none}
+[data-rt-cover="seoul"] .rtc-title{grid-area:title;font:800 calc(36px*var(--rt-head-scale))/1.02 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:-.03em;margin-top:10px}
+[data-rt-cover="seoul"] .rtc-en{grid-area:en;font:700 13px "Inter",sans-serif;letter-spacing:.2em;color:var(--accent-secondary)}
+[data-rt-cover="seoul"] .rtc-line{grid-area:line;font-size:13px;color:var(--text-secondary)}
+[data-rt-cover="seoul"] .rtc-stats{grid-area:stats;display:grid;grid-template-columns:5fr 3.5fr 3.5fr;gap:0;margin-top:8px}
+[data-rt-cover="seoul"] .rtc-stats li{flex-direction:column;align-items:flex-start;padding:8px 10px;border-left:1px solid var(--border)}
+[data-rt-cover="seoul"] .rtc-stats li:first-child{background:#EEF0F4;border:0}
+[data-rt-cover="seoul"] .rtc-stats b{font:800 30px/1 "Inter",sans-serif;letter-spacing:-.04em}
+[data-rt-cover="seoul"] .rtc-coord{grid-area:coord;font:500 9.5px "Inter",sans-serif;color:var(--text-muted)}
+[data-rt-cover="seoul"] .rtc-acts{grid-area:acts;justify-content:flex-end}
+[data-rt-cover="seoul"] .rtc-go{font:700 12px "Inter",sans-serif;color:var(--accent-secondary);border-bottom:1px solid currentColor}
+[data-rt-cover="seoul"] .rtc.no-photo .rtc-media{display:none}
+[data-rt-cover="seoul"] .rtc.has-photo .rtc-media{grid-column:1/-1;order:-1;aspect-ratio:4/5;max-height:380px;margin:0 -16px 10px 18%;overflow:hidden}
+/* 首頁：世界地圖＝FIG.01，最近一趟、照片錯位 */
+[data-rtx="kr"] .rth-kr .hb-globe::before{content:"01 — WORLD MAP";display:block;font:700 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry);border-top:1px solid var(--kr-ink);padding-top:6px;margin:14px 0 8px}
+[data-rtx="kr"] .rth-kr .hb-countries .ds-row{border-bottom:1px solid var(--kr-line)}
+/* 收藏 */
+[data-rtx="kr"] .cidx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--kr-ink)}
+[data-rtx="kr"] .cidx button{border:0;border-bottom:1px solid var(--kr-line);border-radius:0;background:none;padding:8px 4px;font:600 11.5px var(--kr-en);flex-direction:column}
+[data-rtx="kr"] .cidx button.on{color:var(--kr-cherry);box-shadow:inset 0 -2px 0 var(--kr-cherry)}
+/* 搜尋快速索引：5／7 欄（左英文小標、右選項） */
+[data-rtx="kr"] section.sh{display:grid;grid-template-columns:5fr 7fr;column-gap:10px;align-items:center}
+[data-rtx="kr"] section.sh>.jr-kick{margin:0;padding:8px 0;font:600 10px var(--kr-en);letter-spacing:.12em;color:var(--kr-cherry);border-top:1px solid var(--kr-line)}
+[data-rtx="kr"] section.sh>.chips{min-width:0;padding:6px 0;border-top:1px solid var(--kr-line)}
+[data-rtx="kr"] section.sh>:is(.jr-h,.ixl,.linkbtn){grid-column:1/-1}
+
+/* ═════════════════════════════════════════════════════════════════════
+ * 07 瑞士｜Swiss Modern Alpine Editorial
+ * 瑞士國際主義字體＋當代旅行出版＋高山風景：紙白底、炭黑、瑞士紅；高山藍、松綠、石灰；嚴格網格、編號、等寬座標、細等高線（只在地圖背景）
+ * ═════════════════════════════════════════════════════════════════════ */
+[data-rtx="ch"]{--ch-ink:#1B1C1E;--ch-red:#E2231A;--ch-blue:#2E5E8C;--ch-pine:#3E6B55;--ch-stone:#E7E5DF;--ch-line:#D4D2CB;
+  --ch-sans:"Inter","Helvetica Neue","Noto Sans KR","Noto Sans TC",sans-serif;--ch-mono:"IBM Plex Mono","SFMono-Regular","Menlo",monospace;
+  --ch-contour:repeating-radial-gradient(ellipse 120% 80% at 70% 120%,transparent 0 13px,rgba(46,94,140,.13) 13px 14px)}
+[data-rtx="ch"] .view{line-height:1.45;letter-spacing:0}
+/* 頁首 */
+[data-rtx="ch"] .rtm>.rtm-act{position:static;display:flex;justify-content:flex-end;margin:0 0 6px}
+[data-rtx="ch"] .rtm-idx{display:flex;align-items:center;gap:8px;font:500 10px var(--ch-mono)}
+[data-rtx="ch"] .rtm-idx b{font:700 13px var(--ch-sans);color:var(--ch-red)}[data-rtx="ch"] .rtm-idx i{flex:1;height:1px;background:var(--ch-ink)}
+[data-rtx="ch"] .rtm-ch h1{font:700 42px/1.02 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:-.03em;margin-top:14px}
+[data-rtx="ch"] .rtm-ch .rtm-en{font:600 11px var(--ch-sans);letter-spacing:.14em;margin-top:6px}
+[data-rtx="ch"] .rtm-coord{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font:500 11px var(--ch-mono);color:var(--ch-blue)}
+[data-rtx="ch"] .rtm-ch .rtm-sub{margin-top:8px;color:#45474B}
+[data-rtx="ch"] .rtm-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ch-ink);margin-top:14px}
+[data-rtx="ch"] .rtm-n div{padding:6px 6px 0 0;border-right:1px solid var(--ch-line);min-width:0}[data-rtx="ch"] .rtm-n div+div{padding-left:6px}[data-rtx="ch"] .rtm-n div:last-child{border-right:0}
+[data-rtx="ch"] .rtm-n small{display:block;font:500 8.5px var(--ch-mono);color:#85878B;overflow:hidden;text-overflow:ellipsis}
+[data-rtx="ch"] .rtm-n b{display:block;font:700 28px/1.05 var(--ch-sans);letter-spacing:-.03em}[data-rtx="ch"] .rtm-n div:first-child b{color:var(--ch-red)}
+[data-rtx="ch"] .rtm-n span{font-size:10.5px;color:#45474B}
+[data-rtx="ch"] .rtm-ch.cmp h1{font-size:32px;margin-top:10px}
+[data-rtx="ch"] .rtm .back{border-radius:0;border:1px solid var(--ch-ink);background:#fff}
+[data-rtx="ch"] .rtm .ds-pill{border-radius:0;border:1px solid var(--ch-ink);background:#fff;color:var(--ch-ink);font:600 12px var(--ch-sans)}
+[data-rtx="ch"] .rtm-cap{font:500 10px var(--ch-mono);border-top:1px solid var(--ch-ink);padding-top:5px}
+/* 導覽列：紙白，編號 01–05，使用中＝紅色上緣 */
+[data-rtx="ch"] .nav{background:#F6F5F1;border-top:1px solid var(--ch-ink);counter-reset:nv}
+[data-rtx="ch"] .nav button{counter-increment:nv;font:600 10px var(--ch-sans);letter-spacing:.02em;color:#85878B}
+[data-rtx="ch"] .nav button::after{content:counter(nv,decimal-leading-zero);display:block;font:500 8.5px var(--ch-mono);margin-top:1px}
+[data-rtx="ch"] .nav button.on{color:var(--ch-ink);box-shadow:inset 0 2px 0 var(--ch-red)}[data-rtx="ch"] .nav button.on::after{color:var(--ch-red)}
+/* 區段標題：編號欄｜標題，粗上線 */
+[data-rtx="ch"] .jr-h{margin-top:24px;border-top:2px solid var(--ch-ink);padding-top:6px}
+[data-rtx="ch"] .jr-h h2{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
+[data-rtx="ch"] .jr-h h2::before{content:counter(sec,decimal-leading-zero);font:700 13px var(--ch-sans);color:var(--ch-red);grid-row:1/3}
+[data-rtx="ch"] .jr-h h2 span{font:700 19px/1.2 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+[data-rtx="ch"] .jr-h h2 small{font:500 9.5px var(--ch-mono);color:#85878B;text-transform:uppercase}
+[data-rtx="ch"] .sec h2{font:700 19px var(--ch-sans)}
+/* 列表：編號｜名稱｜等寬資訊 */
+[data-rtx="ch"] .ix,[data-rtx="ch"] .list>.row,[data-rtx="ch"] .bd-row,[data-rtx="ch"] .ds-row{border:0;border-bottom:1px solid var(--ch-line);padding:9px 0;background:transparent}
+[data-rtx="ch"] .ix::before{content:counter(ix,decimal-leading-zero);font:500 10.5px var(--ch-mono);color:var(--ch-red);width:44px;flex:none}
+[data-rtx="ch"] .ix-n{display:none}
+[data-rtx="ch"] .ix-tx b,[data-rtx="ch"] .row .nm,[data-rtx="ch"] .ds-row b{font:600 15px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif}
+[data-rtx="ch"] .ix-tx small,[data-rtx="ch"] .row .meta,[data-rtx="ch"] .ds-row small{font:400 10.5px var(--ch-mono);color:#85878B}
+[data-rtx="ch"] .dsec{border:0!important;border-top:1px solid var(--ch-ink)!important}
+[data-rtx="ch"] .dsec-h b{font:700 15px "Noto Sans KR","Noto Sans TC",sans-serif}
+/* 按鈕、標籤、分頁、搜尋（精準、緊湊，不做大按鈕） */
+[data-rtx="ch"] .btn{border-radius:0;border:1px solid var(--ch-ink);background:#fff;color:var(--ch-ink);font:600 13.5px var(--ch-sans);min-height:40px}
+[data-rtx="ch"] .btn.pri{background:var(--ch-red);border-color:var(--ch-red);color:#fff}
+[data-rtx="ch"] .chip{border-radius:0;border:1px solid var(--ch-line);background:#fff;color:var(--ch-ink);font:500 12px var(--ch-sans)}
+[data-rtx="ch"] .chip.on{background:var(--ch-ink);border-color:var(--ch-ink);color:#fff}
+[data-rtx="ch"] .ds-pill,[data-rtx="ch"] .ds-cta{border-radius:0}
+[data-rtx="ch"] .ds-tabs{border:0;border-bottom:1px solid var(--ch-ink);gap:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+[data-rtx="ch"] .ds-tabs button{flex:0 0 auto;white-space:nowrap;font:600 12.5px var(--ch-sans);color:#85878B;padding:8px 12px;border-right:1px solid var(--ch-line)}
+[data-rtx="ch"] .ds-tabs button.on{color:var(--ch-ink);box-shadow:inset 0 -2px 0 var(--ch-red)}
+[data-rtx="ch"] .seg3{border-radius:0;border:1px solid var(--ch-ink)}[data-rtx="ch"] .seg3 button.on{background:var(--ch-ink);color:#fff}
+[data-rtx="ch"] .searchbox{border-radius:0;border:1px solid var(--ch-ink);background:#fff}
+/* 卡片、筆記、空狀態 */
+[data-rtx="ch"] .jp{border:0!important;border-radius:0!important;border-top:2px solid var(--ch-ink)!important;background:transparent!important;padding:10px 0!important}
+[data-rtx="ch"] .jp-name{font:700 22px/1.15 "Noto Sans KR","Noto Sans TC",sans-serif!important;letter-spacing:-.02em}
+[data-rtx="ch"] .jp-date{background:var(--ch-stone)!important;border:0!important;border-radius:0!important}[data-rtx="ch"] .jp-date b{font-family:var(--ch-sans)!important}
+[data-rtx="ch"] .jnote{border:0;border-left:2px solid var(--ch-red);background:#fff;padding:10px 12px}
+[data-rtx="ch"] .jnote-k{font:500 10px var(--ch-mono)!important;color:var(--ch-red)}
+[data-rtx="ch"] .ent-av,[data-rtx="ch"] .ds-people{border:0;border-top:1px solid var(--ch-ink);padding:10px 0}
+[data-rtx="ch"] .ds-empty{border:1px solid var(--ch-ink);border-radius:0;background:var(--ch-contour),#fff}
+[data-rtx="ch"] .ds-empty b,[data-rtx="ch"] .ds-empty h3{font:700 17px var(--ch-sans)}
+[data-rtx="ch"] #fab{border-radius:0;background:var(--ch-red)}
+/* 地球與圖例：石灰底＋細等高線（只當背景，地圖本身是真實資料）、圖例是有格線的表 */
+[data-rtx="ch"] .globehero{border-radius:0;background:var(--ch-contour),var(--ch-stone);border-top:2px solid var(--ch-ink);border-bottom:1px solid var(--ch-ink)}
+[data-rtx="ch"] .globehero::after{display:none}
+[data-rtx="ch"] .ds-legend{display:grid;grid-template-columns:repeat(7,auto);justify-content:start;gap:0;border:1px solid var(--ch-ink);font:500 9.5px var(--ch-mono)}
+[data-rtx="ch"] .ds-legend>*{border-right:1px solid var(--ch-line);padding:4px 6px}[data-rtx="ch"] .ds-legend i{border-radius:0}
+[data-rtx="ch"] .jr-footline{font:500 10.5px var(--ch-mono)}[data-rtx="ch"] .jr-more{color:var(--ch-red);font-family:var(--ch-sans);font-weight:700}
+/* Bottom Sheet／表單：編號｜內容網格、細線、緊湊（所有 Sheet 與造訪、購買頁面共用） */
+[data-rtx="ch"] .sheet{border-radius:0;background:#F6F5F1}[data-rtx="ch"] .sheet .grab{display:none}
+[data-rtx="ch"] .sheet .sh{border-bottom:2px solid var(--ch-ink);padding-bottom:8px}
+[data-rtx="ch"] .sheet .sh-k{font:500 10px var(--ch-mono);color:var(--ch-red)}
+[data-rtx="ch"] .sheet .sh h3{font:700 22px/1.15 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+[data-rtx="ch"] :is(.sheet .sb,.view[data-view="visit"],.view[data-view="price"]){counter-reset:chf}
+[data-rtx="ch"] :is(.sheet .sb,.view[data-view="visit"],.view[data-view="price"])>.field{counter-increment:chf;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 6px;border-top:1px solid var(--ch-ink);margin:0;padding:8px 0}
+[data-rtx="ch"] :is(.sheet .sb,.view[data-view="visit"],.view[data-view="price"])>.field::before{content:counter(chf,decimal-leading-zero);color:var(--ch-red);font:700 12px var(--ch-sans);grid-row:span 3}
+[data-rtx="ch"] :is(.sheet .sb,.view[data-view="visit"],.view[data-view="price"])>.field>*{grid-column:2;min-width:0}
+[data-rtx="ch"] .field>label,[data-rtx="ch"] .flabel{font:600 11px var(--ch-sans);letter-spacing:.02em}
+[data-rtx="ch"] :is(.view,.sheet) :is(.inp,select,.df),[data-rtx="ch"] .field input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]){border:1px solid var(--ch-ink);border-radius:0;background:#fff;min-height:38px;font-size:15px}
+[data-rtx="ch"] .field textarea{border:1px solid var(--ch-ink);border-radius:0}
+[data-rtx="ch"] :is(.view,.sheet) :is(.inp,textarea,select,input):focus{outline:2px solid var(--ch-red);outline-offset:-2px}
+/* 日期選擇器：嚴格格線、月份編號、週末紅、選取紅方塊、區間石灰 */
+[data-rtx="ch"] .dr-mh{font:700 17px "Noto Sans KR","Noto Sans TC",sans-serif;border-bottom:2px solid var(--ch-ink);padding:4px 0}
+[data-rtx="ch"] .dr-mh::before{content:attr(data-mm) "  ";font:700 17px var(--ch-sans);color:var(--ch-red)}
+[data-rtx="ch"] .dr-mh::after{content:"  " attr(data-en);font:500 9.5px var(--ch-mono);color:#85878B}
+[data-rtx="ch"] .dr-g{gap:0;border-left:1px solid var(--ch-line);border-top:1px solid var(--ch-line)}[data-rtx="ch"] .dr-g>*{border-right:1px solid var(--ch-line);border-bottom:1px solid var(--ch-line)}
+[data-rtx="ch"] .dr-w{font:500 9.5px var(--ch-mono);color:#85878B}
+[data-rtx="ch"] .dr-d{font:500 14px var(--ch-sans);border-radius:0}
+[data-rtx="ch"] .dr-d.we{color:var(--ch-red)}
+[data-rtx="ch"] .dr-d.s::before,[data-rtx="ch"] .dr-d.e::before{border-radius:0;background:var(--ch-red)!important}
+[data-rtx="ch"] .dr-d.in{background:var(--ch-stone)!important}
+[data-rtx="ch"] .dr-d.today{box-shadow:inset 0 0 0 1px var(--ch-ink)}
+[data-rtx="ch"] .dr-box{border:1px solid var(--ch-ink);border-radius:0;background:#fff}
+/* 新增旅行：01–05 編號格 */
+[data-rtx="ch"] .wiz-prog{gap:0;border:1px solid var(--ch-ink)}
+[data-rtx="ch"] .wiz-prog i{height:auto;border-radius:0;background:#fff;padding:4px 2px;border-right:1px solid var(--ch-line)}
+[data-rtx="ch"] .wiz-prog i span{display:block;font:500 8.5px var(--ch-mono);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-rtx="ch"] .wiz-prog i.on{background:var(--ch-red)}[data-rtx="ch"] .wiz-prog i.on span{color:#fff}[data-rtx="ch"] .wiz-prog i.done{background:var(--ch-stone)}
+[data-rtx="ch"] .wiz-h{display:grid;grid-template-columns:44px 1fr;border-top:2px solid var(--ch-ink);padding-top:8px}
+[data-rtx="ch"] .wiz-h::before{content:attr(data-no);grid-row:1/4;font:700 22px var(--ch-sans);color:var(--ch-red)}
+[data-rtx="ch"] .wiz-h h2{font:700 22px/1.2 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0}
+/* 旅行頁：路線是核心（縱向站名＋↓距離＋座標＋方格小地圖） */
+[data-rtx="ch"] .rtr-ch .rtr-k{display:grid;grid-template-columns:44px 1fr auto;border-top:2px solid var(--ch-ink);padding-top:6px;font:600 11px var(--ch-sans);letter-spacing:.06em}
+[data-rtx="ch"] .rtr-ch .rtr-k b{color:var(--ch-red)}[data-rtx="ch"] .rtr-ch .rtr-k span:last-child{font:500 10px var(--ch-mono)}
+[data-rtx="ch"] .rtr-ch .rtr-cols{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:14px;margin-top:10px}
+[data-rtx="ch"] .rtr-ch ol{list-style:none;margin:0;padding:0 0 0 44px}
+[data-rtx="ch"] .rtr-ch .rtr-go{display:flex;flex-direction:column;background:none;border:0;padding:0;text-align:left;color:inherit}
+[data-rtx="ch"] .rtr-ch b{font:700 24px/1.1 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+[data-rtx="ch"] .rtr-ch small{font:400 10px var(--ch-mono);color:var(--ch-blue)}
+[data-rtx="ch"] .rtr-ch .leg{display:block;font:500 11px var(--ch-mono);color:var(--ch-red);padding:6px 0}
+[data-rtx="ch"] .rtr-ch .rtr-map{width:100px;height:120px;background:#fff;border:1px solid var(--ch-ink)}
+[data-rtx="ch"] .rtr-map .gr{stroke:var(--ch-line)}[data-rtx="ch"] .rtr-map .ln{stroke:var(--ch-ink);stroke-width:1;fill:none}[data-rtx="ch"] .rtr-map .pt{fill:var(--ch-red)}[data-rtx="ch"] .rtr-map text{font:500 7px var(--ch-mono)}
+[data-rtx="ch"] .rtd-ch{list-style:none;margin:0;padding:0;border-top:2px solid var(--ch-ink)}
+[data-rtx="ch"] .rtd-ch li{display:grid;grid-template-columns:30px 80px minmax(0,1fr) 22px auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ch-line)}
+[data-rtx="ch"] .rtd-ch .no{font:700 13px var(--ch-sans);color:var(--ch-red)}[data-rtx="ch"] .rtd-ch .dt{font:500 10.5px var(--ch-mono)}[data-rtx="ch"] .rtd-ch .tx{font:600 14px "Noto Sans KR","Noto Sans TC",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-rtx="ch"] .rtd-ch .ct{font:500 11px var(--ch-mono);text-align:right}
+[data-rtx="ch"] .rtd-ch li.none{color:#85878B}
+[data-rtx="ch"] .rtl-ch section{margin-bottom:16px}
+[data-rtx="ch"] .rtl-ch h4{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;border-top:2px solid var(--ch-ink);padding-top:6px;margin:0 0 4px;font:500 10px var(--ch-mono)}
+[data-rtx="ch"] .rtl-ch h4 b{font:700 15px var(--ch-sans);color:var(--ch-red)}
+[data-rtx="ch"] .rtl-ch ol{list-style:none;margin:0;padding:0}
+[data-rtx="ch"] .rtl-ch .rtl-go{display:grid;grid-template-columns:30px 44px minmax(0,1fr) auto;gap:6px;align-items:start;width:100%;background:none;border:0;border-bottom:1px solid var(--ch-line);padding:8px 0;text-align:left}
+[data-rtx="ch"] .rtl-ch .n{font:700 11px var(--ch-sans);color:var(--ch-red)}[data-rtx="ch"] .rtl-ch .t{font:500 10.5px var(--ch-mono)}
+[data-rtx="ch"] .rtl-ch .x b{display:block;font:600 15px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif}[data-rtx="ch"] .rtl-ch .x small{font:400 10px var(--ch-mono);color:#85878B}[data-rtx="ch"] .rtl-ch .x em{display:block;font-style:normal;font-size:12.5px;color:#45474B}
+[data-rtx="ch"] .rtl-ch .ph{width:72px;aspect-ratio:3/2;overflow:hidden}[data-rtx="ch"] .rtl-ch .ph img{width:100%;height:100%;object-fit:cover}
+/* 地點頁：PLACE / 014、座標、3:2 大幅風景、四欄資訊；下半部：資訊先 */
+[data-rtx="ch"] .rtp-idx{display:flex;align-items:center;gap:8px;font:500 10px var(--ch-mono)}[data-rtx="ch"] .rtp-idx b{font:700 11px var(--ch-sans);color:var(--ch-red)}[data-rtx="ch"] .rtp-idx i{flex:1;height:1px;background:var(--ch-ink)}
+[data-rtx="ch"] .rtp-ch h1{font:700 32px/1.08 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.025em;margin-top:12px;overflow-wrap:anywhere}
+[data-rtx="ch"] .rtp-coord{font:500 11px var(--ch-mono);color:var(--ch-blue);margin-top:6px}
+[data-rtx="ch"] .rtp-ch .rtp-ph{margin:12px -16px 0;aspect-ratio:3/2;overflow:hidden}[data-rtx="ch"] .rtp-ch .rtp-ph img{width:100%;height:100%;object-fit:cover}
+[data-rtx="ch"] .rtp-ch .rtp-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ch-ink);margin-top:12px}
+[data-rtx="ch"] .rtp-ch .rtp-n div{border-right:1px solid var(--ch-line);padding:6px 6px 0 0;min-width:0}[data-rtx="ch"] .rtp-ch .rtp-n div+div{padding-left:6px}[data-rtx="ch"] .rtp-ch .rtp-n div:last-child{border-right:0}
+[data-rtx="ch"] .rtp-ch .rtp-n small{display:block;font:500 8.5px var(--ch-mono);color:#85878B}[data-rtx="ch"] .rtp-ch .rtp-n b{display:block;font:700 17px/1.2 var(--ch-sans);overflow-wrap:anywhere}
+[data-tpl="ch"]{counter-reset:dsec}
+[data-tpl="ch"] [data-k="basic"]{order:1}[data-tpl="ch"] [data-k="photos"]{order:3}[data-tpl="ch"] .keep{order:6}[data-tpl="ch"] [data-k="tags"]{order:7}[data-tpl="ch"] [data-k="comp"]{order:8}
+[data-tpl="ch"] .dsec{counter-increment:dsec;border:0!important;border-top:1px solid var(--ch-ink)!important;padding:2px 0!important}
+[data-tpl="ch"] .dsec-h b::before{content:counter(dsec,decimal-leading-zero) "  ";font:700 12px var(--ch-sans);color:var(--ch-red)}
+[data-tpl="ch"] .dsec-h small{font:400 10px var(--ch-mono)}
+[data-tpl="ch"] .dsec-b .kv{display:grid;grid-template-columns:30% 1fr;border-bottom:1px solid var(--ch-line);padding:6px 0}[data-tpl="ch"] .dsec-b .kv .k{font:500 10px var(--ch-mono);color:#85878B}
+[data-tpl="ch"] .dsec-b .row{border:0;border-bottom:1px solid var(--ch-line);border-radius:0}[data-tpl="ch"] .dsec-b .row .nm{font-family:var(--ch-mono);font-size:12px}
+[data-tpl="ch"] .dsec-b .grade{border-radius:0;background:var(--ch-red);color:#fff}
+/* 國家／城市頁：地圖先（座標框）、城市索引 01 ZÜRICH… */
+[data-rtx="ch"] .rt-node .rt-map{order:1}[data-rtx="ch"] .rt-node .rtc{order:2}[data-rtx="ch"] .rt-node .rt-cities{order:3}[data-rtx="ch"] .rt-node .rt-keep{order:4}[data-rtx="ch"] .rt-node .rt-more{order:5}
+[data-rtx="ch"] .rt-map{margin:0 0 14px;background:#fff}[data-rtx="ch"] .rt-map canvas{height:250px}
+[data-rtx="ch"] .rt-map figcaption{font:500 10px var(--ch-mono);padding:5px 0;border-bottom:1px solid var(--ch-ink)}
+[data-rtx="ch"] .rt-cities .rt-rows{counter-reset:chc;border-top:2px solid var(--ch-ink)}
+[data-rtx="ch"] .rt-cities .rt-rows li{counter-increment:chc}
+[data-rtx="ch"] .rt-cities .rt-rows button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;border:0;border-bottom:1px solid var(--ch-line);padding:10px 0;background:none}
+[data-rtx="ch"] .rt-cities .rt-rows button::before{content:counter(chc,decimal-leading-zero);font:700 13px var(--ch-sans);color:var(--ch-red)}
+[data-rtx="ch"] .rt-cities .rt-rows i{display:none}[data-rtx="ch"] .rt-cities .rt-rows b{font:700 22px "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em}[data-rtx="ch"] .rt-cities .rt-rows small{font:400 10px var(--ch-mono)}
+[data-rtx="ch"] .rt-keep .rt-rows button{border:0;border-bottom:1px solid var(--ch-line);padding:9px 0}
+[data-rtx="ch"] .rt-blk[data-b="places"]{order:1}[data-rtx="ch"] .rt-blk[data-b="areas"]{order:2}[data-rtx="ch"] .rt-blk[data-b="bd"]{order:3}[data-rtx="ch"] .rt-blk[data-b="trips"]{order:4}[data-rtx="ch"] .rt-blk[data-b="lines"]{order:5}[data-rtx="ch"] .rt-blk[data-b="switch"]{order:6}[data-rtx="ch"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="ch"] .rt-blk:is([data-b="places"],[data-b="areas"],[data-b="bd"],[data-b="trips"],[data-b="lines"]){counter-increment:blk;border-top:2px solid var(--ch-ink);padding-top:4px;margin-top:12px}
+[data-rtx="ch"] .rt-blk:is([data-b="places"],[data-b="areas"],[data-b="bd"],[data-b="trips"],[data-b="lines"])::before{content:counter(blk,decimal-leading-zero);font:700 12px var(--ch-sans);color:var(--ch-red)}
+[data-rtx="ch"] .rt-blk[data-b="areas"] .chips .chip{border:0;border-bottom:1px solid var(--ch-ink);border-radius:0;background:none;font:600 13px "Noto Sans KR","Noto Sans TC",sans-serif}
+[data-rtx="ch"] .rt-blk[data-b="bd"] section.bd{border-radius:0;border:1px solid var(--ch-ink);background:#fff}
+/* 封面（國家／城市）：編號列＋大標＋等寬座標＋四欄數字 */
+[data-rt-cover="alpine"] .rtc{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"code kicker" "title title" "en en" "coord coord" "line line" "stats stats" "acts acts";column-gap:0;row-gap:4px;margin-bottom:14px;border-top:2px solid var(--text);padding-top:6px}
+[data-rt-cover="alpine"] .rtc-code{grid-area:code;font:700 12px "Inter",sans-serif;color:var(--primary)}
+[data-rt-cover="alpine"] .rtc-kicker{grid-area:kicker;font:600 10px "Inter",sans-serif;letter-spacing:.1em}
+[data-rt-cover="alpine"] .rtc-no{display:none}
+[data-rt-cover="alpine"] .rtc-title{grid-area:title;font:700 calc(34px*var(--rt-head-scale))/1.04 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:-.03em;margin-top:8px}
+[data-rt-cover="alpine"] .rtc-en{grid-area:en;font:600 11px "Inter",sans-serif;letter-spacing:.16em}
+[data-rt-cover="alpine"] .rtc-coord{grid-area:coord;font:500 11px "IBM Plex Mono",monospace;color:var(--accent-secondary)}
+[data-rt-cover="alpine"] .rtc-line{grid-area:line;font-size:12.5px;color:var(--text-secondary)}
+[data-rt-cover="alpine"] .rtc-stats{grid-area:stats;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--text);margin-top:6px}
+[data-rt-cover="alpine"] .rtc-stats li{flex-direction:column;align-items:flex-start;padding:6px 6px 0 0;border-right:1px solid var(--border)}[data-rt-cover="alpine"] .rtc-stats li:last-child{border-right:0}
+[data-rt-cover="alpine"] .rtc-stats b{font:700 26px/1.05 "Inter",sans-serif;letter-spacing:-.03em}[data-rt-cover="alpine"] .rtc-stats li:first-child b{color:var(--primary)}
+[data-rt-cover="alpine"] .rtc-acts{grid-area:acts}
+[data-rt-cover="alpine"] .rtc-go{border:1px solid var(--text);padding:6px 12px;font:600 12px "Inter",sans-serif}
+[data-rt-cover="alpine"] .rtc.no-photo .rtc-media{display:none}
+[data-rt-cover="alpine"] .rtc.has-photo .rtc-media{grid-column:1/-1;order:-1;aspect-ratio:3/2;margin:0 -16px 8px;overflow:hidden}
+/* 首頁：地圖＝01、國家索引＝02 */
+[data-rtx="ch"] .rth-ch .hb-countries .ds-row::before{content:counter(ix,decimal-leading-zero);font:500 10.5px var(--ch-mono);color:var(--ch-red);width:36px;flex:none}
+[data-rtx="ch"] .rth-ch .hb-countries .ds-list{counter-reset:ix}[data-rtx="ch"] .rth-ch .hb-countries .ds-row{counter-increment:ix}
+/* 收藏 */
+[data-rtx="ch"] .cidx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ch-ink);border-left:1px solid var(--ch-line)}
+[data-rtx="ch"] .cidx button{border:0;border-right:1px solid var(--ch-line);border-bottom:1px solid var(--ch-line);border-radius:0;background:#fff;padding:8px 4px;font:600 11px var(--ch-sans);flex-direction:column}
+[data-rtx="ch"] .cidx button.on{background:var(--ch-ink);color:#fff}
+/* 搜尋快速索引：編號表（左欄標題｜右欄選項） */
+[data-rtx="ch"] section.sh{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:10px;align-items:center}
+[data-rtx="ch"] section.sh>.jr-kick{margin:0;padding:8px 0;border-top:1px solid var(--ch-ink);font:500 9.5px var(--ch-mono);color:var(--ch-red)}
+[data-rtx="ch"] section.sh>.chips{min-width:0;padding:6px 0;border-top:1px solid var(--ch-ink)}
+[data-rtx="ch"] section.sh>:is(.jr-h,.ixl,.linkbtn){grid-column:1/-1}
+
+/* 城市列：地點數小字放在名稱下方同一欄（不被擠成直排） */
+:is([data-rtx="kr"],[data-rtx="ch"]) .rt-cities .rt-rows button>small{grid-column:2;white-space:nowrap}
+:is([data-rtx="kr"],[data-rtx="ch"]) .rt-cities .rt-rows button>em,:is([data-rtx="kr"],[data-rtx="ch"]) .rt-cities .rt-rows button>span{grid-column:3;grid-row:1;white-space:nowrap}
+
+/* ── 韓國 vs 瑞士 盲測後加強（兩者原本都是「細線＋編號」，太像）──
+ * 韓國：冷白底、英文大標在上（中文其次）、編號是櫻桃色小方塊、城市索引用藍色大號數字、地圖放在偏移的藍色圖版上
+ * 瑞士：暖紙白、中文大標、紅色編號＋2px 粗線、等寬座標（不變） */
+[data-rtx="kr"] .nav{background:#F3F4F7}
+[data-rt-cover="seoul"] .rtc{grid-template-areas:"kicker code" "en en" "title title" "line line" "stats stats" "coord acts"}
+[data-rt-cover="seoul"] .rtc-en{font:800 46px/.95 "Inter",sans-serif;letter-spacing:-.04em;color:var(--text);margin-top:10px}
+[data-rt-cover="seoul"] .rtc-title{font:800 20px/1.3 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.04em;margin-top:2px;color:var(--accent-secondary)}
+[data-rt-cover="seoul"] .rtc-stats li:first-child{background:#fff;box-shadow:inset 3px 0 0 var(--primary)}
+[data-rtx="kr"] .jr-h{border-top:1px solid var(--kr-ink)}
+[data-rtx="kr"] .jr-h h2::before{display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 3px;background:var(--kr-cherry);color:#fff;font:700 10px var(--kr-en)}
+[data-rtx="kr"] .rt-cities .rt-rows button{grid-template-columns:46px minmax(0,1fr) auto}
+[data-rtx="kr"] .rt-cities .rt-rows button::before{font:800 26px/1 var(--kr-en);letter-spacing:-.04em;color:var(--kr-blue)}
+[data-rtx="kr"] .rt-cities .rt-rows li:nth-child(2n) button{padding-left:10%}
+[data-rtx="kr"] .rt-map{background:#DCE5F3;padding:8px;box-shadow:-10px 10px 0 #fff}
+[data-rtx="kr"] .rt-map figcaption{background:transparent}
+[data-rtx="kr"] .ix::before{display:inline-grid;place-items:center;height:18px;min-width:22px;background:var(--kr-cherry);color:#fff;font-size:9.5px;margin-right:8px;width:auto}
+[data-rtx="ch"] .rt-blk::before{content:none!important}  /* 區塊內已有 jr-h 編號，不再重複一組 */
+
+/* ═════════ 主題專屬組成（rt-compose.js）：地點頁下半部、新增旅行內頁 ═════════ */
+.rt-place>.rt-comp{order:21!important;min-width:0}
+.rt-comp img{display:block;width:100%;height:100%;object-fit:cover}
+.rt-comp .ph-x{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.06) 6px 7px)}  /* 照片載入失敗：留斜紋底，不出現破圖 */
+
+/* ── 韓國：地點頁 VISITS／PURCHASE EDIT／NOTES ── */
+.rt-comp-kr .kx{border-top:1px solid var(--kr-ink);padding-top:8px;margin:18px 0 6px}
+.kx-h{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;margin-bottom:12px}
+.kx-h b{font:800 22px var(--kr-en);letter-spacing:-.03em}
+.kx-h span{font:600 13px var(--kr-ko);color:var(--kr-blue)}
+.kx-h i{font:600 10px var(--kr-en);font-style:normal;letter-spacing:.1em;color:var(--kr-cherry)}
+.kx-empty{font-size:13px;color:#8A8A93;margin:4px 0 10px}
+.kx-feat{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"date ph" "meta ph" "tags ph" "q q";gap:6px 12px;width:100%;text-align:left;background:none;border:0;padding:0 0 14px;color:inherit;position:relative}
+.kx-feat .kx-date{grid-area:date}.kx-feat .kx-ph{grid-area:ph;aspect-ratio:4/5;overflow:hidden;margin-right:-16px;background:var(--kr-cool)}
+.kx-feat .kx-meta{grid-area:meta;display:flex;flex-direction:column;gap:2px}.kx-feat .kx-tags{grid-area:tags}
+.kx-feat q{grid-area:q;display:block;font:700 18px/1.5 "Noto Sans KR","Noto Sans TC",sans-serif;quotes:"“" "”";border-left:3px solid var(--kr-cherry);padding-left:12px;margin-top:6px}
+.kx-feat:not(:has(.kx-ph)){grid-template-columns:1fr;grid-template-areas:"date" "meta" "tags" "q"}
+.kx-date b{display:block;font:800 40px/.95 var(--kr-en);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.kx-date small{font:600 9.5px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry)}
+.kx-meta em,.kx-body em{display:block;font:600 11px var(--kr-en);font-style:normal;letter-spacing:.04em;color:#4A4A52}
+.kx-tags{display:block;font:500 12.5px "Noto Sans KR","Noto Sans TC",sans-serif;color:var(--kr-blue);margin-top:4px}.kx-tags i{font-style:normal}
+.kx-grade{position:absolute;right:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--kr-cherry);color:#fff;font:800 14px var(--kr-en)}
+.kx-feat:has(.kx-ph) .kx-grade{right:auto;left:calc(58% - 34px)}
+.kx-row{display:grid;grid-template-columns:80px minmax(0,1fr) 56px;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--kr-line);padding:10px 0;color:inherit}
+.kx-row.r{grid-template-columns:56px minmax(0,1fr) 80px}.kx-row.r .kx-date{order:3;text-align:right}.kx-row.r .kx-th{order:1}.kx-row.r .kx-body{order:2}
+.kx-row:not(:has(.kx-th)){grid-template-columns:80px minmax(0,1fr)}.kx-row.r:not(:has(.kx-th)){grid-template-columns:minmax(0,1fr) 80px}
+.kx-row .kx-date b{font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.kx-th{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--kr-cool)}
+.kx-note{display:block;font-size:13px;margin-top:4px}
+.kx-add{display:block;margin:10px 0 0;background:none;border:0;border-bottom:1px solid var(--kr-ink);padding:6px 0;font:700 12px var(--kr-en);color:var(--kr-ink)}
+.kx-pfeat{display:grid;grid-template-columns:5fr 7fr;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0 0 12px;color:inherit;align-items:end}
+.kx-pfeat .kx-ph{aspect-ratio:3/4;overflow:hidden;background:var(--kr-cool)}
+.kx-pfeat .kx-no{display:grid;place-items:center;aspect-ratio:3/4;background:var(--kr-cool);font:800 44px var(--kr-en);color:var(--kr-cherry)}
+.kx-pt small{display:block;font:600 10px var(--kr-en);letter-spacing:.06em;color:#8A8A93}
+.kx-pt b{display:block;font:800 22px/1.2 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;margin:4px 0 8px}
+.kx-price{display:block;font:800 20px var(--kr-en);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kx-price .pr-x{font-size:12px;font-weight:600;color:var(--kr-blue)}
+.kx-pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--kr-line)}
+.kx-pblk{grid-column:span 5;text-align:left;background:none;border:0;border-bottom:1px solid var(--kr-line);padding:10px 0;color:inherit;min-width:0}
+.kx-pblk.w{grid-column:span 7}
+.kx-pblk small{display:block;font:600 9.5px var(--kr-en);color:var(--kr-cherry);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kx-pblk b{display:block;font:700 15px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif;overflow-wrap:anywhere;margin:2px 0 4px}
+.kx-pblk .kx-price{font-size:15px}
+.kx-quote{margin:0 0 8px;padding:6px 0 0 34px;position:relative}
+.kx-quote::before{content:"“";position:absolute;left:0;top:-8px;font:800 54px/1 var(--kr-en);color:var(--kr-cherry)}
+.kx-quote p{margin:0;font:700 21px/1.55 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+.kx-quote cite{display:block;margin-top:8px;font:600 10px var(--kr-en);font-style:normal;letter-spacing:.1em;color:#8A8A93}
+.kx-notelist{list-style:none;margin:0;padding:0 0 0 34px}.kx-notelist li{border-top:1px solid var(--kr-line);padding:8px 0;font-size:13.5px}.kx-notelist small{display:block;font:600 9.5px var(--kr-en);color:#8A8A93}
+
+/* ── 瑞士：地點頁 02 VISITS（時間軸）／03 PRODUCTS（資料表）／04 MEMORY（陳述＋座標） ── */
+.rt-comp-ch .cx{margin:18px 0 6px}
+.cx-h{display:grid;grid-template-columns:44px auto 1fr;align-items:baseline;border-top:2px solid var(--ch-ink);padding-top:6px;margin-bottom:10px}
+.cx-h b{font:700 13px var(--ch-sans);color:var(--ch-red)}.cx-h span{font:700 13px var(--ch-sans);letter-spacing:.08em}.cx-h i{justify-self:end;font:500 9.5px var(--ch-mono);font-style:normal;color:var(--ch-blue)}
+.cx-empty{font:500 11px var(--ch-mono);color:#85878B;padding:8px 0 8px 44px;margin:0}
+.cx-axis{list-style:none;margin:0;padding:0;position:relative}
+.cx-axis::before{content:"";position:absolute;left:96px;top:6px;bottom:6px;width:1px;background:var(--ch-ink)}
+.cx-axis button{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:0 16px;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:inherit;position:relative;align-items:start}
+.cx-axis button::before{content:"";position:absolute;left:92px;top:12px;width:9px;height:9px;background:var(--ch-red)}
+.cx-axis button:has(.cx-ph){grid-template-columns:88px minmax(0,1fr) 72px}
+.cx-t b{display:block;font:500 11.5px var(--ch-mono)}.cx-t small{font:500 9px var(--ch-mono);color:#85878B}
+.cx-b{min-width:0;padding-left:4px}.cx-b small{display:block;font:500 9.5px var(--ch-mono);color:var(--ch-blue)}
+.cx-tags{display:flex;flex-wrap:wrap;gap:2px 10px;font:500 12.5px "Noto Sans KR","Noto Sans TC",sans-serif;margin:2px 0}.cx-tags i{font-style:normal}.cx-tags i.n{color:#85878B}
+.cx-note{display:block;font:600 14px/1.45 "Noto Sans KR","Noto Sans TC",sans-serif;margin-top:3px}
+.cx-grade{font:700 12px var(--ch-sans);border:1px solid var(--ch-ink);padding:1px 6px}
+.cx-axis button:has(.cx-ph) .cx-grade{position:absolute;right:80px;top:8px}
+.cx-ph{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--ch-stone)}
+.cx-add{display:inline-flex;gap:8px;align-items:baseline;margin:8px 0 0 44px;background:none;border:0;border-bottom:1px solid var(--ch-ink);padding:4px 0;font:600 12px var(--ch-sans);color:var(--ch-ink)}.cx-add b{color:var(--ch-red)}
+.cx-table{border-top:1px solid var(--ch-ink)}
+.cx-th,.cx-tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.cx-th{font:500 9px var(--ch-mono);color:#85878B;padding:4px 0;border-bottom:1px solid var(--ch-line)}.cx-th span:last-child{text-align:right}
+.cx-tr{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ch-line);padding:9px 0;color:inherit}
+.cx-n{font:700 12px var(--ch-sans);color:var(--ch-red)}
+.cx-nm{min-width:0}.cx-nm b{display:block;font:600 15px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif;overflow-wrap:anywhere}.cx-nm small{font:400 9.5px var(--ch-mono);color:#85878B}
+.cx-pr{text-align:right;font:600 14px var(--ch-sans);font-variant-numeric:tabular-nums;white-space:nowrap}.cx-pr .pr-x{display:block;font:400 10px var(--ch-mono);color:var(--ch-blue)}
+.cx-memo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:14px;padding:12px 0 12px 44px;background:var(--ch-contour)}
+.cx-memo p{margin:0;font:700 20px/1.45 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+.cx-memo dl{margin:0;border-left:1px solid var(--ch-ink);padding-left:8px}.cx-memo dt{font:500 8.5px var(--ch-mono);color:#85878B}.cx-memo dd{margin:0 0 6px;font:500 10.5px var(--ch-mono);overflow-wrap:anywhere}
+.cx-notelist{list-style:none;margin:0;padding:0}.cx-notelist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--ch-line);padding:7px 0;font-size:13.5px}.cx-notelist b{font:700 12px var(--ch-sans);color:var(--ch-red)}.cx-notelist small{font:500 9.5px var(--ch-mono);color:#85878B}
+
+/* ── 韓國：新增旅行（正在編輯的刊物） ── */
+.wiz-kr .kw-h{margin:6px 0 14px}
+.kw-top{display:flex;justify-content:space-between;font:600 9.5px var(--kr-en);letter-spacing:.14em;border-bottom:1px solid var(--kr-ink);padding-bottom:5px}.kw-top span:last-child{color:var(--kr-cherry)}
+.kw-h h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 2px}.kw-h h2 b{font:800 34px/1 var(--kr-en);letter-spacing:-.04em}.kw-h h2 span{font:600 14px var(--kr-ko);color:var(--kr-blue)}
+.kw-h p{margin:4px 0 0;font-size:13px;color:#4A4A52}
+.kw-lab{display:block;font:600 9.5px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry);margin-bottom:4px}
+.kw-open{display:grid;grid-template-columns:8fr 4fr;gap:12px;align-items:end}
+.kw-title{width:100%;border:0;border-bottom:2px solid var(--kr-ink);background:transparent;font:800 28px/1.2 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.02em;padding:4px 0;border-radius:0}
+.kw-title:focus{outline:0;border-color:var(--kr-blue)}
+.kw-side{border-left:1px solid var(--kr-ink);padding-left:10px}.kw-side small{display:block;font:600 9px var(--kr-en);letter-spacing:.12em;color:#8A8A93}.kw-side b{display:block;font:800 22px var(--kr-en);margin-bottom:4px}
+.kw-quote{margin-top:18px;padding-left:16px;border-left:3px solid var(--kr-cherry)}
+.kw-note{width:100%;border:0;background:#fff;font:600 16px/1.6 "Noto Sans KR","Noto Sans TC",sans-serif;padding:10px;border-radius:0}
+.kw-dates{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:end;margin-bottom:14px}
+.kw-d{text-align:left;background:none;border:0;border-bottom:2px solid var(--kr-ink);padding:0 0 6px;color:inherit;min-width:0}.kw-d small{display:block;font:600 9.5px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry)}.kw-d b{display:block;font:800 40px/1 var(--kr-en);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.kw-d span{font:600 10px var(--kr-en);color:#8A8A93}
+.kw-dates>i{font:300 30px var(--kr-en);padding-bottom:14px;font-style:normal}
+.kw-n{grid-column:1/-1;display:flex;gap:6px 10px;align-items:baseline;border-top:1px solid var(--kr-line);padding-top:6px}.kw-n b{font:800 18px var(--kr-en);color:var(--kr-blue)}.kw-n small{font:600 9.5px var(--kr-en);letter-spacing:.12em;margin-right:8px}
+.kw-dest,.cw-dest{list-style:none;margin:0 0 14px;padding:0}
+.kw-dr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:6px;border-top:1px solid var(--kr-ink);padding:10px 0}
+.kw-dr .n{font:800 24px var(--kr-en);color:var(--kr-cherry)}.kw-dr .nm b{display:block;font:800 22px/1.15 "Noto Sans KR","Noto Sans TC",sans-serif}.kw-dr .nm small{font:600 10px var(--kr-en);letter-spacing:.12em;color:#8A8A93}.kw-dr .co{display:none}
+.kw-dr .tools,.cw-dr .tools{display:flex;gap:2px}.kw-dr .tools button,.cw-dr .tools button{width:30px;height:30px;border:1px solid var(--border);background:#fff;font-size:13px;padding:0}
+.kw-empty,.cw-empty{font-size:13px;color:#8A8A93;border-top:1px solid var(--border);padding:10px 0;margin:0 0 12px}
+.kw-pick{border-top:1px solid var(--kr-ink);padding-top:8px}
+.kw-crew{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.kw-crew li:first-child{grid-column:1/-1}
+.kw-crew button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--kr-line);padding:10px 0;color:#8A8A93}
+.kw-crew button.on{color:var(--kr-ink)}.kw-crew button.on .kw-av{outline:2px solid var(--kr-cherry);outline-offset:2px}
+.kw-av{flex:none;width:48px;height:48px;display:grid;place-items:center;overflow:hidden;background:var(--kr-cool);font:800 20px var(--kr-en)}
+.kw-crew li:first-child .kw-av{width:64px;height:80px}
+.kw-who{min-width:0}.kw-who small{display:block;font:600 9px var(--kr-en);letter-spacing:.1em;color:var(--kr-cherry);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kw-who b{display:block;font:800 17px "Noto Sans KR","Noto Sans TC",sans-serif}.kw-who em{font:600 10px var(--kr-en);font-style:normal}
+.kw-count{font:700 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-blue);border-top:1px solid var(--kr-ink);padding-top:6px}
+.kw-cover{background:#fff;padding:14px 14px 18px;box-shadow:8px 8px 0 var(--kr-cool),8px 8px 0 1px var(--kr-line)}
+.kw-ctop{display:flex;justify-content:space-between;font:600 9.5px var(--kr-en);letter-spacing:.14em;border-bottom:1px solid var(--kr-ink);padding-bottom:5px}
+.kw-cover button{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit}
+.kw-cn b{display:block;font:800 32px/1.08 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.03em;margin:14px 0 10px;overflow-wrap:anywhere}
+.kw-cover small{display:block;font:600 9px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry);margin-top:10px}
+.kw-cd span{display:block;font:800 18px/1.4 "Noto Sans KR","Noto Sans TC",sans-serif}
+.kw-cdt b{font:800 34px var(--kr-en);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kw-cc span{font:600 14px "Noto Sans KR","Noto Sans TC",sans-serif}
+.kw-cq q{display:block;margin-top:12px;border-left:3px solid var(--kr-cherry);padding-left:10px;font:700 15px/1.5 "Noto Sans KR","Noto Sans TC",sans-serif}
+
+/* ── 瑞士：新增旅行（建立一份旅行檔案） ── */
+.wiz-ch .cw-h{margin:4px 0 12px}
+.cw-idx{display:flex;align-items:center;gap:6px;font:500 10px var(--ch-mono)}.cw-idx b{font:700 16px var(--ch-sans);color:var(--ch-red)}.cw-idx i{flex:1;height:1px;background:var(--ch-ink)}
+.cw-h h2{font:700 30px/1.1 "Noto Sans KR","Noto Sans TC",sans-serif;letter-spacing:-.03em;margin:10px 0 2px}.cw-h p{margin:2px 0 0;font-size:12.5px;color:#45474B}
+.cw-lab{display:block;font:500 9.5px var(--ch-mono);color:var(--ch-red);margin-bottom:4px}
+.cw-table{border-top:2px solid var(--ch-ink);margin-bottom:12px}
+.cw-th{display:grid;grid-template-columns:36px minmax(0,1fr) 92px 96px;gap:6px;font:500 9px var(--ch-mono);color:#85878B;padding:4px 0;border-bottom:1px solid var(--ch-line)}
+.cw-dr{display:grid;grid-template-columns:36px minmax(0,1fr) 92px 96px;gap:6px;align-items:center;border-bottom:1px solid var(--ch-line);padding:8px 0}
+.cw-dr .n{font:700 13px var(--ch-sans);color:var(--ch-red)}.cw-dr .nm b{display:block;font:700 16px "Noto Sans KR","Noto Sans TC",sans-serif}.cw-dr .nm small{font:500 9px var(--ch-mono);color:#85878B}.cw-dr .co{font:500 9.5px var(--ch-mono);color:var(--ch-blue)}
+.cw-dr .tools button{border-radius:0;border-color:var(--ch-ink)}
+.cw-pick{border-top:1px solid var(--ch-ink);padding-top:8px}
+.cw-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ch-ink);margin:0 0 12px}
+.cw-dates>*{display:block;text-align:left;background:none;border:0;border-bottom:1px solid var(--ch-line);padding:8px 8px 8px 0;color:inherit;min-width:0}
+.cw-dates>:nth-child(even){border-left:1px solid var(--ch-line);padding-left:8px}
+.cw-dates button{min-height:64px}.cw-dates button b{color:var(--ch-ink)}.cw-dates button:active{background:var(--ch-stone)}
+.cw-dates small{display:block;font:500 9px var(--ch-mono);color:var(--ch-red)}.cw-dates b{display:block;font:700 20px var(--ch-sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.cw-dates em{font:500 9.5px var(--ch-mono);font-style:normal;color:#85878B}
+.cw-crew{list-style:none;margin:0;padding:0}
+.cw-crew button,.cw-th:has(+.cw-crew){display:grid;grid-template-columns:36px minmax(0,1fr) 96px 28px}
+.cw-crew button{width:100%;gap:6px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--ch-line);padding:10px 0;color:#85878B}
+.cw-crew button.on{color:var(--ch-ink)}.cw-crew .n{font:700 12px var(--ch-sans);color:var(--ch-red)}.cw-crew .nm{font:700 15px "Noto Sans KR","Noto Sans TC",sans-serif}.cw-crew .rl{font:500 9.5px var(--ch-mono)}.cw-crew .ck{font-size:15px;color:var(--ch-red);text-align:center}
+.cw-add{background:none;border:0;border-bottom:1px solid var(--ch-ink);padding:4px 0;font:600 12px var(--ch-sans)}.cw-add b{color:var(--ch-red)}
+.cw-form{border-top:2px solid var(--ch-ink)}
+.cw-f{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:start;border-bottom:1px solid var(--ch-line);padding:10px 0}
+.cw-in{width:100%;border:1px solid var(--ch-ink);border-radius:0;background:#fff;font:500 15px var(--ch-sans);padding:8px}
+.cw-code{font:500 13px var(--ch-mono);color:var(--ch-blue);padding-top:2px}
+.cw-review{border-top:2px solid var(--ch-ink)}
+.cw-rv{display:grid;grid-template-columns:36px 64px minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ch-line);padding:10px 0;color:inherit}
+.cw-rv .n{font:700 12px var(--ch-sans);color:var(--ch-red)}.cw-rv .l{font:500 9.5px var(--ch-mono);color:#85878B}.cw-rv .v{font:600 15px/1.45 "Noto Sans KR","Noto Sans TC",sans-serif;overflow-wrap:anywhere}.cw-rv .v i{display:block;font:500 11px var(--ch-mono);color:var(--ch-red);font-style:normal}.cw-rv .e{font:500 9px var(--ch-mono);color:var(--ch-blue)}
+
+/* ── 韓國首頁：照片牆（7／5 錯位跨頁；直角、不同比例、留白，不是等分格） ── */
+.kp-wall{margin:22px 0 8px}
+.kp-h{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;border-top:1px solid var(--kr-ink);padding-top:8px;margin-bottom:14px}
+.kp-h b{font:800 22px var(--kr-en);letter-spacing:-.03em}.kp-h span{font:600 13px var(--kr-ko);color:var(--kr-blue)}.kp-h i{font:600 10px var(--kr-en);font-style:normal;letter-spacing:.1em;color:var(--kr-cherry)}
+.kp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;row-gap:22px;grid-auto-flow:row dense;align-items:start}
+.kp{margin:0;min-width:0}
+.kp.w7{grid-column:span 7}.kp.w5{grid-column:span 5}.kp.full{grid-column:1/-1;margin:0 -16px}
+.kp.dn{margin-top:48px}
+.kp.lone{grid-column:6/span 7}
+.kp button{display:block;width:100%;padding:0;border:0;background:none;border-radius:0}
+.kp-f{display:block;overflow:hidden;background:var(--kr-cool);border-radius:0}
+.kp.a45 .kp-f{aspect-ratio:4/5}.kp.a11 .kp-f{aspect-ratio:1/1}.kp.a34 .kp-f{aspect-ratio:3/4}.kp.a32 .kp-f{aspect-ratio:3/2}.kp.a169 .kp-f{aspect-ratio:16/9}
+.kp-f img{display:block;width:100%;height:100%;object-fit:cover}
+.kp-f.ph-x{background:var(--kr-cool) repeating-linear-gradient(135deg,transparent 0 7px,rgba(29,29,31,.07) 7px 8px)}
+.kp figcaption{display:flex;gap:6px;align-items:baseline;margin-top:6px;min-width:0;font:600 12px/1.35 "Noto Sans KR","Noto Sans TC",sans-serif}
+.kp.full figcaption{padding:0 16px}
+.kp figcaption b{font:800 11px var(--kr-en);color:var(--kr-cherry);flex:none}
+.kp figcaption span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kp figcaption i{margin-left:auto;flex:none;font:600 9.5px var(--kr-en);font-style:normal;color:#8A8A93;letter-spacing:.04em}
+.kp.w5 figcaption i{display:none}
+.kp-side{grid-column:span 5;align-self:end;border-top:1px solid var(--kr-ink);padding-top:6px}
+.kp-side.lone-cap{grid-column:1/span 5;align-self:start}
+.kp-side small{display:block;font:700 10px var(--kr-en);letter-spacing:.14em;color:var(--kr-cherry)}
+.kp-side p{margin:4px 0;font:800 18px/1.3 "Noto Sans KR","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+.kp-side span{font-size:12px;color:#4A4A52}
+.kp-more{display:block;margin:16px 0 0 auto;background:none;border:0;border-bottom:1px solid var(--kr-ink);padding:4px 0;font:700 12px var(--kr-en)}
+/* 新增旅行：目的地搜尋（共用元件）在韓國／瑞士內頁裡改成直角、無底色面板，跟主題的網格對齊（只改外觀，行為共用） */
+:is(.wiz-kr,.wiz-ch) .wiz-dest{background:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+:is(.wiz-kr,.wiz-ch) .wiz-dest :is(button,input,.chip){border-radius:0!important}

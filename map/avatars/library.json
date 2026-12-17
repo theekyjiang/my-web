@@ -1,0 +1,8418 @@
+{
+ "version": 2,
+ "categories": [
+  {
+   "id": "male",
+   "name": "男生",
+   "icon": "♂",
+   "sortOrder": 10,
+   "active": true
+  },
+  {
+   "id": "female",
+   "name": "女生",
+   "icon": "♀",
+   "sortOrder": 20,
+   "active": true
+  },
+  {
+   "id": "kids",
+   "name": "小孩",
+   "icon": "◡",
+   "sortOrder": 30,
+   "active": true
+  },
+  {
+   "id": "family",
+   "name": "合照",
+   "icon": "⌂",
+   "sortOrder": 40,
+   "active": true
+  },
+  {
+   "id": "other",
+   "name": "其他",
+   "icon": "◇",
+   "sortOrder": 50,
+   "active": true,
+   "alwaysShow": true,
+   "note": "非人像頭像（之後由使用者補進來）"
+  }
+ ],
+ "avatars": [
+  {
+   "id": "wc-s4-r0c2",
+   "type": "system",
+   "name": "櫻花草帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 1,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r0c6",
+   "type": "system",
+   "name": "夏祭浴衣",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 2,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c2",
+   "type": "system",
+   "name": "海邊草帽果汁",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 3,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c6",
+   "type": "system",
+   "name": "浮潛",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 4,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r2c6",
+   "type": "system",
+   "name": "露營熱飲",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 5,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r3c2",
+   "type": "system",
+   "name": "滑雪護目鏡",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 6,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c0",
+   "type": "system",
+   "name": "雨天透明傘",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 7,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c3",
+   "type": "system",
+   "name": "登山遮陽帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 8,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c6",
+   "type": "system",
+   "name": "營火熱飲",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 9,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c0",
+   "type": "system",
+   "name": "機場護照",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 10,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c3",
+   "type": "system",
+   "name": "飛機頸枕",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 11,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c0",
+   "type": "system",
+   "name": "新幹線月台",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 12,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c3",
+   "type": "system",
+   "name": "開車兜風",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 13,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c0",
+   "type": "system",
+   "name": "飯店行李箱",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 14,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c3",
+   "type": "system",
+   "name": "購物袋",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 15,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r3c3",
+   "type": "system",
+   "name": "吃拉麵",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 16,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c0",
+   "type": "system",
+   "name": "櫻花相機",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 17,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c2",
+   "type": "system",
+   "name": "鬱金香",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 18,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c0",
+   "type": "system",
+   "name": "海邊比基尼",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 19,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c2",
+   "type": "system",
+   "name": "海邊襯衫",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 20,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c0",
+   "type": "system",
+   "name": "秋天咖啡",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 21,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c2",
+   "type": "system",
+   "name": "楓葉",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 22,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c0",
+   "type": "system",
+   "name": "雪地毛帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 23,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c2",
+   "type": "system",
+   "name": "雪夜浴衣",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 24,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c0",
+   "type": "system",
+   "name": "萬聖節女巫",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 25,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-01.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c3",
+   "type": "system",
+   "name": "聖誕帽禮物",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 26,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c0",
+   "type": "system",
+   "name": "新娘",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 27,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c3",
+   "type": "system",
+   "name": "畢業帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 28,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c0",
+   "type": "system",
+   "name": "新年和服",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 29,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c3",
+   "type": "system",
+   "name": "煙火浴衣",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 30,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c0",
+   "type": "system",
+   "name": "做蛋糕",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 31,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c3",
+   "type": "system",
+   "name": "畫畫",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 32,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c0",
+   "type": "system",
+   "name": "博物館恐龍",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 33,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c3",
+   "type": "system",
+   "name": "樂園城堡",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 34,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c0",
+   "type": "system",
+   "name": "餵長頸鹿",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 35,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c3",
+   "type": "system",
+   "name": "摘葡萄",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 36,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c0",
+   "type": "system",
+   "name": "寫生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 37,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c3",
+   "type": "system",
+   "name": "拿鐵蛋糕",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 38,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c0",
+   "type": "system",
+   "name": "鯨鯊水族館",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 39,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c3",
+   "type": "system",
+   "name": "繡球花",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 40,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c0",
+   "type": "system",
+   "name": "托腮",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 41,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c3",
+   "type": "system",
+   "name": "鴨舌帽咖啡",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 42,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c0",
+   "type": "system",
+   "name": "聽音樂",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 43,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c3",
+   "type": "system",
+   "name": "看書",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 44,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c0",
+   "type": "system",
+   "name": "草帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 45,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c3",
+   "type": "system",
+   "name": "墨鏡比耶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 46,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c0",
+   "type": "system",
+   "name": "熊耳帽熱飲",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 47,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c3",
+   "type": "system",
+   "name": "格子圍巾",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 48,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r0c3",
+   "type": "system",
+   "name": "櫻花相機",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 49,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r0c7",
+   "type": "system",
+   "name": "夏祭浴衣",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 50,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-02.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c3",
+   "type": "system",
+   "name": "海邊花襯衫",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 51,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c7",
+   "type": "system",
+   "name": "浮潛",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 52,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r2c7",
+   "type": "system",
+   "name": "露營漁夫帽",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 53,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r3c3",
+   "type": "system",
+   "name": "滑雪板",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 54,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c1",
+   "type": "system",
+   "name": "雨天黃雨衣",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 55,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c4",
+   "type": "system",
+   "name": "登山漁夫帽",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 56,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c7",
+   "type": "system",
+   "name": "營火烤棉花糖",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 57,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c1",
+   "type": "system",
+   "name": "機場看班表",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 58,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c4",
+   "type": "system",
+   "name": "飛機耳機",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 59,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c1",
+   "type": "system",
+   "name": "車站月台",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 60,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c4",
+   "type": "system",
+   "name": "副駕墨鏡",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 61,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c1",
+   "type": "system",
+   "name": "飯店後背包",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 62,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c4",
+   "type": "system",
+   "name": "購物袋",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 63,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r3c1",
+   "type": "system",
+   "name": "水族館相機",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 64,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r3c4",
+   "type": "system",
+   "name": "吃拉麵",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 65,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c1",
+   "type": "system",
+   "name": "櫻花帽T",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 66,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c3",
+   "type": "system",
+   "name": "櫻花比耶",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 67,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c1",
+   "type": "system",
+   "name": "海邊墨鏡",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 68,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c3",
+   "type": "system",
+   "name": "衝浪板",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 69,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c1",
+   "type": "system",
+   "name": "秋天圍巾",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 70,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c3",
+   "type": "system",
+   "name": "秋天毛衣",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 71,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c1",
+   "type": "system",
+   "name": "雪地圍巾",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 72,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c3",
+   "type": "system",
+   "name": "溫泉毛巾",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 73,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c1",
+   "type": "system",
+   "name": "萬聖節吸血鬼",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 74,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c4",
+   "type": "system",
+   "name": "聖誕老公公",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 75,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-03.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c1",
+   "type": "system",
+   "name": "新郎",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 76,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c4",
+   "type": "system",
+   "name": "畢業服",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 77,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c1",
+   "type": "system",
+   "name": "新年和服",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 78,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c4",
+   "type": "system",
+   "name": "煙火浴衣",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 79,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c1",
+   "type": "system",
+   "name": "下廚",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 80,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c4",
+   "type": "system",
+   "name": "釣魚",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 81,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c1",
+   "type": "system",
+   "name": "博物館",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 82,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c4",
+   "type": "system",
+   "name": "樂園城堡",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 83,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c1",
+   "type": "system",
+   "name": "水豚",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 84,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c4",
+   "type": "system",
+   "name": "摘蘋果",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 85,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c1",
+   "type": "system",
+   "name": "書店看書",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 86,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c4",
+   "type": "system",
+   "name": "咖啡",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 87,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c1",
+   "type": "system",
+   "name": "水族館",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 88,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c4",
+   "type": "system",
+   "name": "薰衣草相機",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 89,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c1",
+   "type": "system",
+   "name": "帽T",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 90,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c4",
+   "type": "system",
+   "name": "推眼鏡",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 91,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c1",
+   "type": "system",
+   "name": "耳機帽T",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 92,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c4",
+   "type": "system",
+   "name": "熱飲",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 93,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c1",
+   "type": "system",
+   "name": "草帽格子衫",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 94,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c4",
+   "type": "system",
+   "name": "拿相機",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 95,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c1",
+   "type": "system",
+   "name": "睡衣伸懶腰",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 96,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c4",
+   "type": "system",
+   "name": "灰圍巾",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "young",
+   "sortOrder": 97,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r0c1",
+   "type": "system",
+   "name": "櫻花・眼鏡阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 98,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r0c3",
+   "type": "system",
+   "name": "櫻花・捲髮阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 99,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r1c1",
+   "type": "system",
+   "name": "海邊・眼鏡阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 100,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-04.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r1c3",
+   "type": "system",
+   "name": "海邊・捲髮阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 101,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r2c1",
+   "type": "system",
+   "name": "楓葉・眼鏡阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 102,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r2c3",
+   "type": "system",
+   "name": "楓葉・捲髮阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 103,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r3c1",
+   "type": "system",
+   "name": "雪地・眼鏡阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 104,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r3c3",
+   "type": "system",
+   "name": "雪地・捲髮阿姨",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 105,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r0c0",
+   "type": "system",
+   "name": "櫻花・笑開懷叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 106,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r0c2",
+   "type": "system",
+   "name": "櫻花・鴨舌帽眼鏡叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 107,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r1c0",
+   "type": "system",
+   "name": "海邊・笑開懷叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 108,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r1c2",
+   "type": "system",
+   "name": "海邊・鴨舌帽眼鏡叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 109,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r2c0",
+   "type": "system",
+   "name": "楓葉・笑開懷叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 110,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r2c2",
+   "type": "system",
+   "name": "楓葉・鴨舌帽眼鏡叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 111,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r3c0",
+   "type": "system",
+   "name": "雪地・笑開懷叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 112,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s1-r3c2",
+   "type": "system",
+   "name": "雪地・鴨舌帽眼鏡叔叔",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "adult",
+   "sortOrder": 113,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r0c2",
+   "type": "system",
+   "name": "櫻花・奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 114,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r0c3",
+   "type": "system",
+   "name": "櫻花・眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 115,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r1c2",
+   "type": "system",
+   "name": "海邊・奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 116,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r1c3",
+   "type": "system",
+   "name": "海邊・眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 117,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r2c2",
+   "type": "system",
+   "name": "楓葉・奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 118,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r2c3",
+   "type": "system",
+   "name": "楓葉・眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 119,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r3c2",
+   "type": "system",
+   "name": "雪地・奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 120,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r3c3",
+   "type": "system",
+   "name": "雪地・眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 121,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r0c2",
+   "type": "system",
+   "name": "花園・草帽奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 122,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r0c3",
+   "type": "system",
+   "name": "花園・花草帽眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 123,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r1c2",
+   "type": "system",
+   "name": "秋日・白髮奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 124,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r1c3",
+   "type": "system",
+   "name": "秋日・白髮眼鏡奶奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 125,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-05.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r0c0",
+   "type": "system",
+   "name": "櫻花・帽子爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 126,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r0c1",
+   "type": "system",
+   "name": "櫻花・眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 127,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r1c0",
+   "type": "system",
+   "name": "海邊・帽子爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 128,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r1c1",
+   "type": "system",
+   "name": "海邊・眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 129,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r2c0",
+   "type": "system",
+   "name": "楓葉・帽子爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 130,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r2c1",
+   "type": "system",
+   "name": "楓葉・眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 131,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r3c0",
+   "type": "system",
+   "name": "雪地・帽子爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 132,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s2-r3c1",
+   "type": "system",
+   "name": "雪地・眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 133,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r0c0",
+   "type": "system",
+   "name": "花園・鴨舌帽爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 134,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r0c1",
+   "type": "system",
+   "name": "花園・鴨舌帽眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 135,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r1c0",
+   "type": "system",
+   "name": "秋日・白髮爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 136,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s3-r1c1",
+   "type": "system",
+   "name": "秋日・白髮眼鏡爺爺",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "elder",
+   "sortOrder": 137,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r0c5",
+   "type": "system",
+   "name": "櫻花冰淇淋",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 138,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c5",
+   "type": "system",
+   "name": "水槍",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 139,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r1c8",
+   "type": "system",
+   "name": "救生衣",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 140,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r2c5",
+   "type": "system",
+   "name": "秋天相機",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 141,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r2c8",
+   "type": "system",
+   "name": "露營烤棉花糖",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 142,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r3c5",
+   "type": "system",
+   "name": "小熊帽雪人",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 143,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c2",
+   "type": "system",
+   "name": "青蛙雨衣",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 144,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c5",
+   "type": "system",
+   "name": "登山望遠",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 145,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s4-r4c8",
+   "type": "system",
+   "name": "營火毛帽",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 146,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c2",
+   "type": "system",
+   "name": "飛機企鵝",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 147,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r0c5",
+   "type": "system",
+   "name": "飛機窗邊",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 148,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c2",
+   "type": "system",
+   "name": "火車玩具",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 149,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r1c5",
+   "type": "system",
+   "name": "汽車座椅",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 150,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-06.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c2",
+   "type": "system",
+   "name": "行李箱",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 151,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r2c5",
+   "type": "system",
+   "name": "購物小熊",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 152,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r3c2",
+   "type": "system",
+   "name": "水族館指一指",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 153,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s5-r3c5",
+   "type": "system",
+   "name": "冰淇淋",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 154,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c4",
+   "type": "system",
+   "name": "櫻花指一指",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 155,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r0c5",
+   "type": "system",
+   "name": "玩具相機",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 156,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c4",
+   "type": "system",
+   "name": "小鴨泳圈",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 157,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r1c5",
+   "type": "system",
+   "name": "玩水",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 158,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c4",
+   "type": "system",
+   "name": "楓葉毛帽",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 159,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r2c5",
+   "type": "system",
+   "name": "秋天張開手",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 160,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c4",
+   "type": "system",
+   "name": "打雪仗",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 161,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s6-r3c5",
+   "type": "system",
+   "name": "泡溫泉",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 162,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c2",
+   "type": "system",
+   "name": "南瓜裝",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 163,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r0c5",
+   "type": "system",
+   "name": "麋鹿帽禮物",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 164,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c2",
+   "type": "system",
+   "name": "戒指花童",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 165,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r1c5",
+   "type": "system",
+   "name": "畢業帽",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 166,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c2",
+   "type": "system",
+   "name": "新年扇子",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 167,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r2c5",
+   "type": "system",
+   "name": "狐狸面具棉花糖",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 168,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c2",
+   "type": "system",
+   "name": "攪拌麵糊",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 169,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s7-r3c5",
+   "type": "system",
+   "name": "望遠鏡",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 170,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c2",
+   "type": "system",
+   "name": "恐龍玩偶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 171,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r0c5",
+   "type": "system",
+   "name": "樂園餅乾",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 172,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c2",
+   "type": "system",
+   "name": "抱羊駝",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 173,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r1c5",
+   "type": "system",
+   "name": "蘋果籃",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 174,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c2",
+   "type": "system",
+   "name": "看繪本",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 175,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-07.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r2c5",
+   "type": "system",
+   "name": "小廚師",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 176,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c2",
+   "type": "system",
+   "name": "企鵝玩偶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 177,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s8-r3c5",
+   "type": "system",
+   "name": "捕蝴蝶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 178,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c2",
+   "type": "system",
+   "name": "抱小熊",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 179,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r0c5",
+   "type": "system",
+   "name": "張開手",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 180,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c2",
+   "type": "system",
+   "name": "吃飯糰",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 181,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r1c5",
+   "type": "system",
+   "name": "喝水",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 182,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c2",
+   "type": "system",
+   "name": "風車",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 183,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r2c5",
+   "type": "system",
+   "name": "吃西瓜",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 184,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c2",
+   "type": "system",
+   "name": "熊貓帽",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 185,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "wc-s9-r3c5",
+   "type": "system",
+   "name": "毛帽圍巾",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-17",
+   "updatedAt": "2026-11-17",
+   "style": "watercolor",
+   "frame": "head",
+   "age": "child",
+   "sortOrder": 186,
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-01",
+   "type": "system",
+   "name": "耳機丸子頭",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1000,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-03",
+   "type": "system",
+   "name": "麻花辮",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1010,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-05",
+   "type": "system",
+   "name": "帽子相機",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1020,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-11",
+   "type": "system",
+   "name": "眼鏡丸子頭",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1030,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-14",
+   "type": "system",
+   "name": "寬帽女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1040,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-19",
+   "type": "system",
+   "name": "墨鏡在頭上",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1050,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-22",
+   "type": "system",
+   "name": "捲髮女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1060,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-23",
+   "type": "system",
+   "name": "和服女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1070,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-03",
+   "type": "system",
+   "name": "比YA女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1080,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-05",
+   "type": "system",
+   "name": "粉紅貝雷帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1090,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-14",
+   "type": "system",
+   "name": "長髮女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1100,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-19",
+   "type": "system",
+   "name": "髮帶女生",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1110,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "c-01",
+   "type": "system",
+   "name": "墨鏡寬帽",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1120,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "c-11",
+   "type": "system",
+   "name": "眼鏡看書",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "width": 192,
+   "sortOrder": 1130,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-08.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-04",
+   "type": "system",
+   "name": "旅行・倫敦",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1140,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-05",
+   "type": "system",
+   "name": "旅行・雪山",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1150,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-06",
+   "type": "system",
+   "name": "旅行・紐約",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1160,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-02",
+   "type": "system",
+   "name": "棒球帽背包",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1170,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-04",
+   "type": "system",
+   "name": "眼鏡圍巾",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1180,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-12",
+   "type": "system",
+   "name": "耳機男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1190,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-20",
+   "type": "system",
+   "name": "帽T男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1200,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-24",
+   "type": "system",
+   "name": "毛帽男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1210,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-02",
+   "type": "system",
+   "name": "帽T背包",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1220,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-06",
+   "type": "system",
+   "name": "相機男孩",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1230,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-13",
+   "type": "system",
+   "name": "休閒男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1240,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-24",
+   "type": "system",
+   "name": "背心男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1250,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "c-06",
+   "type": "system",
+   "name": "相機背包客",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1260,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-man-glasses",
+   "type": "system",
+   "name": "眼鏡男生・旅行",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1270,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-10",
+   "type": "system",
+   "name": "蝴蝶結寶寶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1280,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "baby",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-07",
+   "type": "system",
+   "name": "旅行・荷蘭",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1290,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-08",
+   "type": "system",
+   "name": "旅行・北歐雪地",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1300,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-09",
+   "type": "system",
+   "name": "旅行・海灘",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1310,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-06",
+   "type": "system",
+   "name": "恐龍帽",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1320,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-07",
+   "type": "system",
+   "name": "棒球帽男孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1330,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-09",
+   "type": "system",
+   "name": "吊帶褲幼兒",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1340,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-cap-flag",
+   "type": "system",
+   "name": "報童帽男孩・櫻花",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1350,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-cap-lantern",
+   "type": "system",
+   "name": "報童帽男孩・燈籠",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1360,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-kimono",
+   "type": "system",
+   "name": "和服男孩・櫻花",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1370,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-hula",
+   "type": "system",
+   "name": "花環男孩・海島",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "width": 192,
+   "sortOrder": 1380,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-09.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-red-mandarin",
+   "type": "system",
+   "name": "紅色唐裝男孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1390,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-10",
+   "type": "system",
+   "name": "旅行・聖托里尼",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1400,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-11",
+   "type": "system",
+   "name": "旅行・秋天巴黎",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1410,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-12",
+   "type": "system",
+   "name": "旅行・大阪城",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1420,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-08",
+   "type": "system",
+   "name": "抱兔子女孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1430,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-16",
+   "type": "system",
+   "name": "毛帽女孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1440,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "a-21",
+   "type": "system",
+   "name": "貝雷帽水手服",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1450,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-21",
+   "type": "system",
+   "name": "短髮女孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1460,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "b-22",
+   "type": "system",
+   "name": "相機小孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1470,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "f-chinese-family",
+   "type": "system",
+   "name": "一家三口・中式禮服",
+   "categoryId": "family",
+   "categoryIds": [
+    "family"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1480,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "adult",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "f-dad-son-hanbok",
+   "type": "system",
+   "name": "爸爸和兒子・韓服",
+   "categoryId": "family",
+   "categoryIds": [
+    "family"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1490,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "chibi",
+   "frame": "head",
+   "age": "adult",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-01",
+   "type": "system",
+   "name": "旅行・羅馬",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1500,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-02",
+   "type": "system",
+   "name": "旅行・巴黎",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1510,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "t-03",
+   "type": "system",
+   "name": "旅行・京都",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1520,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-01",
+   "type": "system",
+   "name": "草帽海邊",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1530,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-02",
+   "type": "system",
+   "name": "拿相機",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1540,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-03",
+   "type": "system",
+   "name": "毛帽托腮",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1550,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-04",
+   "type": "system",
+   "name": "棒球帽比YA",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1560,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-05",
+   "type": "system",
+   "name": "和服扇子",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1570,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-06",
+   "type": "system",
+   "name": "韓服",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1580,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-07",
+   "type": "system",
+   "name": "旗袍團扇",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1590,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-08",
+   "type": "system",
+   "name": "扶桑花海邊",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1600,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-09",
+   "type": "system",
+   "name": "耳罩圍巾",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1610,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-10",
+   "type": "system",
+   "name": "漁夫帽背包",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1620,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-11",
+   "type": "system",
+   "name": "喝珍奶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "width": 192,
+   "sortOrder": 1630,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-10.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "w-12",
+   "type": "system",
+   "name": "民族風髮帶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1640,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "wavy",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-woman-travel",
+   "type": "system",
+   "name": "墨鏡女生・旅行",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1650,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-woman-hat",
+   "type": "system",
+   "name": "草帽女生・旅行",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1660,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-man-cap",
+   "type": "system",
+   "name": "報童帽爸爸・沖繩",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1670,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-baby-bunny",
+   "type": "system",
+   "name": "兔耳帽寶寶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1680,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "baby",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-baby-laugh",
+   "type": "system",
+   "name": "開心寶寶・米色",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1690,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "baby",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-toddler-hearts",
+   "type": "system",
+   "name": "愛心襯衫小男孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1700,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-toddler-dino",
+   "type": "system",
+   "name": "抱恐龍的寶寶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1710,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-family-okinawa",
+   "type": "system",
+   "name": "一家三口・沖繩",
+   "categoryId": "family",
+   "categoryIds": [
+    "family"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1720,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "adult",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "il-mom-child",
+   "type": "system",
+   "name": "媽媽和寶寶",
+   "categoryId": "family",
+   "categoryIds": [
+    "family"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1730,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "framed",
+   "frame": "head",
+   "age": "adult",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-cat-sunglasses",
+   "type": "system",
+   "name": "墨鏡抱波斯貓",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1740,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "anime-pet",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-cat-qipao",
+   "type": "system",
+   "name": "旗袍抱布偶貓",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1750,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "anime-pet",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-cat-hoodie",
+   "type": "system",
+   "name": "帽T抱虎斑貓",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1760,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "anime-pet",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-cat-sweater",
+   "type": "system",
+   "name": "毛衣抱布偶貓",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1770,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "anime-pet",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-floral-sit",
+   "type": "system",
+   "name": "花裙托腮",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1780,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-beach-coconut",
+   "type": "system",
+   "name": "海邊椰子",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1790,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-red-beret",
+   "type": "system",
+   "name": "紅貝雷帽圍巾",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1800,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-denim-sit",
+   "type": "system",
+   "name": "牛仔外套托腮",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1810,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-black-sweater",
+   "type": "system",
+   "name": "黑毛衣男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1820,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-headphones-relax",
+   "type": "system",
+   "name": "戴耳機放鬆",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1830,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-bucket-mug",
+   "type": "system",
+   "name": "漁夫帽登山杯",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1840,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-teddy-lying",
+   "type": "system",
+   "name": "趴著抱熊",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1850,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-airplane",
+   "type": "system",
+   "name": "拿飛機的小孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1860,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "half",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-camera-squat",
+   "type": "system",
+   "name": "蹲姿相機女孩",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1870,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-boho",
+   "type": "system",
+   "name": "民族風洋裝",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "width": 192,
+   "sortOrder": 1880,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-11.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-daisy",
+   "type": "system",
+   "name": "雛菊洋裝",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1890,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-dance",
+   "type": "system",
+   "name": "格紋裙跳舞",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1900,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-hat-daisy",
+   "type": "system",
+   "name": "草帽抱雛菊",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1910,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-glasses-coffee",
+   "type": "system",
+   "name": "丸子頭眼鏡咖啡",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1920,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-cap-peace",
+   "type": "system",
+   "name": "棒球帽比耶",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1930,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-beanie-maple",
+   "type": "system",
+   "name": "毛帽楓葉",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1940,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-rock-camera",
+   "type": "system",
+   "name": "坐石頭相機男生",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1950,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-peace-backpack",
+   "type": "system",
+   "name": "比耶背包男孩",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1960,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-glasses-book",
+   "type": "system",
+   "name": "眼鏡看書男孩",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1970,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-bear-point",
+   "type": "system",
+   "name": "小熊帽指方向",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1980,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-bunny-plush",
+   "type": "system",
+   "name": "抱兔兔寶寶",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 1990,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-onigiri",
+   "type": "system",
+   "name": "吃飯糰的小孩",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2000,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-raincoat",
+   "type": "system",
+   "name": "雨衣撐傘",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2010,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-sleep",
+   "type": "system",
+   "name": "抱熊睡覺",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2020,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-cap-chin",
+   "type": "system",
+   "name": "反戴帽托腮",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2030,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "toddler",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-explorer",
+   "type": "system",
+   "name": "放大鏡小探險家",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2040,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-bunny-dress",
+   "type": "system",
+   "name": "黃洋裝抱兔子",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2050,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-strawberry",
+   "type": "system",
+   "name": "紅蝴蝶結草莓",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2060,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "k-soccer",
+   "type": "system",
+   "name": "踢足球",
+   "categoryId": "kids",
+   "categoryIds": [
+    "kids"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2070,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "child",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "f-grandparents",
+   "type": "system",
+   "name": "爺爺奶奶合照",
+   "categoryId": "family",
+   "categoryIds": [
+    "family"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2080,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "elder",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-suit",
+   "type": "system",
+   "name": "西裝女孩",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2090,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "digital-chibi",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "g-coffee",
+   "type": "system",
+   "name": "咖啡女孩",
+   "categoryId": "female",
+   "categoryIds": [
+    "female"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2100,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "digital-chibi",
+   "frame": "full",
+   "age": "young",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "o-cat-beret",
+   "type": "system",
+   "name": "貝雷帽小貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2110,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-ragdoll",
+   "type": "system",
+   "name": "布偶貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2120,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 3,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-persian",
+   "type": "system",
+   "name": "蝴蝶結白波斯貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "width": 192,
+   "sortOrder": 2130,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-12.webp",
+    "c": 4,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-orange-cat",
+   "type": "system",
+   "name": "橘子貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2140,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 0,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-british",
+   "type": "system",
+   "name": "打盹英國短毛貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2150,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 1,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-tuxedo",
+   "type": "system",
+   "name": "賓士貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2160,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 2,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-mainecoon",
+   "type": "system",
+   "name": "緬因貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2170,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 3,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-fold",
+   "type": "system",
+   "name": "摺耳貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2180,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 4,
+    "r": 0,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-calico",
+   "type": "system",
+   "name": "三花貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2190,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 0,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-siamese",
+   "type": "system",
+   "name": "暹羅貓",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2200,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 1,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "o-dog-hat",
+   "type": "system",
+   "name": "草帽黃金獵犬",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2210,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 2,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-shiba",
+   "type": "system",
+   "name": "領巾柴犬",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2220,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 3,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-corgi",
+   "type": "system",
+   "name": "領巾柯基",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2230,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 4,
+    "r": 1,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-husky",
+   "type": "system",
+   "name": "眨眼哈士奇",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2240,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 0,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-pomeranian",
+   "type": "system",
+   "name": "博美",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2250,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 1,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-dachshund",
+   "type": "system",
+   "name": "飛行帽臘腸狗",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2260,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 2,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-frenchie",
+   "type": "system",
+   "name": "法鬥",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2270,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "head",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 3,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-cockatiel",
+   "type": "system",
+   "name": "玄鳳鸚鵡",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2280,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 4,
+    "r": 2,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-budgie",
+   "type": "system",
+   "name": "虎皮鸚鵡",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2290,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 0,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-lovebird",
+   "type": "system",
+   "name": "牡丹鸚鵡",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2300,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 1,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-javasparrow",
+   "type": "system",
+   "name": "文鳥",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2310,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 2,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-goldfish",
+   "type": "system",
+   "name": "金魚",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2320,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 3,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-clownfish",
+   "type": "system",
+   "name": "小丑魚",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2330,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 4,
+    "r": 3,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-bluetang",
+   "type": "system",
+   "name": "藍倒吊",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2340,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 0,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "p-puffer",
+   "type": "system",
+   "name": "河豚",
+   "categoryId": "other",
+   "categoryIds": [
+    "other"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2350,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "pet",
+   "frame": "full",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 1,
+    "r": 4,
+    "n": 5
+   }
+  },
+  {
+   "id": "m-baking",
+   "type": "system",
+   "name": "圍裙做甜點",
+   "categoryId": "male",
+   "categoryIds": [
+    "male"
+   ],
+   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
+   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "width": 192,
+   "sortOrder": 2360,
+   "isActive": true,
+   "ownerId": null,
+   "createdAt": "2026-11-13",
+   "updatedAt": "2026-11-13",
+   "style": "journal",
+   "frame": "full",
+   "age": "young",
+   "role": "甜點師",
+   "sprite": {
+    "u": "../images/map/avatars/sp/sp-13.webp",
+    "c": 2,
+    "r": 4,
+    "n": 5
+   }
+  }
+ ]
+}

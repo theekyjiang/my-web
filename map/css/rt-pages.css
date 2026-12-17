@@ -1,0 +1,471 @@
+/* 我的旅行地圖 — Theme Page Layouts（第三階段，2026-11-14）
+ * 首頁、國家／城市頁、收藏、新增旅行流程、日期選擇器：每個主題自己的版面骨架（區塊順序、Grid、比例、框、編號、日期語言）。
+ * 區塊順序在 app.js（首頁 ORDER_RT）與 forms.js（新增旅行 FLOW）決定；這裡決定每個區塊在該主題怎麼排。
+ * 範圍：[data-rtx="xx"]。不改互動（data-a）與 Safe Area。 */
+
+/* ── 共用：頁面骨架可以重新排序 ── */
+[data-rtx] .rt-node{display:flex;flex-direction:column}
+[data-rtx] .rt-node>.tbar{order:-100}
+[data-rtx] .home.rth{display:flex;flex-direction:column}
+[data-rtx] .home.rth .hb:empty{display:none}
+[data-rtx] .wiz-prog i span{display:none}
+
+/* ═══════════════ 01 台灣｜城市刊物、地方誌 ═══════════════ */
+/* 首頁：查詢列置頂、地圖＋國家表並排成「地方誌資訊頁」 */
+[data-rtx="tw"] .rth-tw .hb-search{background:#2B2F33;margin:0 -16px;padding:10px 16px}
+[data-rtx="tw"] .rth-tw .hb-search .jr-search{background:#fff;border-radius:2px}
+[data-rtx="tw"] .rth-tw .hb-countries .ds-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid #2B2F33}
+[data-rtx="tw"] .rth-tw .hb-countries .ds-row{border-right:1px solid #CFC4B2;border-bottom:1px solid #CFC4B2;padding:8px}
+[data-rtx="tw"] .rth-tw .hb-last{border:2px solid #2B2F33;padding:10px;margin-top:14px;background:var(--surface)}
+/* 國家／城市頁：封面 → 城市表（站名表）→ 地圖 → 其他 */
+[data-rtx="tw"] .rt-node .rtc{order:1}[data-rtx="tw"] .rt-node .rt-cities{order:2}[data-rtx="tw"] .rt-node .rt-keep{order:3}[data-rtx="tw"] .rt-node .rt-map{order:4}[data-rtx="tw"] .rt-node .rt-more{order:5}
+[data-rtx="tw"] .rt-cities .rt-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+[data-rtx="tw"] .rt-cities .rt-rows button{background:#2B2F33;color:#fff;border:0;border-left:6px solid var(--primary);padding:8px 10px;grid-template-columns:auto 1fr;min-height:0}
+[data-rtx="tw"] .rt-cities .rt-rows button b{color:#fff;font-weight:900}[data-rtx="tw"] .rt-cities .rt-rows button small,[data-rtx="tw"] .rt-cities .rt-rows button em,[data-rtx="tw"] .rt-cities .rt-rows button i{color:#C9C9C9}
+[data-rtx="tw"] .rt-map{border:2px solid #2B2F33;padding:6px;background:#fff}
+[data-rtx="tw"] .rt-map figcaption::before{content:"MAP ▸ ";font:800 10px "Inter",sans-serif;color:var(--primary)}
+/* 收藏：分類索引像公共指標（色帶） */
+[data-rtx="tw"] .cidx{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+[data-rtx="tw"] .cidx button{background:#2B2F33;color:#fff;border-radius:2px;border:0;padding:6px 2px}
+[data-rtx="tw"] .cidx button.on{background:var(--primary)}[data-rtx="tw"] .cidx button.zero{opacity:.35}
+/* 新增旅行：R 路線號步驟條 */
+[data-rtx="tw"] .wiz-prog{gap:0;border:2px solid #2B2F33}
+[data-rtx="tw"] .wiz-prog i{height:22px;border-radius:0;background:var(--surface);display:grid;place-items:center;border-right:1px solid #2B2F33}
+[data-rtx="tw"] .wiz-prog i span{display:block;font:800 8px "Inter","Noto Sans TC",sans-serif;color:#2B2F33;white-space:nowrap;overflow:hidden;max-width:100%}
+[data-rtx="tw"] .wiz-prog i.done{background:#CFC4B2}[data-rtx="tw"] .wiz-prog i.on{background:var(--primary)}[data-rtx="tw"] .wiz-prog i.on span{color:#fff}
+[data-rtx="tw"] .wiz-h small{background:#2B2F33;color:#fff;padding:3px 6px;border-radius:2px}
+[data-rtx="tw"] .wiz-row{border:0;border-left:6px solid var(--primary);background:var(--surface);margin-bottom:6px}
+/* 日期：現代城市日曆（深色月份帶、方格） */
+[data-rtx="tw"] .dr-mh{background:#2B2F33;color:#fff;padding:6px 10px;font:900 15px "Noto Sans TC",sans-serif;margin:0 0 4px}
+[data-rtx="tw"] .dr-g{border-top:1px solid #CFC4B2;border-left:1px solid #CFC4B2}
+[data-rtx="tw"] .dr-d,[data-rtx="tw"] .dr-w{border-right:1px solid #CFC4B2;border-bottom:1px solid #CFC4B2}
+[data-rtx="tw"] .dr-w{background:#E6DCCB;color:#2B2F33;font-weight:800}
+[data-rtx="tw"] .dr-d.s::before,[data-rtx="tw"] .dr-d.e::before{border-radius:2px;width:100%;height:100%}
+[data-rtx="tw"] .dr-box{border:2px solid #2B2F33;border-radius:2px}
+
+/* ═══════════════ 02 日本｜檔案出版物 ═══════════════ */
+[data-rtx="jp"] .rth-jp .hb-globe{margin:6px 0 10px}
+[data-rtx="jp"] .rth-jp .hb-globe::before{content:"図 I — 旅の記録　PLATE";display:block;font:500 9px "Inter","Noto Sans TC",sans-serif;letter-spacing:.3em;color:var(--text-muted);margin:0 24px 6px}
+[data-rtx="jp"] .rth-jp .hb-countries .ds-row{border-bottom:1px dotted #B9B1A2}
+[data-rtx="jp"] .rth-jp .hb-last{padding:0 24px}
+/* 國家頁：ARCHIVE NO. → COUNTRY → MAP → CITY INDEX → VISITS */
+[data-rtx="jp"] .rt-node .rtc{order:1}[data-rtx="jp"] .rt-node .rt-map{order:2}[data-rtx="jp"] .rt-node .rt-cities{order:3}[data-rtx="jp"] .rt-node .rt-keep{order:4}[data-rtx="jp"] .rt-node .rt-more{order:5}
+[data-rtx="jp"] .rt-map{margin:10px 24px 22px;border:1px solid var(--text);padding:8px;position:relative}
+[data-rtx="jp"] .rt-map canvas{height:300px;background:var(--surface)}
+[data-rtx="jp"] .rt-map::before{content:"図 1";position:absolute;right:-20px;top:8px;writing-mode:vertical-rl;font:400 10px "Noto Serif TC",serif;letter-spacing:.3em}
+[data-rtx="jp"] .rt-map figcaption{font:400 10px "Noto Serif TC",serif;letter-spacing:.14em;text-align:right}
+[data-rtx="jp"] .rt-cities .rt-rows button{grid-template-columns:34px 1fr auto;border-bottom:1px dotted #B9B1A2;min-height:46px}
+[data-rtx="jp"] .rt-cities .rt-rows i{color:var(--accent);font:500 10px "Inter",sans-serif;letter-spacing:.12em}
+[data-rtx="jp"] .rt-cities .rt-rows b{font:400 17px "Noto Serif TC",serif;letter-spacing:.18em}
+/* 收藏：檔案索引（細線表格、無色塊） */
+[data-rtx="jp"] .cidx{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--text);border-left:1px solid var(--border)}
+[data-rtx="jp"] .cidx button{border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0;background:none;padding:8px 2px;letter-spacing:.1em}
+[data-rtx="jp"] .cidx button.on{box-shadow:inset 0 -2px 0 var(--accent)}
+/* 新增旅行：ARCHIVE ENTRY（日期先）、細線步驟、題名欄直式感 */
+[data-rtx="jp"] .wiz-prog{grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text);padding:6px 0}
+[data-rtx="jp"] .wiz-prog i{height:auto;background:none;border-radius:0;text-align:center}
+[data-rtx="jp"] .wiz-prog i span{display:block;font:500 7.5px "Inter","Noto Sans TC",sans-serif;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap;overflow:hidden}
+[data-rtx="jp"] .wiz-prog i.on span{color:var(--accent);font-weight:700}
+[data-rtx="jp"] .wiz-h::before{content:"ARCHIVE ENTRY — No." attr(data-no);display:block;font:500 9px "Inter",sans-serif;letter-spacing:.24em;color:var(--text-muted);margin-bottom:6px}
+[data-rtx="jp"] .wiz-h h2{font:400 22px "Noto Serif TC",serif;letter-spacing:.18em}
+[data-rtx="jp"] .wiz-row{border:0;border-bottom:1px dotted #B9B1A2}
+/* 日期：Archive Calendar（細格、月份在左側直排、今日用朱印圈） */
+[data-rtx="jp"] .dr-m{display:grid;grid-template-columns:22px 1fr;column-gap:6px}
+[data-rtx="jp"] .dr-mh{writing-mode:vertical-rl;font:400 13px "Noto Serif TC",serif;letter-spacing:.2em;grid-row:1/3;margin:0;border-right:1px solid var(--text);padding-right:4px}
+[data-rtx="jp"] .dr-w{font:500 10px "Inter",sans-serif;letter-spacing:.12em;border-bottom:1px solid var(--text)}
+[data-rtx="jp"] .dr-d{font:400 14px "Noto Serif TC",serif;border-bottom:1px dotted var(--border)}
+[data-rtx="jp"] .dr-d.today{text-decoration:none;box-shadow:inset 0 0 0 1px var(--accent);border-radius:50%}
+[data-rtx="jp"] .dr-d.s::before,[data-rtx="jp"] .dr-d.e::before{background:var(--accent)!important}
+[data-rtx="jp"] .dr-box{border:0;border-bottom:1px solid var(--text);border-radius:0;background:none}
+
+/* ═══════════════ 03 美國｜報紙＋公路地圖冊 ═══════════════ */
+[data-rtx="us"] .rth-us .hb-last{border-top:4px solid #16181D;border-bottom:1px solid #16181D;padding:10px 0;margin-bottom:12px}
+[data-rtx="us"] .rth-us .hb-last::before{content:"TODAY'S STORY";display:block;font:700 10px "Oswald",sans-serif;letter-spacing:.24em;color:var(--primary);margin-bottom:6px}
+[data-rtx="us"] .rth-us .hb-globe::before{content:"ROAD ATLAS — PLATE A";display:block;background:#16181D;color:#fff;font:700 11px "Oswald",sans-serif;letter-spacing:.2em;padding:5px 8px;margin:0 0 -1px}
+[data-rtx="us"] .rth-us .hb-countries .ds-list{columns:2;column-rule:1px solid #16181D;column-gap:14px}
+[data-rtx="us"] .rth-us .hb-countries .ds-row{break-inside:avoid;border-bottom:1px solid #16181D}
+/* 國家頁：大標題 → 大型地圖 → ROAD / CITIES → PLACES */
+[data-rtx="us"] .rt-node .rtc{order:1}[data-rtx="us"] .rt-node .rt-map{order:2}[data-rtx="us"] .rt-node .rt-cities{order:3}[data-rtx="us"] .rt-node .rt-keep{order:4}[data-rtx="us"] .rt-node .rt-more{order:5}
+[data-rtx="us"] .rt-map{margin:0 -16px 18px;border-top:4px solid #16181D;border-bottom:4px solid #16181D}
+[data-rtx="us"] .rt-map canvas{height:300px}
+[data-rtx="us"] .rt-map figcaption{background:#16181D;color:#fff;margin:0;padding:4px 16px;font:700 11px "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+[data-rtx="us"] .rt-cities .rt-rows{counter-reset:route}
+[data-rtx="us"] .rt-cities .rt-rows button{grid-template-columns:44px 1fr auto;border-bottom:2px solid #16181D}
+[data-rtx="us"] .rt-cities .rt-rows i{background:#1B2A4A;color:#fff;font:700 16px "Oswald",sans-serif;width:36px;height:36px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+[data-rtx="us"] .rt-cities .rt-rows b{font:700 20px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase}
+[data-rtx="us"] .rt-cities .rt-rows em{font:700 12px "Oswald",sans-serif;color:var(--primary)}
+/* 收藏：Editorial list（雙欄目錄） */
+[data-rtx="us"] .cidx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid #16181D}
+[data-rtx="us"] .cidx button{border:0;border-bottom:1px solid #16181D;border-right:1px solid #16181D;border-radius:0;text-align:left;justify-content:flex-start;padding:8px;font:700 13px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase}
+[data-rtx="us"] .cidx button.on{background:#16181D;color:#fff}
+/* 新增旅行：THE TRIP → DESTINATION → DATES → CREW */
+[data-rtx="us"] .wiz-prog{gap:0;border:2px solid #16181D;grid-template-columns:repeat(5,1fr)}
+[data-rtx="us"] .wiz-prog i{height:24px;border-radius:0;background:var(--surface);border-right:2px solid #16181D;display:grid;place-items:center}
+[data-rtx="us"] .wiz-prog i span{display:block;font:700 8px "Oswald",sans-serif;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+[data-rtx="us"] .wiz-prog i.on{background:var(--primary)}[data-rtx="us"] .wiz-prog i.on span{color:#fff}[data-rtx="us"] .wiz-prog i.done{background:#E6DABF}
+[data-rtx="us"] .wiz-h small{font:700 11px "Oswald",sans-serif;letter-spacing:.24em;color:var(--primary)}
+[data-rtx="us"] .wiz-h h2{font:700 30px/1 "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase}
+[data-rtx="us"] .wiz-row{border:0;border-bottom:2px solid #16181D}
+/* 日期：Editorial Calendar（粗月份標題、粗格線、星期大寫） */
+[data-rtx="us"] .dr-mh{font:700 24px "Oswald","Noto Sans TC",sans-serif;text-transform:uppercase;border-bottom:4px solid #16181D;padding-bottom:2px}
+[data-rtx="us"] .dr-w{font:700 11px "Oswald",sans-serif;background:#16181D;color:#fff}
+[data-rtx="us"] .dr-d{font:700 15px "Oswald",sans-serif;border-bottom:1px solid #16181D}
+[data-rtx="us"] .dr-d.s::before,[data-rtx="us"] .dr-d.e::before{border-radius:0;width:100%;height:100%;background:var(--primary)}
+[data-rtx="us"] .dr-box{border:2px solid #16181D;border-radius:0;box-shadow:3px 3px 0 #1B2A4A}
+
+/* ═══════════════ 04 韓國｜Lookbook ═══════════════ */
+
+
+
+
+
+
+/* 國家頁：黑色大圖版地圖 → 巨大編號城市 → 其他 */
+
+
+
+
+
+
+
+/* 收藏：Lookbook Grid（黑白方塊、大數字） */
+
+
+
+
+
+
+/* 新增旅行：WHERE → WITH → WHEN，巨大編號 */
+
+
+
+
+
+
+/* 日期：極簡高反差（黑底白字月份、無格線、紅色選取） */
+
+
+
+
+
+
+
+/* ═══════════════ 05 法國｜當代藝文誌 ═══════════════ */
+[data-rtx="fr"] .rth-fr .hb-last{margin-left:22%;border-left:1px solid var(--text);padding-left:14px}
+[data-rtx="fr"] .rth-fr .hb-globe{margin:10px 0 6px;position:relative}
+[data-rtx="fr"] .rth-fr .hb-globe .rtm-cap{margin-left:22%;font-style:italic}
+[data-rtx="fr"] .rth-fr .hb-foot,[data-rtx="fr"] .rth-fr .hb-wish,[data-rtx="fr"] .rth-fr .hb-next{padding-left:22%}
+[data-rtx="fr"] .rth-fr .hb-countries .ds-row{padding-left:22%}
+/* 國家頁：大標 → 文字（城市目錄）在左窄欄 → 地圖跨欄插圖 → 其他 */
+[data-rtx="fr"] .rt-node .rtc{order:1}[data-rtx="fr"] .rt-node .rt-cities{order:2}[data-rtx="fr"] .rt-node .rt-keep{order:3}[data-rtx="fr"] .rt-node .rt-map{order:4}[data-rtx="fr"] .rt-node .rt-more{order:5}
+[data-rtx="fr"] .rt-map{margin:14px -16px 22px 22%;position:relative}
+[data-rtx="fr"] .rt-map canvas{height:260px;background:var(--surface)}
+[data-rtx="fr"] .rt-map figcaption{font:italic 400 12px "Playfair Display","Noto Serif TC",serif;border-top:1px solid var(--text);padding-top:4px}
+[data-rtx="fr"] .rt-map figcaption::before{content:"Fig. 1 — "}
+[data-rtx="fr"] .rt-cities .rt-rows button{grid-template-columns:22% 1fr auto;padding-left:0;border-bottom:0;border-top:1px solid #D4C9B6}
+[data-rtx="fr"] .rt-cities .rt-rows i{font:italic 400 22px "Playfair Display",serif;color:var(--primary)}
+[data-rtx="fr"] .rt-cities .rt-rows b{font:400 20px "Playfair Display","Noto Serif TC",serif}
+/* 收藏：目錄（Sommaire）式，左窄欄頁碼 */
+[data-rtx="fr"] .cidx{display:block;border-top:1px solid var(--text);padding-left:22%}
+[data-rtx="fr"] .cidx button{display:inline-flex;border:0;background:none;border-radius:0;font:italic 400 15px "Playfair Display","Noto Serif TC",serif;padding:4px 10px 4px 0}
+[data-rtx="fr"] .cidx button .ic{display:none}
+[data-rtx="fr"] .cidx button.on{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+/* 新增旅行：Sommaire 目錄式步驟（羅馬數字） */
+[data-rtx="fr"] .wiz-prog{display:flex;flex-direction:column;gap:2px;padding-left:22%;border-left:1px solid var(--text);margin-left:0}
+[data-rtx="fr"] .wiz-prog i{height:auto;background:none;border-radius:0}
+[data-rtx="fr"] .wiz-prog i span{display:block;font:italic 400 12px "Playfair Display",serif;color:var(--text-muted)}
+[data-rtx="fr"] .wiz-prog i.on span{color:var(--primary);font-size:15px}
+[data-rtx="fr"] .wiz-h{padding-left:22%}
+[data-rtx="fr"] .wiz-h h2{font:italic 400 28px "Playfair Display","Noto Serif TC",serif}
+[data-rtx="fr"] .wiz-row{border:0;border-top:1px solid #D4C9B6;padding-left:22%}
+/* 日期：出版物式（月份為斜體大標、星期為小型大寫、選取是底線） */
+[data-rtx="fr"] .dr-mh{font:italic 400 26px "Playfair Display","Noto Serif TC",serif;margin-left:22%}
+[data-rtx="fr"] .dr-w{font:500 9px "Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+[data-rtx="fr"] .dr-d{font:400 15px "Playfair Display",serif}
+[data-rtx="fr"] .dr-d.s::before,[data-rtx="fr"] .dr-d.e::before{border-radius:0;background:var(--fr-blue)!important}
+[data-rtx="fr"] .dr-d.in{background:none!important;box-shadow:inset 0 -1px 0 var(--primary)}
+[data-rtx="fr"] .dr-box{border:0;border-top:1px solid var(--text);border-radius:0;background:none}
+
+/* ═══════════════ 06 義大利｜時尚生活誌 ═══════════════ */
+[data-rtx="it"] .rth-it .hb-globe .globehero{border-radius:50% 50% 0 0/24% 24% 0 0;margin-top:0}
+[data-rtx="it"] .rth-it .hb-globe::after{content:"T A V O L A   I";white-space:pre;display:block;text-align:center;font:500 9px "Inter",sans-serif;letter-spacing:.4em;color:var(--primary);margin-top:6px}
+[data-rtx="it"] .rth-it .hb-last{background:#3A2318;color:#F7E9D2;margin:16px -16px;padding:20px 16px;text-align:center}
+[data-rtx="it"] .rth-it .hb-last *{color:#F7E9D2!important}
+[data-rtx="it"] .rth-it .hb-wish{text-align:center}
+/* 國家頁：拱形地圖大圖版 → 封面字 → 城市（大斜體） */
+[data-rtx="it"] .rt-node .rt-map{order:0}[data-rtx="it"] .rt-node .rtc{order:1}[data-rtx="it"] .rt-node .rt-cities{order:2}[data-rtx="it"] .rt-node .rt-keep{order:3}[data-rtx="it"] .rt-node .rt-more{order:5}
+[data-rtx="it"] .rt-map{margin:0 -16px 0}
+[data-rtx="it"] .rt-map canvas{height:340px;border-radius:50% 50% 0 0/22% 22% 0 0}
+[data-rtx="it"] .rt-map figcaption{text-align:center;font:500 9px "Inter",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--primary)}
+[data-rtx="it"] .rt-cities .rt-rows button{grid-template-columns:1fr;text-align:center;justify-items:center;border-bottom:1px solid var(--border)}
+[data-rtx="it"] .rt-cities .rt-rows i{font:italic 400 13px "Bodoni Moda",serif;color:var(--accent)}
+[data-rtx="it"] .rt-cities .rt-rows b{font:italic 400 30px "Bodoni Moda","Noto Serif TC",serif;color:var(--primary)}
+/* 收藏：圓形標籤（時尚雜誌索引） */
+[data-rtx="it"] .cidx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+[data-rtx="it"] .cidx button{width:74px;height:74px;border-radius:50%;border:1px solid var(--primary);background:none;flex-direction:column;font:500 10px "Inter","Noto Sans TC",sans-serif;letter-spacing:.14em}
+[data-rtx="it"] .cidx button.on{background:var(--primary);color:#F7E9D2}
+/* 新增旅行：置中、拱形步驟 */
+[data-rtx="it"] .wiz-prog{display:flex;justify-content:center;gap:6px}
+[data-rtx="it"] .wiz-prog i{width:28px;height:36px;border-radius:14px 14px 0 0;background:none;border:1px solid var(--primary)}
+[data-rtx="it"] .wiz-prog i.done{background:color-mix(in srgb,var(--primary) 30%,transparent)}[data-rtx="it"] .wiz-prog i.on{background:var(--primary)}
+[data-rtx="it"] .wiz-h{text-align:center}
+[data-rtx="it"] .wiz-h small{letter-spacing:.4em;color:var(--accent)}
+[data-rtx="it"] .wiz-h h2{font:italic 400 32px "Bodoni Moda","Noto Serif TC",serif;color:var(--primary)}
+[data-rtx="it"] .wiz-row{text-align:center;border:0;border-bottom:1px solid var(--border)}
+/* 日期：Lifestyle（置中斜體月份、圓形日期） */
+[data-rtx="it"] .dr-mh{text-align:center;font:italic 400 26px "Bodoni Moda","Noto Serif TC",serif;color:var(--primary)}
+[data-rtx="it"] .dr-w{font:500 9px "Inter",sans-serif;letter-spacing:.3em}
+[data-rtx="it"] .dr-d{font:400 15px "Bodoni Moda",serif;border-radius:50%}
+[data-rtx="it"] .dr-d.s::before,[data-rtx="it"] .dr-d.e::before{background:#3A2318!important}
+[data-rtx="it"] .dr-box{border:1px solid var(--primary);border-radius:20px 20px 0 0}
+
+/* ═══════════════ 07 瑞士｜地圖導視 ═══════════════ */
+
+
+
+
+
+
+/* 國家頁：COUNTRY → COORDINATES（封面內）→ MAP → REGIONS → PLACES */
+
+
+
+
+
+
+
+
+
+/* 收藏：Index Grid（編號方格） */
+
+
+
+
+/* 新增旅行：01 DATE 02 COUNTRY…（編號表格步驟） */
+
+
+
+
+
+
+
+
+/* 日期：精準 Grid（全格線、週數欄感、紅色只做選取） */
+
+
+
+
+
+
+
+
+
+/* ═══════════════ 08 英國｜Vintage Gazette ═══════════════ */
+[data-rtx="uk"] .rth-uk .hb-last{column-count:1;border-top:3px double var(--text);border-bottom:3px double var(--text);padding:10px 0;margin:4px 0 14px}
+[data-rtx="uk"] .rth-uk .hb-last::before{content:"❧  THE FRONT PAGE  ❧";display:block;text-align:center;font:400 10px "Old Standard TT",serif;letter-spacing:.3em;color:var(--accent);margin-bottom:6px}
+[data-rtx="uk"] .rth-uk .hb-globe::before{content:"PLATE I. — A MAP OF THE TRAVELLER’S WORLD";display:block;text-align:center;font:400 10px "Old Standard TT",serif;letter-spacing:.18em;margin-bottom:6px}
+[data-rtx="uk"] .rth-uk .hb-countries .ds-row{border-bottom:1px dotted #8A7860}
+[data-rtx="uk"] .rth-uk .hb-countries .ds-row::after{content:"";flex:1;border-bottom:1px dotted #8A7860;margin:0 6px}
+/* 國家頁：GAZETTE → COUNTRY → MAP（插頁） → COUNTIES / CITIES（目錄點線） → PLACES */
+[data-rtx="uk"] .rt-node .rtc{order:1}[data-rtx="uk"] .rt-node .rt-map{order:2}[data-rtx="uk"] .rt-node .rt-cities{order:3}[data-rtx="uk"] .rt-node .rt-keep{order:4}[data-rtx="uk"] .rt-node .rt-more{order:5}
+[data-rtx="uk"] .rt-map{padding:6px;border:1px solid var(--text);outline:1px solid var(--text);outline-offset:3px;margin:10px 4px 22px}
+[data-rtx="uk"] .rt-map canvas{height:280px}
+[data-rtx="uk"] .rt-map figcaption{text-align:center;font:italic 400 12px "Old Standard TT","Noto Serif TC",serif}
+[data-rtx="uk"] .rt-map figcaption::before{content:"Plate II. — "}
+[data-rtx="uk"] .rt-cities .rt-rows button{grid-template-columns:auto 1fr auto;border-bottom:0;min-height:36px;padding:6px 0;position:relative}
+[data-rtx="uk"] .rt-cities .rt-rows button b{font:400 17px "Old Standard TT","Noto Serif TC",serif;background:var(--background);padding-right:6px;z-index:1}
+[data-rtx="uk"] .rt-cities .rt-rows button em{background:var(--background);padding-left:6px;z-index:1;font:italic 400 12px "Old Standard TT",serif}
+[data-rtx="uk"] .rt-cities .rt-rows button::after{content:"";position:absolute;left:34px;right:0;bottom:12px;border-bottom:1px dotted var(--text)}
+[data-rtx="uk"] .rt-cities .rt-rows i{font:400 12px "Old Standard TT",serif;color:var(--accent)}
+[data-rtx="uk"] .rt-cities .rt-rows small{display:none}
+/* 收藏：Catalogue（雙線框、羅馬數字） */
+[data-rtx="uk"] .cidx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;counter-reset:uc}
+[data-rtx="uk"] .cidx button{counter-increment:uc;border:1px solid var(--text);border-radius:0;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--text);background:var(--surface);font:400 13px "Old Standard TT","Noto Serif TC",serif;justify-content:flex-start;padding:8px 10px}
+[data-rtx="uk"] .cidx button::before{content:counter(uc,upper-roman) ".";color:var(--accent);margin-right:6px}
+[data-rtx="uk"] .cidx button.on{background:var(--primary);color:#F8F1DF}
+/* 新增旅行：TRAVEL GAZETTE（日期 → 目的地 → 筆記 → 同行） */
+[data-rtx="uk"] .wiz-prog{display:block;text-align:center;border-top:3px double var(--text);border-bottom:3px double var(--text);padding:6px 0}
+[data-rtx="uk"] .wiz-prog i{display:inline-block;width:auto;height:auto;background:none;border-radius:0;margin:0 4px}
+[data-rtx="uk"] .wiz-prog i span{display:inline;font:400 9px "Old Standard TT",serif;letter-spacing:.1em;color:var(--text-muted)}
+[data-rtx="uk"] .wiz-prog i.on span{color:var(--accent);font-weight:700}
+[data-rtx="uk"] .wiz-prog i+i::before{content:"·";margin-right:6px;color:var(--text-muted)}
+[data-rtx="uk"] .wiz-h{text-align:center}
+[data-rtx="uk"] .wiz-h::before{content:"THE TRAVEL GAZETTE · ENTRY No. " attr(data-no);display:block;font:400 9px "Old Standard TT",serif;letter-spacing:.24em;margin-bottom:4px}
+[data-rtx="uk"] .wiz-h h2{font:400 24px "Old Standard TT","Noto Serif TC",serif}
+[data-rtx="uk"] .wiz-row{border:0;border-bottom:1px dotted #8A7860}
+/* 日期：Vintage Calendar（雙線框、羅馬月份、星期小型大寫） */
+[data-rtx="uk"] .dr-m{border:1px solid var(--text);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--text);padding:10px}
+[data-rtx="uk"] .dr-mh{text-align:center;font:400 17px "Old Standard TT","Noto Serif TC",serif;font-variant:small-caps;letter-spacing:.1em;border-bottom:3px double var(--text);padding-bottom:4px}
+[data-rtx="uk"] .dr-w{font:400 11px "Old Standard TT",serif;font-variant:small-caps}
+[data-rtx="uk"] .dr-d{font:400 15px "Old Standard TT",serif}
+[data-rtx="uk"] .dr-d.today{text-decoration:none;box-shadow:inset 0 0 0 1px var(--accent);border-radius:50%}
+[data-rtx="uk"] .dr-d.s::before,[data-rtx="uk"] .dr-d.e::before{background:var(--primary)!important;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--primary)}
+[data-rtx="uk"] .dr-box{border:1px solid var(--text);border-radius:0;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--text)}
+[data-rtx="us"] .rt-keep .rt-rows button{grid-template-columns:1fr auto}
+/* 日期面板的按鈕列：主要按鈕佔滿，次要按鈕不換行 */
+[data-rtx] .sheet .sf .btn{white-space:nowrap}
+[data-rtx] .sheet .sf .btn.pri{flex:2}
+
+/* ═════ 國家／城市頁下半部（.rt-more）：12 主題各自的區塊順序與版型（2026-11-15）═════
+ * regional-ui.js 的 groupMore() 把原本的共用長串分成 data-b 區塊：trips 旅行、places 地點、areas 區域、bd 商圈、lines 清單、switch、links。
+ * 這裡只決定「順序」與「區塊語言」，內容與按鈕是同一份。 */
+.rt-more{display:flex;flex-direction:column}
+.rt-blk[data-b="hidden"]{display:none}
+.rt-blk{min-width:0}
+/* 01 台灣：地點表先、區域做成路牌、每塊是有深色上框的資訊面板 */
+[data-rtx="tw"] .rt-blk[data-b="places"]{order:1}[data-rtx="tw"] .rt-blk[data-b="areas"]{order:2}[data-rtx="tw"] .rt-blk[data-b="bd"]{order:3}[data-rtx="tw"] .rt-blk[data-b="trips"]{order:4}[data-rtx="tw"] .rt-blk[data-b="lines"]{order:5}[data-rtx="tw"] .rt-blk[data-b="switch"]{order:6}[data-rtx="tw"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="tw"] .rt-blk:not([data-b="links"]):not([data-b="switch"]){background:var(--surface);border-top:3px solid #22272B;padding:2px 10px 10px;margin:0 0 10px}
+[data-rtx="tw"] .rt-blk[data-b="areas"] .chips .chip{background:#22272B;color:#F2C14E;border:0;border-radius:3px;font-weight:900}
+[data-rtx="tw"] .rt-blk[data-b="lines"] .jr-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+/* 02 日本：檔案編號（No.01…），細線分隔，清單兩欄 */
+.rt-more{counter-reset:blk}
+[data-rtx="jp"] .rt-blk[data-b="trips"]{order:1}[data-rtx="jp"] .rt-blk[data-b="places"]{order:2}[data-rtx="jp"] .rt-blk[data-b="lines"]{order:3}[data-rtx="jp"] .rt-blk[data-b="areas"]{order:4}[data-rtx="jp"] .rt-blk[data-b="bd"]{order:5}[data-rtx="jp"] .rt-blk[data-b="switch"]{order:6}[data-rtx="jp"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="jp"] .rt-blk:not([data-b="links"]):not([data-b="switch"]){counter-increment:blk;border-top:.5px solid var(--text);padding:14px 0 6px;margin-top:6px}
+[data-rtx="jp"] .rt-blk:not([data-b="links"]):not([data-b="switch"])::before{content:"No." counter(blk,decimal-leading-zero) " — ARCHIVE";display:block;font:500 9.5px "Inter",sans-serif;letter-spacing:.3em;color:var(--text-muted);margin-bottom:6px}
+[data-rtx="jp"] .rt-blk[data-b="lines"] .jr-lines{columns:2;column-gap:20px;column-rule:.5px solid var(--border)}
+/* 03 美國：報紙欄位（地點兩欄、粗橫線） */
+[data-rtx="us"] .rt-blk[data-b="places"]{order:1}[data-rtx="us"] .rt-blk[data-b="trips"]{order:2}[data-rtx="us"] .rt-blk[data-b="bd"]{order:3}[data-rtx="us"] .rt-blk[data-b="lines"]{order:4}[data-rtx="us"] .rt-blk[data-b="areas"]{order:5}[data-rtx="us"] .rt-blk[data-b="switch"]{order:6}[data-rtx="us"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="us"] .rt-blk:not([data-b="links"]):not([data-b="switch"]){border-top:4px solid #1B2A4A;padding-top:6px;margin-top:10px}
+[data-rtx="us"] .rt-blk[data-b="places"] .ixl{columns:2;column-gap:14px;column-rule:1px solid #1B2A4A}[data-rtx="us"] .rt-blk[data-b="places"] .ix{break-inside:avoid;width:100%}
+/* 04 韓國：Lookbook 兩欄磚格、區域是黑色大膠囊 */
+
+
+
+
+/* 05 法國：不對稱縮排、清單先（像雜誌的註記欄） */
+[data-rtx="fr"] .rt-blk[data-b="lines"]{order:1}[data-rtx="fr"] .rt-blk[data-b="places"]{order:2}[data-rtx="fr"] .rt-blk[data-b="trips"]{order:3}[data-rtx="fr"] .rt-blk[data-b="areas"]{order:4}[data-rtx="fr"] .rt-blk[data-b="bd"]{order:5}[data-rtx="fr"] .rt-blk[data-b="switch"]{order:6}[data-rtx="fr"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="fr"] .rt-blk[data-b="lines"],[data-rtx="fr"] .rt-blk[data-b="trips"]{margin-left:var(--fr-col,22%);border-left:1px solid var(--text);padding-left:12px}
+[data-rtx="fr"] .rt-blk[data-b="places"]{margin-right:10%}
+/* 06 義大利：第一個地點放大（時尚雜誌主圖位）、粗襯線編號 */
+[data-rtx="it"] .rt-blk[data-b="places"]{order:1}[data-rtx="it"] .rt-blk[data-b="trips"]{order:2}[data-rtx="it"] .rt-blk[data-b="lines"]{order:3}[data-rtx="it"] .rt-blk[data-b="bd"]{order:4}[data-rtx="it"] .rt-blk[data-b="areas"]{order:5}[data-rtx="it"] .rt-blk[data-b="switch"]{order:6}[data-rtx="it"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="it"] .rt-blk[data-b="places"] .ix:first-child{background:var(--primary);color:#fff;padding:16px 14px;border:0}[data-rtx="it"] .rt-blk[data-b="places"] .ix:first-child *{color:#fff}[data-rtx="it"] .rt-blk[data-b="places"] .ix:first-child b{font-size:22px}
+[data-rtx="it"] .rt-blk[data-b="lines"] .jr-lines li{font-family:"Playfair Display","Noto Serif TC",serif;font-style:italic}
+/* 07 瑞士：商圈與地點先（資訊優先）、編號格狀表 */
+
+
+
+
+
+/* 08 英國：每塊都是雙線框的「章節」、旅行與清單在前（像舊旅行指南的時刻表） */
+[data-rtx="uk"] .rt-blk[data-b="trips"]{order:1}[data-rtx="uk"] .rt-blk[data-b="lines"]{order:2}[data-rtx="uk"] .rt-blk[data-b="places"]{order:3}[data-rtx="uk"] .rt-blk[data-b="bd"]{order:4}[data-rtx="uk"] .rt-blk[data-b="areas"]{order:5}[data-rtx="uk"] .rt-blk[data-b="switch"]{order:6}[data-rtx="uk"] .rt-blk[data-b="links"]{order:7}
+[data-rtx="uk"] .rt-blk:not([data-b="links"]):not([data-b="switch"]){border:3px double var(--text);padding:4px 12px 10px;margin:0 0 12px;background:rgba(255,255,255,.25)}
+[data-rtx="uk"] .rt-blk[data-b="lines"] .jr-lines li{display:flex;gap:6px}[data-rtx="uk"] .rt-blk[data-b="lines"] .jr-lines li::after{content:"";flex:1;order:1;border-bottom:1px dotted var(--text-muted);margin-bottom:5px}
+
+/* ═════ 表單結構：編輯旅行（Sheet）、新增／編輯造訪、新增購買紀錄（頁面）— 欄位相同，結構依主題（2026-11-15）═════
+ * 只裝飾每個欄位的「欄名」（第一個 label）；欄位裡的勾選 label（例如「本次旅行我沒有參與」）不編號。 */
+:is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"]){counter-reset:fld}
+:is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{counter-increment:fld}
+/* 台灣：每欄是有號碼牌的路牌（黃底黑字編號）＋深色上框 */
+[data-rtx="tw"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{border-top:2px solid #22272B;padding-top:8px}
+[data-rtx="tw"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld,decimal-leading-zero);display:inline-block;background:#F2C14E;color:#22272B;font:900 11px "Inter",sans-serif;padding:2px 5px;margin-right:6px;border-radius:2px}
+/* 日本：「No.01」細字編號，大量留白 */
+[data-rtx="jp"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:"No." counter(fld,decimal-leading-zero) "　";color:var(--accent)}
+/* 美國：帳本式兩欄（左欄位名、右內容），粗橫線 */
+[data-rtx="us"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;border-top:2px solid #1B2A4A;padding-top:8px}
+[data-rtx="us"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child{font:700 10.5px "Oswald","Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+[data-rtx="us"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld) ". "}
+/* 韓國：無框、大字標籤、粗黑底線 */
+
+
+/* 法國：內容退到右側欄線，標籤懸掛在左邊界（不對稱，不擠壓長標籤） */
+[data-rtx="fr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{padding-left:14%;border-top:1px solid var(--border);padding-top:10px}
+[data-rtx="fr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child{margin-left:-16.3%;display:block}
+[data-rtx="fr"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld,lower-roman) ". ";color:var(--primary)}
+/* 義大利：羅馬數字大編號＋陶土色分隔 */
+[data-rtx="it"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{border-top:2px solid var(--primary);padding-top:6px}
+[data-rtx="it"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld,upper-roman);display:block;font:italic 400 30px/1 "Playfair Display",serif;color:var(--primary)}
+/* 瑞士：沿用所有 Sheet 共用的「編號｜內容」嚴格網格（rt-runtime.css chf 計數），這裡只把編號放大。
+ * （不另外計數：之前兩套計數互相覆蓋，編號變成 00） */
+
+
+/* 英國：每欄一個雙線框、置中小型大寫標籤 */
+[data-rtx="uk"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{border:3px double var(--text);padding:6px 10px 10px}
+[data-rtx="uk"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child{display:block;text-align:center;font-variant:small-caps;letter-spacing:.12em}
+[data-rtx="uk"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:"§ " counter(fld,upper-roman) " · "}
+/* 泰國：芒果底上的白色圓角欄位卡 */
+[data-rtx="th"] .sheet[data-sheet="tripEdit"] .sb{background:var(--th-mango-l)}
+[data-rtx="th"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{background:#fff;border-radius:18px;padding:10px 12px;margin:0 0 10px}
+[data-rtx="th"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--th-tomato);color:#fff;font:700 11px var(--th-head);margin-right:6px}
+/* 西班牙：Nº 編號＋粗細雙線 */
+[data-rtx="es"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{background:var(--es-rule);padding-top:14px}
+[data-rtx="es"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:"Nº" counter(fld) "  ";font:400 16px var(--es-head);color:var(--es-ochre);letter-spacing:0}
+/* 澳洲：等寬「§01」標籤＋外框欄位（野外記錄表） */
+[data-rtx="au"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field{border:1.5px solid #DCD3C2;border-radius:8px;padding:8px 10px}
+[data-rtx="au"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:"§" counter(fld,decimal-leading-zero) " ";color:var(--au-coral)}
+/* 墨西哥：每欄一條色帶標題（依序換色） */
+[data-rtx="mx"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child{display:block;background:var(--mx-mustard);padding:5px 8px;margin:0 0 6px}
+[data-rtx="mx"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field:nth-of-type(4n+2)>label:first-child{background:var(--mx-teal);color:#fff}[data-rtx="mx"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field:nth-of-type(4n+3)>label:first-child{background:var(--mx-coral);color:#fff}[data-rtx="mx"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field:nth-of-type(4n)>label:first-child{background:var(--mx-blue);color:#fff}
+[data-rtx="mx"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field>label:first-child::before{content:counter(fld,decimal-leading-zero) " "}
+
+/* ═════ 首頁地球下方圖例（ds-legend）＋說明列：8 主題各自的地圖說明語言 ═════ */
+[data-rtx="tw"] .ds-legend{background:#22272B;color:#fff;padding:6px 10px;border-radius:3px;font-weight:700}[data-rtx="tw"] .ds-legend .lb{color:#F2C14E}[data-rtx="tw"] .ds-legend i{border-radius:2px}
+[data-rtx="jp"] .ds-legend{border-top:.5px solid var(--text);border-bottom:.5px solid var(--text);padding:6px 0;font:400 10px "Inter",sans-serif;letter-spacing:.2em}[data-rtx="jp"] .ds-legend i{width:6px;height:6px}
+[data-rtx="us"] .ds-legend{justify-content:flex-start;border-top:4px solid #1B2A4A;padding-top:6px;font:700 10.5px "Oswald","Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase}[data-rtx="us"] .ds-legend i{border-radius:0}
+
+[data-rtx="fr"] .ds-legend{justify-content:flex-end;font:italic 400 12px "Playfair Display",serif}[data-rtx="fr"] .ds-legend .lb{margin-right:auto}
+[data-rtx="it"] .ds-legend{font:italic 400 13px "Playfair Display",serif;color:var(--primary)}[data-rtx="it"] .ds-legend i{width:12px;height:4px;border-radius:0}
+
+[data-rtx="uk"] .ds-legend{border:3px double var(--text);padding:5px 8px;font-variant:small-caps;letter-spacing:.06em}
+
+/* 美國帳本兩欄：只給單一輸入的欄位；日期、目的地、同行者這種寬元件改成「欄名在上」整寬，避免名字被截斷 */
+[data-rtx="us"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field:has(.pc-pick,.dr,.dlist,.trip-av-row,.chips,.btnrow,textarea){display:block}
+[data-rtx="us"] :is(.sheet[data-sheet="tripEdit"] .sb,.view[data-view="visit"],.view[data-view="price"])>.field:has(.pc-pick,.dr,.dlist,.trip-av-row,.chips,.btnrow,textarea)>label:first-child{display:block;margin-bottom:6px}
+
+/* ═════ 日期選擇器：格子結構（不只換選取色）— 8 主題 ═════
+ * forms.js 給每個月份標題 data-en（英文月份）、每個週末日期 .we；操作與資料完全不變。 */
+/* 台灣：時刻表格線、週末紅字、月份帶加英文 */
+[data-rtx="tw"] .dr-g{gap:0;border-top:1px solid #A9A5A0;border-left:1px solid #A9A5A0}[data-rtx="tw"] .dr-g>*{border-right:1px solid #A9A5A0;border-bottom:1px solid #A9A5A0}
+[data-rtx="tw"] .dr-d.we{color:var(--primary);font-weight:900}[data-rtx="tw"] .dr-mh::after{content:" · " attr(data-en);color:#F2C14E;font:700 11px "Inter",sans-serif;letter-spacing:.12em}
+/* 日本：週末朱紅、今天小點、日期細字 */
+[data-rtx="jp"] .dr-d{font-weight:300}[data-rtx="jp"] .dr-d.we{color:var(--accent)}[data-rtx="jp"] .dr-d.today{text-decoration:underline;text-underline-offset:4px}
+/* 美國：週末整欄淡色底、英文月份大寫副標 */
+[data-rtx="us"] .dr-d.we{background:rgba(27,42,74,.06)}[data-rtx="us"] .dr-mh::after{content:attr(data-en);display:block;font:500 11px "Inter",sans-serif;letter-spacing:.3em;color:var(--primary)}
+/* 韓國：無框，週末灰、選取黑方塊（已在選取規則） */
+
+/* 法國：日期斜體襯線、週末酒紅、英文月份小字斜體 */
+[data-rtx="fr"] .dr-d{font:italic 400 15px "Playfair Display",serif}[data-rtx="fr"] .dr-d.we{color:var(--primary)}[data-rtx="fr"] .dr-mh::after{content:" — " attr(data-en);font:400 10px "Inter",sans-serif;font-style:normal;letter-spacing:.24em;color:var(--text-muted)}
+/* 義大利：週末陶土底圓形 */
+[data-rtx="it"] .dr-d.we:not(.s):not(.e){color:var(--primary);font-style:italic}[data-rtx="it"] .dr-mh::before{content:attr(data-mm) " / ";font-size:14px;letter-spacing:.1em}
+/* 瑞士：月份前加 01–12 編號，週末紅 */
+
+/* 英國：時刻表點線列、週末小型大寫 */
+[data-rtx="uk"] .dr-g{row-gap:0}[data-rtx="uk"] .dr-d{border-bottom:1px dotted var(--text-muted)}[data-rtx="uk"] .dr-d.we{font-style:italic;color:var(--primary)}
+
+/* 瑞士：頁面型表單（造訪、購買）沒有 Sheet 的 chf 網格，這裡給同樣的「編號｜內容」 */
+
+
+
+
+
+:is([data-rtx="us"],[data-rtx="jp"],[data-rtx="uk"],[data-rtx="es"],[data-rtx="au"]) section.sh{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:10px;align-items:center}
+:is([data-rtx="us"],[data-rtx="jp"],[data-rtx="uk"],[data-rtx="es"],[data-rtx="au"]) section.sh>.jr-kick{margin:0;padding:8px 0}
+:is([data-rtx="us"],[data-rtx="jp"],[data-rtx="uk"],[data-rtx="es"],[data-rtx="au"]) section.sh>.chips{min-width:0;padding:6px 0}
+:is([data-rtx="us"],[data-rtx="jp"],[data-rtx="uk"],[data-rtx="es"],[data-rtx="au"]) section.sh>:is(.jr-h,.ixl,.linkbtn){grid-column:1/-1}
+
+[data-rtx="us"] section.sh>.jr-kick{font:700 11px "Oswald","Inter",sans-serif;text-transform:uppercase;border-right:4px solid #1B2A4A}
+[data-rtx="jp"] section.sh>.jr-kick,[data-rtx="jp"] section.sh>.chips{border-bottom:.5px solid var(--border)}[data-rtx="jp"] section.sh>.jr-kick{letter-spacing:.3em;font-weight:300}
+[data-rtx="uk"] section.sh>.jr-kick{font-variant:small-caps;letter-spacing:.08em;border-bottom:1px dotted var(--text-muted)}[data-rtx="uk"] section.sh>.chips{border-bottom:1px dotted var(--text-muted)}
+[data-rtx="tw"] section.sh .chips .chip{background:#22272B;color:#fff;border:0;border-radius:3px;font-weight:700}[data-rtx="tw"] section.sh>.jr-kick{border-left:4px solid var(--primary);padding-left:6px}
+
+[data-rtx="fr"] section.sh>.jr-kick{font:italic 400 16px "Playfair Display","Noto Serif TC",serif;letter-spacing:0;text-transform:none;margin-left:var(--fr-col,22%)}
+[data-rtx="it"] section.sh>.jr-kick{font:italic 400 20px "Playfair Display","Noto Serif TC",serif;color:var(--primary);letter-spacing:0;text-transform:none}
+
+/* ═════ 中文排版策略（2026-11-15）════
+ * 中文只有兩種字體可用：內建的思源宋體（Noto Serif TC）與系統黑體（Google 的 Noto Sans TC 載得到就用，iPhone 載不到時是蘋方）。
+ * 不假裝有更多中文字體；主題之間的中文差異靠：宋體／黑體的選擇、字重、行高、字距、內文與標題比例。 */
+[data-rtx="tw"] .view{line-height:1.6;letter-spacing:0}
+[data-rtx="jp"] .view{line-height:1.9;letter-spacing:.05em}
+[data-rtx="us"] .view{line-height:1.5;letter-spacing:0}
+
+[data-rtx="fr"] .view{line-height:1.75;letter-spacing:.02em}
+[data-rtx="it"] .view{line-height:1.7;letter-spacing:.02em}
+
+[data-rtx="uk"] .view{line-height:1.7;letter-spacing:.03em}
+[data-rtx="th"] .view{line-height:1.55;letter-spacing:-.005em}
+[data-rtx="es"] .view{line-height:1.75;letter-spacing:.03em}
+[data-rtx="au"] .view{line-height:1.5;letter-spacing:0}
+[data-rtx="mx"] .view{line-height:1.45;letter-spacing:.015em}
+/* 中文標題：宋體主題（日、法、義、英、西）用思源宋體；黑體主題各自字重與字距 */
+[data-rtx="th"] .rtm h1,[data-rtx="th"] .rtp h1{font-weight:700;letter-spacing:-.02em}
+[data-rtx="au"] .rtm h1,[data-rtx="au"] .rtp h1{font-weight:800;letter-spacing:-.04em}
+[data-rtx="mx"] .rtm-zh,[data-rtx="mx"] .rtp h1{letter-spacing:.08em}

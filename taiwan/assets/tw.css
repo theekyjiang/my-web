@@ -1,0 +1,62 @@
+/* 台灣旅行手冊：共同設計語言
+   底：磨石子米白；字：墨；地區色：北 雨港藍／中 山茶綠／南 磚紅／東 太平洋青／離島 天人菊金
+   字體：標題 Noto Serif TC（像老招牌的宋體），內文 Noto Sans TC；路線號用公路牌樣式 */
+@view-transition{navigation:auto}
+:root{
+  --paper:#EFEAE1;--paper2:#E6DFD3;--card:#FBF8F2;--ink:#1D1C1A;--mute:#6A655C;--rule:#D6CDBE;
+  --n:#3E5C76;--c:#3F6B4E;--s:#B0472F;--e:#1F7A8C;--i:#B9852A;
+  --n-t:#E1E8EE;--c-t:#E2EBE3;--s-t:#F3E1DA;--e-t:#DCEDF0;--i-t:#F4EAD6;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --navh:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 18%,rgba(0,0,0,.05) 1.2px,transparent 1.6px),radial-gradient(circle at 63% 71%,rgba(176,71,47,.07) 1.4px,transparent 1.8px),radial-gradient(circle at 81% 33%,rgba(62,92,118,.06) 1px,transparent 1.4px);
+  background-size:37px 41px,53px 47px,29px 31px;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:900;margin:0;letter-spacing:.02em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.measure{max-width:38em}
+.mute{color:var(--mute)}
+small,.sm{font-size:13.5px}
+/* 頂部：站名＋桌機導覽 */
+.top{display:flex;align-items:center;gap:16px;padding:16px 20px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:900 20px/1 var(--serif)}
+.brand span{font-size:12.5px;color:var(--mute)}
+.dnav{margin-left:auto;display:none;gap:2px}
+.dnav a{text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:999px}
+.dnav a[aria-current]{background:var(--ink);color:var(--paper)}
+.dnav a.soon,.bnav a.soon{opacity:.38;pointer-events:none}
+/* 手機底部導覽（桌機隱藏，見檔尾） */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,248,242,.96);backdrop-filter:blur(8px);border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);view-transition-name:bnav}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--navh);text-decoration:none;font-size:11.5px;color:var(--mute)}
+.bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.bnav [aria-current]{color:var(--ink);font-weight:700}
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(29,28,26,.35)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto}
+.sheet h2{font-size:18px;margin-bottom:8px}
+.sheet a{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--rule);text-decoration:none}
+.sheet a small{color:var(--mute)}
+.sheet a.soon{opacity:.4;pointer-events:none}
+/* 地區色點 */
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.d-n{background:var(--n)}.d-c{background:var(--c)}.d-s{background:var(--s)}.d-e{background:var(--e)}.d-i{background:var(--i)}
+/* 公路牌：省道／縣道號 */
+.shield{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 6px;border-radius:12px 12px 14px 14px/10px 10px 16px 16px;
+  background:#fff;border:2px solid var(--ink);font:800 12.5px/1 var(--sans);letter-spacing:-.02em;vertical-align:-5px}
+/* 鐵窗花分隔：只用在章節開頭 */
+.grille{height:22px;background:
+  radial-gradient(circle at 11px 11px,transparent 5px,var(--ink) 5.5px,var(--ink) 6.5px,transparent 7px) 0 0/22px 22px,
+  linear-gradient(45deg,transparent 46%,var(--ink) 47%,var(--ink) 53%,transparent 54%) 0 0/22px 22px;opacity:.10}
+footer.ft{max-width:1120px;margin:56px auto 0;padding:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important}}
+@media (min-width:900px){.dnav{display:flex}.bnav{display:none}body{padding-bottom:0}}
