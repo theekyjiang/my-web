@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十年旅行 2027–2037</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：左邊是年份書脊與小沐的年齡，右邊是旅行頁；每趟旅行一枚章，顏色＝狀態 */
+:root{
+  --paper:#ECEEE8; --sheet:#F8F8F3; --ink:#1E2A38; --sub:#5B6571; --rule:#C8CEC4; --hair:#DDE1D8;
+  --stamp:#B03A2E; --sea:#2B6A77; --moss:#677536; --gold:#A97E22; --tape:rgba(169,126,34,.16);
+  --f-num:"Young Serif","Noto Serif TC",Georgia,serif; --f-h:"Noto Serif TC","Songti TC",serif; --f-b:"Noto Sans TC","PingFang TC",system-ui,sans-serif; --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141A20;--sheet:#1B222A;--ink:#E5E8E2;--sub:#9AA4AE;--rule:#34404B;--hair:#28323C;--stamp:#E06A5E;--sea:#71B3C0;--moss:#AEB971;--gold:#D9B45C;--tape:rgba(217,180,92,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141A20;--sheet:#1B222A;--ink:#E5E8E2;--sub:#9AA4AE;--rule:#34404B;--hair:#28323C;--stamp:#E06A5E;--sea:#71B3C0;--moss:#AEB971;--gold:#D9B45C;--tape:rgba(217,180,92,.14);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--f-b);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.book{max-width:880px;margin:0 auto}
+.mono{font-family:var(--f-m);font-size:12.5px;letter-spacing:.02em}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+
+/* 刊頭 */
+.back{display:inline-block;margin:14px 0 0;font-size:14px;color:var(--sub);text-decoration:none}
+.mast{padding:22px 0 8px;display:grid;gap:6px}
+.mast .k{font-family:var(--f-m);font-size:12px;letter-spacing:.24em;color:var(--sub)}
+.mast h1{font-family:var(--f-num);font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:.01em}
+.mast h1 span{color:var(--stamp)}
+.mast p{margin:0;font-family:var(--f-h);font-weight:600;font-size:18px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.who span{border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:13px;background:var(--sheet)}
+.who span b{font-weight:500;color:var(--sea)}
+.mast .lede{max-width:62ch;color:var(--sub);font:400 14.5px/1.75 var(--f-b);margin:6px 0 0}
+
+/* 目錄（黏在上方） */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--paper);margin:14px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:6px 6px 0 0;border:1px solid transparent;color:var(--sub)}
+.tabs a:hover{color:var(--ink);border-color:var(--rule);background:var(--sheet)}
+
+section.sec{padding-top:26px}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sh h2{font-family:var(--f-h);font-weight:800;font-size:21px;letter-spacing:.04em}
+.sh em{font-family:var(--f-num);font-style:normal;color:var(--sub);font-size:15px}
+.note{font-size:13.5px;color:var(--sub);max-width:66ch}
+
+/* 時間軸（書脊） */
+.spine{position:relative;display:grid;gap:0;padding-left:0}
+.yr{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start;padding:10px 0;border-top:1px dashed var(--rule);text-decoration:none}
+.yr:first-child{border-top:0}
+.yr .y{font-family:var(--f-num);font-size:26px;line-height:1}
+.yr.ismsc .y{color:var(--stamp)}
+.yr .age{display:block;white-space:nowrap;font-family:var(--f-m);font-size:11.5px;color:var(--sub);margin-top:4px}
+.yr .st{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:3px 10px 3px 6px;font-size:13.5px;text-decoration:none;max-width:100%}
+.pill i{font-style:normal}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--sea);flex:none}
+.pill.s-fixed .dot{background:var(--stamp)}.pill.s-candidate .dot{background:var(--gold)}.pill.s-flexible .dot{background:transparent;border:1.5px dashed var(--moss)}
+.pill.s-flexible{border-style:dashed}
+.key{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--sea)}
+
+/* 年份頁 */
+.yearnav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.yearnav a{font-family:var(--f-num);font-size:14px;text-decoration:none;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;background:var(--sheet)}
+.page{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 8px;margin-top:16px;position:relative;box-shadow:0 1px 0 var(--hair)}
+.page::before{content:"";position:absolute;top:-9px;left:28px;width:74px;height:18px;background:var(--tape);transform:rotate(-3deg)}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.ph .y{font-family:var(--f-num);font-size:40px;line-height:.95}
+.ph .a{font-family:var(--f-h);font-weight:600;font-size:15px}
+.ph .a small{display:block;font-family:var(--f-m);font-size:11.5px;color:var(--sub);font-weight:400}
+.trip{display:grid;grid-template-columns:1fr 96px;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair);scroll-margin-top:64px}
+.trip:last-of-type{border-bottom:0}
+.trip h3{font-family:var(--f-h);font-weight:800;font-size:19px;line-height:1.35}
+.trip h3 .fl{margin-right:6px}
+.trip .pur{font-family:var(--f-h);font-weight:600;color:var(--sea);font-size:15px;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px;margin:10px 0 0;font-size:13.5px}
+.facts div{min-width:0;display:grid;grid-template-columns:4.6em 1fr;gap:6px;border-bottom:1px dotted var(--hair);padding:3px 0}
+.facts dt{color:var(--sub)}.facts dd{margin:0;min-width:0}
+.why{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--paper);font-size:14.5px}
+.why b{display:block;font-family:var(--f-m);font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font-family:var(--f-m);font-size:11.5px;padding:1px 7px;border:1px solid var(--rule);border-radius:3px;color:var(--sub);text-decoration:none}
+details.more{margin-top:10px;font-size:14px}
+details.more summary{cursor:pointer;color:var(--sea);font-size:13.5px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ "}
+details.more[open] summary::before{content:"－ "}
+.dl{display:grid;grid-template-columns:7em 1fr;gap:4px 12px;margin:8px 0}
+.dl dt{color:var(--sub);font-size:13px}.dl dd{margin:0;min-width:0}
+.dl ul{margin:0;padding-left:1.1em}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:13.5px;text-decoration:none;border:1px solid var(--ink);border-radius:4px;padding:5px 10px}
+.links a.pri{background:var(--ink);color:var(--sheet)}
+.also{font-size:13px;color:var(--sub);padding:10px 0 8px;border-top:1px dashed var(--rule);margin-top:4px}
+.also a{color:var(--ink)}
+
+/* 章 */
+.stamp{width:92px;height:92px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;text-align:center;color:var(--sea);transform:rotate(-8deg);position:relative;align-self:start}
+.stamp::before{content:"";position:absolute;inset:5px;border:1px solid currentColor;border-radius:50%}
+.stamp b{font-family:var(--f-num);font-weight:400;font-size:19px;line-height:1;display:block}
+.stamp span{font-family:var(--f-m);font-size:9.5px;letter-spacing:.12em;display:block;margin-top:3px;max-width:70px;line-height:1.25}
+.stamp.s-fixed{color:var(--stamp);transform:rotate(6deg)}
+.stamp.s-candidate{color:var(--gold)}
+.stamp.s-flexible{color:var(--moss);border-style:dashed}
+.stamp.s-flexible::before{border-style:dashed}
+
+/* 地圖 */
+.mapbox{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--hair);stroke:var(--rule);stroke-width:.6}
+.arc{fill:none;stroke-width:1.2;stroke-dasharray:3 3;opacity:.75}
+.arc.short{stroke:var(--sea)}.arc.long{stroke:var(--stamp)}
+.mdot{stroke:var(--sheet);stroke-width:1.5}
+.mlab{font-family:var(--f-m);font-size:10.5px;fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
+.tpe{fill:var(--ink)}
+.maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px;margin-top:10px;font-size:13.5px}
+.maplist a{text-decoration:none;display:flex;gap:8px;padding:3px 0;border-bottom:1px dotted var(--hair)}
+.maplist .mono{color:var(--sub);flex:none}
+
+/* 小沐 */
+.agebar{position:relative;margin-top:8px}
+.agerow{display:grid;grid-template-columns:repeat(11,1fr);border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--sheet)}
+.agerow div{padding:8px 4px;text-align:center;border-left:1px solid var(--hair);min-width:0}
+.agerow div:first-child{border-left:0}
+.agerow b{display:block;font-family:var(--f-num);font-weight:400;font-size:15px}
+.agerow span{display:block;font-family:var(--f-m);font-size:11px;color:var(--sub)}
+.stage{display:grid;grid-template-columns:repeat(11,1fr);margin-top:6px;gap:0}
+.stage div{font-size:12px;padding:4px 6px;border-radius:3px;margin:0 1px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st1{background:color-mix(in srgb,var(--gold) 22%,transparent)}.st2{background:color-mix(in srgb,var(--sea) 20%,transparent)}.st3{background:color-mix(in srgb,var(--moss) 24%,transparent)}
+.agegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.ag{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:14px}
+.ag h4{font-family:var(--f-num);font-weight:400;font-size:17px}
+.ag h4 small{font-family:var(--f-b);font-size:12.5px;color:var(--sub);margin-left:6px}
+.ag p{margin:4px 0 0;color:var(--sub);font-size:13.5px}
+
+/* 日本 */
+
+/* MSC */
+.msc{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px}
+.msc h3{font-family:var(--f-h);font-weight:800;font-size:22px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 6px}
+.route span{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;font-size:13.5px;background:var(--paper)}
+.route span.sea{border-style:dashed;color:var(--sub)}
+.route i{font-style:normal;color:var(--sub)}
+.warn{font-size:13px;color:var(--stamp);margin:4px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+.tbl th{font-weight:500;color:var(--sub);font-size:13px;width:34%}
+.tw{overflow-x:auto}
+.tbd{font-family:var(--f-m);font-size:12px;color:var(--gold);border:1px dashed var(--gold);border-radius:3px;padding:0 6px;white-space:nowrap}
+.day{display:grid;gap:6px;margin-top:8px}
+.day div{display:grid;grid-template-columns:3.5em 1fr;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px dotted var(--hair)}
+.day b{font-family:var(--f-h)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.two>div{min-width:0}
+.two h4{font-family:var(--f-h);font-size:15.5px;margin-bottom:4px}
+ul.chk{margin:4px 0 0;padding-left:1.1em;font-size:14px}
+
+/* 目的分類 */
+.cats{display:grid;grid-template-columns:repeat(var(--cc,2),minmax(0,1fr));grid-auto-flow:row dense;gap:8px}
+.cat.w{grid-column:span 2}
+.cat{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.cat h4{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-m);font-weight:500;font-size:13px;letter-spacing:.08em}
+.cat h4 b{font-family:var(--f-num);font-weight:400;font-size:20px;color:var(--stamp)}
+.cat h4 small{font-family:var(--f-b);letter-spacing:0;color:var(--sub);font-size:12.5px;margin-left:6px}
+.cat ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;line-height:1.45}
+.cat a{text-decoration:none}
+
+/* 資料盤點 */
+.rep td .mono,.rep th{white-space:nowrap}
+.s-exists{color:var(--sea)}.s-partial{color:var(--gold)}.s-missing{color:var(--stamp)}
+.badge{font-family:var(--f-m);font-size:11.5px;border:1px solid currentColor;border-radius:3px;padding:0 6px;white-space:nowrap}
+.lv{display:grid;gap:8px}
+.lvrow{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.lvrow .l{font-family:var(--f-m);font-size:12px;color:var(--sub);padding-top:2px}
+.lvrow ul{margin:4px 0 0;padding-left:1.1em;color:var(--sub);font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}
+.lc{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:14px}
+.lc h4{font-family:var(--f-h);font-size:15px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.lc table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+.lc td{padding:4px 0;border-bottom:1px dotted var(--hair);vertical-align:top}
+.lc td:last-child{text-align:right;padding-left:8px}
+.foot{margin-top:30px;font-size:12.5px;color:var(--sub);border-top:1px solid var(--rule);padding-top:10px}
+
+@media (max-width:620px){
+  .trip{grid-template-columns:1fr}
+  .trip .stamp{position:absolute;right:0;top:12px;width:66px;height:66px}
+  .trip .stamp b{font-size:14px}.trip .stamp span{display:none}
+  .trip{position:relative}.trip h3{padding-right:74px}
+  .two{grid-template-columns:1fr}
+  .yr{grid-template-columns:84px 1fr}
+  .stage div{font-size:10.5px;padding:3px 2px}
+  .agerow b{font-size:13px}.agerow span{font-size:10px}
+    .dl{grid-template-columns:5.5em 1fr}
+  .lvrow{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.stamp{transition:transform .25s}.trip:hover .stamp{transform:rotate(-2deg) scale(1.03)}}
+</style>
+</head>
+<body>
+<div class="book">
+  <a class="back" href="index.html">‹ 我的旅行</a>
+  <header class="mast">
+    <span class="k">MY 10-YEAR TRAVEL</span>
+    <h1>2027 <span>→</span> 2037</h1>
+    <p>我們一家三口的十年旅行</p>
+    <div class="who" id="who"></div>
+    <p class="lede">旅行跟著家庭的生活階段走，不是跟著國家數量走。同一個地方，因為孩子年齡、目的、季節、同行的人不同，就是一趟不同的旅行。</p>
+  </header>
+  <nav class="tabs" aria-label="目錄">
+    <a href="#timeline">時間軸</a><a href="#years">每一年</a><a href="#map">地圖</a><a href="#kid">小沐</a><a href="#msc">MSC</a><a href="#purpose">旅行目的</a><a href="#shared">語言卡</a><a href="#report">資料盤點</a>
+  </nav>
+  <section class="sec" id="timeline"><div class="sh"><h2>旅行時間軸</h2><em>Timeline</em></div><div class="spine" id="spine"></div>
+    <div class="key"><span><i class="dot" style="background:var(--stamp)"></i>固定</span><span><i class="dot"></i>規劃中</span><span><i class="dot" style="background:var(--gold)"></i>候選</span><span><i class="dot" style="background:transparent;border:1.5px dashed var(--moss)"></i>彈性（可以取消）</span></div></section>
+  <section class="sec" id="years"><div class="sh"><h2>每一年的旅行</h2><em>Year by Year</em></div><nav class="yearnav" id="yearnav" aria-label="年份"></nav><div id="pages"></div></section>
+  <section class="sec" id="map"><div class="sh"><h2>十年旅行地圖</h2><em>From Taipei</em></div><div class="mapbox" id="mapbox"></div><div class="maplist" id="maplist"></div>
+    <p class="note">紅色虛線是長程、藍色是短程。地點已加進「我的旅行地圖」，每趟只是「計畫」連結，不會算成去過。<a href="map/index.html">打開旅行地圖 ›</a></p></section>
+  <section class="sec" id="kid"><div class="sh"><h2>小沐的年齡時間軸</h2><em>Born 2025.08.21</em></div><div class="agebar" id="agebar"></div><div class="agegrid" id="agegrid"></div></section>
+  <section class="sec" id="msc"><div class="sh"><h2>2034 暑假 MSC 基隆出發郵輪</h2><em>Cruise</em></div><div class="msc" id="mscbox"></div></section>
+  <section class="sec" id="purpose"><div class="sh"><h2>旅行目的分類</h2><em>Purpose</em></div><div class="cats" id="cats"></div></section>
+  <section class="sec" id="shared"><div class="sh"><h2>語言卡與注意事項</h2><em>Phrases &amp; Notes</em></div>
+    <p class="note">注意事項由大到小：全球 → 國家 → 地區 → 城市 → 這趟旅行。</p>
+    <h3 class="note" style="margin:14px 0 4px;color:var(--ink);font-weight:700">注意事項</h3><div class="lv" id="notices"></div>
+    <h3 class="note" style="margin:18px 0 4px;color:var(--ink);font-weight:700">語言卡</h3><div class="cards" id="langs"></div>
+    <h3 class="note" style="margin:18px 0 4px;color:var(--ink);font-weight:700">新國家的地區與城市</h3><p class="note">只建立這十年真的會去的範圍。每個商圈的詳細規劃資訊在旅行地圖裡。</p><div class="lv" id="regions"></div><div class="cards" id="cities" style="margin-top:10px"></div></section>
+  <section class="sec" id="report"><div class="sh"><h2>資料盤點</h2><em>Missing Data Report</em></div><div id="rep"></div></section>
+  <p class="foot">2027～2037 十年旅行規劃 · 只新增、補缺、關聯、引用；原有旅行頁與地圖資料沒有被改動。日期未定的旅行只寫建議月份；2034 MSC 未公布的內容一律「待官方公布」。</p>
+</div>
+<script src="decade/data.js"></script>
+<script src="decade/report.js"></script>
+<script src="decade/map.js"></script>
+<script>
+(function(){
+var X=window.DECADE,R=window.DECADE_REPORT,M=window.DECADE_MAP;
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var B=new Date(X.birth+'T00:00:00');
+function ageAt(d){var y=d.getFullYear()-B.getFullYear(),m=d.getMonth()-B.getMonth();if(d.getDate()<B.getDate())m--;if(m<0){y--;m+=12}return {y:y,m:m}}
+function refDate(t){if(t.start)return new Date(t.start+'T00:00:00');if(t.month)return new Date(t.month+'-15T00:00:00');return null}
+function ageText(t){var d=refDate(t);if(!d){var a=ageAt(new Date(t.year+'-01-01T00:00:00')),b=ageAt(new Date(t.year+'-12-31T00:00:00'));return '約 '+a.y+'～'+b.y+' 歲'}var a2=ageAt(d);return a2.y+' 歲 '+a2.m+' 個月'}
+function yearAge(y){var a=ageAt(new Date(y+'-01-01T00:00:00')),b=ageAt(new Date(y+'-12-31T00:00:00'));return a.y+'～'+b.y+' 歲'}
+var ST=X.status,BUD=['','$','$$','$$$','$$$$'],BUDL=['','低','中','中高','高'];
+var HAUL={short:'短程',long:'長程'};
+var years=[];for(var y=2027;y<=2037;y++)years.push(y);
+var byYear={};X.trips.forEach(function(t){(byYear[t.year]=byYear[t.year]||[]).push(t)});
+var anchor=function(t){return t.id.toLowerCase()};
+var tbd='<span class="tbd">待官方公布</span>';
+
+/* 同行者 */
+$('who').innerHTML=X.members.map(function(m){return m===X.kid?'<span><b>'+esc(m)+'</b>　2025.08.21</span>':'<span>'+esc(m)+'</span>'}).join('');
+
+/* 時間軸 */
+$('spine').innerHTML=years.map(function(y){var ts=byYear[y]||[];var msc=ts.some(function(t){return t.cruise});
+  return '<div class="yr'+(msc?' ismsc':'')+'"><div><a href="#y'+y+'" class="y" style="text-decoration:none">'+y+(msc?' <span aria-hidden="true">🚢</span>':'')+'</a><span class="age">小沐 '+yearAge(y)+'</span></div><div class="st">'+
+  ts.map(function(t){return '<a class="pill s-'+t.status+'" href="#'+anchor(t)+'"><i class="dot"></i><i>'+t.flag+'</i>'+esc(t.dest)+'</a>'}).join('')+'</div></div>'}).join('');
+
+/* 每一年 */
+$('yearnav').innerHTML=years.map(function(y){return '<a href="#y'+y+'">'+y+'</a>'}).join('');
+function factRow(k,v){return '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>'}
+function noticeLinks(t){return (t.notices||[]).map(function(k){var n=X.notices[k];if(!n)return '';return '<a href="#n-'+k+'">'+esc(n.level+'・'+n.name)+'</a>'}).filter(Boolean).join('、')}
+function langLink(k){var l=X.lang[k];if(!l)return '';return '<a href="#l-'+k+'">'+esc(l.name)+'</a>'}
+function tripHTML(t){
+  var facts=[['目的地',esc(t.dest)],['國家',t.flag+' '+esc((t.countries||[t.country]).join('＋'))],['時間',esc(t.when)],['天數',esc(t.days)],['同行',esc(t.who)],['小沐',esc(ageText(t))],['類型',esc(t.style)],['距離',HAUL[t.haul]],['方式',esc(t.mode)],['預算',BUD[t.budget]+' '+BUDL[t.budget]],['狀態',ST[t.status]]];
+  var more='<details class="more"><summary>詳細資料</summary><dl class="dl">'+
+    '<dt>Trip ID</dt><dd class="mono">'+t.id+'</dd><dt>Trip Purpose</dt><dd>'+esc(t.purpose)+'</dd><dt>Travel Style</dt><dd>'+esc(t.style)+'</dd>'+
+    '<dt>城市</dt><dd>'+esc(t.cities.join('、'))+'</dd><dt>日期</dt><dd>'+(t.start?esc(t.start+' – '+t.end):(t.cruise?tbd:'未定（'+esc(t.when)+'）'))+'</dd>'+
+    (t.daysNote?'<dt>天數備註</dt><dd>'+esc(t.daysNote)+'</dd>':'')+
+    '<dt>住宿</dt><dd>'+esc(t.stay)+'</dd><dt>交通</dt><dd>'+esc(t.transport)+'</dd>'+
+    (t.plan?'<dt>安排重點</dt><dd><ul>'+t.plan.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></dd>':'')+
+    '<dt>語言卡</dt><dd>'+langLink(t.lang)+(t.lang2?'、'+langLink(t.lang2):'')+'</dd><dt>注意事項</dt><dd>'+noticeLinks(t)+'</dd>'+
+    ((t.mapIds||[]).length?'<dt>地圖地點</dt><dd>'+t.mapIds.length+' 個（已連到旅行地圖）'+(t.mapNote?'；'+esc(t.mapNote):'')+'</dd>':'')+
+    '</dl></details>';
+  var links='<div class="links">'+(t.entry?'<a class="pri" href="'+esc(t.entry)+'">進入旅行網站 ›</a>':'')+(t.cruise?'<a href="#msc">MSC 專頁 ›</a>':'')+'</div>';
+  var short=t.dest.replace(/（.*?）/g,'').split(/[＋／]/)[0];
+  return '<article class="trip" id="'+anchor(t)+'"><div><h3><span class="fl">'+t.flag+'</span>'+esc(t.dest)+'</h3><div class="pur">'+esc(t.purpose)+'</div>'+
+    '<dl class="facts">'+facts.map(function(f){return factRow(f[0],f[1])}).join('')+'</dl>'+
+    '<div class="why"><b>WHY THIS YEAR</b>'+esc(t.why)+'</div>'+
+    '<div class="tags">'+t.tags.map(function(g){return '<a class="tag" href="#p-'+g.toLowerCase()+'">'+g+'</a>'}).join('')+'</div>'+more+links+'</div>'+
+    '<div class="stamp s-'+t.status+'" aria-label="狀態：'+ST[t.status]+'"><div><b>'+t.year+'</b><span>'+esc(short.slice(0,6))+'<br>'+ST[t.status]+'</span></div></div></article>';
+}
+$('pages').innerHTML=years.map(function(y){var ts=byYear[y]||[];var others=X.others.filter(function(o){return o.year===y});
+  var longN=ts.filter(function(t){return t.haul==='long'}).length;
+  return '<div class="page" id="y'+y+'"><div class="ph"><span class="y">'+y+'</span><span class="a">小沐 '+yearAge(y)+'<small>'+ts.length+' 趟'+(longN?'・長程 '+longN:'')+'</small></span></div>'+ts.map(tripHTML).join('')+
+  (others.length?'<p class="also">這一年「我的旅行」裡也有：'+others.map(function(o){return '<a href="'+esc(o.url)+'">'+esc(o.name)+'</a>（'+esc(o.when)+'）'}).join('、')+'。不在十年主線，只列出來看一年的負擔。</p>':'')+'</div>'}).join('');
+
+/* 地圖 */
+(function(){var s='<svg viewBox="0 0 '+M.w+' '+M.h+'" role="img" aria-label="從台北出發的十年旅行地圖"><path class="land" d="'+M.land+'"/>';
+  X.trips.forEach(function(t){var a=M.arcs[t.id];if(a)s+='<path class="arc '+t.haul+'" d="'+a+'"/>'});
+  /* 同一個位置的旅行合成一個標籤；日本＋韓國太密，只標一個總數 */
+  var JK=function(t){return t.country==='JP'||t.country==='KR'};var groups={},jk=[];
+  X.trips.forEach(function(t){var p=M.pts[t.id];if(!p)return;
+    var col=t.status==='fixed'?'var(--stamp)':t.status==='candidate'?'var(--gold)':t.status==='flexible'?'var(--moss)':'var(--sea)';
+    s+='<a href="#'+anchor(t)+'"><title>'+t.year+' '+esc(t.dest)+'</title><circle class="mdot" cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="'+col+'"/></a>';
+    if(JK(t)){jk.push(p);return}
+    var k=Math.round(p[0]/24)+','+Math.round(p[1]/24);(groups[k]=groups[k]||{p:p,ts:[]}).ts.push(t)});
+  Object.keys(groups).forEach(function(k){var g=groups[k],p=g.p,right=p[0]<M.w-95;
+    var lab=g.ts.map(function(t){return String(t.year).slice(2)}).join('・')+' '+esc(g.ts[0].dest.replace(/（.*?）/g,'').slice(0,7));
+    s+='<text class="mlab" x="'+(p[0]+(right?9:-9))+'" y="'+(p[1]+4)+'" text-anchor="'+(right?'start':'end')+'">'+lab+'</text>'});
+  if(jk.length){var mx=Math.max.apply(null,jk.map(function(p){return p[0]})),my=Math.min.apply(null,jk.map(function(p){return p[1]}));
+    s+='<text class="mlab" x="'+(mx+12)+'" y="'+(my+8)+'">日本・韓國 '+jk.length+' 趟</text><text class="mlab" x="'+(mx+12)+'" y="'+(my+21)+'" style="fill:var(--sub)">（清單見下方）</text>'}
+  s+='<circle class="tpe" cx="'+M.tpe[0]+'" cy="'+M.tpe[1]+'" r="4"/><text class="mlab" x="'+(M.tpe[0]-8)+'" y="'+(M.tpe[1]+16)+'" text-anchor="end">台北 TPE</text></svg>';
+  $('mapbox').innerHTML='<div class="tw">'+s+'</div>';
+  $('maplist').innerHTML=X.trips.map(function(t){return '<a href="#'+anchor(t)+'"><span class="mono">'+t.year+'</span><span>'+t.flag+' '+esc(t.dest)+'</span></a>'}).join('');
+})();
+
+/* 小沐 */
+(function(){var STAGES=[[2028,2031,'st1','幼兒～幼兒園：短程、少換飯店'],[2031,2032,'st2','上小學：配合寒暑假'],[2032,2038,'st3','中高年級：長程與自然旅行']];
+  var row='<div class="agerow">'+years.map(function(y){var a=ageAt(new Date(y+'-07-01T00:00:00'));return '<div><b>'+y+'</b><span>'+yearAge(y).replace(' 歲','')+'</span></div>'}).join('')+'</div>';
+  var st='<div class="stage"><div class="st1" style="grid-column:1 / 5">寶寶～幼兒園</div><div class="st2" style="grid-column:5 / 7">上小學（2031 年 9 月）</div><div class="st3" style="grid-column:7 / 12">配合寒暑假的長程與自然旅行</div></div>';
+  $('agebar').innerHTML='<div class="tw">'+row+st+'</div>';
+  var NOTE={2027:'1～2 歲：第一次出國；飛行短、少換飯店、配合寶寶作息。',2028:'2～3 歲：飛行 5 小時內、時差小；3 月關島海島，8 月兩個大人的青森睡魔祭，12 月富國島親子海島。',2029:'3～4 歲：秋天名古屋；另有兩趟大人自己的旅行（瀨戶內獨旅、峴港）。',2030:'4～5 歲：1 月首爾雪季、3 月第一次長程（墨爾本）、6 月新加坡；還不用配合寒暑假。',2031:'5～6 歲：雪地玩得動；10 月首爾楓葉。9 月上小學。',2032:'6～7 歲：一年級，親子旅行改到寒暑假；3 月一趟自己的金澤。',2033:'7～8 歲：寒假去南半球的夏天；春假濟州＋釜山看花。',2034:'8～9 歲：聽得懂文化故事（毛利、哈比人）；暑假第一次郵輪（基隆出發、Junior Club）；11 月一趟自己的仙台。',2035:'9～10 歲：能承受長時間飛行與歐洲城市移動；12 月京都住 4 晚坐嵯峨野小火車，奈良、宇治當天來回，再去大阪 USJ。',2036:'10～11 歲：可以在教練陪同下浮潛、SUP。',2037:'11～12 歲：體力與自主性提升，開始參與決定目的地；4 月一趟自己的慶州。'};
+  $('agegrid').innerHTML=years.map(function(y){var ts=byYear[y]||[];return '<div class="ag"><h4>'+y+'<small>小沐 '+yearAge(y)+'</small></h4><p>'+esc(NOTE[y])+'</p><p style="color:var(--ink)">'+ts.map(function(t){return t.flag+' '+esc(t.dest)+'（'+esc(ageText(t))+'）'}).join('<br>')+'</p></div>'}).join('');
+})();
+
+/* 日本 */
+
+/* MSC */
+(function(){var C=X.cruise,mt=C.model;var v=function(x,pref){return x==null?tbd+(pref?' <span class="note">希望：'+esc(pref)+'</span>':''):esc(x)};
+  var rows=[['Cruise Line',esc(C.line)],['Ship',v(C.ship,C.shipPref)],['Departure Port',v(C.depart,C.departPref)],['Arrival Port',v(C.arrive)],['Cruise Nights',v(C.nights,C.nightsPref)],['Cruise Dates',v(C.dates)],['Japan Ports',v(C.japanPorts)],['Korea Ports',v(C.koreaPorts)],['Sea Days',v(C.seaDays)],['Cabin Type',v(C.cabin,C.cabinPref)],['Child Policy',v(C.childPolicy)],['Kids Club',v(C.kidsClub)],['Mini Club',v(C.miniClub)],['Baby Care',v(C.babyCare)],['Dining',v(C.dining)],['Excursions',v(C.excursions)],['Service Charge',v(C.serviceCharge)],['Total Estimated Cost',v(C.cost)]];
+  var t=X.trips.find(function(x){return x.id===C.tripId});
+  $('mscbox').innerHTML='<h3>第一次親子郵輪</h3><p class="note" style="color:var(--ink)">'+esc(t.why)+'</p>'+
+   '<div class="two"><div><h4>'+esc(mt.label)+'</h4><div class="route">'+mt.route.map(function(r,i){return (i?'<i>→</i>':'')+'<span class="'+(r[1]==='海上日'?'sea':'')+'">'+esc(r[0])+'</span>'}).join('')+'</div><p class="warn">'+esc(mt.note)+'</p><p class="note">'+esc(mt.seen)+'</p></div>'+
+   '<div><h4>一天的樣子：小孩有自己的活動，爸媽也休息</h4><div class="day">'+C.day.map(function(d){return '<div><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></div>'}).join('')+'</div></div></div>'+
+   '<h4 style="font-family:var(--f-h);margin-top:18px">Cruise 資料</h4><div class="tw"><table class="tbl">'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>'+
+   '<div class="two"><div><h4>'+esc(C.clubsNow.label)+'</h4><div class="tw"><table class="tbl">'+C.clubsNow.rows.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td><span class="mono">'+esc(r[1])+'</span><br>'+esc(r[2])+'</td></tr>'}).join('')+'</table></div><p class="note">'+esc(C.clubsNow.note)+'</p></div>'+
+   '<div><h4>公布後要確認</h4><ul class="chk">'+C.checks.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><h4 style="margin-top:12px">港口（已加進旅行地圖）</h4><p class="note">基隆港（上下船）、博多港、釜山港、佐世保浦頭：每個港口都有到市區方式、停靠時間、岸上行程與親子適合度。港口直接使用既有的城市資料。</p></div></div>';
+})();
+
+/* 目的分類 */
+$('cats').innerHTML=Object.keys(X.purposes).map(function(k){return [k,X.trips.filter(function(t){return t.tags.indexOf(k)>=0}).length]}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return x[0]}).map(function(k){var ts=X.trips.filter(function(t){return t.tags.indexOf(k)>=0});
+  return '<div class="cat" id="p-'+k.toLowerCase()+'"><h4><span>'+k+'<small>'+esc(X.purposes[k])+'</small></span><b>'+ts.length+'</b></h4><ul>'+ts.map(function(t){return '<li><a href="#'+anchor(t)+'"><span class="mono">'+t.year+'</span> '+esc(t.dest)+'</a></li>'}).join('')+'</ul></div>'}).join('');
+/* 欄數依實際寬度計算（手機 2 欄、桌機依卡片最小寬度）；最後一列不留單獨一張：由數量最多的幾張改成兩欄寬補齊 */
+function layoutCats(){var g=$('cats'),cs=[].slice.call(g.children),n=cs.length,W=g.clientWidth;
+  var c=W<600?2:Math.max(3,Math.min(6,Math.floor((W+8)/(196+8))));var r=n%c,k=r?c-r:0;
+  if(c===2&&k)k=1;g.style.setProperty('--cc',c);cs.forEach(function(e,i){e.classList.toggle('w',i<k)})}
+layoutCats();addEventListener('resize',layoutCats);
+
+/* 共用資料 */
+var ORDER={Global:0,Country:1,Region:2,City:3,Trip:4};
+var users=function(key,field){return X.trips.filter(function(t){return field==='lang'?(t.lang===key||t.lang2===key):(t.notices||[]).indexOf(key)>=0}).length};
+$('notices').innerHTML=Object.keys(X.notices).sort(function(a,b){return ORDER[X.notices[a].level]-ORDER[X.notices[b].level]}).map(function(k){var n=X.notices[k];
+  return '<div class="lvrow" id="n-'+k+'"><span class="l">'+n.level+'</span><div><b>'+esc(n.name)+'</b> <span class="note">'+users(k)+' 趟使用</span>'+
+  (n.facts?'<dl class="dl">'+n.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>':'')+
+  (n.items?'<ul>'+n.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>':'')+'</div></div>'}).join('');
+$('langs').innerHTML=Object.keys(X.lang).map(function(k){var l=X.lang[k];
+  return '<div class="lc" id="l-'+k+'"><h4><span>'+esc(l.name)+'</span></h4><p class="note" style="margin:2px 0 0">'+users(k,'lang')+' 趟使用</p>'+
+  (l.phrases?'<table>'+l.phrases.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td lang="'+k+'">'+esc(p[1])+'</td></tr>'}).join('')+'</table>':'')+'</div>'}).join('');
+
+/* 新國家的地區與城市 */
+$('regions').innerHTML=X.regions.map(function(g){return '<div class="lvrow"><span class="l">Region</span><div><b>'+esc(g.name)+'</b><div class="note">'+esc(g.feature)+'</div></div></div>'}).join('');
+$('cities').innerHTML=X.cities.map(function(c){return '<div class="lc"><h4><span>'+esc(c.name)+'</span><span class="badge s-missing">新增</span></h4><dl class="dl"><dt>定位</dt><dd>'+esc(c.pos)+'</dd><dt>交通</dt><dd>'+esc(c.transport)+'</dd><dt>親子</dt><dd>'+esc(c.kids)+'</dd><dt>住宿</dt><dd>'+esc(c.stay)+'</dd>'+(c.areas.length?'<dt>商圈</dt><dd>'+c.areas.length+' 個（旅行地圖）</dd>':'')+'</dl></div>'}).join('');
+
+/* 資料盤點 */
+(function(){var L={existing:'Existing・直接使用',partial:'Partial・補缺',missing:'Missing・建立'};
+  var tb=function(head,rows){return '<div class="tw"><table class="tbl rep"><tr>'+head.map(function(h){return '<th style="width:auto">'+h+'</th>'}).join('')+'</tr>'+rows.join('')+'</table></div>'};
+  var b=function(st){return '<span class="badge s-'+(st==='existing'?'exists':st)+'">'+L[st]+'</span>'};
+  var geo=tb(['資料','狀態','處理'],R.rows.map(function(r){return '<tr><td>'+esc(r.name)+'<br><small class="note">'+esc(r.group)+'</small></td><td>'+b(r.status)+'</td><td>'+esc(r.act)+'</td></tr>'}));
+  var simple=function(list){return tb(['資料','狀態','處理'],list.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+b(r.status)+'</td><td>'+esc(r.act)+'</td></tr>'}))};
+  var ck='<div class="tw"><table class="tbl rep"><tr><th style="width:auto">項目</th><th style="width:auto">結果</th><th style="width:auto">怎麼確認</th></tr>'+R.checks.map(function(c){return '<tr><td>'+esc(c.group+'・'+c.name)+'</td><td><span class="badge '+(c.ok?'s-exists':'s-missing')+'">'+(c.ok?'通過':'未通過')+'</span></td><td class="note">'+esc(c.how)+'</td></tr>'}).join('')+
+   '<tr><td>正式環境・旅行地圖</td><td><span class="badge s-partial">待上線後驗證</span></td><td class="note">本機測試完成；正式地圖頁目前無法開啟，恢復後再檢查地圖、新資料、同步、重複、孤兒、TripPlace、商圈。</td></tr></table></div>';
+  $('rep').innerHTML='<p class="note">先掃描再處理：Existing 直接引用、Partial 只補缺、Missing 才建立。地理節點 '+R.totals.nodesBefore+' → '+R.totals.nodesAfter+'，精選地點 '+R.totals.poisBefore+' → '+R.totals.poisAfter+'；既有節點與地點逐筆比對，原有內容沒有被改動，只在沒有規劃資訊的商圈補上規劃資訊。重複的內建地點已合併刪除（見最下面）。</p>'+
+   '<h4 style="font-family:var(--f-h);margin:16px 0 6px">驗收</h4>'+ck+
+   '<h4 style="font-family:var(--f-h);margin:16px 0 6px">地理與商圈</h4>'+geo+
+   '<h4 style="font-family:var(--f-h);margin:16px 0 6px">旅行</h4>'+simple(R.trips)+
+   '<h4 style="font-family:var(--f-h);margin:16px 0 6px">語言卡</h4>'+simple(R.lang)+
+   '<h4 style="font-family:var(--f-h);margin:16px 0 6px">注意事項</h4>'+simple(R.notices)+
+   (R.deduped&&R.deduped.length?'<h4 style="font-family:var(--f-h);margin:16px 0 6px">已刪除的重複地點</h4><p class="note">內建資料裡原本有 '+R.deduped.length+' 組同名、同位置的地點。每組留下掛在商圈或行政區的那一筆，刪除的那筆別名與關鍵字併過去；你自己的地點、造訪、回憶都沒有動。</p><p style="font-size:13.5px">'+R.deduped.map(esc).join('、')+'</p>':'')+(R.preDup&&R.preDup.length?'<h4 style="font-family:var(--f-h);margin:16px 0 6px">既有資料裡本來就有的重複</h4><p class="note">這些是加入十年規劃之前就存在的重複地點（兩筆同名、位置幾乎相同）。依規則不刪除，等你決定要保留哪一筆。</p><p style="font-size:13.5px">'+R.preDup.map(esc).join('、')+'</p>':'');
+})();
+
+/* 從其他頁面帶著 #t2028-singapore 進來時，打開那一趟 */
+function openHash(){var h=(location.hash||'').slice(1);if(!h)return;var el=document.getElementById(h);if(el&&el.classList.contains('trip')){var d=el.querySelector('details');if(d)d.open=true}}
+window.addEventListener('hashchange',openHash);openHash();
+})();
+</script>
+</body>
+</html>

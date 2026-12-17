@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zao 2034</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--snow:#F3F7FA;--ice:#DDEBF3;--frost:#B9D3E2;--fir:#1E4D45;--fir2:#2F6B5F;--night:#15203A;--sulfur:#E0B43A;--ink:#18232F;--mute:#5E6B78;--card:#FFFFFF;--rule:#D3E0E8;
+ --h:"Zen Maru Gothic","Noto Sans TC",sans-serif;--b:"Noto Sans TC","PingFang TC",sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:140px}
+body{margin:0;background:var(--snow);color:var(--ink);font:15px/1.7 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--fir2);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;font-family:var(--h);font-weight:700}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+/* 頂部 */
+header{position:sticky;top:0;z-index:30;background:var(--night);color:#fff;padding-top:env(safe-area-inset-top,0)}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;max-width:720px;margin:0 auto}
+.hd b{font:900 21px/1 var(--h);letter-spacing:.04em}.hd small{font-size:12px;opacity:.7}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 10px;max-width:720px;margin:0 auto}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:999px;color:#C9D6E6}
+nav.tabs a[aria-current]{background:#fff;color:var(--night);font-weight:700}
+main{padding:18px 0 60px}
+section[hidden]{display:none}
+h2.pg{font-size:26px;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:8px}
+.mute{color:var(--mute)}.sm{font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0}
+.tbc{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px dashed var(--mute);color:var(--mute);margin-left:4px;vertical-align:1px}
+/* 首頁主視覺 */
+.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#15203A 0%,#24365C 62%,#3B577F 100%);color:#fff;padding:26px 20px 22px;min-height:300px}
+.hero .snowfx{position:absolute;inset:-40px 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 80px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 160px 20px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 110px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 300px 60px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:320px 140px;opacity:.55;animation:fall 60s linear infinite}
+@keyframes fall{to{transform:translateY(140px)}}
+@media (prefers-reduced-motion:reduce){.hero .snowfx{animation:none}}
+.hero .k{font-size:12.5px;letter-spacing:.2em;opacity:.8}
+.hero h1{font:900 64px/1.05 var(--h);margin:10px 0 4px;letter-spacing:.06em;text-shadow:0 0 24px rgba(185,211,226,.45)}
+.hero .sub{font-size:15px;opacity:.92}
+.hero .hills{position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--snow);clip-path:polygon(0 70%,12% 40%,22% 58%,34% 22%,46% 52%,58% 30%,70% 55%,82% 18%,92% 46%,100% 34%,100% 100%,0 100%)}
+.hero .row{position:relative;display:flex;gap:8px;margin:18px 0 64px;flex-wrap:wrap}
+.hero .row span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;font-size:13px}
+.hero .row b{display:block;font:900 22px/1.1 var(--h)}
+/* 天數卡 */
+.dl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.dl a{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:12px 14px}
+.dl .d{font:900 13px/1 var(--h);color:var(--fir2);text-align:center}.dl .d b{display:block;font-size:22px;color:var(--ink);margin-top:4px}
+.dl .t b{display:block;font:700 16px var(--h)}.dl .t small{color:var(--mute);font-size:12.5px}
+.dl .s{font-size:12px;color:var(--fir);background:var(--ice);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.dl a.night .s{background:var(--night);color:#fff}
+/* 分段 */
+.seg{display:flex;background:var(--ice);border-radius:12px;padding:4px;margin:18px 0 10px}
+.seg button{flex:1;text-align:center;padding:8px 0;border-radius:9px;font-size:14px;color:var(--mute)}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:700}
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.wx p{background:var(--snow);border-radius:12px;text-align:center;padding:10px 4px}.wx b{display:block;font:900 21px var(--h);color:var(--night)}.wx small{font-size:11.5px;color:var(--mute)}
+ul.li{margin:0;padding-left:18px}ul.li li{margin:4px 0}
+/* 任務 */
+.ms{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ms label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px}
+.ms input{width:22px;height:22px;accent-color:var(--fir);flex:none;margin-top:2px}
+.ms b{display:block}.ms small{color:var(--mute);font-size:12.5px}
+/* 每日 */
+.daysw{position:sticky;top:var(--hh,96px);z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px 0;background:var(--snow)}
+.daysw a{text-decoration:none;text-align:center;border:1px solid var(--rule);background:#fff;border-radius:12px;padding:5px 0;font-size:11.5px;color:var(--mute)}
+.daysw a b{display:block;font:900 16px/1.2 var(--h);color:var(--ink)}
+.daysw a[aria-current]{background:var(--fir);border-color:var(--fir);color:#D7EBE5}.daysw a[aria-current] b{color:#fff}
+.dh{background:var(--fir);color:#fff;border-radius:18px;padding:16px 18px;margin:6px 0 12px}
+.dh small{font-size:12.5px;opacity:.8}.dh h2{font-size:23px;margin:4px 0}.dh span{font-size:13px;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 10px}
+.memo{background:#FFF8E6;border:1px solid #F1DFAE;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.memo b{color:#8A6A12;margin-right:6px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:47px;top:6px;bottom:6px;border-left:2px dotted var(--frost)}
+.tl>li{display:grid;grid-template-columns:56px 1fr;gap:12px;margin-bottom:10px;position:relative}
+.tm{font:700 13px/1.2 var(--h);color:var(--night);background:var(--ice);border-radius:8px;padding:5px 0;text-align:center;height:fit-content;position:relative;z-index:1}
+.mv .tm{background:transparent;color:var(--mute);font-weight:500}
+.mv .bx{padding:4px 0}.mv .bx b{font-size:14px;font-weight:500}.mv .bx small{display:block;font-size:12.5px;color:var(--mute)}
+.bx{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.bx .tg{display:inline-block;font-size:11px;font-weight:700;color:var(--fir);background:var(--ice);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.bx>b{display:block;font:700 16.5px/1.4 var(--h)}.bx>small{display:block;color:var(--mute);font-size:13px}
+.ng .bx{background:var(--night);border-color:var(--night);color:#fff}.ng .bx>small{color:#B8C6DB}.ng .bx .tg{background:var(--sulfur);color:var(--night)}
+.ng .tm{background:var(--night);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.meta span{font-size:12px;background:var(--snow);border-radius:6px;padding:2px 8px}.ng .meta span{background:rgba(255,255,255,.1)}
+.g2{margin-top:8px}.g2 i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--fir2);border-radius:5px;padding:1px 7px}
+.g2.f i{background:var(--sulfur);color:var(--night)}.g2.w i{background:#B4483B}
+.g2 ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}.g2 li{margin:2px 0}
+.menu{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--rule);display:grid;gap:10px}
+.menu li{display:grid;grid-template-columns:24px 1fr;gap:8px}
+.menu li>i{font:900 13px/22px var(--h);font-style:normal;text-align:center;width:22px;height:22px;border-radius:50%;background:var(--ice);color:var(--fir)}
+.menu b{font-size:14.5px}.menu em{font-style:normal;font-size:11.5px;color:var(--fir);background:var(--snow);border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.menu small{display:block;color:var(--mute);font-size:12.5px;line-height:1.55}
+.menu .rc{font-size:13px;margin-top:3px}.menu .rc span{font-size:11px;font-weight:700;color:var(--night);background:var(--sulfur);border-radius:4px;padding:0 5px;margin-right:6px}
+/* 樹冰頁 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp .card{margin:0}.cmp .card.dk{background:var(--night);border-color:var(--night);color:#fff}.cmp .card.dk .mute{color:#B8C6DB}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;margin:0;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.todo label{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}.todo input{width:20px;height:20px;accent-color:var(--fir);flex:none;margin-top:2px}
+.todo small{display:block;color:var(--mute);font-size:12.5px}
+footer{font-size:12px;color:var(--mute);padding:20px 0 0}
+</style></head><body>
+<header id="hdr"><div class="hd"><b>ZAO 2034</b><small>藏王樹冰・一家三口</small></div>
+<nav class="tabs" aria-label="分頁">
+<a href="#home">總覽</a><a href="#day1">每日</a><a href="#juhyo">樹冰</a><a href="#move">交通</a><a href="#stay">住宿</a><a href="#money">預算</a><a href="#todo">待辦</a></nav></header>
+<main class="wrap" id="app"></main>
+<script type="application/json" id="trip">{"start": "2034-02-08", "end": "2034-02-13", "days": [{"n": 1, "date": "2/8", "wd": "三", "title": "飛仙台，直上藏王溫泉", "area": "仙台 → 藏王溫泉", "stay": "藏王溫泉", "memo": "今天只做一件事：平安抵達藏王溫泉。行李上車前把手套、帽子拿出來放隨身包，下巴士就是雪地。", "items": [["上午", "桃園 → 仙台", "直飛約 3 小時，航班 2034 年再訂", "mv", "飛行"], ["抵達後", "仙台機場 → 仙台站", "仙台機場線約 25 分", "mv", "電車"], ["12:30", "午餐", "仙台站", "", "餐", [["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"], ["カフェ 杜の香り（仙台站 3F）", "新幹線南口旁的喫茶店", "喫茶店", "虹吸咖啡＋早餐套餐、熱三明治"], ["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"]]], ["13:30", "仙台站東口 → 藏王溫泉巴士總站", "山形蔵王線高速巴士，冬天直達藏王溫泉", "mv", "巴士", null, {"where": "仙台站東口巴士站", "stay": "約 1.5–2 小時（以當季時刻表為準）", "tip": ["冬季從仙台、上山溫泉發的直達車要預約；山形站發的不用預約但很擠", "坐靠窗：最後一段會開進雪國"]}], ["16:00", "入住藏王溫泉旅館", "3 晚同一間，1 泊 2 食", "", "住宿", null, {"where": "藏王溫泉街", "stay": "—", "do": ["先借兒童雪靴、確認旅館有沒有烘乾室", "問櫃台明天、後天的樹冰點燈有沒有開"], "tip": ["硫磺泉會讓銀飾變黑，飾品先拿掉"]}], ["17:00", "共同浴場：下湯", "溫泉街路邊的木造公共浴場", "", "溫泉", null, {"where": "高湯通り（溫泉街主街）", "stay": "20 分", "do": ["入口的料金箱自己投錢，大人 ¥200、小孩 ¥100（實際以現場標示為準）"], "feat": ["pH 約 1.35 的強酸性硫磺泉，日本少見"], "tip": ["沒有沖澡台、不能用肥皂，掛湯後慢慢下", "水溫常在 43 度以上，小孩泡幾分鐘就起來", "沒有置物櫃，貴重物品放旅館"]}], ["18:00", "晚餐", "藏王溫泉", "", "餐", [["旅館晚餐", "1 泊 2 食的晚餐，小孩最省事", "旅館會席", "山形牛、芋煮等山形料理（依旅館）"], ["ろばた", "藏王成吉思汗烤肉的老店，11–15 時、17–21 時；週四、每月第 1・3 個週三休", "成吉思汗烤羊肉", "ジンギスカン定食（附 3 小鉢、白飯續碗）；厚切羊肉配自家醬汁"], ["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"]]], ["20:30", "宵夜", "想吃再去", "", "宵夜", [["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"], ["蔵王の大ちゃん", "溫泉街拉麵店，10:00–21:00，不定休", "拉麵", "熱湯拉麵，滑雪客暖身的那一碗"], ["蔵王のいえ どさん娘", "溫泉街中心，民宿 1 樓的食堂，營業時間出發前確認", "成吉思汗・拉麵", "辛味噌拉麵＋餃子；成吉思汗也有名"]]]]}, {"n": 2, "date": "2/9", "wd": "四", "title": "白天的樹冰原", "area": "藏王纜車 → 地藏山頂", "stay": "藏王溫泉", "memo": "早上能見度最好、人最少：8:30 第一班就上去。山頂零下 10 度以下，小沐穿滑雪褲、戴護目鏡。", "items": [["07:30", "早餐", "旅館", "", "餐", [["旅館早餐", "1 泊 2 食方案就在旅館吃；溫泉街 9:30 前幾乎沒有店開", "旅館和朝食", "山形米、芋煮或納豆小菜，小孩可以先跟旅館說要兒童餐"], ["旅館早餐（洋食）", "有洋食的旅館可以換著吃", "旅館洋朝食", "麵包、蛋料理"], ["稲花餅の里さんべ", "溫泉街的和風甜點茶屋，9:30–17:00，人氣套餐建議先預約", "和菓子・茶屋", "稲花餅（いがもち）＋咖啡或抹茶的「わがままセット」"]]], ["08:30", "藏王纜車 山麓線 → 樹冰高原站", "約 7 分，在樹冰高原站換車", "mv", "纜車"], ["08:45", "山頂線 → 地藏山頂站（1,661 m）", "約 10 分，車窗下面就是樹冰原", "mv", "纜車"], ["09:00", "地藏山頂・樹冰原", "雪怪獸就在站外", "", "樹冰", null, {"where": "藏王纜車 地藏山頂站外", "stay": "1.5 小時（冷了就進站內）", "do": ["在站前看最近的樹冰群", "找雪裡只露出頭的藏王地藏尊", "敲山頂站前的開運之鐘"], "feat": ["樹冰是アオモリトドマツ被冰粒一層層包住長成的，世界上很少地方看得到", "最盛期大約 1 月下旬到 2 月中旬"], "tip": ["風大、能見度差時纜車可能停駛，早上先看纜車官網", "手機在低溫掉電很快，放內層口袋", "站內有暖氣可以躲"]}], ["10:30", "午餐前休息", "山頂站內暖身", "mv", "休息"], ["11:30", "午餐", "山頂或下山後", "", "餐", [["レストラン山頂", "地藏山頂站裡，窗外就是樹冰原；8:45–16:00（LO 15:00），只收現金", "山頂食堂", "山形豬里肌丼、芋煮蕎麥麵、牛うま煮丼"], ["食事処 きくち", "溫泉巴士總站旁的老食堂，10:30–15:00，不定休", "蕎麥麵・成吉思汗", "山形名物「板そば」、冷たい肉そば；也有成吉思汗"], ["蔵王軒（蔵王ベースセンタージュピア 3F）", "滑雪場基地中心裡的拉麵，11:00–15:30，冬季無休", "拉麵", "熱拉麵，下山就吃得到"]]], ["13:00", "雪地遊戲時間", "溫泉街附近的雪坡", "", "雪地", null, {"where": "藏王溫泉滑雪場山麓一帶", "stay": "1.5 小時", "do": ["堆雪人、玩雪橇", "想上滑雪課的話，出發前查兒童滑雪學校的年齡與時段"], "tip": ["8 歲以上很多滑雪學校收，2034 年的課程與價格要再查", "小孩手套濕了就換，帶 2 雙"]}], ["15:00", "回旅館休息", "泡旅館的湯、睡午覺", "mv", "住宿"], ["16:30", "稲花餅點心時間", "藏王溫泉名物", "", "點心", null, {"where": "稲花餅の里さんべ", "stay": "40 分", "do": ["吃稲花餅（いがもち）：餅上黏著黃色糯米粒"], "tip": ["熱門時段要排，建議先預約"]}], ["18:00", "晚餐", "藏王溫泉", "", "餐", [["旅館晚餐", "1 泊 2 食的晚餐，小孩最省事", "旅館會席", "山形牛、芋煮等山形料理（依旅館）"], ["ろばた", "藏王成吉思汗烤肉的老店，11–15 時、17–21 時；週四、每月第 1・3 個週三休", "成吉思汗烤羊肉", "ジンギスカン定食（附 3 小鉢、白飯續碗）；厚切羊肉配自家醬汁"], ["蔵王のいえ どさん娘", "溫泉街中心，民宿 1 樓的食堂，營業時間出發前確認", "成吉思汗・拉麵", "辛味噌拉麵＋餃子；成吉思汗也有名"]]], ["20:30", "宵夜", "想吃再去", "", "宵夜", [["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"], ["蔵王の大ちゃん", "溫泉街拉麵店，10:00–21:00，不定休", "拉麵", "熱湯拉麵，滑雪客暖身的那一碗"], ["蔵王のいえ どさん娘", "溫泉街中心，民宿 1 樓的食堂，營業時間出發前確認", "成吉思汗・拉麵", "辛味噌拉麵＋餃子；成吉思汗也有名"]]]]}, {"n": 3, "date": "2/10", "wd": "五", "title": "夜間點燈的雪怪獸", "area": "藏王溫泉", "stay": "藏王溫泉", "memo": "今天白天放慢，把力氣留給晚上：點燈只在部分日子舉行（大多是週五到週日、假日），週五這晚最有機會。", "items": [["08:00", "早餐", "旅館", "", "餐", [["旅館早餐", "1 泊 2 食方案就在旅館吃；溫泉街 9:30 前幾乎沒有店開", "旅館和朝食", "山形米、芋煮或納豆小菜，小孩可以先跟旅館說要兒童餐"], ["旅館早餐（洋食）", "有洋食的旅館可以換著吃", "旅館洋朝食", "麵包、蛋料理"], ["稲花餅の里さんべ", "溫泉街的和風甜點茶屋，9:30–17:00，人氣套餐建議先預約", "和菓子・茶屋", "稲花餅（いがもち）＋咖啡或抹茶的「わがままセット」"]]], ["09:30", "溫泉街散步・上湯", "酢川溫泉神社參道旁", "", "散步", null, {"where": "上湯共同浴場／酢川溫泉神社", "stay": "1 小時", "do": ["走高湯通り看湯煙", "泡上湯（藏王溫泉歷史最久的共同浴場）"], "tip": ["石階結冰，牽好小孩"]}], ["11:00", "雪地遊戲或滑雪課", "照昨天的狀況決定", "", "雪地"], ["12:00", "午餐", "溫泉街", "", "餐", [["食事処 きくち", "溫泉巴士總站旁的老食堂，10:30–15:00，不定休", "蕎麥麵・成吉思汗", "山形名物「板そば」、冷たい肉そば；也有成吉思汗"], ["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"], ["蔵王の大ちゃん", "溫泉街拉麵店，10:00–21:00，不定休", "拉麵", "熱湯拉麵，滑雪客暖身的那一碗"]]], ["13:30", "回旅館午睡", "晚上要撐到 20 點", "mv", "休息"], ["16:30", "早一點的晚餐", "點燈前吃飽", "", "餐", [["旅館晚餐", "1 泊 2 食的晚餐，小孩最省事", "旅館會席", "山形牛、芋煮等山形料理（依旅館）"], ["ろばた", "藏王成吉思汗烤肉的老店，11–15 時、17–21 時；週四、每月第 1・3 個週三休", "成吉思汗烤羊肉", "ジンギスカン定食（附 3 小鉢、白飯續碗）；厚切羊肉配自家醬汁"], ["蔵王のいえ どさん娘", "溫泉街中心，民宿 1 樓的食堂，營業時間出發前確認", "成吉思汗・拉麵", "辛味噌拉麵＋餃子；成吉思汗也有名"]]], ["18:00", "樹冰點燈", "藏王纜車夜間運行到地藏山頂站", "ng", "樹冰", null, {"where": "藏王纜車 山麓站", "stay": "約 1.5–2 小時", "do": ["坐纜車到地藏山頂站，看彩色燈光打亮的樹冰", "怕冷就在站內的レストラン山頂隔著窗看", "加碼：坐有暖氣的雪上車「ナイトクルーザー号」靠近樹冰（要預約）"], "feat": ["點燈 17:00–21:00，上山末班大約 19:50（以 2025–26 季為參考）"], "tip": ["2034 年的點燈日期要等前一年秋天公布，確認這天有開", "零下 10 度以下：暖暖包、毛帽、護頸都要", "雪上車開放預約通常在 7 天前"]}], ["20:30", "宵夜", "回溫泉街暖身", "", "宵夜", [["音茶屋", "溫泉街裡的咖啡館，10:00–20:00（12 月下旬到 3 月下旬開到 24:00）", "咖啡館・咖哩", "焼きチーズカレー（焗烤起司咖哩）、山形牛咖哩"], ["蔵王の大ちゃん", "溫泉街拉麵店，10:00–21:00，不定休", "拉麵", "熱湯拉麵，滑雪客暖身的那一碗"], ["蔵王のいえ どさん娘", "溫泉街中心，民宿 1 樓的食堂，營業時間出發前確認", "成吉思汗・拉麵", "辛味噌拉麵＋餃子；成吉思汗也有名"]]]]}, {"n": 4, "date": "2/11", "wd": "六", "title": "下山到仙台，看水族館", "area": "藏王溫泉 → 仙台", "stay": "仙台站", "memo": "今天是日本建國紀念日（週六），水族館人多，下午早點進場。", "items": [["07:30", "早餐", "旅館", "", "餐", [["旅館早餐", "1 泊 2 食方案就在旅館吃；溫泉街 9:30 前幾乎沒有店開", "旅館和朝食", "山形米、芋煮或納豆小菜，小孩可以先跟旅館說要兒童餐"], ["旅館早餐（洋食）", "有洋食的旅館可以換著吃", "旅館洋朝食", "麵包、蛋料理"], ["稲花餅の里さんべ", "溫泉街的和風甜點茶屋，9:30–17:00，人氣套餐建議先預約", "和菓子・茶屋", "稲花餅（いがもち）＋咖啡或抹茶的「わがままセット」"]]], ["09:30", "退房 → 藏王溫泉巴士總站 → 仙台站", "山形蔵王線高速巴士（冬季要預約）", "mv", "巴士"], ["11:30", "寄放行李", "仙台站旁的飯店", "mv", "住宿"], ["12:00", "午餐", "仙台站", "", "餐", [["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"], ["カフェ 杜の香り（仙台站 3F）", "新幹線南口旁的喫茶店", "喫茶店", "虹吸咖啡＋早餐套餐、熱三明治"], ["味 太助（一番町）", "牛舌＋一夜漬＋尾巴湯＋麥飯這套定食就是這家想出來的；11:30–21:00，週二休", "牛舌", "元祖牛舌定食"]]], ["13:00", "JR 仙石線 → 中野榮站 → 水族館", "電車約 20 分，再走 15 分或坐接駁巴士", "mv", "電車"], ["13:45", "仙台うみの杜水族館", "東北最大級的水族館", "", "水族館", null, {"where": "仙台市宮城野區中野 4-6", "stay": "2.5 小時", "do": ["看三陸海洋的大水槽", "看海豚、海獅與鳥的表演（場次以當天公告為準）", "付費的企鵝餵食體驗"], "feat": ["大水槽寬 14 m、高 7.5 m", "票價（2026 參考）：大人 ¥2,400、小學生 ¥1,200"], "tip": ["最後入館 17:00 前後，下午早點進", "表演座位前排會被潑水"]}], ["16:30", "回仙台站", "JR 仙石線", "mv", "電車"], ["17:30", "晚餐", "仙台牛舌", "", "餐", [["旨味太助（國分町）", "1948 年起的仙台牛舌元祖口味；11:30 開到肉賣完，週一休", "牛舌", "牛舌定食（麥飯＋牛尾湯＋一夜漬）"], ["味 太助（一番町）", "牛舌＋一夜漬＋尾巴湯＋麥飯這套定食就是這家想出來的；11:30–21:00，週二休", "牛舌", "元祖牛舌定食"], ["一福", "仙台「味噌漬牛舌」的元祖；週日休", "味噌漬牛舌", "仙台味噌醃的牛舌定食"]]], ["20:00", "宵夜", "想吃再去", "", "宵夜", [["牛たん炭火焼 仁（國分町）", "只用牛舌芯的厚切炭烤；17:00–23:00，週日休", "炭烤牛舌", "厚切牛舌芯炭烤"], ["甘味処 彦いち", "老字號甘味處，11:00–19:00，週一休", "甘味", "ずんだ餡蜜、ずんだ餅"], ["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"]]]]}, {"n": 5, "date": "2/12", "wd": "日", "title": "藏王狐狸村＋白石城下町", "area": "仙台 → 白石 → 仙台", "stay": "仙台站", "memo": "狐狸村冬天 9:00–16:00，週三公休（2 月不休），今天週日照開。大人 ¥1,500、小學生以下免費。", "items": [["07:30", "早餐", "仙台站", "", "餐", [["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"], ["カフェ 杜の香り（仙台站 3F）", "新幹線南口旁的喫茶店", "喫茶店", "虹吸咖啡＋早餐套餐、熱三明治"], ["飯店早餐", "含早餐的房型就在飯店吃", "飯店早餐", "—"]]], ["08:45", "東北新幹線 仙台 → 白石藏王", "約 15 分", "mv", "電車"], ["09:10", "計程車 → 宮城藏王狐狸村", "約 20 分", "mv", "計程車"], ["09:30", "宮城藏王狐狸村", "100 隻以上放養的狐狸", "", "動物", null, {"where": "宮城縣白石市福岡八宮字川原子 11-3", "stay": "1.5–2 小時", "do": ["走進放養區看北極狐、銀狐等多種狐狸", "買飼料在餵食台餵（規定照園方）", "抱小狐狸體驗（有舉辦時）"], "feat": ["冬天是狐狸換上蓬鬆冬毛的季節"], "tip": ["不要穿有垂繩、流蘇的衣服，狐狸會咬", "包包拉鍊關好，不能伸手摸放養區的狐狸"]}], ["11:30", "計程車 → 白石市區", "約 20–25 分", "mv", "計程車"], ["12:00", "午餐", "白石溫麵", "", "餐", [["白石うーめん やまぶき亭", "明治豪商宅邸改的溫麵專門店，11–14 時，週三休；白石站走 15 分", "白石溫麵", "「うーめん三昧」：醬油、芝麻、核桃三種醬汁沾短麵"], ["ううめん茶房 清治庵", "1883 年創業的溫麵製麵所附設，食事 11–14 時，不定休；白石站走 5 分", "白石溫麵", "仙台味噌的けんちんううめん（蔬菜味噌溫麵）"], ["白石蔵王駅 お食事コーナー", "新幹線站內的立食溫麵，等車時最快", "立食溫麵", "天玉溫麵"]]], ["13:15", "白石城", "木造復原天守", "", "城", null, {"where": "白石市益岡町 1-16（白石站走 10 分）", "stay": "1 小時", "do": ["爬進木造天守閣看市區", "看武家屋敷通"], "tip": ["冬季 16:00 關"]}], ["15:00", "JR 白石 → 仙台", "東北本線約 50 分", "mv", "電車"], ["16:30", "仙台站逛街・伴手禮", "萩之月、毛豆泥點心", "", "逛街"], ["18:00", "晚餐", "最後一晚", "", "餐", [["味 太助（一番町）", "牛舌＋一夜漬＋尾巴湯＋麥飯這套定食就是這家想出來的；11:30–21:00，週二休", "牛舌", "元祖牛舌定食"], ["旨味太助（國分町）", "1948 年起的仙台牛舌元祖口味；11:30 開到肉賣完，週一休", "牛舌", "牛舌定食（麥飯＋牛尾湯＋一夜漬）"], ["一福", "仙台「味噌漬牛舌」的元祖；週日休", "味噌漬牛舌", "仙台味噌醃的牛舌定食"]]], ["20:00", "宵夜", "想吃再去", "", "宵夜", [["牛たん炭火焼 仁（國分町）", "只用牛舌芯的厚切炭烤；17:00–23:00，週日休", "炭烤牛舌", "厚切牛舌芯炭烤"], ["甘味処 彦いち", "老字號甘味處，11:00–19:00，週一休", "甘味", "ずんだ餡蜜、ずんだ餅"], ["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"]]]]}, {"n": 6, "date": "2/13", "wd": "一", "title": "回家", "area": "仙台 → 桃園", "stay": "回台灣", "memo": "仙台站坐機場線到機場約 25 分，國際線提早 2.5 小時到。", "items": [["08:00", "早餐", "仙台站", "", "餐", [["だし茶漬け えん（S-PAL 東館 2F）", "仙台站內，08:00–21:00，出餐快", "高湯茶泡飯", "鯛魚、鮭魚高湯茶泡飯；小孩可點小份"], ["カフェ 杜の香り（仙台站 3F）", "新幹線南口旁的喫茶店", "喫茶店", "虹吸咖啡＋早餐套餐、熱三明治"], ["飯店早餐", "含早餐的房型就在飯店吃", "飯店早餐", "—"]]], ["09:30", "仙台站最後採買", "站內伴手禮店", "", "逛街"], ["10:30", "仙台站 → 仙台機場", "仙台機場線約 25 分", "mv", "電車"], ["午後", "仙台 → 桃園", "航班 2034 年再訂", "mv", "飛行"]]}]}</script>
+<script>
+var T=JSON.parse(document.getElementById('trip').textContent);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function cd(){var ms=new Date(T.start+'T09:00:00+08:00')-new Date();var d=Math.max(0,Math.floor(ms/864e5));return d}
+var KID='2034 年 2 月，小沐 8 歲半';
+function home(){
+  var r='<div class="hero"><div class="snowfx" aria-hidden="true"></div><p class="k">YAMAGATA ・ ZAO ONSEN ・ 2034.02.08 — 02.13</p><h1>樹冰</h1><p class="sub">去看藏王的雪怪獸：白天一次、夜裡點燈一次</p>'+
+   '<div class="row"><span><b>6 天 5 夜</b>週三出發・週一回家</span><span><b>'+cd().toLocaleString()+'</b>天後出發</span><span><b>8 歲半</b>小沐</span></div><div class="hills" aria-hidden="true"></div></div>';
+  r+='<ul class="dl">';T.days.forEach(function(d){var night=d.n===3;r+='<li><a href="#day'+d.n+'"'+(night?' class="night"':'')+'><span class="d">DAY<b>'+d.date+'</b></span><span class="t"><b>'+esc(d.title)+'</b><small>週'+d.wd+'・'+esc(d.area)+'</small></span><span class="s">住 '+esc(d.stay)+'</span></a></li>'});r+='</ul>';
+  r+='<div class="seg" role="tablist"><button role="tab" data-s="1" aria-selected="true">天氣</button><button role="tab" data-s="2">穿著</button><button role="tab" data-s="3">小沐的任務</button></div>';
+  r+='<div class="pn" data-p="1"><div class="card"><div class="wx"><p><b>−6°</b><small>2 月山頂平均最高</small></p><p><b>−11°</b><small>2 月山頂平均最低</small></p><p><b>約 17:10</b><small>日落</small></p></div><ul class="li sm"><li>溫泉街在半山腰，比山頂暖一些，但下雪天很常見。</li><li>樹冰最盛期大約 1 月下旬到 2 月中旬，這趟剛好在裡面。</li><li>風雪大、能見度差時纜車會停，樹冰排在第 2 天，第 3 天還能補。</li></ul><p class="sm mute" style="margin-top:8px">山頂氣溫：藏王連峰山頂附近月平均（觀光資料）；日落為概略時間。</p></div></div>';
+  r+='<div class="pn" data-p="2" hidden><div class="card"><table><tr><th>部位</th><th>大人</th><th>小沐</th></tr><tr><td>身體</td><td>發熱衣＋刷毛＋防水外套</td><td>同左，外套選滑雪外套</td></tr><tr><td>下身</td><td>防水雪褲</td><td>滑雪褲（必備）</td></tr><tr><td>頭臉</td><td>毛帽、護頸</td><td>毛帽、護頸、雪鏡</td></tr><tr><td>手腳</td><td>防水手套、雪靴</td><td>防水手套 2 雙、雪靴</td></tr></table><p class="sm mute" style="margin-top:8px">暖暖包每人每天 2–3 個；硫磺泉會讓銀飾變黑。</p></div></div>';
+  var M=[['m1','坐纜車到 1,661 公尺','地藏山頂站'],['m2','找到 3 隻最大的雪怪獸','拍照留念'],['m3','看雪裡只露出頭的地藏菩薩','地藏山頂站旁'],['m4','晚上看彩色的樹冰','第 3 天點燈'],['m5','泡一次公共浴場','下湯或上湯，小孩 ¥100'],['m6','吃一個稲花餅','黃色糯米粒的麻糬'],['m7','餵狐狸','第 5 天狐狸村'],['m8','看海豚表演','第 4 天水族館']];
+  var st=ls('zao.ms')||{};
+  r+='<div class="pn" data-p="3" hidden><ul class="ms">'+M.map(function(m){return '<li><label><input type="checkbox" data-m="'+m[0]+'"'+(st[m[0]]?' checked':'')+'><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></label></li>'}).join('')+'</ul></div>';
+  r+='<footer>2034 年的航班、住宿、纜車與點燈日期都還沒公布；票價以 2025–26 季為參考，出發前一年秋天再確認。</footer>';
+  return r;
+}
+function item(it){
+  var t=it[0],title=it[1],note=it[2],cls=it[3],tag=it[4],meals=it[5],inf=it[6];
+  if(cls==='mv'&&!meals&&!inf)return '<li class="mv"><span class="tm">'+esc(t)+'</span><div class="bx"><b>'+esc(title)+'</b><small>'+esc(note)+'</small></div></li>';
+  var r='<li class="'+cls+'"><span class="tm">'+esc(t)+'</span><div class="bx"><span class="tg">'+esc(tag)+'</span><b>'+esc(title)+'</b><small>'+esc(note)+'</small>';
+  if(inf){r+='<div class="meta">'+(inf.where?'<span>地點　'+esc(inf.where)+'</span>':'')+(inf.stay?'<span>停留　'+esc(inf.stay)+'</span>':'')+'</div>';
+    [['do','要做什麼',''],['feat','特色','f'],['tip','注意','w']].forEach(function(g){if(inf[g[0]]&&inf[g[0]].length)r+='<div class="g2 '+g[2]+'"><i>'+g[1]+'</i><ul>'+inf[g[0]].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'})}
+  if(meals){r+='<ol class="menu">';meals.forEach(function(o,q){r+='<li><i>'+'ABC'[q]+'</i><div><b>'+esc(o[0])+'</b>'+(o[2]?'<em>'+esc(o[2])+'</em>':'')+'<small>'+esc(o[1])+'</small>'+(o[3]&&o[3]!=='—'?'<p class="rc"><span>推薦</span>'+esc(o[3])+'</p>':'')+'</div></li>'});r+='</ol>'}
+  return r+'</div></li>';
+}
+function day(n){var d=T.days[n-1];
+  var r='<nav class="daysw" aria-label="選天數">'+T.days.map(function(x){return '<a href="#day'+x.n+'"'+(x.n===n?' aria-current="page"':'')+'>D'+x.n+'<b>'+x.date+'</b></a>'}).join('')+'</nav>';
+  r+='<div class="dh"><small>DAY '+n+'・'+d.date+'（週'+d.wd+'）・'+esc(d.area)+'</small><h2>'+esc(d.title)+'</h2><span>'+(n<T.days.length?'住 '+esc(d.stay):'回台灣')+'</span></div>';
+  r+='<p class="memo"><b>今日提醒</b>'+esc(d.memo)+'</p><ol class="tl">'+d.items.map(item).join('')+'</ol>';
+  return r}
+function juhyo(){
+  return '<h2 class="pg">樹冰</h2><div class="card"><h3>雪怪獸是怎麼來的</h3><p class="sm">藏王山上的アオモリトドマツ（青森冷杉），冬天被西北風帶來的冰粒和雪一層層包住，長成怪獸的樣子，所以叫 Snow Monster。世界上只有少數地方看得到。</p></div>'+
+  '<div class="cmp"><div class="card"><h3>白天・第 2 天</h3><p class="sm">8:30 第一班纜車，能見度最好。站外就能走近樹冰。</p><p class="sm mute" style="margin-top:6px">山麓線 8:30 起、山頂線 8:45 起</p></div><div class="card dk"><h3>夜間點燈・第 3 天</h3><p class="sm">彩色燈光打在樹冰上。17:00–21:00，上山末班約 19:50。</p><p class="sm mute" style="margin-top:6px">只在部分日子舉行</p></div></div>'+
+  '<div class="card" style="margin-top:12px"><h3>纜車票價（2025–26 季參考）</h3><table><tr><th>區間（來回）</th><th class="n">大人</th><th class="n">小學生</th></tr><tr><td>到地藏山頂站</td><td class="n">¥4,400</td><td class="n">¥2,200</td></tr><tr><td>只到樹冰高原站</td><td class="n">¥2,200</td><td class="n">—</td></tr></table><p class="sm mute" style="margin-top:8px">2034 年價格出發前再查。</p></div>'+
+  '<div class="card"><h3>點燈日期怎麼看</h3><ul class="li sm"><li>2025–26 季：12/27–2/22 之間共 36 天，年末年初＋週末為主。</li><li>2026–27 季：週五、六、日與假日為主。</li><li>所以這趟把點燈排在 <b>2/10（五）</b>；2034 年日期公布後再確認，沒開就改 2/11 早上再看一次白天樹冰。</li><li>點燈本身不用預約；有暖氣的雪上車「ナイトクルーザー号」要預約。</li></ul></div>'+
+  '<div class="card"><h3>帶 8 歲小孩上山</h3><ul class="li sm"><li>山頂零下 10 度以下，在外面 20–30 分就進站內暖身。</li><li>地藏山頂站裡有レストラン山頂，可以隔著窗看樹冰。</li><li>手機、相機低溫掉電快，放內層口袋。</li></ul></div>';
+}
+function move(){
+  return '<h2 class="pg">交通</h2><div class="card"><h3>機票</h3><p class="sm">目前有台北直飛仙台的航線；2034 年 2 月的航班、時間與價格要等開賣才知道，這裡不先寫。<span class="tbc">待確認</span></p></div>'+
+  '<div class="card"><h3>路線</h3><table><tr><th>區間</th><th>怎麼去</th><th>約</th></tr>'+
+  '<tr><td>仙台機場 → 仙台站</td><td>仙台機場線</td><td>25 分</td></tr>'+
+  '<tr><td>仙台站東口 ⇄ 藏王溫泉</td><td>山形蔵王線高速巴士（冬季直達，要預約）</td><td>待確認</td></tr>'+
+  '<tr><td>山形站 ⇄ 藏王溫泉</td><td>山交巴士（備案，不用預約但冬天很擠）</td><td>約 40–45 分</td></tr>'+
+  '<tr><td>藏王溫泉巴士總站 → 纜車山麓站</td><td>步行</td><td>10–15 分</td></tr>'+
+  '<tr><td>仙台 → 白石藏王</td><td>東北新幹線</td><td>約 15 分</td></tr>'+
+  '<tr><td>白石藏王 → 狐狸村</td><td>計程車</td><td>約 20 分</td></tr>'+
+  '<tr><td>白石 → 仙台</td><td>JR 東北本線</td><td>約 50 分</td></tr>'+
+  '<tr><td>仙台 → 中野榮（水族館）</td><td>JR 仙石線＋步行 15 分</td><td>約 35 分</td></tr></table>'+
+  '<p class="sm mute" style="margin-top:8px">仙台機場也有冬季直達藏王的路線巴士，班次對得上就更省事，2034 年再查。</p></div>';
+}
+function stay(){
+  return '<h2 class="pg">住宿</h2><div class="card"><p class="sm mute">2/8–2/11・3 晚</p><h3>藏王溫泉的旅館（1 泊 2 食）</h3><dl class="kv"><dt>位置</dt><dd>巴士總站、纜車山麓站都走得到</dd><dt>條件</dt><dd>和室或和洋室可睡 3 人、有烘乾室、溫泉大浴場</dd><dt>候選</dt><dd>深山荘 高見屋、蔵王国際ホテル 等<span class="tbc">待確認</span></dd><dt>價格</dt><dd>2034 年再查<span class="tbc">待確認</span></dd></dl></div>'+
+  '<div class="card"><p class="sm mute">2/11–2/13・2 晚</p><h3>仙台站步行 5 分內的飯店</h3><dl class="kv"><dt>理由</dt><dd>高速巴士、新幹線、機場線都從仙台站出發</dd><dt>條件</dt><dd>三人房或雙人床＋加床</dd><dt>價格</dt><dd>2034 年再查<span class="tbc">待確認</span></dd></dl></div>';
+}
+function money(){
+  return '<h2 class="pg">預算</h2><div class="card"><h3>已經查得到的門票（2025–26 參考）</h3><table><tr><th>項目</th><th class="n">大人 ×2</th><th class="n">小沐</th></tr>'+
+  '<tr><td>藏王纜車 來回（白天）</td><td class="n">¥8,800</td><td class="n">¥2,200</td></tr>'+
+  '<tr><td>藏王纜車 來回（點燈夜）</td><td class="n">¥8,800</td><td class="n">¥2,200</td></tr>'+
+  '<tr><td>仙台うみの杜水族館</td><td class="n">¥4,800</td><td class="n">¥1,200</td></tr>'+
+  '<tr><td>宮城藏王狐狸村</td><td class="n">¥3,000</td><td class="n">免費</td></tr>'+
+  '<tr><td>共同浴場 2 次</td><td class="n">¥800</td><td class="n">¥200</td></tr>'+
+  '<tr class="tot"><td>小計</td><td class="n">¥26,200</td><td class="n">¥5,800</td></tr></table>'+
+  '<p class="sm" style="margin-top:8px">全家合計約 <b>¥32,000</b>。共同浴場各來源寫 ¥200 或 ¥300，以 ¥200 計。</p></div>'+
+  '<div class="card"><h3>還不知道的</h3><table><tr><td>機票</td><td><span class="tbc">待確認</span></td></tr><tr><td>藏王旅館 3 晚、仙台 2 晚</td><td><span class="tbc">待確認</span></td></tr><tr><td>高速巴士、新幹線、計程車</td><td><span class="tbc">待確認</span></td></tr><tr><td>雪上車、滑雪課、雪具租借</td><td><span class="tbc">待確認</span></td></tr></table></div>';
+}
+var TODO=[['a','確認台灣寒假日期','2034 年 2/8–2/13 要在寒假內'],['b','查 2034 樹冰點燈日期','前一年秋天公布；確認 2/10（五）有開'],['c','訂機票','台北 ⇄ 仙台直飛'],['d','訂藏王溫泉旅館 3 晚','1 泊 2 食、可睡 3 人、有烘乾室'],['e','訂仙台站飯店 2 晚',''],['f','預約仙台 ⇄ 藏王高速巴士','冬季直達車要預約'],['g','（選）預約ナイトクルーザー号','通常 7 天前開放'],['h','（選）查兒童滑雪學校','年齡、時段、價格'],['i','準備小沐的雪衣','滑雪褲、雪鏡、2 雙防水手套']];
+function todo(){var st=ls('zao.todo')||{};
+  return '<h2 class="pg">待辦</h2><div class="card todo">'+TODO.map(function(x){return '<label><input type="checkbox" data-t="'+x[0]+'"'+(st[x[0]]?' checked':'')+'><span><b>'+esc(x[1])+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span></label>'}).join('')+'</div>';
+}
+function hh(){var h=document.getElementById('hdr').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px')}
+function route(){var h=location.hash.slice(1)||'home',m,app=document.getElementById('app'),tab=h;
+  if((m=/^day(\d)$/.exec(h))&&+m[1]>=1&&+m[1]<=T.days.length){app.innerHTML=day(+m[1]);tab='day1'}
+  else{var f={home:home,juhyo:juhyo,move:move,stay:stay,money:money,todo:todo}[h]||home;if(!{home:1,juhyo:1,move:1,stay:1,money:1,todo:1}[h])tab='home';app.innerHTML=f()}
+  document.querySelectorAll('nav.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);hh()}
+document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(b){document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.pn').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.s})}});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.m){var s=ls('zao.ms')||{};s[t.dataset.m]=t.checked;ls('zao.ms',s)}if(t.dataset.t){var s2=ls('zao.todo')||{};s2[t.dataset.t]=t.checked;ls('zao.todo',s2)}});
+addEventListener('hashchange',route);addEventListener('resize',hh);route();
+</script>
+<!--mt-back--><style>a[href="../../../index.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){return e.getBoundingClientRect().top<=1});return hd[0]||null}function add(){if(document.querySelector("a.mt-back"))return;var h=header();if(!h)return;var inner=h;var f=h.firstElementChild;if(f){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f}var a=document.createElement("a");a.className="mt-back";a.href="../../../index.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行";inner.insertBefore(a,inner.firstChild);if(!/flex|grid/.test(getComputedStyle(inner).display)){a.style.position="absolute";a.style.top="10px";a.style.left="10px";a.style.zIndex="50";a.style.background="rgba(30,30,30,.82)";a.style.color="#fff";a.style.borderRadius="999px";a.style.padding="6px 11px";a.style.minHeight="0";a.style.border="0";a.style.opacity="1"}}function on(){document.documentElement.classList.add("mt-owner");add();setTimeout(add,300)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back-->
+</body></html>

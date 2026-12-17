@@ -1,0 +1,1383 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* 日期快捷：行程頁的天數卡固定在頂欄下方，捲動時可直接換天 */
+#tabs.tickets{position:sticky;top:0;z-index:20;background:var(--card);padding-top:8px;padding-bottom:8px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+</style></head><body>
+<title>宜蘭三天兩夜</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：老車票 × 紅招牌 × 撕日曆 × 統一發票 × 聯絡簿，單欄手機優先 */
+:root{
+  --paper:#FBF5E6;   /* 舊車票米黃 */
+  --card:#FFFDF7;
+  --ink:#2E2B28;
+  --ink-soft:#6B6258;
+  --red:#D8432F;     /* 春聯紅 */
+  --red-l:#F8DCD4;
+  --gold:#E9A93A;    /* 金紙黃 */
+  --gold-l:#FBEACB;
+  --jade:#3F8F7B;    /* 老窗綠 */
+  --jade-l:#D3E8DF;
+  --blue:#3A6EA5;    /* 藍白拖藍 */
+  --blue-l:#D8E5F2;
+  --pink:#EE9AA8;    /* 花布牡丹 */
+  --pink-l:#FADDE2;
+  --sky:#E3EFF1;
+  --display:"LXGW WenKai TC","Huninn",serif;
+  --body:"Huninn","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  --line:3px solid var(--ink);
+  --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--card)}
+svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+
+/* 茄芷袋條紋 */
+.stripe{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,var(--card) 18px 24px,var(--blue) 24px 42px,var(--card) 42px 48px,var(--jade) 48px 66px,var(--card) 66px 72px)}
+
+/* ===== 頂端選單 ===== */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:var(--card);border-bottom:var(--line)}
+.nav-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.logo{flex:none;display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:19px;margin-right:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo i{display:grid;place-items:center;width:28px;height:28px;background:var(--red);color:var(--gold-l);border:2.5px solid var(--ink);transform:rotate(45deg);font-style:normal}
+.logo i span{transform:rotate(-45deg);font-size:14px}
+.nav a.pill{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:3px 12px;border:2.5px solid var(--ink);border-radius:8px;background:var(--card);white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.nav a.pill:active{transform:translate(2px,2px);box-shadow:none}
+
+html,body{height:100%}
+body{overflow:hidden}
+.pages{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + var(--navh,60px));bottom:calc(env(safe-area-inset-bottom,0px) + 56px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+.page-in{max-width:720px;margin:0 auto;padding-block:16px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pager-in{max-width:720px;margin:0 auto;height:53px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.pager button.step{min-width:0;flex:0 1 auto;display:flex;align-items:center;gap:4px;border:2.5px solid var(--ink);border-radius:10px;background:var(--gold-l);padding:3px 10px;font-size:14px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.pager button.step:disabled{visibility:hidden}
+.pager button.step:active{transform:translate(2px,2px);box-shadow:none}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--card);padding:0}
+.dots button[aria-current="true"]{background:var(--red);width:22px;border-radius:6px}
+.nav a.pill[aria-current="true"]{background:var(--red);color:var(--gold-l)}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-head h2{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:2px}
+.sec-head .mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border:var(--line);border-radius:50%;font-family:var(--display);font-weight:700;font-size:15px}
+.sec-head small{margin-left:auto;font-size:12px;color:var(--ink-soft)}
+
+/* ===== 首頁 ===== */
+.hero{border:var(--line);border-radius:24px;overflow:hidden;background:var(--sky)}
+.hero svg{width:100%;height:auto}
+.sign{background:var(--red);border-top:var(--line);padding:16px 14px 18px;text-align:center;position:relative}
+.sign-board{display:inline-block;border:3px solid var(--gold);outline:2px solid var(--gold-l);outline-offset:-8px;padding:10px 22px 8px;border-radius:6px}
+.sign h1{font-family:var(--display);font-weight:700;color:var(--gold-l);font-size:clamp(28px,8vw,40px);letter-spacing:4px;line-height:1.2;white-space:nowrap}
+.sign p{color:var(--gold-l);font-size:14px;letter-spacing:3px}
+.trip-date{display:inline-block;margin-top:10px;background:var(--gold-l);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:1px 14px;font-size:14px}
+
+/* 撕日曆倒數 */
+.cal{margin-top:16px;display:grid;grid-template-columns:132px 1fr;border:var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.cal-day{border-right:var(--line);text-align:center;background:var(--card)}
+.cal-day .top{background:var(--red);color:var(--gold-l);font-size:12px;padding:3px 0;border-bottom:var(--line);letter-spacing:2px;position:relative}
+.cal-day .top::before,.cal-day .top::after{content:"";position:absolute;top:-6px;width:8px;height:12px;border:2.5px solid var(--ink);border-radius:5px;background:var(--card)}
+.cal-day .top::before{left:28px}.cal-day .top::after{right:28px}
+.cal-day b{display:block;font-family:var(--display);font-weight:700;font-size:58px;line-height:1.05;color:var(--red);font-variant-numeric:tabular-nums;padding-top:4px}
+.cal-day span{display:block;font-size:13px;padding-bottom:6px}
+.cal-info{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.cal-time{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.cal-time small{font-size:12px;color:var(--ink-soft);margin-left:2px}
+.cal-msg{font-size:13px;color:var(--ink-soft)}
+.yiji{display:grid;gap:3px;font-size:13px}
+.yiji div{display:flex;gap:6px;align-items:baseline}
+.yiji em{font-style:normal;flex:none;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;font-family:var(--display);font-weight:700;font-size:13px}
+.yiji .y em{background:var(--red);color:var(--gold-l)}
+.yiji .j em{background:var(--ink);color:var(--card)}
+
+.notice{margin-top:14px;border:var(--line);border-radius:16px;background:var(--gold-l);padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.notice.welcome{background:var(--red);color:var(--gold-l)}
+.notice .n-title{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:1px;line-height:1.35}
+.notice p{font-size:14px;margin-top:4px}
+.notice ul{list-style:none;margin-top:6px;display:grid;gap:3px}
+.notice li{font-size:14px;padding-left:14px;position:relative}
+.notice li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border:2px solid var(--ink);border-radius:2px;background:var(--card)}
+.notice li.more::before{display:none}
+.notice .n-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notice button{border:2.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.notice button:active{transform:translate(2px,2px);box-shadow:none}
+/* ===== 每日行程：車票 ===== */
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.ticket{position:relative;border:var(--line);border-radius:10px;background:var(--card);padding:8px 4px 8px;text-align:center;transition:transform .2s,box-shadow .2s;box-shadow:3px 3px 0 var(--ink)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border:3px solid var(--ink);border-radius:50%;background:var(--paper)}
+.ticket::before{left:-8px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-8px;clip-path:inset(0 50% 0 0)}
+.ticket .no{font-size:11px;color:var(--ink-soft);letter-spacing:1px}
+.ticket .dt{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ticket .rt{font-size:12px;white-space:nowrap}
+.ticket[aria-selected="true"]{background:var(--gold-l);transform:translate(-1px,-3px);box-shadow:4px 6px 0 var(--ink)}
+.ticket[aria-selected="true"] .dt{color:var(--red)}
+.ticket .punch{position:absolute;right:6px;top:4px;width:18px;height:18px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-size:10px;line-height:14px;opacity:0;transform:rotate(-12deg)}
+.ticket[aria-selected="true"] .punch{opacity:1}
+.ticket.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.07) translate(-1px,-4px)}100%{transform:translate(-1px,-3px)}}
+
+.day-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.day-head svg{width:62px;height:62px;flex:none}
+.day-head div{min-width:0}
+.day-head h3{font-family:var(--display);font-weight:700;font-size:21px}
+.day-head p{font-size:13px;color:var(--ink-soft)}
+.day-sum{margin-left:auto;flex:none;text-align:center;border:2.5px solid var(--ink);border-radius:10px;background:var(--gold-l);padding:2px 10px;font-size:11px}
+.day-sum b{display:block;font-weight:400;font-size:14px;font-variant-numeric:tabular-nums}
+
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;border-left:3px dotted var(--ink-soft)}
+.stop{position:relative;margin-bottom:10px}
+.stop .node{position:absolute;left:-28px;top:16px;width:23px;height:23px;border:var(--line);border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:700}
+   
+
+
+ 
+
+.stop .card{background:var(--card);border:var(--line);border-radius:var(--r);padding:12px 14px}
+.stop-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:52px}
+.time{font-size:16px;color:var(--red);font-variant-numeric:tabular-nums;font-weight:700}
+.type{font-size:12px;border:2px solid var(--ink);border-radius:6px;padding:0 7px}
+   
+.stay{font-size:12px;color:var(--ink-soft)}
+.stop h4{font-family:var(--display);font-weight:700;font-size:19px;margin:4px 0 2px;line-height:1.4}
+.stop p.desc{font-size:14px}
+.tip{font-size:13px;margin-top:8px;padding:5px 10px;border-radius:8px;background:var(--gold-l);border:2px dashed var(--ink)}
+.tip b{font-weight:400;color:var(--red)}
+.price{display:inline-flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.price-tag{position:relative;display:inline-block;background:var(--gold);border:2.5px solid var(--ink);border-radius:4px 8px 8px 4px;padding:1px 10px 1px 18px;font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.price-tag::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border:2px solid var(--ink);border-radius:50%;background:var(--card)}
+.price-tag.free{background:var(--jade-l)}
+.price small{font-size:12px;color:var(--ink-soft)}
+.seal{position:absolute;right:8px;top:-12px;width:54px;height:54px;border-radius:50%;background:var(--card);border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.05;text-align:center;transform:rotate(12deg);z-index:2;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 5px var(--red)}
+.move{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--ink-soft)}
+.mode{display:inline-flex;align-items:center;gap:4px;border:2.5px solid var(--ink);border-radius:999px;padding:0 10px 0 5px;color:var(--ink);font-size:13px}
+.mode svg{width:22px;height:16px}
+.m-開車{background:var(--red-l)} .m-接駁車{background:var(--gold-l)} .m-步行{background:var(--jade-l)}
+.park{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px}
+.park .p{flex:none;width:22px;height:22px;display:grid;place-items:center;background:var(--blue);color:var(--card);border:2px solid var(--ink);border-radius:5px;font-weight:700;font-size:13px;line-height:1}
+.park span:last-child{min-width:0;padding-top:1px}
+.pick{display:inline-block;margin-left:8px;font-family:var(--body);font-size:12px;border:2px solid var(--ink);border-radius:6px;padding:0 6px;background:var(--gold-l);vertical-align:3px;font-weight:400}
+.opts{list-style:none;margin-top:8px;border-top:2px dashed var(--jade-l)}
+.opts li{padding:8px 0;border-bottom:2px dashed var(--jade-l)}
+.opt-top{display:flex;align-items:center;gap:8px}
+.opt-top b{font-weight:700;font-size:15px}
+.opt-tag{flex:none;font-size:11px;border:2px solid var(--ink);border-radius:6px;padding:0 6px;background:var(--card)}
+.opt-tag.first{background:var(--red);color:var(--gold-l)}
+.opts p{font-size:13px;margin-top:2px}
+.opt-meta{color:var(--ink-soft);font-size:12px!important}
+
+
+
+
+
+
+.rating{font-size:12px!important;color:var(--red);margin-top:2px}
+.opt-pick{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+.opt-pick span{flex:none;color:var(--ink-soft)}
+.opt-pick select{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:10px;padding:6px 32px 6px 10px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat;box-shadow:2px 2px 0 var(--ink)}
+.opt-detail{margin-top:8px;padding:8px 10px;border:2px dashed var(--jade);border-radius:10px;background:var(--paper)}
+.opt-detail p{font-size:13px;margin-top:2px}
+.stalls{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.stalls li{border:2px solid var(--ink);border-radius:10px;padding:6px 8px;background:var(--gold-l);min-width:0}
+.stalls b{display:block;font-size:14px;line-height:1.35}
+.stalls span{display:block;font-size:12px;color:var(--ink-soft);line-height:1.45;margin-top:2px}
+@media (min-width:560px){.stalls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stalls li.has-m{padding:0}
+.stalls li.has-m button{display:block;width:100%;height:100%;box-sizing:border-box;padding:6px 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.stalls li.has-m button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stalls .more{display:inline-block;margin-top:5px;font-style:normal;font-size:11px;font-weight:700;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;background:var(--card);color:var(--ink)}
+#stallDlg{position:fixed;inset:0;margin:auto;height:fit-content;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);padding:16px 16px 14px;width:min(92vw,420px);max-height:80vh;overflow:auto;box-shadow:4px 4px 0 var(--ink);box-sizing:border-box}
+#stallDlg::backdrop{background:rgba(30,25,20,.45)}
+#stallDlg h5{font-size:18px;line-height:1.35;margin:0 0 2px}
+#stallDlg .sd-d{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+#stallDlg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#stallDlg li{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:var(--gold-l)}
+#stallDlg li b{display:block;font-size:14px;line-height:1.4}
+#stallDlg li span{display:block;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:2px}
+#stallDlg .sd-close{display:block;margin-top:12px;width:100%;min-height:44px;border:2.5px solid var(--ink);border-radius:10px;background:var(--gold-l);color:var(--ink);font:inherit;font-weight:700;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.sw{margin:4px 0 12px;padding:10px 12px;border:var(--line);border-radius:16px;background:var(--gold-l)}
+.sw-title{font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:8px}
+.sw-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw-btns button{border:2.5px solid var(--ink);border-radius:12px;background:var(--card);padding:8px 6px;text-align:center;box-shadow:2px 2px 0 var(--ink);min-width:0}
+.sw-btns button b{display:block;font-size:15px;line-height:1.3}
+.sw-btns button span{display:block;font-size:12px;color:var(--ink-soft)}
+.sw-btns button[aria-pressed="true"]{background:var(--red);color:var(--gold-l);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.sw-btns button[aria-pressed="true"] span{color:var(--gold-l)}
+.sw-desc{font-size:13px;margin-top:8px}
+.baby-note{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:13px!important}
+.baby-note span{flex:none;font-size:11px;border:2px solid var(--ink);border-radius:6px;padding:0 5px;background:var(--pink-l);margin-top:1px}
+
+
+
+
+.move.dyn em{font-style:normal;font-size:11px;border:1.5px dashed var(--ink-soft);border-radius:6px;padding:0 5px;margin-left:2px}
+.extra-box{margin:0 0 12px;border:var(--line);border-radius:14px;background:var(--card);padding:8px 12px}
+.extra-box summary{margin-top:0}
+
+.steps{list-style:none;margin-top:6px;display:grid;gap:4px}
+.steps li{font-size:14px;padding-left:14px;position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--jade);border:1.5px solid var(--ink)}
+.shifted{font-size:11px;border:1.5px dashed var(--red);color:var(--red);border-radius:6px;padding:0 5px}
+.extra-title{font-family:var(--display);font-weight:700;font-size:15px;margin-bottom:6px}
+.extra-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.extra-btns button{border:2px solid var(--ink);border-radius:10px;background:var(--blue-l);padding:6px 4px;font-size:13px;line-height:1.3;box-shadow:2px 2px 0 var(--ink);min-width:0}
+.extra-btns button[aria-pressed="true"]{background:var(--blue);color:var(--card);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.extra-detail{margin-top:8px;padding:8px 10px;border:2px dashed var(--blue);border-radius:10px;background:var(--paper)}
+.extra-detail b{display:block;font-size:14px}
+.extra-detail p{font-size:13px;margin-top:2px}
+.inner-move{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.end{display:flex;align-items:center;gap:10px;margin-top:4px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--red)}
+.end span{border:2.5px solid var(--red);border-radius:8px;padding:2px 12px;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:12px;align-items:center;color:var(--ink-soft)}
+
+.bounce>*{animation:bounceIn .6s cubic-bezier(.28,1.5,.5,1) both}
+@keyframes bounceIn{0%{transform:translateY(24px) scale(.96)}70%{transform:translateY(-5px) scale(1.01)}100%{transform:none}}
+
+/* ===== 統一發票 ===== */
+.receipt{position:relative;background:var(--card);border-left:var(--line);border-right:var(--line);padding:18px 18px 14px;max-width:440px;margin:0 auto}
+.receipt::before,.receipt::after{content:"";position:absolute;left:-3px;right:-3px;height:12px;background:
+  linear-gradient(135deg,var(--paper) 6px,transparent 0) 0 0/12px 12px repeat-x,
+  linear-gradient(225deg,var(--paper) 6px,transparent 0) 0 0/12px 12px repeat-x}
+.receipt::before{top:-1px}
+.receipt::after{bottom:-1px;transform:scaleY(-1)}
+.rc-head{text-align:center;border-bottom:2px dashed var(--ink);padding-bottom:10px;margin-bottom:8px}
+.rc-head h3{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:6px}
+.rc-head .period{font-size:13px;color:var(--red)}
+.rc-head .serial{font-size:20px;letter-spacing:3px;font-variant-numeric:tabular-nums}
+.receipt table{width:100%;border-collapse:collapse;font-size:14px}
+.receipt td{padding:5px 0;vertical-align:top}
+.receipt td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
+.receipt .dt{color:var(--ink-soft);font-size:12px;width:46px}
+.receipt tr.total td{border-top:2px dashed var(--ink);padding-top:10px;font-size:17px}
+.receipt tr.total td:last-child{color:var(--red);font-family:var(--display);font-weight:700;font-size:20px}
+.rc-foot{font-size:12px;color:var(--ink-soft);margin-top:8px;text-align:center}
+.barcode{height:30px;margin:10px auto 0;max-width:240px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+
+/* ===== 聯絡簿待辦 ===== */
+.book{background:var(--card);border:var(--line);border-radius:var(--r);overflow:hidden}
+.book-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--jade-l);border-bottom:var(--line)}
+.book-head b{font-family:var(--display);font-weight:700;font-size:17px}
+.prog{font-size:13px;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-bottom:var(--line);background:var(--card)}
+.bar i{display:block;height:100%;width:0;background:var(--jade);transition:width .4s}
+.todo{list-style:none}
+.todo li{border-bottom:1.5px solid var(--blue-l)}
+.todo label{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer}
+.todo input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2.5px solid var(--ink);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.todo input:checked{border-color:var(--red);border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 4px var(--red)}
+.todo input:checked::after{content:"好";color:var(--red);font-family:var(--display);font-weight:700;font-size:13px;line-height:1}
+.todo input:checked + span{text-decoration:line-through;text-decoration-color:var(--red);color:var(--ink-soft)}
+.todo span{min-width:0}
+.todo input.qty{appearance:auto;-webkit-appearance:auto;display:inline-block;width:3.2em;height:auto;padding:0 4px;border:2px solid var(--ink);border-radius:6px;background:var(--card);font:inherit;font-size:15px;text-align:center;vertical-align:1px}
+.todo input.qty::after{content:none}
+.todo .qwrap{white-space:nowrap}
+.mine-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px 4px}
+.mine-tabs button{border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:4px 2px;font-size:13px;line-height:1.25;min-width:0}
+.mine-tabs button small{display:block;font-size:11px;color:var(--ink-soft)}
+.mine-tabs button[aria-selected="true"]{background:var(--gold);box-shadow:2px 2px 0 var(--ink)}
+.todo select.qty{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);padding:0 4px;vertical-align:1px}
+.todo .cat{margin-left:auto;flex:none;font-size:11px;border:2px solid var(--ink);border-radius:6px;padding:0 6px}
+.add{display:flex;gap:8px;padding:12px 14px;background:var(--paper)}
+.add input{flex:1;min-width:0;font:inherit;border:2.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.add button{border:2.5px solid var(--ink);border-radius:8px;background:var(--red);color:var(--gold-l);padding:0 14px;box-shadow:2px 2px 0 var(--ink)}
+.add button:active{transform:translate(2px,2px);box-shadow:none}
+
+.book{margin-bottom:16px}
+.book.shared .book-head{background:var(--blue-l)}
+.book.baby .book-head{background:var(--pink-l)}
+.book.mine .book-head{background:var(--gold-l)}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font-size:13px;color:var(--ink-soft)}
+.divider::before,.divider::after{content:"";flex:1;border-top:3px dashed var(--ink-soft)}
+.divider span{flex:none;max-width:80%;text-align:center}
+.book-note{font-size:12px;color:var(--ink-soft);padding:8px 14px 0}
+.book-note:empty{display:none}
+.todo label.ro{cursor:default}
+.todo input:disabled{cursor:default;opacity:1;background:var(--paper)}
+footer{margin-top:28px}
+/* ===== 住宿 ===== */
+.hotel{background:var(--card);border:var(--line);border-radius:var(--r);overflow:hidden}
+.hotel svg{width:100%;height:auto;border-bottom:var(--line)}
+.hotel-body{padding:14px 16px 16px}
+.hotel h3{font-family:var(--display);font-weight:700;font-size:22px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:12px 0 14px;font-size:14px}
+.info dt{background:var(--jade-l);border:2px solid var(--ink);border-radius:6px;padding:0 8px;height:fit-content;font-size:13px}
+.info dd{min-width:0}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:2.5px solid var(--ink);border-radius:10px;padding:5px 14px;background:var(--gold);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.note{font-size:12px;color:var(--ink-soft);margin-top:10px}
+.lead{font-size:14px;margin-top:6px}
+.sub-h{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:19px;margin:24px 0 10px}
+
+.subtabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px;padding:8px 0;background:var(--paper)}
+.subtabs button{border:2.5px solid var(--ink);border-radius:10px;background:var(--card);padding:5px 2px;font-size:13px;box-shadow:2px 2px 0 var(--ink);min-width:0}
+.subtabs button[aria-selected="true"]{background:var(--jade);color:var(--card)}
+.subpane .sub-h:first-child{margin-top:4px}
+.baby-grid{display:grid;gap:10px}
+.baby-box{background:var(--pink-l);border:var(--line);border-radius:24px;padding:16px 14px 18px}
+.baby-intro{display:flex;gap:12px;align-items:center}
+.baby-intro svg{width:56px;height:56px;flex:none}
+.baby-intro p{font-size:14px;min-width:0}
+.baby-box .sub-h{margin-top:20px}
+.bcard{background:var(--card);border:var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.bcard b{display:block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--red);margin-bottom:4px}
+.bcard p{font-size:14px}
+
+.fac{list-style:none;background:var(--card);border:var(--line);border-radius:var(--r);overflow:hidden}
+.fac li{padding:11px 14px;border-bottom:2px dashed var(--jade-l)}
+.fac li:last-child{border-bottom:0}
+.fac-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.fac-top b{font-weight:400;font-family:var(--display);font-weight:700;font-size:16px}
+.where{font-size:12px;color:var(--ink-soft)}
+.fit{margin-left:auto;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 9px}
+.fit.ok{background:var(--jade-l)} .fit.mid{background:var(--gold-l)} .fit.no{background:var(--red-l)}
+.fac p{font-size:14px;margin-top:3px}
+.near-lead{font-size:14px;margin-bottom:10px}
+.near-tabs{position:sticky;top:var(--subtabs-h,46px);z-index:4;display:flex;gap:6px;flex-wrap:wrap;margin:0 -2px 10px;padding:4px 2px 8px;background:var(--paper)}
+.near-tabs button{border:2.5px solid var(--ink);border-radius:8px;background:var(--card);padding:2px 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.near-tabs button[aria-selected="true"]{background:var(--red);color:var(--gold-l)}
+.near{list-style:none;display:grid;gap:8px}
+.near li{background:var(--card);border:var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.near-top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.near-top b{font-family:var(--display);font-weight:700;font-size:17px}
+.near-cat{font-size:11px;border:2px solid var(--ink);border-radius:6px;padding:0 6px}
+.near p{font-size:14px;margin-top:2px}
+.near .meta{font-size:12px;color:var(--ink-soft);margin-top:4px}
+.open{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.open span{font-size:11px;border:2px solid var(--ink);border-radius:999px;padding:0 7px;background:var(--jade-l)}
+.open span.off{background:var(--red-l);text-decoration:line-through}
+.open span.unk{background:var(--paper)}
+@media (min-width:560px){.baby-grid{grid-template-columns:1fr 1fr}}
+
+footer{text-align:center;padding:8px 0 24px;font-family:var(--display);font-size:18px;color:var(--red);letter-spacing:4px}
+footer small{display:block;font-family:var(--body);font-size:12px;color:var(--ink-soft);letter-spacing:0}
+
+/* ===== 插圖動畫 ===== */
+.drift{animation:drift 16s ease-in-out infinite alternate}
+.drift2{animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(24px)}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+.train{animation:chug 7s ease-in-out infinite alternate}
+@keyframes chug{to{transform:translateX(-40px)}}
+.bob{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+.puff{animation:puff 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+.puff.p2{animation-delay:.8s}.puff.p3{animation-delay:1.6s}
+@keyframes puff{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(16px,-22px) scale(1.25)}}
+.steam{animation:steam 3s ease-in-out infinite;opacity:0}
+.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+.sway{animation:sway 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+.sway.d2{animation-delay:-1.4s}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.swing{animation:swing 4s ease-in-out infinite;transform-origin:52px 0}
+@keyframes swing{50%{transform:rotate(5deg)}}
+.glint{animation:glint 3s ease-in-out infinite alternate}
+@keyframes glint{to{transform:translateX(-8px)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .puff,.steam{opacity:1}
+}
+@media (max-width:370px){
+  .cal{grid-template-columns:104px 1fr}
+  .cal-day b{font-size:46px}
+  .sign h1{font-size:26px;letter-spacing:2px}
+}
+</style>
+
+<nav class="nav" aria-label="主選單">
+  <div class="nav-in">
+    <a class="mt-back" data-b="1" href="../../../index.html" aria-label="回到我的旅行" style="display:inline-flex;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8">‹ 我的旅行</a><script>(function(){var n=0;function go(){var c=window.claude;if(!c||!c.use){if(n++<40)return setTimeout(go,150);return}c.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())document.querySelectorAll("a.mt-back").forEach(function(a){a.style.display="inline-flex"})}).catch(function(){})}go()})()</script><a class="logo" href="#home"><i aria-hidden="true"><span>遊</span></i>宜蘭行</a>
+    <a class="pill" href="#home">首頁</a>
+    <a class="pill" href="#plan">行程</a>
+    <a class="pill" href="#todo">待辦</a>
+    <a class="pill" href="#hotel">飯店</a>
+    <a class="pill" href="#budget">花費</a>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+</nav>
+
+<main class="pages" id="pages">
+<section id="home" class="page" aria-label="首頁"><div class="page-in">
+  <div class="hero">
+    <svg viewBox="0 0 360 236" role="img" aria-label="宜蘭插圖：龜山島、蘭陽平原水田、林場蒸汽小火車與礁溪溫泉">
+      <g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="360" height="236" fill="#E3EFF1" stroke="none"/>
+        <!-- 斗方「遊」 -->
+        <g class="swing" transform="translate(16 0)">
+          <line x1="36" y1="0" x2="36" y2="12" stroke-width="2.5"/>
+          <rect x="20" y="16" width="32" height="32" transform="rotate(45 36 32)" fill="#D8432F"/>
+          <text x="36" y="40" text-anchor="middle" font-size="20" fill="#FBEACB" stroke="none" font-family="LXGW WenKai TC, serif" font-weight="700">遊</text>
+          <path d="M36 54 v8 M32 64 h8" stroke="#E9A93A" stroke-width="2.5"/>
+        </g>
+        <!-- 雲 -->
+        <g class="drift"><path d="M120 40 h50 a11 11 0 0 0 -13 -15 a15 15 0 0 0 -27 2 a10 10 0 0 0 -10 13z" fill="#FFFDF7"/></g>
+        <g class="drift2"><path d="M270 26 h54 a11 11 0 0 0 -13 -14 a16 16 0 0 0 -29 2 a10 10 0 0 0 -12 12z" fill="#FFFDF7"/></g>
+        <!-- 雪山山脈 -->
+        <path d="M-5 104 L36 70 L70 92 L112 54 L160 98 L204 76 L230 92 L-5 104Z" fill="#D3E8DF"/>
+        <path d="M-5 112 L20 96 L60 108 L100 86 L150 108 L200 96 L230 108 L230 118 L-5 118Z" fill="#3F8F7B"/>
+        <!-- 海與龜山島 -->
+        <rect x="226" y="86" width="140" height="32" fill="#D8E5F2"/>
+        <g class="float">
+          <path d="M262 104 Q270 86 292 86 Q312 86 320 100 L330 102 Q326 106 318 106 L262 106Z" fill="#3F8F7B"/>
+          <path d="M262 104 Q256 98 250 101 Q249 106 262 106Z" fill="#3F8F7B"/>
+          <circle cx="252" cy="101" r="1.2" fill="#2E2B28" stroke="none"/>
+        </g>
+        <g class="glint" fill="none" stroke-width="2.5"><path d="M240 114 q6 -4 12 0"/><path d="M336 112 q6 -4 12 0"/></g>
+        <!-- 水田 -->
+        <rect x="-5" y="118" width="370" height="122" fill="#D3E8DF"/>
+        <g stroke-width="2.5">
+          <path d="M-5 150 H365 M-5 196 H365" fill="none"/>
+          <path d="M90 118 L70 150 M210 118 L222 150 M40 150 L20 196 M170 150 L170 196 M300 150 L318 196" fill="none"/>
+        </g>
+        <g fill="#FFFDF7" stroke="none" opacity=".75">
+          <rect x="102" y="126" width="40" height="6" rx="3"/><rect x="250" y="130" width="34" height="6" rx="3"/>
+          <rect x="60" y="170" width="44" height="6" rx="3"/><rect x="214" y="166" width="38" height="6" rx="3"/>
+        </g>
+        <!-- 秧苗 -->
+        <g fill="none" stroke-width="2.2" stroke="#3F8F7B">
+          <path class="sway" d="M28 144 q-3 -8 0 -14 M28 144 q3 -8 0 -14"/>
+          <path class="sway d2" d="M150 144 q-3 -8 0 -14 M150 144 q3 -8 0 -14"/>
+          <path class="sway" d="M330 144 q-3 -8 0 -14 M330 144 q3 -8 0 -14"/>
+          <path class="sway d2" d="M120 190 q-3 -8 0 -14 M120 190 q3 -8 0 -14"/>
+          <path class="sway" d="M262 190 q-3 -8 0 -14 M262 190 q3 -8 0 -14"/>
+        </g>
+        <!-- 鐵道 -->
+        <rect x="-5" y="208" width="370" height="32" fill="#FBEACB" stroke="none"/>
+        <line x1="-5" y1="208" x2="365" y2="208"/>
+        <g stroke-width="2.5"><path d="M10 208 v7 M44 208 v7 M78 208 v7 M112 208 v7 M146 208 v7 M180 208 v7 M214 208 v7 M248 208 v7 M282 208 v7 M316 208 v7 M350 208 v7"/></g>
+        <!-- 林場蒸汽小火車 -->
+        <g class="train">
+          <g class="bob">
+            <rect x="218" y="176" width="62" height="26" rx="4" fill="#3F8F7B"/>
+            <rect x="226" y="182" width="12" height="10" rx="2" fill="#FFFDF7" stroke-width="2.5"/>
+            <rect x="244" y="182" width="12" height="10" rx="2" fill="#FFFDF7" stroke-width="2.5"/>
+            <rect x="262" y="182" width="12" height="10" rx="2" fill="#FFFDF7" stroke-width="2.5"/>
+            <path d="M214 176 h70"/>
+            <line x1="208" y1="194" x2="218" y2="194"/>
+            <rect x="146" y="180" width="44" height="22" rx="8" fill="#2E2B28"/>
+            <rect x="182" y="164" width="28" height="38" rx="4" fill="#D8432F"/>
+            <rect x="188" y="170" width="16" height="11" rx="2" fill="#FBEACB" stroke-width="2.5"/>
+            <path d="M178 162 h36"/>
+            <rect x="152" y="164" width="10" height="16" fill="#2E2B28"/>
+            <path d="M148 162 h18"/>
+            <circle cx="147" cy="190" r="4" fill="#E9A93A" stroke-width="2.5"/>
+            <path d="M190 182 h0" />
+          </g>
+          <circle cx="160" cy="204" r="6" fill="#FFFDF7"/><circle cx="180" cy="204" r="6" fill="#FFFDF7"/><circle cx="200" cy="204" r="6" fill="#FFFDF7"/>
+          <circle cx="232" cy="204" r="5" fill="#FFFDF7"/><circle cx="266" cy="204" r="5" fill="#FFFDF7"/>
+          <circle class="puff" cx="157" cy="154" r="7" fill="#FFFDF7"/>
+          <circle class="puff p2" cx="157" cy="154" r="7" fill="#FFFDF7"/>
+          <circle class="puff p3" cx="157" cy="154" r="7" fill="#FFFDF7"/>
+        </g>
+        <!-- 溫泉招牌 -->
+        <g transform="translate(30 156)">
+          <rect x="0" y="0" width="54" height="40" rx="4" fill="#FFFDF7"/>
+          <line x1="12" y1="40" x2="12" y2="52"/><line x1="42" y1="40" x2="42" y2="52"/>
+          <path d="M14 30 q13 6 26 0" fill="none" stroke="#D8432F" stroke-width="3"/>
+          <g fill="none" stroke="#D8432F" stroke-width="2.5">
+            <path class="steam" d="M19 24 q-3 -4 0 -8 q3 -4 0 -8"/>
+            <path class="steam s2" d="M27 24 q-3 -4 0 -8 q3 -4 0 -8"/>
+            <path class="steam s3" d="M35 24 q-3 -4 0 -8 q3 -4 0 -8"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="sign">
+      <div class="sign-board">
+        <h1>宜蘭三天兩夜</h1>
+        <p>礁溪泡湯・羅東懷舊・吃櫻桃鴨</p>
+      </div>
+      <div><span class="trip-date">2026・12/24（四）→ 12/26（六）</span></div>
+    </div>
+  </div>
+
+  <div class="cal" aria-live="polite">
+    <div class="cal-day">
+      <div class="top">距離出發</div>
+      <b id="cd-d">0</b>
+      <span id="cd-unit">天</span>
+    </div>
+    <div class="cal-info">
+      <div class="cal-time" id="cd-t">00<small>時</small> 00<small>分</small> 00<small>秒</small></div>
+      <div class="cal-msg" id="cd-msg">12/24 早上 9:00 從新竹新埔出發</div>
+      <div class="yiji">
+        <div class="y"><em>宜</em>泡湯、吃鴨、逛夜市</div>
+        <div class="j"><em>忌</em>遲到、空腹出門</div>
+      </div>
+    </div>
+  </div>
+  <div class="notice" id="notice" role="status" hidden></div>
+</div></section>
+
+<section id="plan" class="page" aria-label="每日行程"><div class="page-in">
+  <div class="sec-head"><span class="mark" style="background:var(--gold-l)">程</span><h2>每日行程</h2><small>依行程表，交通皆自駕</small></div>
+  <div class="tickets" role="tablist" id="tabs" aria-label="選擇日期"></div>
+  <div id="day" role="tabpanel"></div>
+  <div class="legend">交通：<span class="mode m-開車">開車</span><span class="mode m-接駁車">接駁車</span><span class="mode m-步行">步行</span>　景點類型：
+    <span class="type" style="background:var(--blue-l)">景點</span><span class="type" style="background:var(--pink-l)">美食</span><span class="type" style="background:var(--jade-l)">住宿</span><span class="type" style="background:var(--jade);color:var(--card)">飯店玩樂</span></div>
+</div></section>
+
+<section id="todo" class="page" aria-label="出發前待辦"><div class="page-in">
+  <div class="sec-head"><span class="mark" style="background:var(--jade-l)">辦</span><h2>出發前待辦</h2></div>
+
+  <div class="book mine">
+    <div class="book-head"><b>個人攜帶物品</b><span class="prog" id="p-mine">0 / 0</span></div>
+    <div class="bar" aria-hidden="true"><i id="bar-mine"></i></div>
+    <p class="book-note">每個人各自勾選，只記在自己的手機，不會影響其他人。</p>
+    <div class="mine-tabs" id="mine-tabs" role="tablist" aria-label="個人物品分類"></div>
+    <ul class="todo" id="list-mine"></ul>
+    <form class="add" data-list="mine">
+      <input id="add-mine" placeholder="新增要帶的東西…" aria-label="新增個人物品">
+      <button type="submit">加入</button>
+    </form>
+  </div>
+
+  <div class="divider" role="separator"><span>以下由行程負責人勾選・大家打開網頁僅供觀看</span></div>
+
+  <div class="book shared">
+    <div class="book-head"><b>預訂・聯絡</b><span class="prog" id="p-shared">0 / 0</span></div>
+    <div class="bar" aria-hidden="true"><i id="bar-shared"></i></div>
+    <p class="book-note sync-note"></p>
+    <ul class="todo" id="list-shared"></ul>
+  </div>
+
+  <div class="book baby">
+    <div class="book-head"><b>寶寶用品</b><span class="prog" id="p-baby">0 / 0</span></div>
+    <div class="bar" aria-hidden="true"><i id="bar-baby"></i></div>
+    <p class="book-note sync-note"></p>
+    <ul class="todo" id="list-baby"></ul>
+  </div>
+</div></section>
+
+<section id="hotel" class="page" aria-label="飯店介紹"><div class="page-in">
+  <div class="sec-head"><span class="mark" style="background:var(--blue-l)">宿</span><h2>礁溪長榮鳳凰酒店</h2></div>
+  <div class="subtabs" role="tablist" aria-label="飯店資訊分類">
+    <button type="button" role="tab" data-pane="intro" aria-selected="true">飯店</button>
+    <button type="button" role="tab" data-pane="fac">設施</button>
+    <button type="button" role="tab" data-pane="near">周邊</button>
+    <button type="button" role="tab" data-pane="xmas">聖誕</button>
+    <button type="button" role="tab" data-pane="baby">寶寶</button>
+  </div>
+  <div class="subpane" id="pane-intro" role="tabpanel">
+  <div class="hotel">
+    <svg viewBox="0 0 360 140" role="img" aria-label="溫泉飯店插圖">
+      <g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="360" height="140" fill="#D8E5F2" stroke="none"/>
+        <g class="drift"><path d="M34 34 h44 a10 10 0 0 0 -12 -13 a14 14 0 0 0 -25 2 a9 9 0 0 0 -7 11z" fill="#FFFDF7"/></g>
+        <path d="M-5 100 L40 74 L80 92 L120 70 L150 90 L150 120 L-5 120Z" fill="#3F8F7B"/>
+        <rect x="140" y="22" width="92" height="98" rx="4" fill="#FFFDF7"/>
+        <rect x="150" y="10" width="72" height="16" rx="3" fill="#D8432F"/>
+        <text x="186" y="22.5" text-anchor="middle" font-size="11" fill="#FBEACB" stroke="none" font-family="LXGW WenKai TC, serif" font-weight="700">鳳凰酒店</text>
+        <g fill="#FBEACB" stroke-width="2.5">
+          <rect x="152" y="36" width="16" height="12" rx="2"/><rect x="178" y="36" width="16" height="12" rx="2"/><rect x="204" y="36" width="16" height="12" rx="2"/>
+          <rect x="152" y="58" width="16" height="12" rx="2"/><rect x="178" y="58" width="16" height="12" rx="2"/><rect x="204" y="58" width="16" height="12" rx="2"/>
+          <rect x="152" y="80" width="16" height="12" rx="2"/><rect x="204" y="80" width="16" height="12" rx="2"/>
+        </g>
+        <path d="M176 120 v-20 q10 -10 20 0 v20" fill="#E9A93A"/>
+        <rect x="-5" y="118" width="370" height="26" fill="#D3E8DF"/>
+        <path d="M250 120 q0 -14 46 -14 q46 0 46 14z" fill="#FFFDF7"/>
+        <path d="M262 116 q34 -6 68 0" fill="none" stroke="#3A6EA5" stroke-width="3"/>
+        <g fill="none" stroke="#D8432F" stroke-width="2.5">
+          <path class="steam" d="M282 100 q-4 -5 0 -10 q4 -5 0 -10"/>
+          <path class="steam s2" d="M296 96 q-4 -5 0 -10 q4 -5 0 -10"/>
+          <path class="steam s3" d="M310 100 q-4 -5 0 -10 q4 -5 0 -10"/>
+        </g>
+      </g>
+    </svg>
+    <div class="hotel-body">
+      <p class="lead">礁溪市區的溫泉度假飯店。每間客房都有私人溫泉池，三樓整層是玩樂空間，戶外有溫水泳池和兒童戲水池，室內還有半開放屋頂的 SPA 溫泉區。宜蘭冬天常下雨，不出門也能在飯店待一整天。</p>
+      <dl class="info">
+        <dt>日期</dt><dd>12/24（四）→ 12/26（六），共 2 晚</dd>
+        <dt>地址</dt><dd>宜蘭縣礁溪鄉健康路 77 號</dd>
+        <dt>入退房</dt><dd>15:00 入住・11:00 退房；12/24 14:00 先停車寄放行李</dd>
+        <dt>停車</dt><dd>地下停車場住客免費，進場取票，離開前到櫃檯蓋章</dd>
+        <dt>接駁</dt><dd>往返礁溪火車站、礁溪轉運站免費接駁，須前一天預約</dd>
+      </dl>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A4%81%E6%BA%AA%E9%95%B7%E6%A6%AE%E9%B3%B3%E5%87%B0%E9%85%92%E5%BA%97" target="_blank" rel="noopener">開啟 Google 地圖</a>
+    </div>
+  </div>
+
+  </div>
+  <div class="subpane" id="pane-fac" role="tabpanel" hidden>
+  <ul class="fac">
+    <li><div class="fac-top"><b>兒童遊戲室</b><span class="where">3F 健康休閒中心</span></div>
+      <p>學齡前兒童的室內遊戲空間，雨天亦可使用。</p></li>
+    <li><div class="fac-top"><b>戶外溫水泳池・兒童戲水池</b><span class="where">戶外泳池區</span></div>
+      <p>泳池水溫約 27～28°C，另設兒童戲水池及兩座小熱池。須著泳衣、泳帽入場。</p></li>
+    <li><div class="fac-top"><b>慢活 SPA 溫泉區</b><span class="where">室內・半開放屋頂</span></div>
+      <p>設有多種溫度與香氛湯池、按摩水柱、蒸氣室及烤箱，休息區提供咖啡與果汁。開放至 22:00，12:00–13:00、18:30–19:00 為清潔時段。</p></li>
+    <li><div class="fac-top"><b>複合娛樂室・球類娛樂室</b><span class="where">3F</span></div>
+      <p>電玩、賽車遊戲、桌上氣墊球（每次 30 分鐘）、撞球、桌球、手足球，住客免費使用。</p></li>
+    <li><div class="fac-top"><b>雷射光廊</b><span class="where">3F</span></div>
+      <p>模擬特務穿越雷射光的闖關遊戲。</p></li>
+    <li><div class="fac-top"><b>手作 DIY・表演活動</b><span class="where">館內</span></div>
+      <p>參加人數眾多，須事先預約。</p></li>
+    <li><div class="fac-top"><b>鳳凰飴號 Lounge</b><span class="where">1F 大廳右側</span><span class="fit no">方案未含</span></div>
+      <p>一泊二食專案專屬，提供星巴克咖啡、14:00–16:00 下午茶及晚間 Happy Hour。</p></li>
+    <li><div class="fac-top"><b>桂冠自助餐廳</b><span class="where">2F</span><span class="fit ok">含早餐</span></div>
+      <p>本次住宿方案含早餐，早餐時間 06:30–10:30。午餐與晚餐另於館外安排，詳見每日行程；如需於館內用餐，請洽櫃檯詢問價格。</p></li>
+  </ul>
+  <p class="note">設施資料整理自住客分享，開放時間與規定可能調整，請以飯店現場公告為準。</p>
+
+  </div>
+  <div class="subpane" id="pane-near" role="tabpanel" hidden>
+  <p class="near-lead">以在地獨有的店為主，都在礁溪市區（礁溪火車站、湯圍溝一帶），車停飯店後可以走路或短程開車前往。標籤會標出 12/24–12/26 三天哪天公休。</p>
+  <div class="near-tabs" role="tablist" id="near-tabs" aria-label="周邊分類"></div>
+  <ul class="near" id="near-list"></ul>
+  <p class="note">店家資訊整理自網路旅遊文章，營業時間可能變動，出門前請再查一下；步行時間請以地圖導航為準。</p>
+
+  </div>
+  <div class="subpane" id="pane-xmas" role="tabpanel" hidden>
+  <p class="near-lead">12/24 平安夜、12/25 聖誕節剛好在礁溪。以下是礁溪每年冬天的固定活動和飯店的資訊，2026 年的詳細內容還沒公布，出發前再確認。</p>
+  <ul class="fac xmas">
+    <li><div class="fac-top"><b>礁溪溫泉燈花季</b><span class="where">湯圍溝公園一帶</span><span class="fit ok">走路可到</span></div>
+      <p>礁溪冬季的燈光活動，燈飾分布在溫泉廣場、地景廣場、迎賓廣場、水景廣場四區，主燈在溫泉廣場，旁邊有免費泡腳池。2025 年那屆是 11/28 到隔年 3/4，每天 18:00–23:00 點燈，免費參觀。</p>
+      <p class="opt-meta">德陽路 99-11 號・行程安排：12/24 下午選「礁溪走走看聖誕燈」，18:20 去看</p></li>
+    <li><div class="fac-top"><b>聖誕市集</b><span class="where">湯圍溝公園</span><span class="fit mid">日期待公布</span></div>
+      <p>2025 年有一場單日的「礁溪冬季光之夜｜聖誕市場派對」，有熱食、甜點、手作商品市集和樂團演出，適合親子。那一屆辦在 12/20，2026 年的日期還沒公布，如果剛好在 12/24–12/25 就順路去逛。</p></li>
+    <li><div class="fac-top"><b>長榮鳳凰酒店的聖誕活動</b><span class="where">飯店內</span><span class="fit mid">請洽飯店</span></div>
+      <p>網路上還查不到飯店 2026 年聖誕節的活動內容。入住時可以問櫃檯：大廳聖誕佈置、聖誕 DIY 或表演活動的時間，以及要不要預約。</p></li>
+  </ul>
+  <p class="note">燈花季和市集是依 2025 年的活動整理，2026 年請以宜蘭縣政府「宜蘭勁好玩」網站和飯店公告為準。</p>
+  </div>
+  <div class="subpane baby-box" id="pane-baby" role="tabpanel" hidden>
+  <div class="baby-intro">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="29" fill="#FADDE2"/><circle cx="32" cy="35" r="15" fill="#FFFDF7"/><path d="M29 20 q3 -5 6 0" fill="none"/><circle cx="26" cy="34" r="1.8" fill="#2E2B28"/><circle cx="38" cy="34" r="1.8" fill="#2E2B28"/><path d="M27 41 q5 3 10 0" fill="none"/><circle cx="22" cy="39" r="2.5" fill="#EE9AA8" stroke="none"/><circle cx="42" cy="39" r="2.5" fill="#EE9AA8" stroke="none"/></g></svg>
+    <p>寶寶 1 歲，飲食以原型、無調味為主，20:00–21:00 睡覺。每餐的「寶寶」標示寫在每日行程裡，要帶的東西列在「出發前待辦」。</p>
+  </div>
+
+  <h3 class="sub-h">住宿房間</h3>
+  <div class="baby-grid">
+    <div class="bcard">
+      <b>房內溫泉池僅供洗澡</b>
+      <p>可改放一般溫水為寶寶洗澡，水溫約 37～38°C，時間控制在 5～10 分鐘。1 歲寶寶不宜浸泡溫泉原湯或長時間泡熱水；大人泡湯時，須有人照看寶寶。</p>
+    </div>
+    <div class="bcard">
+      <b>飲食：原型無調味</b>
+      <p>外食大多有調味，每餐請自備副食品。可以加點的：白飯、白粥、蒸蛋、地瓜、豆腐、不沾醬的燙青菜，或雞胸內層去皮的肉剝碎。火鍋用清湯涮好先撈起來，最容易配合。入座時請店家提供兒童餐椅。</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h">館內設施是否適合寶寶</h3>
+  <ul class="fac">
+    <li><div class="fac-top"><b>兒童遊戲室</b><span class="fit ok">適合</span></div>
+      <p>可讓寶寶爬行、活動，建議穿止滑襪。</p></li>
+    <li><div class="fac-top"><b>兒童戲水池・溫水泳池</b><span class="fit mid">短暫玩水</span></div>
+      <p>須穿游泳尿布。12 月戶外風大，每次 10～15 分鐘即可，起身後立即擦乾、以毛巾保暖。入池規定請先向飯店確認。</p></li>
+    <li><div class="fac-top"><b>慢活 SPA 溫泉區</b><span class="fit no">不建議</span></div>
+      <p>高溫湯池、蒸氣室與烤箱不適合 1 歲寶寶，建議大人輪流使用。</p></li>
+    <li><div class="fac-top"><b>娛樂室・雷射光廊</b><span class="fit no">不適合</span></div>
+      <p>以大人與大孩子為主，可於寶寶入睡後由大人使用。</p></li>
+    <li><div class="fac-top"><b>手作 DIY</b><span class="fit mid">大人參加</span></div>
+      <p>由大人製作，寶寶在旁觀看。</p></li>
+  </ul>
+
+  <h3 class="sub-h">行程途中</h3>
+  <ul class="fac">
+    <li><div class="fac-top"><b>12/24 進雪山隧道前</b><span class="where">石碇服務區</span></div>
+      <p>隧道約 13 公里，途中無法停車。請先在服務區哺乳室餵奶、換尿布。</p></li>
+    <li><div class="fac-top"><b>12/24 空ㄟ農場或聖誕燈</b><span class="where">傍晚・戶外</span></div>
+      <p>山上和夜晚風大，寶寶加穿外套、戴帽子。</p></li>
+    <li><div class="fac-top"><b>12/25 羅東夜市</b><span class="where">晚間人潮多</span></div>
+      <p>推車不好推，建議用背巾，留意攤位熱油與炭火。</p></li>
+    <li><div class="fac-top"><b>12/26 回程</b><span class="where">北上雪隧</span></div>
+      <p>週六下午容易塞車，請備好飲水、奶粉與尿布。回程吃完晚餐，約 19:05 到家，趕得上 20:00–21:00 睡覺。</p></li>
+  </ul>
+
+  <h3 class="sub-h">身體不適時</h3>
+  <div class="bcard">
+    <p>請隨身攜帶寶寶的健保卡、兒童健康手冊及常備退燒藥。夜間或假日如需急診，可前往羅東博愛醫院（車程約 25 分鐘）。</p>
+  </div>
+
+
+  </div>
+
+  <footer>出外平安・食飽睏飽<small>宜蘭三天兩夜・2026/12/24–12/26</small></footer>
+</div></section>
+
+<section id="budget" class="page" aria-label="預估花費"><div class="page-in">
+  <div class="sec-head"><span class="mark" style="background:var(--red-l)">錢</span><h2>預估花費</h2><small>每人・景點與餐飲</small></div>
+  <div class="receipt">
+    <div class="rc-head">
+      <h3>旅費估算單</h3>
+      <div class="period">115年11-12月</div>
+      <div class="serial">YL-20261224</div>
+    </div>
+    <table id="budget-table"></table>
+    <div class="barcode" aria-hidden="true"></div>
+    <p class="rc-foot">＊金額取預估區間的中間值；餐廳依「每日行程」所選的店計算。未含住宿與油錢。</p>
+  </div>
+</div></section>
+</main>
+<nav class="pager" aria-label="翻頁"><div class="pager-in"><button class="step" id="pg-prev" type="button">‹ <span></span></button><div class="dots" id="pg-dots"></div><button class="step" id="pg-next" type="button"><span></span> ›</button></div></nav>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = id => document.getElementById(id);
+
+  /* ===== 撕日曆倒數 ===== */
+  const start = new Date('2026-12-24T09:00:00+08:00').getTime();
+  const end   = new Date('2026-12-26T23:59:59+08:00').getTime();
+  const p2 = n => String(n).padStart(2,'0');
+  function tick(){
+    const now = Date.now();
+    const diff = Math.max(0, start - now);
+    $('cd-d').textContent = Math.floor(diff/864e5);
+    $('cd-t').innerHTML = `${p2(Math.floor(diff/36e5)%24)}<small>時</small> ${p2(Math.floor(diff/6e4)%60)}<small>分</small> ${p2(Math.floor(diff/1e3)%60)}<small>秒</small>`;
+    if(now >= start){
+      $('cd-msg').textContent = now <= end ? '旅程進行中，玩得開心！' : '旅程結束，平安到家！';
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ===== 圖示 ===== */
+  const modeIcon = {
+    '開車':'<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M3 14 v-4 l4 -5 h14 l5 5 v4z" fill="#FFFDF7" stroke="#2E2B28" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9" cy="15" r="3" fill="#2E2B28"/><circle cx="21" cy="15" r="3" fill="#2E2B28"/></svg>',
+    '接駁車':'<svg viewBox="0 0 30 20" aria-hidden="true"><rect x="3" y="3" width="24" height="12" rx="3" fill="#FFFDF7" stroke="#2E2B28" stroke-width="2.4"/><path d="M8 7 h14" stroke="#2E2B28" stroke-width="2"/><circle cx="9" cy="16" r="3" fill="#2E2B28"/><circle cx="21" cy="16" r="3" fill="#2E2B28"/></svg>',
+    '步行':'<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 15 q-1 -5 2 -7 q3 -2 3 3 q0 4 -5 4z M18 11 q-1 -5 2 -7 q3 -2 3 3 q0 4 -5 4z" fill="#FFFDF7" stroke="#2E2B28" stroke-width="2" stroke-linejoin="round"/></svg>'
+  };
+  const dayArt = [
+    // 焦糖布丁
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="29" fill="#FADDE2"/><g class="float"><path d="M20 46 L24 24 h16 L44 46z" fill="#FBEACB"/><path d="M24 24 q8 -6 16 0 l1 6 q-9 4 -18 0z" fill="#B5652B"/></g><path d="M14 48 h36" /></g></svg>',
+    // 虎牌米粉碗
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="29" fill="#FBEACB"/><path d="M12 32 h40 q-2 16 -20 16 q-18 0 -20 -16z" fill="#FFFDF7"/><path d="M18 38 h28" stroke="#3A6EA5" stroke-width="2.5"/><g class="float" fill="none" stroke-width="2.5"><path d="M24 28 q3 -7 0 -13 M32 28 q3 -7 0 -13 M40 28 q3 -7 0 -13"/></g><path d="M40 12 l10 18" stroke-width="2.5"/><path d="M45 10 l8 18" stroke-width="2.5"/></g></svg>',
+    // 泡腳魚池
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2E2B28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="29" fill="#D3E8DF"/><path d="M8 38 h48 v6 q-24 10 -48 0z" fill="#D8E5F2"/><path d="M22 18 v18 h6" fill="none"/><path d="M36 18 v18 h6" fill="none"/><g class="float"><path d="M14 44 q4 -4 8 0 q-4 4 -8 0z l-4 -2 v4z" fill="#D8432F" stroke-width="2.2"/></g><g class="float"><path d="M40 46 q4 -4 8 0 q-4 4 -8 0z l-4 -2 v4z" fill="#E9A93A" stroke-width="2.2"/></g></g></svg>'
+  ];
+
+  /* ===== 行程資料（依 PDF） ===== */
+  const days = [
+    { d:'12/24', w:'四', route:'新埔 → 礁溪', title:'新竹出發，一路玩到礁溪', sub:'服務區 → 蘭陽博物館 → 午餐 → 甜點 → 入住 → 下午二選一',
+      items:[
+        {t:'09:00', name:'清新福田（新竹新埔）出發', type:'集合', stay:'出發', desc:'兩台車走國道 3 號接國道 5 號往宜蘭，用 LINE 群組保持聯絡。', cost:null},
+        {move:'開車', dur:'約 55 分（國 3 → 國 5）'},
+        {t:'09:55', name:'國道 5 號 石碇服務區', type:'休息', stay:'20 分', desc:'進雪山隧道前最後一個服務區，兩台車在這裡會合，設有哺乳室與親子廁所。', park:'服務區停車場，車位多', cost:null},
+        {move:'開車', dur:'約 35 分（過雪隧，頭城下）'},
+        {t:'10:50', name:'蘭陽博物館', type:'景點', must:true, stay:'1.5 小時', desc:'烏石港旁的單面山造型建築，展出宜蘭從山到海的自然與人文；「兒童考古探索廳」可以玩沙、看模型。', tip:'09:00–17:00，<b>週三休館</b>（12/24 週四開放）。', park:'博物館停車場', cost:[100,100], note:'大人全票預估；寶寶免費'},
+        {dyn:'to'},
+        {t:'12:35', name:'午餐', type:'美食', stay:'1 小時 10 分', meal:true,
+          opts:[
+            {n:'WooS Bar', r:'4.9・846 則', c:[250,400], d:'頭城在地小店，手工粗麵牛肉麵、咖哩飯、蛤蜊湯，家常風味。', a:'頭城鎮文化路 205 巷 38-1 號', h:'11:30–15:00、17:00–21:00，週一休', p:'$250～400', go:'', to:['開車','約 7 分（頭城市區）',7], from:['開車','約 15 分，回飯店停車',15], baby:'可點白飯，牛肉麵湯有調味，建議自備副食品。'},
+            {n:'蟹老闆活海鮮', r:'4.8・15,037 則', c:[400,600], d:'烏石港人氣活海鮮熱炒，現撈現煮；點熱炒小盤，人均可控制在 $600 內。', a:'頭城鎮烏石港路 67 號', h:'10:30–20:30', p:'$400～600', go:'', to:['開車','約 5 分（烏石港）',5], from:['開車','約 20 分，回飯店停車',20], baby:'可點清蒸魚、燙青菜（請店家不加醬），白飯配魚肉。'},
+            {n:'極喀食堂', r:'4.8・1,181 則', c:[250,450], d:'頭城老街附近的台式熱炒，蛤蜊湯、清蒸魚、蝦仁炒蛋都受好評。', a:'頭城鎮青雲路三段 145 號', h:'11:00–14:00、17:00–21:00，週三休', p:'$250～450', go:'', to:['開車','約 5 分（頭城市區）',5], from:['開車','約 15 分，回飯店停車',15], baby:'可點清蒸魚、蝦仁炒蛋（請少調味），白飯配魚肉。'},
+            {n:'伍参港．熱炒．定食', r:'4.6・2,403 則', c:[400,600], d:'外澳沙灘旁的海鮮定食，烤魚、蝦餅、櫻花蝦炒飯，附小菜、湯、水果和甜點。', a:'頭城鎮濱海路二段 70 號（外澳）', h:'11:30–16:00、17:30–19:50，週二、三休', p:'$400～600', go:'', to:['開車','約 8 分（外澳）',8], from:['開車','約 20 分，回飯店停車',20], baby:'可點烤魚取魚肉，配白飯；吃完可以到外澳沙灘走走。'},
+            {n:'鼎福小館', r:'4.3・228 則', c:[200,350], d:'頭城在地台式小館，白斬雞、炒飯、清蒸魚，價格實惠。', a:'頭城鎮青雲路三段 202 號', h:'11:00–14:00、17:00–21:00，週二休', p:'$200～350', go:'', to:['開車','約 5 分（頭城市區）',5], from:['開車','約 15 分，回飯店停車',15], baby:'白斬雞取雞胸去皮剝碎、配白飯，最適合原型無調味。'},
+          ]},
+        {dyn:'from'},
+        {t:'14:00', name:'飯店停車・寄放行李', type:'住宿', stay:'10 分', desc:'兩台車停進地下停車場，走路去吃甜點。', park:'飯店地下停車場，住客免費（進場取票，離開前櫃檯蓋章）', cost:null},
+        {dyn:'to'},
+        {t:'14:20', name:'甜點・小吃', type:'美食', stay:'40 分', meal:true,
+          opts:[
+            {n:'慕嶼商行 焦糖布丁專門店', r:'4.5・592 則', c:[100,200], d:'湯圍溝附近巷弄裡的文青布丁店，多種口味手工布丁。從中山路二段小巷進入。', a:'中山路二段 117-1 號', h:'12:00–18:00，週一～三休', p:'$100～200', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'布丁含糖，1 歲寶寶不吃；可帶寶寶自己的點心。'},
+            {n:'古早味豆花', r:'4.6・491 則', c:[50,100], d:'傳統豆花，就在慕嶼商行附近。', a:'中山路二段 113 號', h:'07:00–18:30', p:'$50～100', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'豆花糖水有糖，寶寶可吃少量原味豆花（不加糖水）。'},
+            {n:'礁溪卜肉糕渣', r:'4.5・86 則', c:[100,100], d:'宜蘭特色小吃糕渣（外酥內滑的高湯凍）和卜肉，下午兩點開賣。', a:'德陽街 8 號', h:'14:00–21:00，週二休', p:'$100', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'油炸、有調味，寶寶不吃。'},
+            {n:'柯氏蔥油餅', r:'4.2・19,319 則', c:[50,100], d:'民國 59 年創立的老店，現點現做，常排隊。', a:'礁溪路四段 128 號', h:'09:00–18:00，週三休', p:'$45～50／個', go:'', to:['步行','約 23 分',23], from:['步行','約 23 分走回飯店',23], baby:'油炸、有調味，寶寶不吃。'},
+            {n:'吳記花生捲冰淇淋', r:'4.5・2,623 則', c:[50,100], d:'柯氏蔥油餅隔壁，現刨花生糖粉包冰淇淋。', a:'礁溪路四段 128 號', h:'10:30–18:00，週二休', p:'$50～100', go:'', to:['步行','約 23 分',23], from:['步行','約 23 分走回飯店',23], baby:'含糖，寶寶不吃。'},
+          ]},
+        {dyn:'from'},
+        {t:'15:10', name:'飯店入住・寶寶午睡', type:'住宿', stay:'約 50 分', desc:'15:00 辦入住。', cost:null},
+        {sw:'d1pm', title:'下午到晚上，二選一', choices:{
+          A:{label:'空ㄟ農場看夕陽', sub:'開車 6 分', desc:'到礁溪半山腰看龜山島夕陽和礁溪夜景，晚餐可以直接在山上吃窯烤披薩。'},
+          B:{label:'礁溪走走看聖誕燈', sub:'不用開車', desc:'車留在飯店，走路去溫泉公園泡腳，晚餐後看湯圍溝的聖誕燈飾。'}}},
+        {v:'A', move:'開車', dur:'約 6 分'},
+        {v:'A', t:'16:00', name:'空ㄟ農場（看夕陽）', type:'景點', must:true, stay:'1 小時 20 分', desc:'礁溪半山腰的景觀餐廳，遠眺龜山島與蘭陽平原；12 月約 17:10 日落，接著看礁溪夜景。', shuttle:true,
+          tip:'15:00 開門，低消<b>只收現金</b>。山上風大，寶寶多穿一件外套、戴帽子。', park:'兩台車停山腳停車場，搭接駁車上山（約 10 分鐘一班）', cost:[300,300], note:'低消／人'},
+        {v:'A', dyn:'to'},
+        {v:'A', t:'17:30', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
+          opts:[
+            {n:'空ㄟ農場 窯烤披薩', r:'山上景觀餐廳', c:[300,300], d:'看完夜景直接在農場吃，低消可以抵餐費。', a:'礁溪鄉白石腳路 157 巷 31 號', h:'15:00–23:00', p:'約 $300（低消可抵）', go:'', to:['原地','留在農場',0], from:['開車','約 6 分回飯店',6], baby:'披薩調味重，建議自備副食品。'},
+            {n:'告春食彩海鮮鍋物', r:'4.8・1,899 則', c:[399,799], d:'礁溪在地的海鮮、龍蝦火鍋吃到飽，人多要先訂位（03-9880717）。', a:'中山路一段 67 號', h:'17:30–21:30', p:'$399 起', go:'', to:['開車','約 12 分',12], from:['開車','約 5 分回飯店',5], baby:'用清湯涮蔬菜、豆腐、魚肉，先撈起來不沾醬，最適合原型無調味。'},
+            {n:'橙心手作料理', r:'4.7・1,778 則', c:[350,600], d:'礁溪在地的台菜餐廳，適合多人點合菜，要先訂位（0972-900-388）。', a:'玉龍路二段 460 之 1 號', h:'17:00–20:30，週三休', p:'$350～600', go:'', to:['開車','約 20 分',20], from:['開車','約 10 分回飯店',10], baby:'可點清蒸魚、燙青菜（請店家不加醬），白飯配魚肉。'},
+            {n:'亓記小卷米粉', r:'4.4・757 則', c:[200,300], d:'宜蘭特色小卷米粉，雞湯湯頭清爽、小卷新鮮。', a:'德陽路 83 之 1 號', h:'17:00–21:00', p:'$200～300', go:'', to:['開車','約 6 分回飯店停車，再走約 9 分',15], from:['步行','約 9 分走回飯店',9], baby:'湯頭清淡，可撈米粉和小卷剪碎給寶寶，湯少喝。'},
+            {n:'甕窯雞（礁溪總店）', r:'4.3・23,741 則', c:[250,400], d:'礁溪起家的甕窯雞總店，附免費筍湯。', a:'礁溪路七段 7 之 7 號', h:'09:00–21:00', p:'$250～400', go:'', to:['開車','下山約 10 分',10], from:['開車','約 10 分回飯店',10], baby:'取雞胸內層、去皮的肉剝碎，搭白飯；筍湯有鹽，不給寶寶喝。'},
+          ]},
+        {v:'A', dyn:'from'},
+        {v:'A', t:'18:45', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', park:'飯店地下停車場', cost:null},
+        {v:'B', move:'步行', dur:'飯店附近'},
+        {v:'B', t:'16:00', name:'礁溪溫泉公園・泡腳步道', type:'景點', stay:'1 小時 15 分', desc:'森林步道走一圈，沿途有泡腳區；推車走步道、大人輪流泡腳。地址：公園路（湯圍溝公園旁）。', tip:'24 小時開放，每月 5 日維修。', cost:null},
+        {v:'B', dyn:'to'},
+        {v:'B', t:'17:30', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
+          opts:[
+            {n:'龍爺鳳娘湯品（礁溪總店）', r:'4.6・2,291 則', c:[200,350], d:'藥膳雞湯、麵線、明太子炒飯；湯品不先加鹽，桌上自己調味。', a:'德陽路 30 號', h:'11:00–20:30', p:'$200～350', go:'', to:['步行','約 8 分',8], from:['步行','走到湯圍溝約 3 分',3], baby:'湯品不加鹽，撈雞肉剝碎給寶寶，最適合原型無調味。'},
+            {n:'亓記小卷米粉', r:'4.4・757 則', c:[200,300], d:'宜蘭特色小卷米粉，雞湯湯頭清爽、小卷新鮮。', a:'德陽路 83 之 1 號', h:'17:00–21:00', p:'$200～300', go:'', to:['步行','約 9 分',9], from:['步行','走到湯圍溝約 5 分',5], baby:'湯頭清淡，可撈米粉和小卷剪碎給寶寶，湯少喝。'},
+            {n:'合鴨米灶腳', r:'4.2・1,724 則', c:[250,400], d:'宜蘭合鴨農法的鴨肉料理，剝骨鴨肉、鴨肉飯。', a:'信義路 23 號', h:'17:00–20:00，週二休', p:'$250～400', go:'', to:['步行','約 13 分',13], from:['步行','走到湯圍溝約 4 分',4], baby:'可點白飯和荷包蛋，鴨肉有調味不建議。'},
+            {n:'如意小館', r:'4.5・631 則', c:[150,300], d:'手工水餃、炒飯、酸辣湯，在地家常小館。', a:'德陽路 151 號', h:'17:00–20:30（週四）', p:'$150～300', go:'', to:['步行','約 16 分',16], from:['步行','走到湯圍溝約 10 分',10], baby:'水餃有調味，可點白飯；建議自備副食品。'},
+            {n:'陽光田園（礁溪店）', r:'4.6・1,748 則', c:[300,500], d:'礁溪的平價牛排館，牛排、義大利麵、蒜香麵包，附濃湯；評論提到帶小孩很友善。', a:'仁愛路 158 號', h:'11:00–14:00、16:30–20:30，週三休', p:'$300～500', go:'', to:['步行','約 20 分',20], from:['步行','走到湯圍溝約 12 分',12], baby:'可點牛排取中間沒調味的部分剪碎，或義大利麵白麵；建議自備副食品。'},
+          ]},
+        {v:'B', dyn:'from'},
+        {v:'B', t:'18:30', name:'湯圍溝 聖誕燈飾', type:'景點', must:true, stay:'40 分', desc:'冬季的礁溪溫泉燈花季，湯圍溝公園一帶點燈，主燈在溫泉廣場；平安夜正好來看。地址：德陽路 99-11 號。', tip:'2025 年那屆是 11/28 起、每天 18:00–23:00 點燈；2026 年的日期還沒公布。', cost:null},
+        {v:'B', move:'步行', dur:'約 9 分走回飯店'},
+        {v:'B', t:'19:20', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', cost:null}
+      ]},
+    { d:'12/25', w:'五', route:'礁溪 → 羅東', title:'早上飯店玩水，下午往南逛到夜市', sub:'早上放電 → 早餐 → 湯圍溝散步 → 午餐 → 午睡 → 虎牌米粉 → 溪和水產 → 羅東夜市',
+      items:[
+        {t:'07:00', name:'早上放電：喝奶・玩水・遊戲室', type:'飯店', stay:'2 小時', desc:'', hotel:true, cost:null,
+          steps:['07:00 寶寶在房間喝奶、換衣服','07:30 兒童戲水池・戶外溫水泳池（07:00 開放，一早人最少）','08:15 3 樓兒童遊戲室，玩到早餐'],
+          tip:'泳池約 27～28°C，須穿泳衣、泳帽；寶寶穿游泳尿布，玩完立刻擦乾保暖。'},
+        {t:'09:00', name:'飯店早餐', type:'飯店', stay:'1 小時', desc:'2 樓桂冠自助餐廳，06:30–10:30。', baby:'自助餐通常有白粥、蒸蛋、地瓜、水煮青菜和水果，挑沒調味的給寶寶。', cost:null, hotel:true, note:'方案已含'},
+        {move:'步行', dur:'飯店附近'},
+        {t:'10:10', name:'湯圍溝溫泉公園 散步', type:'景點', stay:'1 小時', desc:'免費的半戶外泡腳池，大人泡腳、寶寶推車散步；白天也能先看看聖誕燈飾的佈置。地址：德陽路 99-11 號。', tip:'08:00–12:00、13:00–21:30。注水時水溫較高，先試水溫。', cost:null},
+        {dyn:'to'},
+        {t:'11:35', name:'午餐', type:'美食', stay:'1 小時 15 分', meal:true,
+          opts:[
+            {n:'山友拉麵', r:'4.8・14,680 則', c:[250,400], d:'礁溪人氣拉麵，三星蔥拉麵、番茄湯頭，湯和麵可以免費續；旁邊有停車場。', a:'中山路二段 187 號', h:'11:30–21:00', p:'$250～400', go:'', to:['步行','從湯圍溝步行，時間未確認',null], from:['步行','約 6 分走回飯店',6], baby:'湯頭有調味，可請店家給一份白麵，或自備副食品。'},
+            {n:'玖食雞湯小卷米粉', r:'4.8・404 則', c:[120,200], d:'雞湯小卷米粉，整隻小卷、鮑魚、大蝦，湯頭清爽不重口味。', a:'仁愛路 118 號', h:'週六 11:00–14:00；週五營業時間未確認，請先電話確認', p:'$120～200', go:'', to:['步行','從湯圍溝步行，時間未確認',null], from:['步行','約 17 分走回飯店',17], baby:'湯頭清淡，撈米粉、小卷、蝦肉剪碎給寶寶，湯少喝。'},
+            {n:'陳旺記鴨片飯', r:'4.4・3,553 則', c:[100,200], d:'在地老店，鴨片飯、梅干滷肉飯，價格親民。', a:'德陽路 30 號', h:'11:00–14:00、16:00–19:00，週四休', p:'$100～200', go:'', to:['步行','從湯圍溝約 3 分',3], from:['步行','約 8 分走回飯店',8], baby:'點白飯給寶寶，鴨肉有調味不建議。'},
+            {n:'如意小館', r:'4.5・631 則', c:[150,300], d:'手工水餃、炒飯、酸辣湯，在地家常小館。', a:'德陽路 151 號', h:'11:00–14:00', p:'$150～300', go:'', to:['步行','從湯圍溝約 10 分',10], from:['步行','約 16 分走回飯店',16], baby:'水餃有調味，可點白飯；建議自備副食品。'},
+            {n:'礁溪魚丸米粉麻醬麵', r:'4.2・1,092 則', c:[80,150], d:'在地早午餐麵店，魚丸米粉、麻醬麵、香菜捲，便宜大碗。', a:'中山路二段 114 號', h:'05:30–14:00，週四休', p:'$80～150', go:'', to:['步行','從湯圍溝步行，時間未確認',null], from:['步行','約 12 分走回飯店',12], baby:'可點不加醬的燙青菜和白麵，建議自備副食品。'},
+          ]},
+        {dyn:'from'},
+        {t:'13:00', name:'回飯店・寶寶午睡', type:'住宿', stay:'1 小時 20 分', desc:'大人在房內泡私人溫泉池。午睡完一路往南玩到夜市。', park:'飯店地下停車場', cost:null},
+        {move:'開車', dur:'約 35 分'},
+        {t:'14:55', name:'虎牌米粉那個年代觀光工廠', type:'景點', must:true, stay:'1 小時', desc:'重現 70 年代場景的懷舊博物館，展出當地米粉品牌的歷史。地址：五結鄉利興三路 5 號。', tip:'網路資料寫營業到 <b>16:00 或 16:30</b>，最晚 15:00 前到。大人票 $200 含 $100 抵用券，3 歲以下免費。', park:'觀光工廠附設停車場', cost:[200,200], note:'大人門票；可折抵 $100'},
+        {move:'開車', dur:'約 2 分'},
+        {t:'16:00', name:'溪和水產觀光工廠', type:'景點', stay:'45 分', desc:'認識水產加工，挑海味伴手禮。', tip:'營業時間請先電話確認。', park:'觀光工廠附設停車場，車位多', cost:[0,500], note:'預估，含伴手禮'},
+        {move:'開車', dur:'約 18 分'},
+        {t:'17:05', name:'晚餐：羅東觀光夜市', type:'美食', must:true, stay:'1.5 小時', walk:true, cost:[800,800], note:'預估／人',
+          lead:'夜市邊走邊吃，推薦小吃：',
+          stalls:[
+            {n:'阿灶伯當歸羊肉', d:'羊肉湯、炸臭豆腐，湯頭偏甜，排隊人多'},
+            {n:'羊舖子當歸羊肉湯', d:'藥膳湯頭，也有沙茶羊肉炒麵，不想久等選這攤'},
+            {n:'小春糕渣・卜肉', d:'宜蘭特色糕渣入口即化，照燒皮蛋也推'},
+            {n:'玉本舖三星蔥餅', d:'外皮酥脆、內餡多，蔥汁鮮美'},
+            {n:'匠の三星蔥肉串', d:'肉片包滿三星蔥，炭烤上醬'},
+            {n:'老店 東山鴨頭', d:'滷鴨脖、鴨頭、大腸包三星蔥'},
+            {n:'布袋美食蚵蛋包', d:'酥脆外皮包蚵仔、韭菜、粉絲和蛋'},
+            {n:'堂薯薯臭薯條', d:'薯條造型臭豆腐，可沾起司或泰式醬'},
+            {n:'魏姐包心粉圓', d:'溫熱包心紅豆粉圓配沙冰，飯後甜點'}
+          ],
+          baby:'夜市小吃幾乎都有調味，寶寶的晚餐請自備副食品。19:00 前離開，回飯店剛好準備睡覺。',
+          tip:'15:00–00:00。週五車多，18:00 前停好車；19:00–21:00 最擠，18:40 離場剛好避開。', park:'羅東立體停車場（興東路 35 號，245 位，每小時 $30）；滿了改停公正地下停車場（中華路 47 號）'},
+        {extra:'夜市附近順路可去', list:[
+            {n:'羅東林業文化園區', d:'太平山林場舊址，有竹林車站、蒸汽火車頭和日式宿舍，推車好走。中正北路 118 號，08:00–17:00。'},
+            {n:'羅東運動公園', d:'24 小時開放，有溜滑梯、沙坑和大草地，適合讓寶寶放電。'},
+            {n:'羅東文化工場', d:'像巨型太空船的建築，常有展覽。純精路一段 96 號，09:00–17:00，週一休。'}
+          ]},
+        {move:'開車', dur:'約 28 分'},
+        {t:'19:10', name:'回飯店・寶寶睡覺', type:'飯店', stay:'到 22:00', desc:'寶寶洗澡、20:00–21:00 睡覺；爸媽輪流去慢活 SPA、娛樂室、雷射光廊。', cost:null, hotel:true}
+      ]},
+    { d:'12/26', w:'六', route:'礁溪 → 回家', title:'退房後在飯店玩到 12 點，直接吃午餐，回程看蘭花、逛深坑老街', sub:'早上放電 → 早餐 → 退房 → 飯店玩到 12 點 → 直接午餐（不回飯店）→ 蘭花園 → 深坑老街吃晚餐 → 回家',
+      items:[
+        {t:'07:00', name:'早上放電：喝奶・玩水・遊戲室', type:'飯店', stay:'2 小時', desc:'', hotel:true, cost:null,
+          steps:['07:00 寶寶在房間喝奶、換衣服','07:30 最後一次玩水：戲水池・溫水泳池','08:15 一人帶寶寶去 3 樓遊戲室，一人先收一部分行李'],
+          tip:'須穿泳衣、泳帽；寶寶穿游泳尿布。'},
+        {t:'09:00', name:'飯店早餐', type:'飯店', stay:'1 小時', desc:'2 樓桂冠自助餐廳，06:30–10:30。', baby:'挑白粥、蒸蛋、地瓜、水煮青菜和水果等沒調味的給寶寶。', cost:null, hotel:true, note:'方案已含'},
+        {t:'10:00', name:'整理行李', type:'住宿', stay:'1 小時', desc:'收好行李、放上車。', cost:null},
+        {t:'11:00', name:'退房後在飯店玩到 12 點', type:'飯店', stay:'1 小時', desc:'退房後仍可使用館內設施（已向飯店確認）：戲水池、泳池玩到 12 點，然後直接出發吃午餐，不回房間。', park:'退房時問櫃檯，車子能否繼續停到下午', cost:null},
+        {dyn:'to'},
+        {t:'12:45', name:'午餐', type:'美食', stay:'1 小時 15 分', meal:true,
+          opts:[
+            {n:'龍爺鳳娘婚宴會館', r:'4.3・233 則', c:[500,800], d:'礁溪時潮村的婚宴餐廳，櫻桃鴨五吃、合菜、無菜單料理，有兒童遊戲區和包廂。櫻桃鴨要先預訂並預付，請提早打電話（0981-050-168），並問兩台車停車。', a:'礁溪鄉時潮村大文路 34-5 號 1 樓', h:'11:30–14:00、17:30–20:00', p:'$500～800', go:'', to:['開車','從飯店開車約 10 分',10], from:['開車','約 10 分回飯店',10], baby:'櫻桃鴨有調味，可請店家給白飯、燙青菜（不加醬），或自備副食品；吃完可帶寶寶去兒童遊戲區。'},
+            {n:'亓記小卷米粉', r:'4.4・757 則', c:[200,300], d:'宜蘭特色小卷米粉，雞湯湯頭清爽、小卷新鮮。', a:'德陽路 83 之 1 號', h:'11:00–14:00', p:'$200～300', go:'', to:['步行','約 9 分',9], from:['步行','約 9 分走回飯店',9], baby:'湯頭清淡，可撈米粉和小卷剪碎給寶寶，湯少喝。'},
+            {n:'陳旺記鴨片飯', r:'4.4・3,553 則', c:[100,200], d:'在地老店，鴨片飯、梅干滷肉飯，價格親民。', a:'德陽路 30 號', h:'11:00–14:00、16:00–19:00，週四休', p:'$100～200', go:'', to:['步行','約 8 分',8], from:['步行','約 8 分走回飯店',8], baby:'點白飯給寶寶，鴨肉有調味不建議。'},
+            {n:'合鴨米灶腳', r:'4.2・1,724 則', c:[250,400], d:'宜蘭合鴨農法的鴨肉料理，剝骨鴨肉、鴨肉飯。', a:'信義路 23 號', h:'11:00–14:00，週二休', p:'$250～400', go:'', to:['步行','約 13 分',13], from:['步行','約 13 分走回飯店',13], baby:'可點白飯和荷包蛋，鴨肉有調味不建議。'},
+            {n:'如意小館', r:'4.5・631 則', c:[150,300], d:'手工水餃、炒飯、酸辣湯，在地家常小館。', a:'德陽路 151 號', h:'11:00–14:00', p:'$150～300', go:'', to:['步行','約 16 分',16], from:['步行','約 16 分走回飯店',16], baby:'水餃有調味，可點白飯；建議自備副食品。'},
+          ]},
+        {move:'開車', dur:'約 15 分（午餐後直接前往，不回飯店）'},
+        {t:'14:15', name:'金車礁溪蘭花園', type:'景點', stay:'1 小時 30 分', desc:'回程往頭城交流道的路上，溫室裡有蝴蝶蘭和仙人掌，下雨也能逛；中間有草地，也能餵水豚（另付飼料 $150）。地址：礁溪鄉奇立丹路 103-1 號。', tip:'08:00–17:00。門票 $200，身高 100 公分以下半價。', park:'戶外停車場免費', cost:[200,200], note:'大人門票'},
+        {move:'開車', dur:'過雪隧，深坑下，約 50 分'},
+        {t:'16:35', name:'晚餐：深坑老街', type:'美食', must:true, stay:'1.5 小時', walk:true, cost:[200,400], note:'預估／人',
+          lead:'老街邊走邊吃，必吃推薦：',
+          stalls:[
+            {n:'王水成老店', d:'廟口臭豆腐老店，蒜香臭豆腐', m:[['蒜香臭豆腐','店內最受歡迎，豆腐滷得入味，配蒜香醬汁和小魚乾'], ['麻辣臭豆腐・肥腸鴨血','湯頭香麻不嗆，鴨血滑嫩、肥腸處理乾淨'], ['台式配菜','豆腐羹、滷桂竹筍、古早味炒麵、白斬雞，適合多人合菜']]},
+            {n:'古早厝豆腐人文美食', d:'麻辣臭豆腐創始店，可坐下來吃', i:'1995 年創立，首創深坑麻辣臭豆腐；兩層樓座位、冷氣足，懷舊戲院風裝潢。', m:[['麻辣鴨血臭豆腐鍋','鎮店招牌，中藥材熬的湯頭麻香不嗆，可升級肥腸或肥牛'], ['清蒸臭豆腐','加金華火腿和香菇，不吃辣選這道'], ['白斬黃金閹雞','玉米閹雞，皮金黃油亮、肉鮮甜'], ['金牌豆腐捲・滷桂竹筍','豆腐捲炸得酥脆，桂竹筍用雞湯熬']]},
+            {n:'金大鼎串烤香豆腐', d:'先炸再烤的串烤豆腐', m:[['串烤豆腐','豆腐先炸過再烤，口感軟嫩，醬料不會太鹹；可加泡菜、香菜、花生粉']]},
+            {n:'大樹下串燒臭豆腐', d:'老街入口的串燒臭豆腐', m:[['串燒臭豆腐','外微酥內嫩、口味偏甜'], ['配菜任選兩種','泡菜、辣泡菜、酸菜、嫩薑片、小黃瓜、香菜；香菜配酸菜很搭']]},
+            {n:'大樹下雪子肉粽', d:'手作肉粽、古早味油飯', i:'以外帶為主，可順手帶回家。', m:[['手作粽子','7 款可選：北部粽（瘦肉）、南部粽（三層肉），也有素粽、花生粽、紫米紅豆粽'], ['古早味油飯','2025 新北油飯節前十強，長糯米木桶蒸，香而不油']]},
+            {n:'芭樂嬌烤雞屁股', d:'廟口只賣烤雞屁股的排隊攤', m:[['烤雞屁股','唯一品項，外酥內嫩、又香又脆']]},
+            {n:'老街頭炭燒豆腐霜淇淋', d:'炭燒豆腐霜淇淋，人手一支', i:'全國獨創的炭燒豆腐霜淇淋，店內有座位，和深坑小學堂豆花共用空間。', m:[['炭燒豆腐霜淇淋','用深坑傳統白豆腐做，黃豆、豆漿香濃，尾韻帶木炭焦香，綿密不膩'],['雙拼口味','也有抹茶、巧克力；推薦「抹茶 × 炭燒豆腐」雙拼'],['古早味甜品','同店有傳統豆花，還有懷舊彈珠台可以玩']]},
+            {n:'豆腐娘餐廳', d:'平價豆腐料理、台式熱炒', m:[['豆腐料理','腸旺（鴨血）臭豆腐、泰式炸臭豆腐、金沙豆腐、香酥豆腐捲、大豆腐羹'], ['雙人招牌套餐','豆腐羹、腸旺臭豆腐、桂竹筍、炸臭豆腐、白斬放山雞'], ['配菜','白斬放山雞、高山桂竹筍、茶油麵線']]},
+            {n:'深坑阿珠芋圓', d:'手工芋圓甜品', m:[['綜合芋圓','配刨冰，或冷熱甜湯（紅豆湯、花生湯、燒仙草）'], ['芋頭湯芋圓','加了燉到綿密的蜜芋頭塊，芋頭香很濃'], ['生芋圓外帶','盒裝生芋圓、地瓜圓，帶回家自己煮']]},
+            {n:'北一綠豆沙牛奶', d:'老街入口大樹旁的手作飲品', m:[['綠豆沙牛奶','招牌，綿密滑順、甜度適中'],['仙草茶','關西老仙草，自家熬煮 12 小時以上，不加冰塊'],['嫩仙草凍','可加在綠豆沙牛奶或仙草茶裡，滑順微甜'],['其他飲品','芋頭沙牛奶（大甲芋頭）、木瓜牛奶、白木耳露、現打果菜汁']]},
+            {n:'郭金山花生店', d:'古早味花生糖，買伴手禮', m:[['花生糖','古早味，口味多，老饕多選原味']]},
+            {n:'傳說中的店小二深坑陳老闆', d:'在地麵食、羊肉，不在老街上', i:'在北深路三段（近東南科大），離老街開車約 3 分，適合想避開人潮吃在地小吃。', m:[['古早味麵食','頭殼肉麵、切仔湯麵、意麵'], ['羊肉系列','羊肉乾拌麵、羊肉清湯麵、羊肉乾拌飯，湯頭清甜、羊肉無羶味'], ['小菜','油豆腐、滷豆干']]}
+          ],
+          baby:'老街小吃幾乎都有調味，寶寶的晚餐請自備副食品；清蒸、不淋醬的原味豆腐可以剝一點給寶寶。',
+          tip:'週六下午北上雪隧常塞車，到老街的時間可能延後。18:05 前離開，回家剛好準備睡覺。', park:'深坑公有停車場（老街旁公園地下兩層，收費）'},
+        {move:'開車', dur:'約 1 小時回新埔'},
+        {t:'19:05', name:'回到新竹新埔', type:'集合', stay:'到家', desc:'寶寶回家洗澡，20:00–21:00 準時睡覺。', cost:null},
+      ], end:'平安回家'}
+  ];
+
+  const fmt = n => n.toLocaleString('zh-TW');
+  const range = c => !c ? null : (c[0]===c[1] ? `$${fmt(c[0])}` : `$${fmt(c[0])}～${fmt(c[1])}`);
+
+  /* ===== 車票切換 ===== */
+  const tabs = $('tabs'), panel = $('day');
+  days.forEach((day,i)=>{
+    const b = document.createElement('button');
+    b.className='ticket'; b.dataset.i=i; b.id='tab'+i; b.type='button';
+    b.setAttribute('role','tab'); b.setAttribute('aria-controls','day');
+    b.innerHTML = `<span class="punch" aria-hidden="true">✓</span><div class="no">第 ${i+1} 天・${day.w}</div><div class="dt">${day.d}</div><div class="rt">${day.route}</div>`;
+    b.addEventListener('click',()=>show(i,true));
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('keydown',e=>{
+    const cur = +tabs.querySelector('[aria-selected="true"]').dataset.i;
+    let n = null;
+    if(e.key==='ArrowRight') n=(cur+1)%days.length;
+    if(e.key==='ArrowLeft') n=(cur+days.length-1)%days.length;
+    if(n!==null){ e.preventDefault(); show(n,true); $('tab'+n).focus(); }
+  });
+
+  const MKEY='yilan-meal-v1';
+  let choice = {};
+  try{ choice = JSON.parse(localStorage.getItem(MKEY)) || {}; }catch(e){ choice = {}; }
+  const VKEY='yilan-var-v1';
+  let vsel = {};
+  try{ vsel = JSON.parse(localStorage.getItem(VKEY)) || {}; }catch(e){ vsel = {}; }
+  function swOf(day){ const x = day.items.find(it=>it.sw); return x ? (vsel[x.sw]||'A') : null; }
+  function visible(it,day){ return !it.v || it.v===swOf(day); }
+  const babyNote = t => t ? `<p class="baby-note"><span>寶寶</span>${t}</p>` : '';
+  const mid = c => c ? Math.round((c[0]+c[1])/2/10)*10 : 0;
+  function pickIdx(it,i,k){ const v = +choice[i+'-'+k]; return (it.opts && v>=0 && v<it.opts.length) ? v : 0; }
+  function costOf(it,i,k){ return it.opts ? it.opts[pickIdx(it,i,k)].c : it.cost; }
+  function optHTML(o,tag,cls){
+    return `<div class="opt-top"><span class="opt-tag ${cls}">${tag}</span><b>${o.n}</b></div>${o.r?`<p class="rating">${/^\d/.test(o.r)?'Google ★ ':''}${o.r}</p>`:''}<p>${o.d}</p>${(o.a||o.h||o.p)?`<p class="opt-meta">${[o.a,o.h,o.p,o.go].filter(Boolean).join('・')}</p>`:''}${babyNote(o.baby)}`;
+  }
+  function mealHTML(it,i,k){
+    const sel = pickIdx(it,i,k);
+    const tagOf = j => j===0 ? '首選' : '備案 '+j;
+    return `<label class="opt-pick"><span>選擇店家</span><select data-meal="${i}-${k}" aria-label="${it.name}選擇餐廳">${it.opts.map((o,j)=>`<option value="${j}" ${j===sel?'selected':''}>${tagOf(j)}：${o.n}</option>`).join('')}</select></label>
+      <div class="opt-detail">${optHTML(it.opts[sel], tagOf(sel), sel===0?'first':'')}</div>`;
+  }
+  panel.addEventListener('click',e=>{
+    const sb = e.target.closest('button[data-stall]');
+    if(sb){
+      const di = +tabs.querySelector('[aria-selected="true"]').dataset.i;
+      const [sk,sj] = sb.dataset.stall.split('-').map(Number);
+      const st = days[di].items[sk].stalls[sj], dlg = document.getElementById('stallDlg');
+      if(!dlg || !st) return;
+      dlg.querySelector('h5').textContent = st.n;
+      dlg.querySelector('.sd-d').textContent = st.i || st.d;
+      const ul = dlg.querySelector('ul'); ul.textContent = '';
+      (st.m||[]).forEach(([a,b])=>{ const li=document.createElement('li'), bb=document.createElement('b'), sp=document.createElement('span'); bb.textContent=a; sp.textContent=b; li.append(bb,sp); ul.append(li); });
+      dlg._from = sb;
+      if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+      return;
+    }
+    const x = e.target.closest('button[data-extra]');
+    if(x){
+      const box = x.closest('.extra-box'), det = box.querySelector('.extra-detail');
+      const on = x.getAttribute('aria-pressed')==='true';
+      box.querySelectorAll('button[data-extra]').forEach(btn=>btn.setAttribute('aria-pressed', !on && btn===x));
+      const di = +tabs.querySelector('[aria-selected="true"]').dataset.i;
+      const ex = days[di].items.find(it=>it.extra);
+      if(on){ det.hidden = true; return; }
+      const item = ex.list[+x.dataset.extra];
+      det.innerHTML = `<b>${item.n}</b><p>${item.d}</p>`; det.hidden = false;
+      return;
+    }
+    const b = e.target.closest('button[data-sw]'); if(!b) return;
+    vsel[b.dataset.sw] = b.dataset.v;
+    try{ localStorage.setItem(VKEY, JSON.stringify(vsel)); }catch(err){}
+    const di = +tabs.querySelector('[aria-selected="true"]').dataset.i;
+    show(di,false); renderBudget();
+    const again = panel.querySelector(`button[data-sw="${b.dataset.sw}"][data-v="${b.dataset.v}"]`); if(again) again.focus();
+  });
+  panel.addEventListener('change',e=>{
+    const el = e.target; if(!el.matches('select[data-meal]')) return;
+    choice[el.dataset.meal] = +el.value;
+    try{ localStorage.setItem(MKEY, JSON.stringify(choice)); }catch(err){}
+    const di = +el.dataset.meal.split('-')[0];
+    show(di,false); renderBudget();
+    el.blur();
+  });
+  function show(i, animate){
+    tabs.querySelectorAll('.ticket').forEach(t=>{
+      const on = +t.dataset.i===i;
+      t.setAttribute('aria-selected', on); t.tabIndex = on?0:-1;
+      t.classList.remove('pop');
+      if(on && animate && !reduce.matches){ void t.offsetWidth; t.classList.add('pop'); }
+    });
+    panel.setAttribute('aria-labelledby','tab'+i);
+    const day = days[i];
+    const dayMid = day.items.reduce((s,x,k)=>s+((x.move||x.sw||x.dyn||x.extra||!visible(x,day))?0:mid(costOf(x,i,k))),0);
+    let n = 0;
+    const toMin = t => +t.slice(0,2)*60 + +t.slice(3,5);
+    const fmtT = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    let shift = 0;
+    let html = `<div class="day-head">${dayArt[i]}<div><h3>${day.title}</h3><p>${day.sub}</p></div><div class="day-sum">本日每人約<b>$${fmt(dayMid)}</b></div></div><div class="timeline">`;
+    day.items.forEach((it,k)=>{
+      if(!visible(it,day)) return;
+      if(it.sw){
+        const cur = vsel[it.sw]||'A';
+        html += `<div class="sw" role="group" aria-label="${it.title}"><p class="sw-title">${it.title}</p><div class="sw-btns">${Object.entries(it.choices).map(([key,c])=>`<button type="button" data-sw="${it.sw}" data-v="${key}" aria-pressed="${key===cur}"><b>${c.label}</b><span>${c.sub}</span></button>`).join('')}</div><p class="sw-desc">${it.choices[cur].desc}</p></div>`;
+        return;
+      }
+      if(it.dyn){
+        const dir = it.dyn==='to' ? 1 : -1;
+        let mk = k+dir; while(mk>=0 && mk<day.items.length && !(day.items[mk].opts && visible(day.items[mk],day))) mk+=dir;
+        const meal = day.items[mk];
+        const leg = meal ? meal.opts[pickIdx(meal,i,mk)][it.dyn] : null;
+        const base = meal ? meal.opts[0][it.dyn] : null;
+        if(leg && base) shift += (leg[2]||0) - (base[2]||0);
+        if(leg){
+          const chip = leg[0]==='原地' ? `<span class="mode m-步行">不用移動</span>` : `<span class="mode m-${leg[0]}">${modeIcon[leg[0]]}${leg[0]}</span>`;
+          html += `<div class="move dyn" style="animation-delay:${k*50}ms">${chip}${leg[1]}<em>依所選餐廳</em></div>`;
+        }
+        return;
+      }
+      if(it.extra){
+        html += `<div class="extra-box" style="animation-delay:${k*50}ms"><p class="extra-title">${it.extra}</p><div class="extra-btns">${it.list.map((x,j)=>`<button type="button" data-extra="${j}" aria-pressed="false">${x.n}</button>`).join('')}</div><div class="extra-detail" hidden></div></div>`;
+        return;
+      }
+      if(it.move){
+        html += `<div class="move" style="animation-delay:${k*50}ms"><span class="mode m-${it.move}">${modeIcon[it.move]}${it.move}</span>${it.dur}</div>`;
+      } else {
+        n++;
+        const cc = costOf(it,i,k);
+        const price = cc
+          ? `<span class="price-tag">${range(cc)}</span><small>${it.opts?'依所選餐廳估／人':(it.note||'')}</small>`
+          : it.note ? `<span class="price-tag free">${it.note}</span>`
+          : it.hotel ? `<span class="price-tag free">住客免費</span>`
+          : `<span class="price-tag free">免費</span><small>${it.type==='住宿'?'住宿費另計':''}</small>`;
+        html += `<div class="stop t-${it.type}" style="animation-delay:${k*50}ms"><span class="node">${n}</span>
+          <div class="card">${it.must?'<span class="seal" aria-label="必去">必<br>去</span>':''}
+            <div class="stop-top"><span class="time">${fmtT(toMin(it.t)+shift)}</span>${shift?`<span class="shifted">${shift>0?'延後':'提早'} ${Math.abs(shift)} 分</span>`:''}<span class="type">${it.type}</span><span class="stay">停留 ${it.stay}</span></div>
+            <h4>${it.name}${it.opts?`<span class="pick">${it.opts.length} 選 1</span>`:''}</h4>${it.desc?`<p class="desc">${it.desc}</p>`:''}
+            ${it.stalls?`<p class="desc">${it.lead}</p><ul class="stalls">${it.stalls.map((x,j)=>x.m?`<li class="has-m"><button type="button" data-stall="${k}-${j}" aria-haspopup="dialog"><b>${x.n}</b><span>${x.d}</span><em class="more">看推薦 ›</em></button></li>`:`<li><b>${x.n}</b><span>${x.d}</span></li>`).join('')}</ul>`:''}
+            ${it.steps?`<ol class="steps">${it.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+            ${babyNote(it.baby)}
+            ${it.opts?mealHTML(it,i,k):''}
+            ${it.shuttle?`<div class="inner-move">上山改搭 <span class="mode m-接駁車">${modeIcon['接駁車']}接駁車</span></div>`:''}
+            ${it.walk?`<div class="inner-move">停好車改 <span class="mode m-步行">${modeIcon['步行']}步行</span></div>`:''}
+            ${it.park?`<div class="park"><span class="p" aria-label="停車">P</span><span>${it.park}</span></div>`:''}
+            ${it.tip?`<p class="tip">${it.tip}</p>`:''}
+            <div class="price">${price}</div>
+          </div></div>`;
+      }
+    });
+    if(day.end) html += `<div class="end"><span>${day.end}</span></div>`;
+    html += '</div>';
+    panel.innerHTML = html;
+    if(animate && !reduce.matches) panel.querySelector('.timeline').classList.add('bounce');
+    try{ localStorage.setItem('yilan-day', i); }catch(e){}
+  }
+  let first = 0;
+  try{ const s = +localStorage.getItem('yilan-day'); if(s>=0 && s<days.length) first = s; }catch(e){}
+  show(first,false);
+
+  /* ===== 發票 ===== */
+  function renderBudget(){
+    let total=0, rows='';
+    days.forEach((day,i)=>{
+      day.items.forEach((x,k)=>{
+        if(x.move || x.sw || x.dyn || x.extra || !visible(x,day)) return;
+        const c = costOf(x,i,k); if(!c) return;
+        const m = mid(c); total += m;
+        const label = x.opts ? x.name+'：'+x.opts[pickIdx(x,i,k)].n : x.name.replace(/^晚餐：/,'晚餐：');
+        rows += `<tr><td class="dt">${day.d}</td><td>${label}</td><td>$${fmt(m)}</td></tr>`;
+      });
+    });
+    rows += `<tr class="total"><td></td><td>合計（每人）</td><td>$${fmt(total)}</td></tr>`;
+    $('budget-table').innerHTML = rows;
+  }
+  renderBudget();
+
+  /* ===== 待辦 ===== */
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const lists = {
+    shared: [
+      {id:'s-hotel', t:'確認礁溪長榮鳳凰酒店訂房（洋式房）', c:'住宿'},
+      {id:'s-cherry', t:'訂位龍爺鳳娘婚宴會館，櫻桃鴨先預訂預付，問兩台車停車（12/26 11:30）', c:'餐廳'},
+      {id:'s-diy', t:'預約飯店親子 DIY（名額有限）', c:'住宿'},
+      {id:'s-tiger', t:'確認虎牌米粉關門時間（16:00 或 16:30）', c:'景點'},
+      {id:'s-xihe', t:'打電話確認溪和水產幾點關門（12/25 16:00 到）', c:'景點'},
+      {id:'s-group', t:'兩台車：建 LINE 群組、約好會合點', c:'交通'}
+    ],
+    baby: [
+      {id:'b-car', t:'推車、汽座', c:'寶寶'},
+      {id:'b-diaper', t:'尿布、濕紙巾、隔尿墊', c:'寶寶'},
+      {id:'b-food', t:'奶粉／副食品、奶瓶、圍兜、餐具', c:'寶寶'},
+      {id:'b-swim', t:'游泳尿布（戲水池用）', c:'寶寶'},
+      {id:'b-warm', t:'保暖外套、帽子（空ㄟ農場山上風大）', c:'寶寶'},
+      {id:'b-sling', t:'背巾（夜市人多，推車難推）', c:'寶寶'},
+      {id:'b-sock', t:'止滑襪（兒童遊戲室）', c:'寶寶'},
+      {id:'b-health', t:'健保卡、兒童健康手冊、退燒藥', c:'寶寶'}
+    ],
+    mine: [
+      {id:'m-top', t:'上衣', qty:'件', c:'衣物'},
+      {id:'m-bottom', t:'褲子／裙子', qty:'件', c:'衣物'},
+      {id:'m-under', t:'內衣', qty:'件', c:'衣物'},
+      {id:'m-pants', t:'內褲', qty:'件', c:'衣物'},
+      {id:'m-socks', t:'襪子', qty:'雙', c:'衣物'},
+      {id:'m-pj', t:'睡衣', qty:'套', c:'衣物'},
+      {id:'m-warm', t:'毛衣／發熱衣', qty:'件', c:'衣物'},
+      {id:'m-swim', t:'泳衣、泳帽（溫水泳池、SPA 都要）', c:'泡湯'},
+      {id:'m-goggle', t:'泳鏡（想游泳的人）', c:'泡湯'},
+      {id:'m-wetbag', t:'防水袋、濕衣袋（裝泡過水的泳衣）', c:'泡湯'},
+      {id:'m-slipper', t:'防滑拖鞋（泳池、戲水池來回）', c:'泡湯'},
+      {id:'m-towel', t:'泡腳用小毛巾（湯圍溝、溫泉公園）', c:'泡湯'},
+      {id:'m-skin', t:'保養品（化妝水、乳液、精華液）', c:'保養盥洗'},
+      {id:'m-lotion', t:'身體乳、護唇膏（泡完溫泉皮膚乾）', c:'保養盥洗'},
+      {id:'m-sun', t:'防曬乳', c:'保養盥洗'},
+      {id:'m-makeup', t:'化妝品、卸妝用品', c:'保養盥洗'},
+      {id:'m-contact', t:'隱形眼鏡', qty:'副', c:'保養盥洗'},
+      {id:'m-solution', t:'隱形眼鏡藥水、鏡盒', c:'保養盥洗'},
+      {id:'m-glasses', t:'眼鏡（泡湯時換戴）', c:'保養盥洗'},
+      {id:'m-tooth', t:'牙刷、牙膏（習慣自己的再帶）', c:'保養盥洗'},
+      {id:'m-shave', t:'刮鬍刀', c:'保養盥洗'},
+      {id:'m-hair', t:'髮圈、梳子、髮夾', c:'保養盥洗'},
+      {id:'m-med', t:'個人常備藥（感冒、腸胃、暈車）', c:'保養盥洗'},
+      {id:'m-cash', t:'現金（農場低消、夜市只收現金）', c:'其他'},
+      {id:'m-rain', t:'外套與雨具（宜蘭冬天多雨）', c:'其他'},
+      {id:'m-power', t:'行動電源、充電線', c:'其他'}
+    ]
+  };
+  const catColor = {'寶寶':'var(--pink-l)','交通':'var(--red-l)','住宿':'var(--jade-l)','餐廳':'var(--pink-l)','景點':'var(--blue-l)','行李':'var(--gold-l)','泡湯':'var(--blue-l)','衣物':'var(--jade-l)','保養盥洗':'var(--pink-l)','其他':'var(--gold-l)','自訂':'var(--card)'};
+
+  /* 個人清單：只存在這台裝置 */
+  const LKEY = 'yilan-trip-local-v1';
+  let local = {done:{}, extra:{mine:[]}, qty:{}};
+  try{ const v = JSON.parse(localStorage.getItem(LKEY)); if(v && v.done) local = {done:v.done||{}, extra:{mine:(v.extra&&v.extra.mine)||[]}, qty:v.qty||{}}; }catch(e){}
+  const saveLocal = () => { try{ localStorage.setItem(LKEY, JSON.stringify(local)); }catch(e){} };
+
+  /* 共用清單：負責人勾選，同步給大家 */
+  let sharedDone = {};
+  let canEditShared = false;
+  let sharedRef = null;
+
+  const SYNCED = {shared:1, baby:1};
+  function itemsOf(k){ return SYNCED[k] ? lists[k] : lists[k].concat(local.extra[k]); }
+  function isDone(k,id){ return SYNCED[k] ? !!sharedDone[id] : !!local.done[id]; }
+
+  let mineTab = '衣物';
+  function renderList(k){
+    const items = itemsOf(k);
+    const ro = SYNCED[k] && !canEditShared;
+    let shown = items;
+    if(k==='mine'){
+      const groups = ['衣物','泡湯','保養盥洗','其他'];
+      const grp = x => groups.includes(x.c) ? x.c : '其他';
+      $('mine-tabs').innerHTML = groups.map(g=>{
+        const all = items.filter(x=>grp(x)===g), dn = all.filter(x=>isDone(k,x.id)).length;
+        return `<button type="button" role="tab" data-mtab="${g}" aria-selected="${g===mineTab}">${g}<small>${dn}/${all.length}</small></button>`;
+      }).join('');
+      shown = items.filter(x=>grp(x)===mineTab);
+    }
+    $('list-'+k).innerHTML = shown.map(x=>{
+      const d = isDone(k,x.id);
+      return `<li><label class="${ro?'ro':''}"><input type="checkbox" id="chk-${x.id}" data-k="${k}" data-id="${x.id}" ${d?'checked':''} ${ro?'disabled':''}><span>${esc(x.t)}${x.qty?` <span class="qwrap"><select class="qty" id="qty-${x.id}" data-qty="${x.id}" aria-label="${x.t}幾${x.qty}">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${String(local.qty[x.id]??'0')===String(n)?'selected':''}>${n}</option>`).join('')}</select> ${x.qty}</span>`:''}</span>${k==='mine'?'':`<span class="cat" style="background:${catColor[x.c]||'var(--card)'}">${x.c}</span>`}</label></li>`;
+    }).join('');
+    const n = items.filter(x=>isDone(k,x.id)).length;
+    $('bar-'+k).style.width = (items.length ? n/items.length*100 : 0)+'%';
+    $('p-'+k).textContent = `${n} / ${items.length} 完成`;
+  }
+  const setNote = t => document.querySelectorAll('.sync-note').forEach(n=>n.textContent=t);
+  ['mine','shared','baby'].forEach(renderList);
+
+  document.querySelectorAll('.todo').forEach(ul=>ul.addEventListener('change', async e=>{
+    const el = e.target; if(!el.matches('input[type=checkbox]')) return;
+    const k = el.dataset.k, id = el.dataset.id;
+    if(SYNCED[k]){
+      if(!canEditShared || !sharedRef){ el.checked = !el.checked; return; }
+      const next = {...sharedDone, [id]: el.checked};
+      sharedDone = next; renderList(k);
+      try{ await sharedRef.set({done: next}); }
+      catch(err){ setNote('這次勾選沒有存到，請稍後再試。'); }
+    } else {
+      local.done[id] = el.checked; saveLocal(); renderList(k);
+    }
+    const again = $('chk-'+id); if(again) again.focus();
+  }));
+  document.querySelectorAll('.todo').forEach(ul=>ul.addEventListener('change',e=>{
+    const q = e.target.closest('[data-qty]'); if(!q) return;
+    local.qty[q.dataset.qty] = q.value; saveLocal();
+  }));
+  $('mine-tabs').addEventListener('click',e=>{
+    const b = e.target.closest('button[data-mtab]'); if(!b) return;
+    mineTab = b.dataset.mtab; renderList('mine');
+  });
+  document.querySelectorAll('form.add').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const k = f.dataset.list, input = $('add-'+k), v = input.value.trim();
+    if(!v) return;
+    local.extra[k].push({id:'x-'+Date.now(), t:v, c:'其他'}); if(k==='mine') mineTab='其他';
+    input.value=''; saveLocal(); renderList(k);
+  }));
+
+  (async ()=>{
+    const use = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+    const [db, user] = await Promise.all([use('db'), use('user')]);
+    if(!db){ setNote('目前無法連線同步。'); return; }
+    try{ canEditShared = user ? !!(await user.isOwner()) : false; }catch(e){ canEditShared = false; }
+    sharedRef = db.doc('trip/checklist');
+    setNote('');
+    renderList('shared'); renderList('baby');
+    sharedRef.onSnapshot(snap=>{
+      const d = snap.exists ? snap.data() : null;
+      sharedDone = (d && d.done && typeof d.done==='object') ? {...d.done} : {};
+      renderList('shared'); renderList('baby'); noticeKey=''; renderNotice();
+    }, ()=>{ setNote('同步中斷，重新打開網頁即可恢復。'); });
+  })();
+
+
+  /* ===== 出發前提醒・歡迎詞 ===== */
+  const welcomes = [
+    {t:'平安夜快樂，歡迎來到宜蘭！', p:'第一天先過雪隧到蘭陽博物館，中午吃頭城海鮮，下午入住礁溪長榮鳳凰酒店。兩台車保持聯絡，一路平安、玩得開心！'},
+    {t:'聖誕快樂！宜蘭第二天', p:'早上先帶寶寶玩水、逛遊戲室，中午吃午餐，下午往南逛觀光工廠，晚上羅東夜市。'},
+    {t:'最後一天，玩好玩滿再回家', p:'退房後還能在飯店玩水，回程順路去金車蘭花園，晚餐在深坑老街邊走邊吃。週六北上雪隧容易塞車，回家路上慢慢開。'}
+  ];
+  let noticeKey = '';
+  function renderNotice(){
+    const now = Date.now(), el = $('notice');
+    let key = 'none', html = '', cls = '';
+    if(now < start && start - now <= 864e5){
+      const pend = itemsOf('mine').filter(x=>!isDone('mine',x.id)).concat(itemsOf('baby').filter(x=>!isDone('baby',x.id)));
+      key = 'remind-'+pend.map(x=>x.id).join(',');
+      html = `<p class="n-title">明天就出發了！</p>`
+        + (pend.length
+          ? `<p>睡前再檢查一次要帶的東西，還有 ${pend.length} 項沒勾：</p><ul>${pend.slice(0,6).map(x=>`<li>${esc(x.t)}</li>`).join('')}${pend.length>6?`<li class="more">⋯還有 ${pend.length-6} 項</li>`:''}</ul>`
+          : `<p>個人物品和寶寶用品都勾完了，明天早上 9:00 新埔出發，早點休息！</p>`)
+        + `<div class="n-btns"><button type="button" data-go="todo">打開待辦清單</button></div>`;
+    } else if(now >= start && now <= end){
+      const di = Math.min(2, Math.max(0, Math.floor((now - new Date('2026-12-24T00:00:00+08:00').getTime())/864e5)));
+      key = 'welcome-'+di; cls = 'welcome';
+      html = `<p class="n-title">${welcomes[di].t}</p><p>${welcomes[di].p}</p><div class="n-btns"><button type="button" data-go="plan" data-day="${di}">看今天的行程</button></div>`;
+    } else if(now > end && now - end <= 3*864e5){
+      key = 'home';
+      html = `<p class="n-title">平安到家了嗎？</p><p>謝謝大家一起出遊，宜蘭三天兩夜辛苦了！</p>`;
+    }
+    if(key === noticeKey) return;
+    noticeKey = key; el.className = 'notice ' + cls; el.innerHTML = html; el.hidden = !html;
+  }
+  renderNotice();
+  setInterval(renderNotice, 30000);
+  document.querySelectorAll('.todo').forEach(ul=>ul.addEventListener('change',()=>setTimeout(renderNotice,0)));
+
+  /* ===== 飯店周邊 ===== */
+  const near = [
+    {c:'玩', n:'湯圍溝溫泉公園', a:'德陽路 99-11 號', h:'08:00–12:00、13:00–21:30', off:[], d:'免費半戶外泡腳池，旁邊有檜木建築「湯圍風呂」公共浴池（銅板價），還有溫泉魚體驗與幾米兔裝置。', tip:'注水時水溫較高，先試水溫。'},
+    {c:'玩', n:'礁溪溫泉公園・森林風呂', a:'公園路（湯圍溝公園旁）', h:'24 小時，每月 5 日維修', off:[], d:'半露天男女裸湯和多種湯池、冷水池，價格親民；入口到風呂來回約 20 分鐘，沿途有泡腳區。', tip:'女生須戴浴帽，場內禁用手機。'},
+    {c:'玩', n:'礁溪協天廟', a:'中山路一段 51 號', h:'04:30–22:00', off:[], d:'勅建廟宇，供奉關聖帝君與送子娘娘，飯後散步可以順路參拜。'},
+    {c:'吃', n:'告春食彩海鮮鍋物', a:'中山路一段 67 號', h:'11:30–15:00、17:30–21:30', off:[], d:'Google 4.8（1,899 則）。海鮮、龍蝦火鍋吃到飽，人多要先訂位（03-9880717）。離飯店較遠，建議開車。'},
+    {c:'吃', n:'亓記小卷米粉', a:'德陽路 83 之 1 號', h:'11:00–14:00、17:00–21:00', off:[], d:'Google 4.4（757 則）。宜蘭特色小卷米粉，雞湯湯頭清爽。'},
+    {c:'吃', n:'合鴨米灶腳', a:'信義路 23 號', h:'11:00–14:00、17:00–20:00', off:[2], d:'Google 4.2（1,724 則）。宜蘭合鴨農法的鴨肉料理。'},
+    {c:'吃', n:'老街裕鮮小吃', a:'中山路二段 53 號', h:'07:00–14:30、17:00–20:30', off:[3], d:'Google 4.5（195 則）。礁溪老街市場裡的麵店，麻醬麵、魚丸米粉。'},
+    {c:'吃', n:'礁溪麵當家', a:'礁溪路四段 169 號', h:'11:00–20:00', off:[0], d:'Google 4.5（187 則）。夫妻經營的在地麵店，客家粄條、豬雜湯。'},
+    {c:'吃', n:'如意小館', a:'德陽路 151 號', h:'11:00–14:00、17:00–20:00', off:[], d:'Google 4.5（631 則）。手工水餃、炒飯、酸辣湯。'},
+    {c:'吃', n:'天下第一窯烤雞', a:'礁溪路三段 42 號', h:'11:00–20:30', off:[2,3], d:'Google 4.5（2,372 則）。脆皮窯烤雞，適合多人分食；離市區較遠，建議開車。'},
+    {c:'吃', n:'玉仁八寶冬粉（一號店）', a:'中山路一段 326 號', h:'10:00–20:30', off:[], d:'Google 4.4（4,491 則）。礁溪在地的台灣小吃百大名店，環境乾淨。'},
+    {c:'吃', n:'陳旺記鴨片飯', a:'德陽路 30 號', h:'11:00–14:00、16:00–19:00', off:[4], d:'Google 4.4（3,553 則）。鴨片飯、梅干滷肉飯，價格親民。'},
+    {c:'喝', n:'礁溪卜肉糕渣', a:'德陽街 8 號', h:'14:00–21:00', off:[2], d:'Google 4.5（86 則）。宜蘭特色糕渣、卜肉，下午兩點開賣。'},
+    {c:'喝', n:'花小廚豆花甜品店', a:'德陽路 30 號旁', h:'11:25–19:30', off:[4], d:'Google 4.9（69 則）。手作傳統豆花、仙草，用料實在。'},
+    {c:'喝', n:'古早味豆花', a:'中山路二段 113 號', h:'07:00–18:30', off:[], d:'Google 4.6（491 則）。傳統豆花，就在慕嶼商行附近。'},
+    {c:'喝', n:'慕嶼商行 焦糖布丁專門店', a:'中山路二段 117-1 號', h:'12:00–18:00', off:[1,2,3], d:'Google 4.5（592 則）。多種口味手工布丁，外帶比內用便宜。'},
+    {c:'喝', n:'吳記花生捲冰淇淋', a:'礁溪路四段 128 號', h:'10:30–18:00', off:[2], d:'Google 4.5（2,623 則）。柯氏蔥油餅隔壁，現刨花生糖粉。'},
+    {c:'喝', n:'柯氏蔥油餅', a:'礁溪路四段 128 號', h:'09:00–18:00', off:[3], d:'Google 4.2（19,319 則）。民國 59 年創立，現點現做，常排隊。'},
+    {c:'買', n:'奕順軒（礁溪店）', a:'礁溪路五段 96 號', h:'09:30–21:30', off:[], d:'Google 4.4（18,251 則）。宜蘭在地糕餅店，鳳凰酥、蛋黃酥，下午遊覽車多，早點去。'},
+  ];
+  const tripDays = [{l:'12/24',w:4},{l:'12/25',w:5},{l:'12/26',w:6}];
+  const cats = ['全部','玩','吃','喝','買'];
+  const catName = {'玩':'泡湯・景點','吃':'正餐','喝':'小吃甜點','買':'伴手禮'};
+  const catBg = {'玩':'var(--blue-l)','吃':'var(--pink-l)','喝':'var(--gold-l)','買':'var(--jade-l)'};
+  const nt = $('near-tabs');
+  cats.forEach((c,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab');
+    b.textContent = c==='全部'?'全部':catName[c]; b.dataset.c=c;
+    b.addEventListener('click',()=>renderNear(c)); nt.appendChild(b);
+  });
+  function renderNear(c){
+    nt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.c===c));
+    $('near-list').innerHTML = near.filter(x=>c==='全部'||x.c===c).map(x=>{
+      const open = tripDays.map(t=>{
+        if(x.off===null) return `<span class="unk">${t.l} 請確認</span>`;
+        return x.off.includes(t.w) ? `<span class="off">${t.l} 公休</span>` : `<span>${t.l}</span>`;
+      }).join('');
+      return `<li><div class="near-top"><b>${x.n}</b><span class="near-cat" style="background:${catBg[x.c]}">${catName[x.c]}</span></div>
+        <p>${x.d}</p>${x.tip?`<p class="meta">${x.tip}</p>`:''}
+        <p class="meta">${x.a}・${x.h}</p><div class="open">${open}</div></li>`;
+    }).join('');
+  }
+  renderNear('全部');
+
+
+  /* ===== 飯店小分頁 ===== */
+  const stEl = document.querySelector('.subtabs');
+  const setStH = () => stEl && document.documentElement.style.setProperty('--subtabs-h', stEl.offsetHeight+'px');
+  setStH(); window.addEventListener('resize', setStH);
+  document.querySelectorAll('.subtabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.subtabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+    document.querySelectorAll('.subpane').forEach(pn=>pn.hidden = pn.id!=='pane-'+b.dataset.pane);
+    const pg = $('hotel'), st = b.parentElement.offsetTop;
+    if(pg.scrollTop > st) pg.scrollTop = st;
+  }));
+  /* ===== 左右翻頁 ===== */
+  const pagesEl = $('pages');
+  const pageEls = [...pagesEl.querySelectorAll('.page')];
+  const short = {home:'首頁',plan:'行程',budget:'花費',todo:'待辦',hotel:'飯店',baby:'寶寶'};
+  const navEl = document.querySelector('.nav');
+  const setNavH = () => document.documentElement.style.setProperty('--navh', navEl.offsetHeight+'px');
+  setNavH();
+  let cur = 0;
+  const dots = $('pg-dots');
+  pageEls.forEach((pg,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','前往'+short[pg.id]);
+    b.addEventListener('click',()=>go(i)); dots.appendChild(b);
+  });
+  function go(i, instant){
+    i = Math.max(0, Math.min(pageEls.length-1, i));
+    pagesEl.scrollTo({left: i*pagesEl.clientWidth, behavior: (instant||reduce.matches)?'instant':'smooth'});
+    mark(i);
+  }
+  function mark(i){
+    if(i===cur && dots.children[i].getAttribute('aria-current')==='true') return;
+    cur = i;
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current', k===i));
+    document.querySelectorAll('.nav a.pill').forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+pageEls[i].id));
+    const prev=$('pg-prev'), next=$('pg-next');
+    prev.disabled = i===0; next.disabled = i===pageEls.length-1;
+    prev.querySelector('span').textContent = i>0 ? short[pageEls[i-1].id] : '';
+    next.querySelector('span').textContent = i<pageEls.length-1 ? short[pageEls[i+1].id] : '';
+    const pill = document.querySelector('.nav a.pill[aria-current="true"]');
+    if(pill) pill.scrollIntoView({block:'nearest', inline:'nearest'});
+    try{ localStorage.setItem('yilan-page', pageEls[i].id); }catch(e){}
+  }
+  let ticking=false;
+  pagesEl.addEventListener('scroll',()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{ ticking=false; mark(Math.round(pagesEl.scrollLeft / pagesEl.clientWidth)); });
+  });
+  $('pg-prev').addEventListener('click',()=>go(cur-1));
+  $('pg-next').addEventListener('click',()=>go(cur+1));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const k = pageEls.findIndex(pg=>'#'+pg.id===a.getAttribute('href'));
+    if(k>=0){ e.preventDefault(); go(k); }
+  }));
+
+  document.addEventListener('click',e=>{
+    const b = e.target.closest('button[data-go]'); if(!b) return;
+    const k = pageEls.findIndex(pg=>pg.id===b.dataset.go);
+    if(b.dataset.day) show(+b.dataset.day,false);
+    if(k>=0) go(k);
+  });
+  window.addEventListener('resize',()=>{ setNavH(); go(cur,true); });
+  let start0 = 0;
+  const h = (location.hash||'').slice(1);
+  let saved = null; try{ saved = localStorage.getItem('yilan-page'); }catch(e){}
+  const want = pageEls.findIndex(pg=>pg.id===(h||saved));
+  if(want>=0) start0 = want;
+  dots.children[0] && mark(start0===0?0:start0);
+  requestAnimationFrame(()=>go(start0,true));
+})();
+</script>
+
+<dialog id="stallDlg" aria-labelledby="stallDlgT"><h5 id="stallDlgT"></h5><p class="sd-d"></p><p class="sd-d" style="margin:-4px 0 8px;font-weight:700;color:var(--ink)">推薦菜色</p><ul></ul><button type="button" class="sd-close">關閉</button></dialog>
+<script>(function(){var d=document.getElementById('stallDlg');if(!d)return;function c(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.sd-close').addEventListener('click',c);d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)c()});d.addEventListener('close',function(){if(d._from)d._from.focus()})})()</script>
+<!--mt-back--><style>a[href="../../../index.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){return e.getBoundingClientRect().top<=1});return hd[0]||null}function add(){if(document.querySelector("a.mt-back"))return;var h=header();if(!h)return;var inner=h;var f=h.firstElementChild;if(f){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f}var a=document.createElement("a");a.className="mt-back";a.href="../../../index.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行";inner.insertBefore(a,inner.firstChild);if(!/flex|grid/.test(getComputedStyle(inner).display)){a.style.position="absolute";a.style.top="10px";a.style.left="10px";a.style.zIndex="50";a.style.background="rgba(30,30,30,.82)";a.style.color="#fff";a.style.borderRadius="999px";a.style.padding="6px 11px";a.style.minHeight="0";a.style.border="0";a.style.opacity="1"}}function on(){document.documentElement.classList.add("mt-owner");add();setTimeout(add,300)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back--></body></html>

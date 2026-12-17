@@ -1,0 +1,1369 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nagoya 2029</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Zen+Old+Mincho:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<style>
+/* Layout：單欄手帳（手機優先），桌面 960px 置中；頂部固定列＋手機底部分頁列；各頁以 hash 切換 */
+:root{
+  --paper:#F2EFE9; --paper-2:#E8E5DF; --card:#FAF8F4; --ink:#2E3A44; --ink-2:#5D6972; --ink-3:#8A9298;
+  --line:#D7D2C9; --brown:#86634A; --leaf:#C0662F; --maple:#A6442F; --sky:#DCE1E2; --sky-2:#EEE7DC;
+  --shadow:0 1px 0 rgba(46,58,68,.06),0 8px 24px -14px rgba(46,58,68,.28);
+  --f-latin:"Instrument Serif","Times New Roman",serif;
+  --f-head:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --hl:#2E3A44; --hl-fg:#F2EFE9; --hl-2:#3A4853; --hl-acc:#F0A877;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#192127; --paper-2:#212A31; --card:#1F282F; --ink:#E8E4DD; --ink-2:#B2B0AA; --ink-3:#848C91;
+  --line:#35414A; --brown:#C9A07E; --leaf:#E08A55; --maple:#D9725B; --sky:#1E2A33; --sky-2:#2A2B2C;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 24px -14px rgba(0,0,0,.6); --hl:#2B3B47; --hl-fg:#F1ECE4; --hl-2:#36495A; --hl-acc:#F0A877; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#192127; --paper-2:#212A31; --card:#1F282F; --ink:#E8E4DD; --ink-2:#B2B0AA; --ink-3:#848C91;
+  --line:#35414A; --brown:#C9A07E; --leaf:#E08A55; --maple:#D9725B; --sky:#1E2A33; --sky-2:#2A2B2C;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 24px -14px rgba(0,0,0,.6); --hl:#2B3B47; --hl-fg:#F1ECE4; --hl-2:#36495A; --hl-acc:#F0A877; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1.2px);background-size:22px 22px;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--paper)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;border-radius:6px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.brand b{font-family:var(--f-latin);font-weight:400;font-size:24px;letter-spacing:.01em}
+.brand span{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+.tnav{display:none;gap:2px;margin-left:auto}
+.tnav a{text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:999px;color:var(--ink-2)}
+.tnav a.on{background:var(--ink);color:var(--paper)}
+.sbtn{white-space:nowrap;flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);font-size:13px}
+.sbtn svg{width:16px;height:16px}
+@media (min-width:900px){.tnav{display:flex}.sbtn{margin-left:8px}body{padding-bottom:40px}.bnav{display:none!important}}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(5,1fr)}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-3);text-decoration:none;padding:4px 0}
+.bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.bnav .on{color:var(--ink)}
+.bnav .on svg{stroke:var(--leaf)}
+
+/* views */
+.view{display:none;padding-block:20px 32px}
+.view.on{display:block}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
+.vh{display:flex;flex-direction:column;gap:4px;margin:8px 0 18px}
+.vh h2{font-family:var(--f-latin);font-weight:400;font-size:38px;line-height:1.05}
+.vh p{margin:0;color:var(--ink-2);max-width:62ch}
+h3.sec{font-family:var(--f-head);font-size:18px;font-weight:700;display:flex;align-items:baseline;gap:10px;margin:28px 0 12px}
+h3.sec small{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+
+/* status chips */
+.st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;font-weight:500;vertical-align:middle}
+.st.ok{background:var(--ink);color:var(--paper)}
+.st.chk{border:1px solid var(--leaf);color:var(--leaf)}
+.st.alt{border:1px dashed var(--ink-3);color:var(--ink-2)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:0 0 22px 22px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;min-height:440px;background:var(--sky)}
+@media (min-width:960px){.hero{margin:16px 0 0;border-radius:22px}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:relative;padding:34px max(20px,env(safe-area-inset-left,0px)) 150px;display:flex;flex-direction:column;gap:10px}
+.hero h1{font-family:var(--f-latin);font-weight:400;font-size:clamp(60px,17vw,112px);line-height:.9;letter-spacing:-.01em}
+.hero h1 i{color:var(--leaf);font-style:italic}
+.hero .sub{font-family:var(--f-latin);font-size:26px;font-style:italic;color:var(--ink-2)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:4px}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.hero .meta .mono{font-size:13px}
+.count{color:var(--ink);align-self:flex-start;margin-top:8px;font-size:12.5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line)}
+
+/* now panel */
+.now{margin-top:-60px;position:relative;padding:16px;background:var(--hl);color:var(--hl-fg);border-color:var(--hl)}
+.now .now-h h3{font-family:var(--f-latin);font-weight:400;font-size:24px}
+.now .dpick button{background:transparent;border-color:color-mix(in srgb,var(--hl-fg) 25%,transparent);color:var(--hl-fg)}
+.now .dpick button span{color:color-mix(in srgb,var(--hl-fg) 60%,transparent)}
+.now .dpick button.on{background:var(--hl-acc);border-color:var(--hl-acc);color:#2A1E15}
+.now .dpick button.on span{color:#2A1E15}
+.today{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 4px;border-left:4px solid var(--hl-acc)}
+.today .k{font-size:12px;color:var(--leaf);font-weight:700;letter-spacing:.05em}
+.today b{font-family:var(--f-head);font-size:19px;line-height:1.35}
+.today .sg{font-size:13px;color:var(--ink-2)}
+.today .must{font-size:12.5px;font-weight:500;margin-top:2px}
+.now .qa li{border-top-color:color-mix(in srgb,var(--hl-fg) 18%,transparent)}
+.now .qa .k{color:var(--hl-acc)}
+.now .qa .v small,.now .qa .ar{color:color-mix(in srgb,var(--hl-fg) 65%,transparent)}
+.pb{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;border:1px dashed var(--leaf);border-radius:12px;padding:12px;background:var(--paper)}
+.pb b{color:var(--leaf)}
+.pb span{font-size:13px;color:var(--ink-2)}
+.kc{display:grid;gap:10px}
+@media (min-width:760px){.kc{grid-template-columns:1fr 1fr}}
+.kcard{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px 16px;width:100%}
+.kcard.win{border-color:var(--leaf)}
+.kh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.kh b{font-size:15px;font-weight:700}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12.5px}
+.kg i{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
+.slist{display:grid;gap:12px}
+@media (min-width:760px){.slist{grid-template-columns:1fr 1fr}}
+.sev{padding:14px 16px}
+.sev.off{opacity:.72}
+.sev-h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sev h4{margin:6px 0 4px;font-family:var(--f-head);font-size:17px}
+.sev h4 small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--ink-3)}
+.sev .fit{margin:0 0 6px;font-size:13px;color:var(--brown);font-weight:500}
+.sev .fit a{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:5px}
+.now-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.now-h h3{font-family:var(--f-head);font-size:17px}
+.dpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 6px}
+.dpick button{border:1px solid var(--line);border-radius:10px;padding:6px 0;display:flex;flex-direction:column;align-items:center;line-height:1.2;background:var(--paper)}
+.dpick button b{font-family:var(--f-mono);font-size:12px;font-weight:500}
+.dpick button span{font-size:11px;color:var(--ink-3)}
+.dpick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dpick button.on span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.qa{list-style:none;margin:6px 0 0;padding:0}
+.qa li{border-top:1px solid var(--line)}
+.qa button,.qa a{display:grid;grid-template-columns:86px 1fr 14px;gap:10px;align-items:start;width:100%;text-align:left;padding:10px 0;text-decoration:none}
+.qa .k{font-size:12.5px;color:var(--brown);font-weight:500;padding-top:1px}
+.qa .v{min-width:0;font-size:14px}
+.qa .v small{display:block;color:var(--ink-3);font-size:12.5px}
+.qa .ar{color:var(--ink-3);padding-top:2px}
+
+/* glance */
+.glance{display:grid;gap:12px}
+@media (min-width:760px){.glance{grid-template-columns:1.3fr 1fr}}
+.gdays{padding:6px 16px}
+.gday{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);text-decoration:none}
+.gday:last-child{border-bottom:0}
+.gday .n{font-family:var(--f-latin);font-size:30px;line-height:1;color:var(--brown)}
+.gday .t{min-width:0}
+.gday .t b{display:block;font-family:var(--f-head);font-size:15px;font-weight:700}
+.gday .t span{font-size:12.5px;color:var(--ink-2)}
+.gday .d{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);text-align:right;line-height:1.3}
+.gbox{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.gbox h4{margin:0;font-size:12px;font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400;display:flex;justify-content:space-between;align-items:center}
+.fl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.fl .city{font-family:var(--f-latin);font-size:22px;line-height:1}
+.fl .line{height:1px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 4px,transparent 4px 8px);position:relative}
+.fl .line::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--ink-3);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.note{font-size:12.5px;color:var(--ink-2);background:var(--paper-2);padding:8px 10px;border-radius:8px;line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--ink-2);align-items:center}
+
+/* day cards */
+.days{display:flex;flex-direction:column;gap:14px}
+.day{overflow:hidden}
+.dhead{width:100%;text-align:left;padding:16px;display:grid;grid-template-columns:56px 1fr 22px;gap:12px}
+.dhead .num{display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--line);padding-right:10px}
+.dhead .num b{font-family:var(--f-latin);font-weight:400;font-size:40px;line-height:1;color:var(--brown)}
+.dhead .num span{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em}
+.dhead .body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.dhead .date{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.dhead h3{font-family:var(--f-head);font-size:18px;font-weight:700;line-height:1.35}
+.kv{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;font-size:13px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;min-width:0}
+.mfc{display:grid;gap:4px;margin-top:4px;font-size:13px}
+.mfc div{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:baseline}
+.mfc i{font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;padding:2px 0;text-align:center;border-radius:4px}
+.mfc .m i{background:var(--ink);color:var(--paper)}
+.mfc .f i{border:1px solid var(--ink-3);color:var(--ink-2)}
+.mfc .c i{border:1px dashed var(--maple);color:var(--maple)}
+.chev{width:22px;height:22px;stroke:var(--ink-3);fill:none;stroke-width:1.6;transition:transform .25s}
+.day.open .chev{transform:rotate(180deg)}
+.dbody{display:none;border-top:1px solid var(--line);padding:6px 16px 18px}
+.day.open .dbody{display:block}
+.dsec{margin-top:16px}
+.dsec h4{margin:0 0 8px;font-family:var(--f-head);font-size:15px;display:flex;align-items:center;gap:8px}
+.dsec h4 small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);font-weight:400}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:58px;top:8px;bottom:8px;border-left:1px dashed var(--line)}
+.tl li button,.tl li .row{display:grid;grid-template-columns:50px 1fr 14px;gap:16px;width:100%;text-align:left;padding:8px 0;position:relative}
+.tl li .row{grid-template-columns:50px 1fr} .tl .mlx{margin:0 0 10px 66px;display:grid;gap:6px;font-size:13px;line-height:1.45} .tl .mlx .mlh{font-size:11px;color:var(--ink-2)} .tl .mlx .mk{display:inline-block;min-width:18px;font-family:var(--f-mono);color:var(--ink-2)} .tl .mlx small{display:block;color:var(--ink-2);padding-left:18px} .tl .mlx a{font-size:12px;padding-left:18px;text-decoration:underline}
+.tl .tm{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);padding-top:2px;text-align:right}
+.tl .tm::after{content:"";position:absolute;left:55px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1.5px solid var(--brown)}
+.tl .nm{min-width:0}
+.tl .nm b{font-weight:500;font-size:14.5px}
+.tl .nm > span:last-child{display:block;font-size:13px;color:var(--ink-2)}
+.tl .ar{color:var(--ink-3);padding-top:2px}
+.tl li.flex .tm::after{border-style:dashed;border-color:var(--ink-3)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px 66px}
+.opts div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;background:var(--paper)}
+.opts b{display:block;font-size:13.5px}
+@media (max-width:420px){.opts{margin-left:0;grid-template-columns:1fr}}
+
+/* reset */
+.reset{background:var(--paper-2);border-radius:12px;padding:12px}
+.mood{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.mood button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;font-size:13px}
+.mood button.on{border-color:var(--leaf);color:var(--leaf);font-weight:700}
+.advice{font-size:13.5px;padding:8px 10px;border-left:3px solid var(--leaf);background:var(--card);border-radius:0 8px 8px 0;margin-bottom:10px}
+.rs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rs li{display:grid;grid-template-columns:24px 82px 1fr;gap:8px;font-size:13px;align-items:baseline}
+.rs li b{font-family:var(--f-mono);font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ink-3)}
+.rs li.hi b{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.rs li span:first-of-type{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13px;text-decoration:none}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plain{margin:0;font-size:13.5px}
+
+/* map */
+.mapwrap{padding:10px}
+.mapwrap svg{display:block;width:100%;height:auto;max-height:520px}
+.map-node{cursor:pointer}
+.map-node text{font-family:var(--f-body);font-size:11px;fill:var(--ink)}
+.map-node .lbl-sub{font-size:9px;fill:var(--ink-3)}
+.mline{fill:none;stroke-width:3;stroke-linecap:round;opacity:.9;transition:opacity .3s}
+.dim .mline{opacity:.18}
+.dim .mline.hl{opacity:1;stroke-width:4.5}
+.dim .map-node{opacity:.3}
+.dim .map-node.hl{opacity:1}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink-2);margin-top:10px}
+.mlegend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+
+/* lists */
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.item .t{min-width:0}
+.item .t b{font-weight:500;font-size:15px}
+.item .t span{display:block;font-size:12.5px;color:var(--ink-2)}
+.item .r{text-align:right;font-size:12px;color:var(--ink-3);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.stars{color:var(--leaf);letter-spacing:1px;font-size:12px;white-space:nowrap}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+@media (min-width:700px){.catgrid{grid-template-columns:repeat(8,1fr)}}
+.catgrid button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;line-height:1.2;display:flex;flex-direction:column;align-items:center}
+.catgrid button b{font-size:12px;font-weight:500;font-family:var(--f-latin);font-size:15px}
+.catgrid button span{font-size:11px;color:var(--ink-3)}
+.catgrid button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.catgrid button.on span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.panel{padding:4px 16px}
+
+/* accordion */
+details.acc{border-bottom:1px solid var(--line)}
+details.acc summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:500}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-family:var(--f-mono);color:var(--ink-3);font-size:18px}
+details.acc[open] summary::after{content:"–"}
+details.acc .ac{padding:0 0 14px;font-size:14px}
+
+/* tables */
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.tbl th{font-weight:500;color:var(--ink-3);font-size:12px}
+.tbl td.win{background:color-mix(in srgb,var(--leaf) 10%,transparent)}
+.fields{display:grid;grid-template-columns:84px 1fr;gap:8px 12px;font-size:13.5px;margin:0}
+.fields dt{color:var(--ink-3)}
+.fields dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* weather */
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wx div{padding:12px;text-align:left}
+.wx b{display:block;font-family:var(--f-latin);font-size:40px;font-weight:400;line-height:1}
+.wx span{font-size:12px;color:var(--ink-2)}
+.who{display:grid;gap:10px}
+@media (min-width:760px){.who{grid-template-columns:repeat(3,1fr)}}
+.who .card{padding:14px 16px}
+.who h4{margin:0 0 6px;font-family:var(--f-head);font-size:16px}
+.who ul{margin:0;padding-left:18px;font-size:13.5px}
+.bar{position:relative;height:30px;border-radius:8px;background:var(--paper-2);margin:10px 0 4px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 30%,var(--paper)),color-mix(in srgb,var(--leaf) 60%,var(--paper)))}
+.bar span{position:absolute;top:50%;transform:translate(-50%,-50%);font-family:var(--f-mono);font-size:11.5px;color:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,26,31,.42);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;
+  transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility 0s .3s cubic-bezier(.2,.8,.2,1);padding:0 max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s}
+.sheet .grab{position:sticky;top:0;background:var(--card);padding:10px 0 8px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sheet .grab::before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.xbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-left:auto;margin-top:8px}
+.sheet h2{font-family:var(--f-head);font-size:22px;line-height:1.3}
+.sheet .jp{font-size:13px;color:var(--ink-3);margin:2px 0 10px}
+.sheet p{margin:0 0 10px}
+.sheet h5{margin:16px 0 6px;font-size:12px;font-family:var(--f-mono);font-weight:400;letter-spacing:.14em;color:var(--brown);text-transform:uppercase}
+.sheet ul{margin:0;padding-left:18px;font-size:14px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px;text-decoration:none}
+.links a.pri{background:var(--ink);color:var(--paper)}
+
+/* search */
+.srch{position:fixed;inset:0;z-index:60;background:var(--paper);display:none;flex-direction:column}
+.srch.on{display:flex}
+.srch .bar2{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.srch input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.srch .res{overflow:auto;flex:1;padding:8px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.srch .grp{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--brown);margin:16px 0 4px;text-transform:uppercase}
+.srch .hint{color:var(--ink-2);font-size:13.5px;margin-top:12px}
+
+/* more sheet grid */
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:6px}
+.more a{border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;display:flex;flex-direction:column;background:var(--paper)}
+.more a b{font-family:var(--f-latin);font-weight:400;font-size:20px;line-height:1.1}
+.more a span{font-size:12.5px;color:var(--ink-2)}
+
+.foot{margin-top:36px;font-size:12px;color:var(--ink-3);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 名古屋：金鯱與紅葉 ===== */
+:root{--ng-roof:#4E8577;--ng-gold:#D9AE45;--ng-maple:#B8322A;--ng-ginkgo:#E8B931;--ng-stone:#9A958C;--f-head:"Zen Old Mincho","Noto Serif TC",serif}
+body{padding-bottom:0;background-image:none}
+.bnav{display:none!important}
+
+.tnav{display:flex!important;overflow-x:auto;scrollbar-width:none;margin-left:0;flex:1}.tnav::-webkit-scrollbar{display:none}
+.top .wrap{height:auto;min-height:52px;flex-wrap:wrap}.brand span{display:none}.brand b{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:20px}
+.ng-hero{position:relative;height:min(62svh,520px);min-height:430px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));overflow:hidden}
+.ng-art{position:absolute;inset:0;width:100%;height:100%}
+.ng-hero h1{position:absolute;left:20px;top:24px;writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:58px;letter-spacing:.14em;color:#2B3A36}
+.ng-sub{position:absolute;right:18px;top:26px;margin:0;text-align:right;font-family:"Zen Old Mincho",serif;font-size:14px;line-height:1.85;color:#2B3A36}
+.ng-cd{position:absolute;right:18px;top:122px;font-size:13px;font-weight:700;color:#fff;background:var(--ng-maple);padding:4px 12px;border-radius:999px}
+#v-home .mt-home{display:none}
+.ng-hero::before{content:"";position:absolute;left:0;top:0;right:0;height:52px;z-index:1}
+.ng-byobu,.ng-sec{max-width:640px;margin:0 auto;padding-top:30px}
+.ng-byobu h2,.ng-sec h2{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:23px;margin:0 0 12px}
+.ng-byobu dl{margin:0;padding:6px 16px;background:linear-gradient(90deg,#E3C26A 0,#F0D68E 24%,#DDB65A 25%,#F0D68E 50%,#DDB65A 51%,#F0D68E 75%,#DDB65A 76%,#EDD08A 100%);border:6px solid #3A2A1E;border-radius:2px;color:#2B2116}
+.ng-byobu dl>div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid rgba(58,42,30,.25)}.ng-byobu dl>div:last-child{border:0}
+.ng-byobu dt{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:16px;color:#7A1E17}.ng-byobu dd{margin:0;font-size:13.5px;line-height:1.6}.ng-byobu dd b{display:block;font-size:15px}
+.ng-cal{display:grid;background:var(--card);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.ng-r{display:grid;grid-template-columns:1.9fr repeat(5,1fr);border-top:1px solid var(--line)}.ng-r>span{padding:8px 4px;display:grid;place-items:center;font-size:12px;text-align:center}
+.ng-r>span:first-child{place-items:start;text-align:left;padding-left:10px}.ng-r>span:first-child button{font-family:"Zen Old Mincho",serif;font-weight:700;font-size:13.5px;text-align:left}.ng-r small{font-size:10.5px;color:var(--ink-3)}
+.ng-hd{background:#2F4A44;color:#F4F1EA;border:0}.ng-hd b{display:block;font-size:17px;font-family:"Zen Old Mincho",serif}
+.ng-hol .on{background:repeating-linear-gradient(-45deg,#F3D9CF 0 4px,#FBEDE6 4px 8px);color:#7A1E17;font-weight:700}
+.ng-lf{width:22px;height:22px;background:var(--ng-maple);clip-path:polygon(50% 0,61% 30%,92% 18%,76% 46%,100% 58%,68% 64%,74% 96%,50% 76%,26% 96%,32% 64%,0 58%,24% 46%,8% 18%,39% 30%)}
+.ng-r:nth-child(even) .ng-lf{background:#D98B2B}
+.ng-note{font-size:12px;color:var(--ink-3);margin:8px 0 0}
+.ng-days{list-style:none;margin:0;padding:0;border-left:4px solid var(--ng-roof)}
+.ng-days a{display:grid;grid-template-columns:64px 1fr;gap:0 10px;padding:12px 0 12px 14px;text-decoration:none;border-bottom:1px solid var(--line)}
+.ng-dn{grid-row:1/3;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:20px;color:var(--ng-maple)}.ng-dn small{display:block;font-size:12px;color:var(--ink-3)}
+.ng-days b{font-family:"Zen Old Mincho",serif;font-size:16px}.ng-days em{font-style:normal;font-size:12.5px;color:var(--ink-2)}
+.ng-ema{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ng-ema a{display:grid;justify-items:center;align-content:center;gap:2px;padding:24px 4px 12px;min-height:96px;text-decoration:none;background:#C89A62;color:#2B1E12;clip-path:polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%);position:relative}
+.ng-ema a::before{content:"";position:absolute;top:12px;width:6px;height:6px;border-radius:50%;background:#7A1E17}
+.ng-ema b{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:18px}.ng-ema small{font-size:11px;opacity:.85}
+.ng-ema a:nth-child(3n+2){background:#D7AE74}
+.ng-live{max-width:640px;margin:26px auto 0}.ng-live summary{cursor:pointer;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:16px;padding:12px 0;border-top:1px solid var(--line)}
+.lf{animation:ngFall 9s linear infinite}.l1{animation-delay:-2s}.l2{animation-delay:-4s}.l3{animation-delay:-6s}.l4{animation-delay:-7.5s}
+@keyframes ngFall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-30px,560px) rotate(260deg)}}
+.lf{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.lf{animation:none}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ng-hero h1,:root:not([data-theme="light"]) .ng-sub{color:#2B3A36}}
+.ng-tl{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;z-index:2}.ng-tl a{text-decoration:none;font-size:13px;font-weight:700;color:#2B3A36}.ng-tl button{font-size:13px;font-weight:700;color:#2B3A36;border-bottom:1px solid #2B3A36}
+.tnav{order:3;flex:0 0 100%!important;padding-bottom:8px;gap:4px}.tnav a{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--card)}.tnav a.on{background:var(--ng-roof);border-color:var(--ng-roof);color:#fff}.top .wrap{row-gap:0}
+.ng-wx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ng-wx div{display:grid;justify-items:center;padding:12px 4px;background:#2F4A44;color:#F4F1EA;border-radius:4px}.ng-wx b{font-family:"Zen Old Mincho",serif;font-size:24px}.ng-wx small{font-size:11px;opacity:.85}
+.ng-wear{display:grid;gap:6px}.ng-wear div{background:var(--card);border:1px solid var(--line);padding:10px 12px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}.ng-wear b{display:block;font-family:"Zen Old Mincho",serif;font-size:16px;color:var(--ink)}
+.ng-ev{list-style:none;margin:0;padding:0}.ng-ev li{padding:10px 0 10px 14px;border-left:4px solid var(--ng-maple);margin-bottom:6px;font-size:13.5px;line-height:1.65;color:var(--ink-2);background:var(--card)}.ng-ev b{display:block;font-family:"Zen Old Mincho",serif;font-size:16px;color:var(--ink)}
+.ng-meshi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ng-meshi div{position:relative;padding:22px 12px 12px;background:#3A2A1E;color:#F4EAD8;border-radius:2px}.ng-meshi div::before{content:"";position:absolute;top:0;left:12%;right:12%;height:10px;background:repeating-linear-gradient(90deg,#B8322A 0 22%,transparent 22% 26%)}
+.ng-meshi b{display:block;font-family:"Zen Old Mincho",serif;font-size:17px}.ng-meshi span{display:block;font-size:11.5px;color:#D9AE45}.ng-meshi small{display:block;font-size:12px;line-height:1.55;opacity:.85;margin-top:4px}
+.ng-goods{list-style:none;margin:0;padding:0;border-top:2px solid var(--ng-roof)}.ng-goods li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.6}.ng-goods b{display:block;font-family:"Zen Old Mincho",serif;font-size:16px;color:var(--ink)}
+.dpick{position:sticky;top:var(--toph,60px);z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px -16px 12px;padding:8px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dpick button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink-2);font:inherit;cursor:pointer}
+.dpick b{font-family:var(--f-head);font-size:16px;line-height:1.1}.dpick small{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.dpick button.on{background:var(--leaf);border-color:var(--leaf);color:#fff}.dpick button.on small{color:rgba(255,255,255,.85)}
+.dpick button:focus-visible,.dstep button:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.days .day{display:none}.days .day.cur{display:block}
+.dstep{display:flex;justify-content:space-between;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.dstep button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.day:not(.open) .dstep{display:none}
+.rx h4{font-family:"Zen Old Mincho",serif;font-size:15px;color:var(--maple);margin:16px 0 4px}
+.rx ul{list-style:none;margin:0;padding:0}.rx li{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.rx a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;text-decoration:none;color:var(--ink)}.rx a b{font-family:"Zen Old Mincho",serif;font-size:16px}.rx a b::after{content:" ↗";font-size:11px;color:var(--leaf)}
+.rx a i{font-style:normal;font-size:12px;color:var(--ink-3)}.rx span{display:block}.rx small{display:block;font-size:12px;color:var(--leaf);font-weight:700}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="mt-back" href="../../../index.html" aria-label="回到我的旅行" style="display:inline-flex;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;font-size:13px;letter-spacing:.02em;padding-right:10px;border-right:1px solid currentColor;opacity:.75;height:24px;box-sizing:content-box;padding-top:10px;padding-bottom:10px">‹ 我的旅行</a><a class="brand" href="#home"><b>Nagoya 2029</b><span>Travel Notebook</span></a>
+  <nav class="tnav" id="tnav"></nav>
+  <button class="sbtn" id="openSearch" aria-label="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜尋</span></button>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="view" id="v-home"></section> <section class="view" id="v-depart"></section> <section class="view" id="v-local"></section> <section class="view" id="v-eat"></section>
+  <section class="view" id="v-days"></section>
+  <section class="view" id="v-map"></section>
+  <section class="view" id="v-shop"></section>
+  <section class="view" id="v-family"></section>
+  <section class="view" id="v-stay"></section>
+  <section class="view" id="v-transport"></section>
+  <section class="view" id="v-weather"></section>
+  <section class="view" id="v-season"></section>
+  <section class="view" id="v-notes"></section>
+  <p class="foot">Nagoya 2029 · 2029/11/17 — 11/21 · 未開放與未確認的資料一律標示「待確認」</p>
+</main>
+
+<nav class="bnav" id="bnav">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
+  <a href="#days" data-v="days"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>行程</a>
+  <a href="#map" data-v="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>地圖</a>
+  <a href="#shop" data-v="shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>購物</a>
+  <button id="openMore" data-v="more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>更多</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"><button class="xbtn" id="closeSheet" aria-label="關閉">✕</button></div><div id="sheetBody"></div></div>
+
+<div class="srch" id="srch" role="dialog" aria-label="搜尋">
+  <div class="bar2"><input id="q" type="search" placeholder="搜尋：鞋、小孩、雨天、犬山、飯店…" autocomplete="off"><button class="xbtn" id="closeSearch" style="margin-top:0" aria-label="關閉搜尋">✕</button></div>
+  <div class="res" id="res"></div>
+</div>
+<script>
+/* ===== 資料 ===== */
+const CHECK='待確認', OK='已確認', ALT='備選';
+const G=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const S=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+
+/* 地點：type = sight 景點 / food 餐廳 / shop 購物 / kids 親子 / hotel 住宿 / move 交通 */
+const P={
+/* --- 景點 --- */
+castle:{type:'sight',name:'名古屋城',jp:'名古屋城',area:'名古屋城・市役所',kid:4,rain:false,
+ brief:'德川家康為兒子建的城，屋頂上的金鯱是名古屋的象徵。本丸御殿重現了江戶初期的華麗障壁畫。',
+ hist:'1612 年前後完成天守，1945 年空襲燒毀，1959 年以鋼筋混凝土重建。本丸御殿 2018 年復原完成。木造天守的重建計畫還在進行，天守內部目前不開放參觀。',
+ high:['本丸御殿：金碧障壁畫、檜木香氣，是全城最值得進去的建築','西南隅櫓＋天守的經典構圖','金鯱：天守屋頂兩隻，城內也常有複製品可近拍'],
+ photo:['正門進來後回頭拍天守全景','西之丸庭園前的石垣與護城河','本丸御殿玄關（唐破風）'],
+ kids:['城內步道寬、草地多，可以讓孩子小跑','本丸御殿需脫鞋，室內不可推車，建議用背巾或牽著走','園內有休息處與販賣部，可補水'],
+ stroller:'園區多為碎石與坡道，推車可以走但會顛；本丸御殿與部分建築需停放推車。',
+ stay:'1.5–2 小時（含本丸御殿 40 分）',
+ addr:'名古屋市中區本丸 1-1',access:'地下鐵名城線「市役所」站 7 號出口步行約 5 分；或觀光巴士 Meguru',
+ hours:'9:00–16:30（本丸御殿入場至 16:00）・以官網為準',ticket:'需購票，2029 票價'+'待確認',reserve:'不需預約',
+ url:'https://www.nagoyajo.city.nagoya.jp/',map:'名古屋城',status:OK},
+kinshachi:{type:'food',name:'金鯱橫丁',jp:'金シャチ横丁',area:'名古屋城',kid:4,rain:false,
+ brief:'名古屋城正門與東門旁的美食街，鰻魚飯、味噌料理、甜點集中在一起。參觀完城直接吃午餐最省力。',
+ addr:'名古屋市中區三之丸 1-2（義直區／宗春區）',access:'名古屋城正門旁（義直區）、東門旁（宗春區）',
+ hours:'約 10:00–17:00，各店不同',ticket:'—',reserve:'多數不需預約',note:'假日中午排隊，建議 11:15 前入座。',
+ url:S('金シャチ横丁 公式'),map:'金シャチ横丁 義直ゾーン',status:OK},
+oasis:{type:'sight',name:'Oasis 21',jp:'オアシス21',area:'榮',kid:4,rain:true,
+ brief:'榮的玻璃屋頂「水之宇宙船」。可以走上屋頂一圈看 MIRAI TOWER，傍晚點燈最好看。下層是巴士總站與小店。',
+ addr:'名古屋市東區東櫻 1-11-1',access:'地下鐵東山線・名城線「榮」站直結',hours:'屋頂約 10:00–21:00（以官網為準）',ticket:'免費',reserve:'不需',
+ note:'屋頂有水，孩子容易想伸手玩水，注意不要攀爬。',url:S('オアシス21 公式'),map:'オアシス21',status:OK},
+mirai:{type:'sight',name:'MIRAI TOWER',jp:'中部電力 MIRAI TOWER',area:'榮・久屋大通',kid:3,rain:true,
+ brief:'日本第一座電波塔（舊名古屋電視塔），國家重要文化財。展望台能看名古屋市區；塔下就是久屋大通公園。',
+ addr:'名古屋市中區錦 3-6-15 先',access:'地下鐵「榮」站或「久屋大通」站步行約 3 分',hours:'以官網為準',ticket:'展望台需購票，2029 票價待確認',reserve:'不需',
+ note:'孩子怕高或累了就跳過展望台，在塔下公園拍照就好。',url:'https://www.nagoya-tv-tower.co.jp/',map:'中部電力 MIRAI TOWER',status:ALT},
+hisaya:{type:'kids',name:'久屋大通公園',jp:'久屋大通公園（Hisaya-odori Park）',area:'榮',kid:5,rain:false,
+ brief:'榮正中央的長條公園，有草坪、水景和步道，旁邊一排咖啡店與小店。孩子可以放電，大人可以坐著休息。',
+ addr:'名古屋市中區錦 3・丸之內 3 一帶',access:'地下鐵「榮」站、「久屋大通」站出站即到',hours:'公園全天；店家各自營業',ticket:'免費',reserve:'不需',
+ note:'榮一帶最好用的「重新充電」地點。廁所位於園內設施，可先問店家位置。',url:S('久屋大通公園 Hisaya-odori Park 公式'),map:'久屋大通公園',status:OK},
+inuyamajo:{type:'sight',name:'犬山城',jp:'国宝 犬山城',area:'犬山',kid:3,rain:false,
+ brief:'日本現存最古老等級的木造天守之一，國寶。最上層的迴廊可以看木曾川與城下町。',
+ hist:'1537 年由織田信長的叔父織田信康築城。天守保留原本的木造結構，是日本五座國寶城之一。',
+ high:['天守頂層外迴廊：木曾川與遠山的全景','天守內部原始的木梁與樓梯','從城下町抬頭看天守的街景'],
+ photo:['本町通往北走，街底就是天守','天守外迴廊（要牽緊孩子）','針綱神社石階一帶'],
+ kids:['天守樓梯非常陡，接近梯子，4 歲孩子需要大人一前一後保護','外迴廊欄杆低，全程牽手','天守內不能推車，推車停城外'],
+ stroller:'城下町平坦好推；上城的坡道可推，天守內完全不行。建議當天帶背巾或輕便推車。',
+ stay:'天守 30–40 分，含城下町 2–3 小時',
+ addr:'愛知縣犬山市犬山北古券 65-2',access:'名鐵「名鐵名古屋」→「犬山」或「犬山遊園」約 30 分，步行 15–20 分',
+ hours:'9:00–17:00（16:30 最後入場）・以官網為準',ticket:'需購票。2026 年 3 月起調整為成人 ¥1,000；2029 票價待確認',reserve:'不需預約',
+ url:'https://inuyama-castle.jp/',map:'犬山城',status:OK},
+jokamachi:{type:'sight',name:'犬山城下町',jp:'犬山城下町・本町通り',area:'犬山',kid:4,rain:false,
+ brief:'從犬山站往城走的老街，保留町家建築。邊走邊吃：五平餅、糰子、可愛的造型點心很多。',
+ addr:'愛知縣犬山市本町通一帶',access:'名鐵「犬山」站步行約 10 分',hours:'各店約 10:00–17:00',ticket:'免費',reserve:'不需',
+ note:'路面平坦、店家密集，孩子走累了可以隨時坐下吃點心。D3 是週一，人潮比週末少。',url:S('犬山城下町 観光'),map:'犬山城下町 本町通り',status:OK},
+sanko:{type:'sight',name:'三光稻荷神社',jp:'三光稲荷神社',area:'犬山',kid:3,rain:false,
+ brief:'犬山城腳下的小神社，粉紅色愛心繪馬很好拍。有洗錢池，順路經過就好。',
+ addr:'愛知縣犬山市犬山北古券 41-1',access:'犬山城下坡處，城下町步行約 5 分',hours:'全天參拜；授與所時間以神社公告為準',ticket:'免費',reserve:'不需',
+ url:S('三光稲荷神社 犬山'),map:'三光稲荷神社',status:ALT},
+noritake:{type:'kids',name:'則武之森',jp:'ノリタケの森',area:'名古屋站',kid:4,rain:false,
+ brief:'名古屋站步行範圍內的紅磚工廠園區，有大草坪可以奔跑，也有陶瓷商店與咖啡。住名古屋站時最近的放電點。',
+ addr:'名古屋市西區則武新町 3-1-36',access:'名古屋站步行約 15 分；東山線「龜島」站步行約 5 分',hours:'園區約 10:00–18:00，設施各異',ticket:'園區免費，部分展館收費',reserve:'不需',
+ url:'https://www.noritake.co.jp/mori/',map:'ノリタケの森',status:ALT},
+korankei:{type:'sight',name:'香嵐溪',jp:'香嵐渓',area:'豐田市足助',kid:4,rain:false,
+ brief:'東海地區最有名的紅葉名所，約 4,000 棵楓樹沿著巴川溪谷，紅色的待月橋是招牌畫面。溪邊步道大多平坦，往香積寺的參道有坡與石階。',
+ high:['待月橋與兩岸紅葉','香積寺參道的楓葉隧道','巴川河岸的倒影'],
+ photo:['待月橋正面（人少時趁早拍）','香積寺參道往上看','河岸的紅色欄杆'],
+ kids:['溪邊平路段好推車，參道與石階改用背巾','河邊沒有欄杆的地方牽緊孩子','紅葉季人多，廁所要排隊，早點去'],
+ stroller:'河岸主要步道可以推，香積寺參道與山坡段不行。',stay:'2–3 小時',
+ addr:'愛知縣豐田市足助町飯盛',access:'名古屋站 → 東山線「伏見」轉鶴舞線（直通名鐵豐田線）至「淨水」站，轉巴士往香嵐溪；平日合計約 1.5 小時（紅葉季巴士班次待確認）',
+ hours:'自由參觀；點燈約日落至 21:00（2026 年資料）',ticket:'免費（部分設施收費）',reserve:'不需',
+ note:'紅葉季週末巴士可能塞 2 小時以上，一定排平日。2029 紅葉狀況出發前一週看紅葉情報。',url:'https://asuke.info/',map:'香嵐渓',status:CHECK},
+jakkoin:{type:'sight',name:'寂光院（犬山楓葉寺）',jp:'継鹿尾観音 寂光院',area:'犬山',kid:3,rain:false,
+ brief:'「尾張的楓葉寺」，本堂附近與參道的紅葉最漂亮。在犬山城東北邊的山腰，要爬坡。',
+ addr:'愛知縣犬山市繼鹿尾杉ノ段 12',access:'名鐵「犬山遊園」站搭計程車約 10 分（紅葉季也有臨時接駁，2029 待確認）',
+ hours:'8:00–17:00',ticket:'免費',reserve:'不需',stroller:'山坡與石階多，不適合推車，用背巾。',
+ note:'孩子在犬山城已爬過一次樓梯，看狀態決定。紅葉祭期間停車場很擠，搭計程車比較快。',url:S('寂光院 犬山 もみじまつり'),map:'寂光院 犬山',status:ALT},
+shiratori:{type:'sight',name:'白鳥庭園',jp:'白鳥庭園',area:'熱田',kid:4,rain:false,
+ brief:'名古屋市內最大的日式池泉庭園。紅葉季週末傍晚點燈，楓葉倒映在池面，是市區最好拍的夜楓。',
+ addr:'名古屋市熱田區熱田西町 2-5',access:'地下鐵名城線「熱田神宮西」站 4 號出口步行約 10 分',
+ hours:'9:00–17:00；點燈期間開到 20:00（入園至 19:30）',ticket:'大人 ¥300、中學生以下免費（2026 年資料，2029 待確認）',reserve:'不需',
+ stroller:'園路有石階與碎石，推車可走主要路線。',note:'點燈只在週末假日；週一休園（以官網為準）。旁邊就是熱田神宮。',url:S('白鳥庭園 公式'),map:'白鳥庭園',status:CHECK},
+tokugawa:{type:'sight',name:'德川園',jp:'徳川園',area:'東區（大曾根）',kid:4,rain:false,
+ brief:'尾張德川家的日式庭園，有瀑布、池塘與石橋。紅葉季傍晚約 16:00 點燈，部分週末夜間開園。',
+ addr:'名古屋市東區德川町 1001',access:'觀光巴士 Meguru「德川園・德川美術館・蓬左文庫」站；或 JR・名鐵・名城線「大曾根」站步行約 10 分',
+ hours:'9:30–17:30，週一休園（以官網為準）',ticket:'需購票，2029 票價待確認',reserve:'不需',stroller:'園內有坡與石階，主要步道可推。',
+ note:'D4 Plan B。和東山動植物園一起排，都在市區。',url:S('徳川園 公式'),map:'徳川園',status:ALT},
+meijopark:{type:'kids',name:'名城公園',jp:'名城公園',area:'名古屋城北側',kid:5,rain:false,
+ brief:'名古屋城北邊的大公園，大草地、步道、咖啡店都有。晚秋楓葉與銀杏轉色，孩子可以盡情跑。',
+ addr:'名古屋市北區名城 1',access:'地下鐵名城線「名城公園」站即到；名古屋城步行約 10 分',hours:'全天',ticket:'免費',reserve:'不需',
+ note:'例年 11 月中旬–下旬轉紅。',url:S('名城公園 tonarino'),map:'名城公園',status:OK},
+/* --- 親子・室內 --- */
+scmaglev:{type:'kids',name:'磁浮鐵道館',jp:'リニア・鉄道館',area:'金城埠頭（Aonami 線）',kid:5,rain:true,
+ brief:'JR 東海的鐵道博物館，從蒸汽火車到新幹線、超導磁浮都能近距離看。喜歡車子的 4 歲孩子會很投入。',
+ addr:'名古屋市港區金城埠頭 3-2-2',access:'Aonami 線「名古屋」→「金城埠頭」約 24 分，出站步行 2 分',hours:'10:00–17:30，週二多為休館日（以官網為準）',
+ ticket:'需購票，2029 票價待確認',reserve:'一般不需；新幹線駕駛模擬器需另外抽選',note:'雨天備案首選。多為週二休館，出發前看營業日曆。',
+ url:'https://museum.jr-central.co.jp/',map:'リニア・鉄道館',status:ALT},
+science:{type:'kids',name:'名古屋市科學館',jp:'名古屋市科学館',area:'伏見',kid:4,rain:true,
+ brief:'擁有世界最大級的天象儀，展區有很多可以動手玩的科學裝置。室內、離榮與名古屋站都近。',
+ addr:'名古屋市中區榮 2-17-1（白川公園內）',access:'地下鐵「伏見」站 5 號出口步行約 5 分',hours:'9:30–17:00，週一休館（遇假日改隔日）・以官網為準',
+ ticket:'需購票，天象儀另計，2029 票價待確認',reserve:'天象儀當天場次可能額滿，早到先拿票',note:'週一休館（遇假日改隔日），D3 是週一，不要排這天。',
+ url:'https://www.ncsm.city.nagoya.jp/',map:'名古屋市科学館',status:ALT},
+aquarium:{type:'kids',name:'名古屋港水族館',jp:'名古屋港水族館',area:'名古屋港',kid:5,rain:true,
+ brief:'有海豚表演、虎鯨、白鯨和沙丁魚龍捲風。全室內，適合整個下午的雨天備案。',
+ addr:'名古屋市港區港町 1-3',access:'地下鐵名港線「名古屋港」站 3 號出口步行約 5 分',hours:'9:30–17:30（季節調整，週一多休館）・以官網為準',ticket:'需購票，2029 票價待確認',reserve:'不需',
+ url:'https://nagoyaaqua.jp/',map:'名古屋港水族館',status:ALT},
+sealife:{type:'kids',name:'SEA LIFE 名古屋',jp:'シーライフ名古屋',area:'金城埠頭',kid:4,rain:true,
+ brief:'小型水族館，結合約 80 個 LEGO 模型，有觸摸池。規模小、1 小時左右逛完，適合 4 歲孩子的注意力長度。',
+ addr:'名古屋市港區金城埠頭 2-7-1',access:'Aonami 線「金城埠頭」站旁',hours:'以官網為準',ticket:'需購票，建議線上購買；2029 票價待確認',reserve:'建議預購',
+ url:S('シーライフ名古屋 公式'),map:'シーライフ名古屋',status:ALT},
+higashiyama:{type:'kids',name:'東山動植物園',jp:'東山動植物園',area:'東山公園（東山線）',kid:4,rain:false,
+ brief:'名古屋最大的動物園，就在東山線上。植物園區晚秋有紅葉與點燈，D4 的 Plan B：孩子看動物、大人看楓葉。範圍很大，挑一區逛就好。',
+ addr:'名古屋市千種區東山元町 3-70',access:'東山線「東山公園」站 3 號出口步行約 3 分',hours:'9:00–16:50，週一休園（遇假日改隔日）',ticket:'需購票，2029 票價待確認',reserve:'不需',
+ url:S('東山動植物園 公式'),map:'東山動植物園',status:ALT},
+pokemon:{type:'shop',cat:'kids',name:'Pokémon Center NAGOYA',jp:'ポケモンセンターナゴヤ',area:'矢場町（大須旁）',kid:5,rain:true,
+ brief:'寶可夢官方商店，位於松坂屋名古屋店內。孩子挑小禮物，順便讓爸爸去逛附近的鞋店。',
+ who:'孩子、媽媽',worth:'順路就去',hours:'依松坂屋營業時間',addr:'松坂屋名古屋店內（樓層以官網為準）',access:'名城線「矢場町」站直結',
+ url:S('ポケモンセンターナゴヤ 公式'),map:'ポケモンセンターナゴヤ',status:ALT},
+legoland:{type:'kids',name:'LEGOLAND Japan（日本樂高樂園）',jp:'レゴランド・ジャパン',area:'金城埠頭（Aonami 線）',kid:5,rain:false,
+ brief:'以樂高為主題的戶外樂園，官方建議 2–12 歲。設施規模小、節奏慢，很多 4 歲就能和大人一起玩；10 月有萬聖節活動。',
+ addr:'名古屋市港區金城埠頭 2-2-1',access:'Aonami 線「名古屋」→「金城埠頭」約 24 分，步行約 5 分',hours:'依官網營業日曆（平日有休園日）',
+ ticket:'需購票，建議網路預購；2029 票價待確認',reserve:'建議預購',note:'部分設施有身高限制，入園前用官網的設施列表看 4 歲能玩哪些。這次沒有排進行程。',
+ url:'https://www.legoland.jp/',map:'レゴランド・ジャパン',status:ALT},
+anpanman:{type:'kids',name:'名古屋麵包超人兒童博物館',jp:'名古屋アンパンマンこどもミュージアム＆パーク',area:'三重縣桑名市長島',kid:5,rain:true,
+ brief:'麵包超人主題的室內博物館與遊樂區，0–6 歲最適合。位在長島溫泉區，離名古屋市區較遠。',
+ addr:'三重縣桑名市長島町浦安 108-4',access:'名古屋站周邊搭往長島溫泉的高速巴士約 1 小時（班次待確認）；或 JR／近鐵到桑名再轉巴士約 20 分',hours:'10:00–17:00（16:00 最後入館）・以官網為準',
+ ticket:'約 ¥2,200–2,400（1 歲以上同價，參考資料，2029 待確認）',reserve:'建議預購',note:'這次不排入：來回 2 小時以上，台灣也有麵包超人博物館。',
+ url:S('名古屋アンパンマンこどもミュージアム 公式'),map:'名古屋アンパンマンこどもミュージアム',status:ALT},
+laguna:{type:'kids',name:'拉格娜登堡',jp:'ラグーナテンボス ラグナシア',area:'蒲郡',kid:3,rain:false,
+ brief:'海邊主題樂園，有遊樂設施、表演與燈光秀，旁邊有魚市場與購物區。',
+ addr:'愛知縣蒲郡市海陽町 2-3-1',access:'JR 或名鐵到「蒲郡」站，轉免費接駁巴士約 15 分；名古屋站出發合計約 1 小時以上',hours:'依官網',
+ ticket:'需購票；3 歲以上收費，2029 票價待確認',reserve:'不需',note:'這次不排入：路程最遠，大型設施多半有身高限制。',
+ url:S('ラグーナテンボス 公式'),map:'ラグーナテンボス',status:ALT},
+/* --- 餐廳 --- */
+yabaton:{type:'food',name:'味処 叶（元祖味噌豬排丼）',jp:'味処 叶',area:'大須・上前津',kid:4,rain:true,
+ brief:'大須一帶的老店，元祖味噌豬排丼，老醬一路加。甜鹹不辣，孩子通常吃得下。',
+ addr:'大須・上前津一帶',access:'鶴舞線・名城線「上前津」站步行可到',hours:'出發前確認',ticket:'看菜單',reserve:'出發前確認',
+ note:'D3 晚餐的 A 選項；排太久就改キッチントーキョー或万松。',url:'https://www.google.com/search?q=%E5%91%B3%E5%87%A6+%E5%8F%B6+%E5%91%B3%E5%99%8C%E3%82%AB%E3%83%84%E4%B8%BC',map:'味処 叶 名古屋',status:CHECK},
+horaiken:{type:'food',name:'蓬萊軒（鰻魚飯三吃）',jp:'あつた蓬莱軒（本店・神宮店・松坂屋店）',area:'熱田・矢場町',kid:3,rain:true,
+ brief:'鰻魚飯「ひつまぶし」名店：直接吃、加佐料、加高湯三種吃法。價位高、常排隊。',
+ addr:'熱田本店、熱田神宮旁的神宮店、松坂屋名古屋店南館 10F',access:'神宮店：名城線「傳馬町」或「熱田神宮西」步行約 10 分',hours:'依店家公告',ticket:'看菜單',reserve:'排隊為主，早點去',
+ note:'4 歲孩子可分食大人的份量，或另點白飯。',url:'https://www.houraiken.com/',map:'あつた蓬莱軒 神宮店',status:ALT},
+yamachan:{type:'food',name:'伍味酉 本店（手羽先）',jp:'伍味酉 本店',area:'榮',kid:3,rain:true,
+ brief:'1956 年創業的名古屋めし居酒屋，手羽先、味噌串炸、どて煮。點餐時可以請店家另外上不辣的料理給孩子。',
+ addr:'名古屋市中區榮 3-9-13',access:'各線「榮」站 8 號出口步行約 5 分',hours:'17:00–翌 5:00',ticket:'看菜單',reserve:'可電話或網路預約',
+ note:'居酒屋型態，晚上有菸酒氣氛，早一點去人比較少。',url:'https://www.google.com/search?q=%E4%BC%8D%E5%91%B3%E9%85%89+%E6%9C%AC%E5%BA%97',map:'伍味酉 本店 栄',status:ALT},
+komeda:{type:'food',name:'コンパル（老喫茶早餐）',jp:'コンパル サンロード店',area:'名古屋站',kid:5,rain:true,
+ brief:'1947 年創業的名古屋老喫茶，名古屋站直結的サンロード地下街。早上點飲料就附早餐（モーニング），名物是炸蝦三明治。',
+ addr:'名古屋市中村區名駅 4-7-25 サンロード地下街',access:'名古屋站步行約 3 分，地下街直達',hours:'約 8:00–19:00',ticket:'看菜單',reserve:'不需',
+ note:'飯店不含早餐時的首選；站內エスカ地下街的喫茶 リッチ、ダフネ珈琲館 07:00 就開。',url:'https://www.google.com/search?q=%E3%82%B3%E3%83%B3%E3%83%91%E3%83%AB+%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97',map:'コンパル サンロード店',status:ALT},
+kishimen:{type:'food',name:'寬麵（きしめん）',jp:'きしめん',area:'名古屋站',kid:5,rain:true,
+ brief:'名古屋的扁平烏龍麵，湯頭清淡，是最適合 4 歲孩子的名古屋料理。名古屋站內與地下街都有。',
+ addr:'名古屋站內與 ESCA 地下街等',access:'名古屋站內',hours:'各店不同',ticket:'看菜單',reserve:'不需',
+ url:S('名古屋駅 きしめん'),map:'名古屋駅 きしめん',status:ALT},
+dept_food:{type:'food',name:'百貨公司餐廳樓層',jp:'デパートレストラン街',area:'名古屋站・榮',kid:5,rain:true,
+ brief:'高島屋、松坂屋、三越的餐廳樓層：有兒童椅、兒童餐、乾淨廁所與嬰兒室。孩子沒電時最穩的晚餐。',
+ addr:'JR 名古屋高島屋、松坂屋名古屋店、名古屋三越榮店',access:'各站直結或步行 5 分內',hours:'多約 11:00–22:00',ticket:'看菜單',reserve:'部分店可預約',
+ url:S('JR名古屋タカシマヤ レストラン'),map:'JR名古屋タカシマヤ',status:ALT},
+inu_food:{type:'food',name:'城下町小吃',jp:'五平餅・団子・食べ歩き',area:'犬山',kid:5,rain:false,
+ brief:'五平餅（醬烤米餅）、彩色糰子、造型仙貝。小份量、邊走邊吃，正好當 4 歲孩子的點心與午餐。',
+ addr:'犬山市本町通一帶',access:'城下町步行',hours:'約 10:00–17:00',ticket:'看品項',reserve:'不需',url:S('犬山城下町 食べ歩き'),map:'犬山城下町',status:ALT},
+/* --- 交通節點 --- */
+airport:{type:'move',name:'中部國際機場',jp:'中部国際空港 セントレア',area:'常滑',kid:4,rain:true,
+ brief:'名古屋的國際機場。名鐵 μ-sky 直達名古屋站約 28–30 分，是最省力的進出方式。航廈內有觀景台與伴手禮區。',
+ addr:'愛知縣常滑市セントレア 1-1',access:'名鐵「名鐵名古屋」⇄「中部國際機場」，μ-sky 約 28 分（需加購 μ 車票）',hours:'—',ticket:'—',reserve:'μ-sky 指定席可先買',
+ url:'https://www.centrair.jp/',map:'中部国際空港',status:OK},
+};
+
+/* 購物：只放名古屋在地特色、老街、職人工藝、市場與限定商品；一般百貨與品牌直營店不列 */
+const SHOP_CATS=[['street','Vintage','潮流古著'],['sneaker','Sneakers','球鞋選品'],['local','Old Streets','老街商店街'],['craft','Crafts','職人工藝'],['market','Markets','市場'],['souv','Souvenirs','名古屋伴手禮'],['kids','Kids','兒童']];
+const SHOPS=[
+ {id:'s_osu',cat:'local',must:1,name:'大須商店街',area:'大須',kind:'名古屋最有名的商店街',why:'以大須觀音為中心、超過千家店的拱廊商店街。古著、球鞋、電器、炸雞與小吃混在一起，是名古屋人推薦「一定要去」的第一名。下雨也能逛。',who:'全家（爸爸逛店、孩子吃小吃）',worth:'必去，值得專程半天',hours:'各店約 11:00–19:00',url:'https://osu.nagoya/',map:'大須商店街',day:[3]},
+ {id:'s_vintage',cat:'street',must:1,name:'大須古著街',area:'大須（赤門通・東仁王門通一帶）',kind:'古著・街頭服飾',why:'大須是名古屋的古著重鎮，美式古著、工作服、軍裝、街頭品牌的二手店一間接一間，價格比東京原宿友善。',who:'爸爸',worth:'必去（爸爸）',hours:'多數 12:00 前後開店',url:S('大須 古着屋'),map:'大須 古着',day:[3]},
+ {id:'s_komehyo',cat:'street',must:1,name:'KOMEHYO 名古屋本店',area:'大須',kind:'名古屋發跡的二手名牌',why:'名古屋起家、日本最大級的二手精品店本店。包包、手錶、球鞋與潮牌分館分樓層，有很多台灣少見的日本限定款。',who:'爸爸、媽媽',worth:'值得專程',hours:'依官網',url:S('KOMEHYO 名古屋本店'),map:'コメ兵 名古屋本店',day:[3]},
+ {id:'s_shoeget',cat:'sneaker',must:1,name:'Shoe Get 大須店',area:'大須',kind:'在地球鞋選品',why:'大須在地的球鞋店，高階款、海外限定與聯名款整面牆陳列，也有日本手工鞋。愛知縣觀光官網的球鞋特集推薦店。',who:'爸爸',worth:'值得專程',hours:'依店家公告',url:S('シューゲット 大須店'),map:'シューゲット 大須店',day:[3]},
+ {id:'s_toptotop',cat:'sneaker',name:'TOP to TOP 名古屋',area:'大須',kind:'在地球鞋選品',why:'有 DRAGON BEARD 等日本國產手工鞋，以及 ASICS、MIZUNO 的少見型號，在台灣不容易買到。',who:'爸爸',worth:'和 Shoe Get 一起逛',hours:'依店家公告',url:S('TOP to TOP 名古屋'),map:'TOP to TOP 名古屋',day:[3]},
+ {id:'s_endoji',cat:'local',must:1,name:'円頓寺商店街・四間道',area:'名古屋站步行約 15 分',kind:'昭和老街＋江戶商人町',why:'名古屋最古老的商店街之一，旁邊的四間道保留江戶時代的倉庫與町家，改建成咖啡、麵包與雜貨小店。人少、好推車，最後一天散步剛好。',who:'媽媽（好拍、不累）',worth:'值得（D5 順路）',hours:'各店約 10:00–18:00，週一、二部分店休',url:S('円頓寺商店街'),map:'円頓寺商店街',day:[5]},
+ {id:'s_kakuozan',cat:'local',name:'覺王山 日泰寺參道',area:'覺王山（東山線）',kind:'參道小店與甜點',why:'東山線上的小坡道商店街，雜貨、甜點、咖啡店密集，是名古屋人週末散步的地方。D4 改走 Plan B（東山動植物園）時順路。',who:'媽媽',worth:'順路才去',hours:'各店約 10:00–18:00',url:S('覚王山 日泰寺参道'),map:'覚王山 日泰寺参道',day:[]},
+ {id:'s_inuyama',cat:'local',name:'犬山城下町的小店',area:'犬山',kind:'老街雜貨・和菓子',why:'城下町除了小吃，也有和風雜貨、木工與招財貓店。只有這裡買得到犬山城主題的小物。',who:'媽媽、孩子',worth:'D3 順路',hours:'約 10:00–17:00',url:S('犬山城下町 お店'),map:'犬山城下町 本町通り',day:[3]},
+ {id:'s_arimatsu',cat:'craft',name:'有松・鳴海絞會館',area:'有松（名鐵約 20 分）',kind:'傳統絞染工藝',why:'有松絞是名古屋傳統的手工紮染，有松老街保留江戶時代街景。會館可以買絞染手巾、包包，也能體驗。',who:'媽媽',worth:'有興趣再專程',hours:'依官網',url:S('有松・鳴海絞会館'),map:'有松・鳴海絞会館',day:[]},
+ {id:'s_noritake',cat:'craft',name:'Noritake 之森 商店',area:'名古屋站',kind:'名古屋起家的瓷器品牌',why:'Noritake 是名古屋起家的百年餐瓷品牌，園區商店有餐具與一般店少見的品項；草坪也能讓孩子跑。',who:'媽媽',worth:'D5 順路',hours:'約 10:00–18:00',url:'https://www.noritake.co.jp/mori/',map:'ノリタケの森',day:[5]},
+ {id:'s_yanagibashi',cat:'market',name:'柳橋中央市場',area:'名古屋站步行約 10 分',kind:'在地人的批發市場',why:'名古屋站旁的大型民間市場，一般人也能逛，部分攤位可以當場吃海鮮丼。早上最熱鬧。',who:'全家（爸爸媽媽吃早餐）',worth:'早起才去（D5 週三常休市）',hours:'早上為主，多數午前收攤；週日、週三休市日較多（以官網為準）',url:S('柳橋中央市場 マルナカ食品センター'),map:'柳橋中央市場',day:[]},
+ {id:'s_kinshachi',cat:'souv',name:'金鯱橫丁・名古屋城伴手禮',area:'名古屋城',kind:'名古屋城主題伴手禮',why:'金鯱造型的點心、手巾與小物，只有名古屋城周邊買得到。',who:'全家',worth:'D2 順路',hours:'約 10:00–17:00',url:S('金シャチ横丁 お土産'),map:'金シャチ横丁',day:[2]},
+ {id:'s_station_souv',cat:'souv',must:1,name:'名古屋站伴手禮區',area:'名古屋站',kind:'名古屋名產集中地',why:'坂角的蝦仙貝「ゆかり」、青柳外郎糕、兩口屋是清的和菓子、小倉吐司口味點心、手羽先口味零食，名古屋名產一次買齊。',who:'全家',worth:'必去（D5 最後一站）',hours:'站內各店約 7:00–21:00',url:S('名古屋駅 お土産 ランキング'),map:'名古屋駅 お土産',day:[1,4,5]},
+ {id:'s_airport_souv',cat:'souv',name:'中部機場伴手禮',area:'中部國際機場',kind:'最後補貨',why:'忘記買的名古屋名產在機場補齊。',who:'全家',worth:'最後補貨',hours:'依航廈',url:'https://www.centrair.jp/',map:'中部国際空港',day:[5]},
+  {id:'s_pokemon',cat:'kids',ref:'pokemon',name:'Pokémon Center NAGOYA',area:'矢場町（大須旁）',kind:'寶可夢官方商店',why:'孩子會想去。位置在松坂屋名古屋店內，走到大須很近，爸爸逛鞋時媽媽和孩子在這裡。店舖限定商品以官網為準。',who:'孩子',worth:'D3 順路',hours:'依松坂屋',url:S('ポケモンセンターナゴヤ 公式'),map:'ポケモンセンターナゴヤ',day:[3]},
+ {id:'s_aquashop',cat:'kids',name:'名古屋港水族館商店',area:'名古屋港',kind:'水族館限定',why:'虎鯨、白鯨、海豚的布偶與文具，部分是水族館原創商品。',who:'孩子',worth:'D2 順路',hours:'依水族館',url:'https://nagoyaaqua.jp/',map:'名古屋港水族館',day:[2]},
+];
+
+/* 季節限定：紅葉與晚秋活動，以 2026 年的舉辦資訊為參考，2029 日期全部待確認 */
+const SEASON=[
+ {id:'e_korankei',name:'香嵐溪紅葉祭',jp:'香嵐渓もみじまつり',when:'2026 年：11/1–11/30・點燈日落至 21:00',peak:'例年 11 月中旬–下旬',fit:'D4 平日去，避開週末塞車',days:[4],place:'korankei',body:'東海地區最有名的賞楓地，約 4,000 棵楓樹沿著巴川溪谷。紅葉季週末巴士可能塞 2 小時以上，所以排在週二。',st:CHECK},
+ {id:'e_shiratori',name:'白鳥庭園紅葉點燈',jp:'白鳥庭園 紅葉ライトアップ',when:'2026 年：11/14–11/29 的週末假日，約 16:00–20:00',peak:'例年 11 月下旬–12 月上旬',fit:'D2（週日）水族館回程順路',days:[2],place:'shiratori',body:'名古屋市內的日式池泉庭園，傍晚點燈後楓葉倒映在池面。中學生以下免費。點燈只在週末假日，2029 期間待確認。',st:CHECK},
+ {id:'e_jakko',name:'寂光院紅葉祭',jp:'継鹿尾観音寂光院 もみじまつり',when:'2026 年：11/7–12/6・8:00–17:00',peak:'例年 11 月中旬–12 月上旬',fit:'D3 在犬山，孩子有電再去',days:[3],place:'jakkoin',body:'被稱為「尾張的楓葉寺」，本堂附近與參道最漂亮。在山腰，路程與坡道比犬山城辛苦，列為 FLEXIBLE。入場免費。',st:CHECK},
+ {id:'e_tokugawa',name:'德川園紅葉祭',jp:'徳川園紅葉祭',when:'2026 年：11/14–12/6・約 16:00 起點燈',peak:'例年 11 月中旬–12 月上旬',fit:'D4 的 Plan B（雨天或不想跑遠）',days:[4],place:'tokugawa',body:'尾張德川家的日式庭園，紅葉季傍晚點燈，部分週末有夜間開園。市區、交通簡單。',st:CHECK},
+ {id:'e_higashiyama',name:'東山動植物園 紅葉點燈',jp:'東山動植物園 もみじ狩り・紅葉ライトアップ',when:'2026 年：11/14–12/6',peak:'例年 11 月中旬–12 月上旬',fit:'D4 的 Plan B，孩子可以順便看動物',days:[4],place:'higashiyama',body:'植物園區的楓葉與點燈，從星ヶ丘站進去最近。週一休園。',st:CHECK},
+ {id:'e_meijo',name:'名城公園的紅葉',jp:'名城公園',when:'免費開放',peak:'例年 11 月中旬–下旬',fit:'D2 名古屋城旁邊',days:[2],place:'castle',body:'名古屋城北邊的大公園，草地大、孩子好跑，晚秋樹葉轉紅。看完城可以繞過來放電。',st:OK},
+];
+
+/* 每日行程（2029/11/17 六 – 11/21 三；避開 11/23 勤勞感謝日的三連休） */
+const DAYS=[
+{n:1,date:'11/17',dow:'六',full:'2029-11-17',theme:'抵達名古屋・Sakae 初見',area:'中部機場 → 名古屋站 → 榮',
+ sights:'入住、榮、Oasis 21、久屋大通公園',transport:'名鐵 μ-sky、地下鐵東山線',
+ must:['抵達','入住','Sakae 初步認識'],flex:['Oasis 21','Shopping'],cut:['任何大量走路的行程'],
+ why:'機場到名古屋站有 μ-sky 直達，飯店到榮只要東山線 2 站。剛下飛機不適合開車，也不需要停車。',
+ stops:[
+  {t:'上午',p:'桃園出發',a:'台灣 → 中部國際機場（航班待確認）',st:CHECK},
+  {t:'中午',id:'airport',a:'入境、領行李，搭名鐵 μ-sky 到名古屋站（約 28 分）'},
+  {t:'13:15',p:'午餐',a:'到名古屋站先吃，再去飯店',ml:[["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"], ["吉田きしめん エスカ店", "1890 年創業的製麵所直營；午 11:00–15:00、晚 17:00 起", "吉田きしめん エスカ店"], ["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"]]},
+  {t:'14:00',p:'飯店',a:'寄放行李或入住，休息 1 小時（入住時間依飯店）',st:CHECK},
+  {t:'15:30',id:'hisaya',a:'東山線到榮（5 分）。久屋大通公園是一條 1 公里長的綠帶，南段 RAYARD 有咖啡與選物店，走到 Oasis 21'},
+  {t:'16:45',id:'oasis',a:'日落約 16:45。上 Oasis 21 屋頂的「水之宇宙船」，看旁邊 MIRAI TOWER（舊名古屋電視塔）亮燈',flex:1},
+    {t:'18:00',p:'晚餐',a:'第一餐名古屋めし，榮一帶三選一',ml:[["伍味酉 本店", "1956 年創業的名古屋めし居酒屋，手羽先、味噌串炸；17:00–翌 5:00", "伍味酉 本店 栄"], ["あつた蓬莱軒 松坂屋店", "榮的松坂屋百貨餐廳樓層，ひつまぶし；排隊比本店短", "あつた蓬莱軒 松坂屋店"], ["山本屋総本家 本家", "1925 年創業的味噌煮込烏龍，榮", "山本屋総本家 本家 栄"]]},
+  {t:'19:30',p:'回飯店',a:'榮 → 名古屋站，東山線 5 分'},
+  {t:'21:00',p:'宵夜',a:'名古屋站內，想吃再去',ml:[["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"], ["きしめん 住よし（JR 月台）", "站著吃的寬麵，新幹線下行月台店約 06:00–21:40", "きしめん 住よし 名古屋駅"], ["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"]]} ],
+ reset:{A:'榮 → 名古屋站東山線 5 分，最快回飯店',B:'久屋大通公園（就在榮）',C:'榮的百貨公司，有座位與廁所',D:'百貨兒童樓層，坐著看玩具',E:'取消 Oasis 21，直接吃晚餐回飯店'},
+ shops:['s_station_souv'],
+ night:'榮站搭東山線往「高畑」方向 2 站到名古屋站，約 5 分。晚上氣溫可能降到 10°C 以下，孩子出門帶外套。',
+ tomorrow:'週日，名古屋城 9:00 開門就進。下午水族館、傍晚白鳥庭園點燈，帶保暖外套。'},
+{n:2,date:'11/18',dow:'日',full:'2029-11-18',theme:'名古屋城 × 水族館 × 紅葉點燈',area:'名古屋城 → 名古屋港 → 熱田',
+ sights:'名古屋城、名城公園紅葉、名古屋港水族館、白鳥庭園點燈',transport:'地下鐵（名城線、名港線）',
+ must:['名古屋城','名古屋港水族館'],flex:['名城公園','白鳥庭園紅葉點燈'],cut:['MIRAI TOWER 展望台','額外的市區散步'],
+ why:'名古屋城、名古屋港、白鳥庭園都在名城線與名港線上，一路往南接起來。週日市區開車更塞、停車更難。',
+ stops:[
+  {t:'8:00',p:'早餐',a:'名古屋式早餐：點一杯飲料就附吐司和水煮蛋（モーニング），加點小倉紅豆吐司',ml:[["コンパル サンロード店", "1947 年創業的老喫茶，08:00 開；炸蝦三明治", "コンパル サンロード店"], ["喫茶 リッチ（エスカ）", "點一杯飲料就附吐司＋蛋（07:00–11:00）", "喫茶 リッチ エスカ"], ["ダフネ珈琲館（エスカ）", "昭和懷舊喫茶，07:00–11:00 有兩種早餐套餐", "ダフネ珈琲館 エスカ"]]},
+  {t:'9:00',id:'castle',a:'開門就進本丸御殿：復原的江戶初期御殿，金色障壁畫與「上洛殿」的天花板。天守為木造復原工程閉館中（2029 是否開放待確認），從外面看屋頂的金鯱'},
+  {t:'10:30',id:'meijopark',a:'出城北邊的名城公園，沿著護城河看石垣與紅葉',flex:1},
+  {t:'11:30',id:'kinshachi',a:'金鯱橫丁午餐：「義直區」是老字號的鰻魚飯、味噌煮込；「宗春區」是新店。週日會排隊，提早去',ml:[["山本屋総本家 金シャチ横丁店", "義直區，味噌煮込烏龍；10:30–17:30，週二休", "山本屋総本家 金シャチ横丁店"], ["金シャチ橫丁 義直區其他老店", "鰻魚飯、名古屋コーチン、味噌炸豬排都在同一排木造長屋", "金シャチ横丁 義直ゾーン"], ["創作串揚げ つだ（宗春區）", "炸串，午 11:00–15:00", "創作串揚げ つだ 金シャチ横丁"]]},
+  {t:'12:45',p:'移動到名古屋港',a:'市役所 → 名城線 → 金山轉名港線 → 名古屋港，約 30 分。孩子可以在推車上午睡'},
+  {t:'13:30',id:'aquarium',a:'北館看虎鯨與海豚表演，南館看沙丁魚龍捲風與南極企鵝；表演時間進館先看看板'},
+  {t:'16:15',id:'shiratori',a:'名港線 → 金山 → 名城線「熱田神宮西」。白鳥庭園是以木曾川為意象的池泉庭園，點燈後楓葉倒映在池面',flex:1},
+  {t:'17:30',id:'horaiken',a:'晚餐：熱田是「ひつまぶし」的發源地，一碗分三吃：原味、加蔥與山葵、倒高湯成茶泡飯。排太久就回名古屋站吃',ml:[["あつた蓬莱軒 本店", "1873 年創業，ひつまぶし；晚 16:30–20:30，週三與第 2、4 週四休", "あつた蓬莱軒 本店"], ["あつた蓬莱軒 神宮店", "熱田神宮南門前；週二與第 2、4 週一休", "あつた蓬莱軒 神宮店"], ["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"]]},
+  {t:'19:00',p:'回飯店',a:'熱田神宮西 → 名城線・東山線 → 名古屋站約 20 分'},
+  {t:'20:30',p:'宵夜',a:'名古屋站內，想吃再去',ml:[["味仙 JR名古屋駅店", "台灣拉麵的元祖店（名古屋發明的辣肉燥麵）；小孩點不辣的", "味仙 JR名古屋駅店"], ["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"], ["きしめん 住よし（JR 月台）", "站著吃的寬麵，新幹線下行月台店約 06:00–21:40", "きしめん 住よし 名古屋駅"]]} ],
+ seasonNote:'白鳥庭園點燈只在週末假日（2026 年為 11/14–11/29），D2 是週日剛好碰到；2029 期間公布後再確認。',
+ reset:{A:'名古屋港 → 名古屋站約 30 分；中午也可以先回飯店午睡再去水族館',B:'名城公園大草地',C:'金山站周邊商場',D:'名古屋港水族館本身就是室內，找座位看大水槽休息',E:'取消白鳥庭園點燈，直接回名古屋站吃晚餐'},
+ shops:['s_kinshachi','s_aquashop'],
+ night:'熱田神宮西站搭名城線到榮換東山線，或到金山換 JR 一站到名古屋站，約 20 分。孩子睡著就叫計程車，約 15 分。',
+ tomorrow:'犬山要早出門：名鐵名古屋站 8:30 左右出發。天守樓梯很陡，帶背巾、穿防滑鞋。晚上在大須逛街，先約好集合點。'},
+{n:3,date:'11/19',dow:'一',full:'2029-11-19',theme:'犬山城 × 楓葉寺 × 大須購物',area:'犬山 → 大須・矢場町',
+ sights:'犬山城、城下町、寂光院紅葉；晚上大須古著與球鞋',transport:'名鐵犬山線、地下鐵',
+ must:['犬山城／城下町','大須 Shopping'],flex:['寂光院紅葉','三光稻荷神社'],cut:['不必要的小景點'],
+ why:'名鐵從名古屋站直達犬山約 30 分，不用換車。城下町步行就能逛完；寂光院在山腰，搭計程車比租車省事。',
+ stops:[
+  {t:'7:45',p:'早餐',a:'名古屋站地下街，出發前吃',ml:[["喫茶 リッチ（エスカ）", "點一杯飲料就附吐司＋蛋（07:00–11:00）", "喫茶 リッチ エスカ"], ["ダフネ珈琲館（エスカ）", "昭和懷舊喫茶，07:00–11:00 有兩種早餐套餐", "ダフネ珈琲館 エスカ"], ["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"]]},
+  {t:'8:30',p:'名鐵名古屋站出發',a:'犬山線往「犬山」約 30 分'},
+  {t:'9:15',id:'inuyamajo',a:'國寶犬山城：日本現存最古老的天守之一，木造原樣。爬上最頂層的迴廊，眼前是木曾川與濃尾平原；樓梯很陡，抱好孩子'},
+  {t:'10:15',id:'sanko',a:'下坡順路的三光稻荷神社，粉紅色愛心繪馬與洗錢池',flex:1},
+  {t:'10:30',id:'jokamachi',a:'城下町本町通：五平餅（烤米餅刷味噌）、味噌田樂、戀小町糰子當早午餐；看幾間江戶時代的町家'},
+  {t:'11:30',id:'jakkoin',a:'計程車到寂光院，「尾張的楓葉寺」，參道兩側約千棵楓樹；坡多，累了就跳過',flex:1},
+  {t:'13:00',p:'午餐',a:'回城下町吃午餐',ml:[["田楽 松野屋", "同一個地方賣了很久的菜飯田樂，11:00–19:00，週四休", "松野屋 犬山"], ["うな久", "創業 100 年的鰻魚飯", "うな久 犬山"], ["手打ち蕎麦 野和", "本町通旁的手打蕎麥麵，有座敷", "手打ち蕎麦 野和 犬山"]]},
+  {t:'14:00',p:'回名古屋',a:'名鐵約 30 分'},
+  {t:'14:45',p:'回飯店午睡',a:'晚上要逛街，下午一定要充電'},
+  {t:'16:30',p:'爸爸的大須時間',a:'大須古著街 → Shoe Get、TOP to TOP → KOMEHYO 本店'},
+  {t:'16:30',id:'pokemon',a:'媽媽與孩子：先拜大須觀音，再逛大須商店街吃小吃（唐揚、鬼饅頭），順路 Pokémon Center'},
+  {t:'19:00',p:'晚餐',a:'會合吃晚餐，大須一帶三選一（營業時間出發前確認）',ml:[["味処 叶", "元祖味噌豬排丼，老醬一路加；大須・上前津", "味処 叶 名古屋"], ["キッチントーキョー", "大須的老洋食店，燉漢堡排、大正炸豬排", "キッチントーキョー 大須"], ["万松", "大須商店街後面的一軒家和食，定食與三河灣魚", "万松 大須"]]},
+  {t:'20:30',p:'回飯店',a:'上前津或矢場町 → 榮 → 名古屋站約 15 分'},
+  {t:'21:15',p:'宵夜',a:'名古屋站內，想吃再去',ml:[["味仙 JR名古屋駅店", "台灣拉麵的元祖店（名古屋發明的辣肉燥麵）；小孩點不辣的", "味仙 JR名古屋駅店"], ["きしめん 住よし（JR 月台）", "站著吃的寬麵，新幹線下行月台店約 06:00–21:40", "きしめん 住よし 名古屋駅"], ["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"]]} ],
+ seasonNote:'寂光院紅葉祭（2026 年 11/7–12/6）期間正值紅葉，但本堂在山腰，要爬坡。孩子在犬山城已經爬過一次樓梯，看狀態再決定。',
+ reset:{A:'犬山 → 名古屋 30 分；下午本來就排了回飯店休息',B:'城下町旁的空地；晚上是大須觀音前的廣場',C:'矢場町的松坂屋（有座位、廁所、哺乳室）',D:'松坂屋兒童樓層、Pokémon Center',E:'取消寂光院；晚上改成爸爸一人去大須'},
+ shops:['s_inuyama','s_osu','s_vintage','s_shoeget','s_toptotop','s_komehyo','s_pokemon'],
+ night:'上前津站搭名城線到榮，換東山線 2 站到名古屋站，約 15 分。分頭逛街時先約好集合點：大須觀音正門前。',
+ tomorrow:'香嵐溪來回約 3 小時車程，8:00 出門。帶點心、水、外套、暈車藥。下雨或孩子太累就改 Plan B（市區德川園、東山植物園）。'},
+{n:4,date:'11/20',dow:'二',full:'2029-11-20',theme:'香嵐溪紅葉小旅行',area:'豐田市足助・香嵐溪',
+ sights:'香嵐溪、待月橋、足助老街',transport:'地下鐵鶴舞線直通名鐵豐田線 → 淨水站轉巴士',
+ must:['香嵐溪紅葉'],flex:['足助老街','三州足助屋敷'],cut:['傍晚點燈（太晚回名古屋）'],
+ why:'紅葉季的香嵐溪以塞車聞名，週末開車可能卡 2 小時以上，停車也難。平日搭巴士最穩；這是唯一可以考慮租車的一天，但仍不建議。',
+ stops:[
+  {t:'7:30',p:'早餐',a:'名古屋站地下街，出發前吃',ml:[["喫茶 リッチ（エスカ）", "點一杯飲料就附吐司＋蛋（07:00–11:00）", "喫茶 リッチ エスカ"], ["ダフネ珈琲館（エスカ）", "昭和懷舊喫茶，07:00–11:00 有兩種早餐套餐", "ダフネ珈琲館 エスカ"], ["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"]]},
+  {t:'8:00',p:'名古屋站出發',a:'東山線到伏見，轉鶴舞線（直通名鐵豐田線）到「淨水」站'},
+  {t:'9:00',p:'淨水站轉巴士',a:'往香嵐溪的巴士，平日約 40 分（紅葉季班次與時間待確認）',st:CHECK},
+  {t:'10:00',id:'korankei',a:'沿巴川走到朱紅色的待月橋，再上香積寺參道；約 4,000 棵楓樹，挑河岸平路走'},
+  {t:'12:00',p:'足助老街午餐',a:'足助是過去「鹽之道」的宿場町，白牆老屋一整排；午餐吃五平餅或川魚定食',ml:[["井筒亀", "明治 20 年創業的足助老和食處，香魚、山菜；11:00–19:00，週四休", "井筒亀 足助"], ["香嵐渓 一の谷", "巴川邊的鄉土料理，10:30–16:00，週四休", "香嵐渓 一の谷"], ["八千代", "1958 年起在香嵐溪賣五平餅；紅葉季開在宮平賣店", "八千代 香嵐渓"]]},
+  {t:'13:00',p:'三州足助屋敷',a:'山村生活的活博物館：看師傅示範編草鞋、染布、打鐵、做竹籠',flex:1},
+  {t:'14:00',p:'回程',a:'巴士 → 淨水 → 名古屋站，約 1.5 小時，孩子在車上午睡'},
+  {t:'16:00',p:'回飯店休息',a:'今天移動多，晚上不排行程'},
+  {t:'18:00',p:'晚餐',a:'名古屋站簡單吃',ml:[["吉田きしめん エスカ店", "1890 年創業的製麵所直營；午 11:00–15:00、晚 17:00 起", "吉田きしめん エスカ店"], ["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"], ["きしめん 住よし（JR 月台）", "站著吃的寬麵，新幹線下行月台店約 06:00–21:40", "きしめん 住よし 名古屋駅"]]},
+  {t:'20:30',p:'宵夜',a:'今天累，想吃再去',ml:[["味仙 JR名古屋駅店", "台灣拉麵的元祖店（名古屋發明的辣肉燥麵）；小孩點不辣的", "味仙 JR名古屋駅店"], ["驛釜きしめん（站內中央通）", "站內就到，07:00–22:00", "驛釜きしめん 名古屋駅"], ["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"]]} ],
+ planB:{title:'下雨或孩子太累 → 市區賞楓',id:'tokugawa',body:'不去香嵐溪，改在市區：上午東山動植物園（地下鐵東山線，植物園區賞楓、孩子看動物），下午德川園（日式庭園紅葉，傍晚點燈）。都在地下鐵 20 分鐘內，隨時能回飯店。'},
+ seasonNote:'香嵐溪紅葉祭（2026 年 11/1–11/30），例年 11 月中旬–下旬最紅。週二平日人比週末少很多。',
+ reset:{A:'香嵐溪 → 名古屋站約 1.5 小時，不是馬上能回去，累了先在溪邊休息',B:'香嵐溪的溪邊廣場、河岸',C:'回程在名古屋站的商場',D:'三州足助屋敷（有屋簷的古民家）',E:'取消足助屋敷，提早搭巴士回程'},
+ shops:['s_station_souv'],
+ night:'回到名古屋站直接吃完就回飯店。若改 Plan B，德川園回名古屋站約 25 分。',
+ tomorrow:'退房日。先查好航班時間，倒推出門時刻：起飛前 2.5 小時到機場，名古屋站出發再加 40 分。'},
+{n:5,date:'11/21',dow:'三',full:'2029-11-21',theme:'在地採買・輕鬆回程',area:'名古屋站周邊 → 中部機場',
+ sights:'最後採買（4 選 1）、中部國際機場',transport:'步行、名鐵 μ-sky',
+ must:['退房','名古屋伴手禮','準時到機場'],flex:['A–D 任選一個'],cut:['所有需要搭車去遠處的選項'],
+ why:'行李寄在飯店，在名古屋站步行範圍內逛完回來拿，搭 μ-sky 直達機場。最後一天不用租車還車，最省時間。',
+ stops:[
+  {t:'睡飽',p:'起床',a:'不設鬧鐘'},
+  {t:'9:00',p:'早餐',a:'早餐：小倉吐司',ml:[["コンパル サンロード店", "1947 年創業的老喫茶，08:00 開；炸蝦三明治", "コンパル サンロード店"], ["喫茶 リッチ（エスカ）", "點一杯飲料就附吐司＋蛋（07:00–11:00）", "喫茶 リッチ エスカ"], ["ダフネ珈琲館（エスカ）", "昭和懷舊喫茶，07:00–11:00 有兩種早餐套餐", "ダフネ珈琲館 エスカ"]]},
+  {t:'10:30',p:'退房、寄放行李',a:'行李寄飯店'},
+  {t:'11:00',p:'最後採買 A–D 任選',a:'都在名古屋站步行範圍',opts:1},
+  {t:'12:00',p:'午餐',a:'回台前最後一餐；航班晚的話可到機場再吃',ml:[["山本屋本店 エスカ店", "味噌煮込烏龍，砂鍋上桌；10:00–22:00", "山本屋本店 エスカ店"], ["吉田きしめん エスカ店", "1890 年創業的製麵所直營；午 11:00–15:00、晚 17:00 起", "吉田きしめん エスカ店"], ["まるや本店 中部国際空港店", "機場 4F，看飛機吃ひつまぶし；10:00–21:30", "まるや本店 中部国際空港店"]]},
+  {t:'航班前 3h',p:'取行李',a:'回飯店拿行李，順路在名古屋站買伴手禮'},
+  {t:'',id:'airport',a:'名鐵 μ-sky 約 28 分到機場，起飛前 2–2.5 小時抵達'},
+  {t:'傍晚',p:'抵達台灣',a:'目標 18:00–21:00 抵達，依實際班表調整',st:CHECK} ],
+ options:[
+  ['A','円頓寺・四間道','昭和商店街與江戶倉庫老街，咖啡、麵包、雜貨，好推車'],
+  ['B','名古屋伴手禮','站內的蝦仙貝、外郎糕、和菓子一次買齊'],
+  ['C','則武之森','草坪讓孩子跑，Noritake 瓷器商店，園內也有楓樹'],
+  ['D','大須補貨','D3 沒買完再去，來回多 30 分鐘'] ],
+ reset:{A:'名古屋站周邊都在步行 15 分內，回飯店大廳坐',B:'則武之森草坪',C:'名古屋站的商場',D:'商場兒童樓層',E:'取消最後採買，提早去機場，在機場吃飯逛伴手禮'},
+ shops:['s_endoji','s_noritake','s_station_souv','s_airport_souv'],
+ night:'這天不回飯店過夜。注意 μ-sky 時刻，平日有通勤人潮，提早排隊。',
+ tomorrow:'回家了。整理照片、退稅單據收好。'},
+];
+
+/* 親子景點比較：一小孩 4 歲，以適合年齡與路程選一到二個 */
+const KIDCMP=[
+ {id:'aquarium',age:'全年齡，4 歲很適合',go:'地下鐵約 30 分',time:'2.5–3 小時',pick:'排入 D2',win:1,why:'室內、有表演，11 月下旬變冷也不受影響，4 歲注意力剛好。'},
+ {id:'higashiyama',age:'全年齡',go:'地下鐵約 20 分',time:'半天',pick:'D4 備案',win:1,why:'動物園＋植物園紅葉一次看完，下雨或不想跑香嵐溪時換這裡。'},
+ {id:'legoland',age:'官方建議 2–12 歲',go:'Aonami 線約 24 分',time:'一整天',pick:'不排',why:'年齡剛好，但要一整天且大多在戶外；這次把時間留給紅葉。'},
+ {id:'anpanman',age:'0–6 歲最適合',go:'約 1 小時（三重縣長島）',time:'半天',pick:'不排',why:'年齡最剛好，但在三重縣，來回加起來 2 小時以上；台灣也有麵包超人博物館。'},
+ {id:'laguna',age:'全年齡，幼兒設施有限',go:'約 1 小時以上（蒲郡＋接駁車）',time:'一整天',pick:'不排',why:'路程最遠，大型設施多半有身高限制。'},
+ {id:'science',age:'較適合 6 歲以上',go:'地下鐵約 10 分',time:'2–3 小時',pick:'雨天備案',why:'很近，但展示偏科學原理，天象儀 4 歲容易坐不住；週一休館。'} ];
+
+const FAMILY=[
+ {id:'hisaya',grp:'公園'},{id:'noritake',grp:'公園'},{id:'castle',grp:'公園'},{id:'jokamachi',grp:'戶外'},{id:'inuyamajo',grp:'戶外'},
+ {id:'korankei',grp:'戶外'},{id:'meijopark',grp:'公園'},{id:'shiratori',grp:'戶外'},{id:'tokugawa',grp:'戶外'},{id:'scmaglev',grp:'室內'},{id:'aquarium',grp:'室內'},{id:'science',grp:'室內'},{id:'sealife',grp:'室內'},{id:'higashiyama',grp:'戶外'},
+ {id:'legoland',grp:'戶外'},{id:'anpanman',grp:'室內'},{id:'laguna',grp:'戶外'},
+ {id:'oasis',grp:'室內'},{id:'mirai',grp:'室內'},
+ {id:'komeda',grp:'餐廳'},{id:'kishimen',grp:'餐廳'},{id:'dept_food',grp:'餐廳'},{id:'yabaton',grp:'餐廳'},{id:'inu_food',grp:'餐廳'},{id:'horaiken',grp:'餐廳'},{id:'yamachan',grp:'餐廳'}];
+
+const FACILITIES=[
+ ['廁所','地下鐵站內（剪票口內外都有）、百貨公司每層、Oasis 21。孩子說要上廁所時，百貨公司最近也最乾淨。'],
+ ['尿布台・哺乳室','高島屋、松坂屋、三越的兒童樓層有「ベビー休憩室」。名古屋港水族館也有。'],
+ ['推車','地下鐵主要出口有電梯，但轉乘有時要繞路。名古屋城、犬山城的建築內不能推車。帶一台輕便推車加背巾最靈活。'],
+ ['休息空間','百貨公司的休息椅、久屋大通公園的草坪、老喫茶的沙發座。'],
+ ['雨天備案','磁浮鐵道館、名古屋港水族館、名古屋市科學館、SEA LIFE、名古屋站與榮的地下街。'] ];
+
+const STAY_CMP=[
+ ['機場交通','μ-sky 直達名古屋站，不用換車','要從名古屋站或金山轉車，多一次轉乘','station'],
+ ['犬山（D4）','名鐵名古屋站直達','要先到名古屋站或從上飯田線轉','station'],
+ ['香嵐溪（D4）','東山線到伏見轉鶴舞線，多一次轉乘','東山線到伏見轉鶴舞線，同樣一次轉乘','tie'],
+ ['購物','高島屋、Gate Tower、Onitsuka Tiger','潮牌、球鞋、PARCO、大須最集中','sakae'],
+ ['晚上帶孩子回飯店','車站上方或步行 5 分，下雨走地下街','東山線 2 站，但逛完人多時要排隊','station'],
+ ['餐廳與便利商店','站內與地下街非常多','也很多，晚上較熱鬧','tie'] ];
+
+const HOTELS=[
+ {name:'名古屋 JR Gate Tower Hotel',g:'4.4（約 2,800 則）',area:'名古屋站',room:'雙床、雙人房（2 大 1 小的住法與加床待確認）',price:CHECK,dist:'車站直結',air:'μ-sky 約 28 分',super:'高島屋地下食品街',food:'Gate Tower 餐廳樓層',shop:'高島屋、Gate Tower',kid:'下雨不用出站，晚上回房最輕鬆',size:'待確認（訂房時選 25㎡ 以上）',laundry:'待確認',night:'最好：從任何地下鐵出口到房間都不用出戶外',url:S('JR Gate Tower Hotel 公式'),st:ALT},
+ {name:'Mitsui Garden Hotel Nagoya Premier',g:'4.3（約 2,500 則）',area:'名古屋站',room:'雙床 24–60㎡、雙人 18–24㎡（選雙床）',price:CHECK,dist:'名古屋站步行約 5 分，地下通道連通',air:'μ-sky 約 28 分',super:'站前超市',food:'名古屋站周邊',shop:'名古屋站商圈',kid:'客房都在 19 樓以上，有大浴場',size:'雙床 24㎡ 以上',laundry:'待確認',night:'好：地下街可走到附近',url:S('三井ガーデンホテル名古屋プレミア 公式'),st:ALT},
+ {name:'Vessel Hotel Campana Nagoya',g:'4.4（約 1,800 則）',area:'名古屋站（新幹線口・太閤通口）',room:'雙床、家庭房型（待確認）',price:CHECK,dist:'名古屋站步行約 5 分內',air:'μ-sky',super:'附近有超市',food:'站內與地下街',shop:'名古屋站商圈',kid:'有大浴場，親子房型與兒童同床條件待確認',size:'待確認（選 25㎡ 以上）',laundry:'待確認',night:'步行數分鐘，晚上帶孩子回來不遠',url:S('ベッセルホテルカンパーナ名古屋 公式'),st:ALT}];
+
+const WEATHER={hi:17.3,lo:8.6,mean:12.6,rain:79.1};
+
+const TRANSPORT=[
+ {k:'Subway',zh:'地下鐵',lines:'東山線（黃）・名城線（紫）・名港線・鶴舞線・櫻通線',use:'名古屋站 ⇄ 榮（東山線 2 站約 5 分）、榮 ⇄ 市役所（名古屋城）、伏見（轉鶴舞線往香嵐溪）、東山公園（動植物園）',tip:'使用 IC 卡（manaca，或台灣旅客常用的 Suica 等交通 IC）最方便；週末假日有地下鐵一日券類票種，2029 票種待確認。',url:'https://www.kotsu.city.nagoya.jp/'},
+ {k:'JR',zh:'JR 東海',lines:'東海道線・中央線・新幹線',use:'這次行程幾乎用不到；名古屋站是 JR 的大站，高島屋就在 JR 站上方。',tip:'磁浮鐵道館是 JR 東海經營，但交通是搭 Aonami 線。',url:'https://jr-central.co.jp/'},
+ {k:'Meitetsu',zh:'名鐵',lines:'犬山線・機場線（μ-sky）',use:'名鐵名古屋 ⇄ 犬山（約 30 分）、名鐵名古屋 ⇄ 中部國際機場（μ-sky 約 28 分）',tip:'μ-sky 全車指定席，需加購「μ 車票」；尖峰時段先買。名鐵名古屋站月台複雜，同一月台會停不同方向的車，看清楚列車種別與目的地。',url:'https://www.meitetsu.co.jp/'},
+ {k:'Bus',zh:'巴士',lines:'Meguru 觀光巴士・市營巴士',use:'名古屋站 → 名古屋城 → 榮的觀光路線；適合不想轉地下鐵的時候。',tip:'班次間隔較長，週一多停駛（以官網為準）。帶孩子以地下鐵為主、巴士為輔。',url:S('なごや観光ルートバス メーグル')},
+ {k:'Aonami Line',zh:'Aonami 線',lines:'名古屋 ⇄ 金城埠頭',use:'磁浮鐵道館、SEA LIFE 名古屋（雨天備案）',tip:'從名古屋站出發約 24 分，終點站就是金城埠頭。',url:'https://www.aonamiline.co.jp/'},
+ {k:'Airport Access',zh:'機場交通',lines:'名鐵 μ-sky・機場巴士・計程車',use:'中部國際機場 ⇄ 名古屋站',tip:'μ-sky 最快最穩。行李多又帶孩子，搭第一節或最後一節車廂，靠近電梯。',url:'https://www.centrair.jp/'} ];
+
+const DAYTRIP=[
+ ['為什麼犬山搭名鐵','名鐵名古屋站直達犬山、約 30 分、不用換車。城下町、犬山城、三光稻荷都在步行範圍，開車去反而要停車、多付租金。'],
+ ['為什麼香嵐溪搭電車＋巴士','紅葉季的香嵐溪以塞車聞名，週末開車可能卡 2 小時以上、停車場也滿。排在平日（週二），地下鐵鶴舞線直通名鐵豐田線到淨水，再轉巴士最穩。'],
+ ['要不要租車','這次不用。原則是市區不開車；香嵐溪是唯一可以考慮租車的地方，但紅葉季塞車與停車太難，平日搭巴士反而省事。'] ];
+
+const CHECKLIST=[
+ ['訂機票','2029 班表開放後訂；目標時段見「出發」頁。',CHECK],
+ ['訂飯店','從「住宿」頁三間候選選一間，紅葉季週末要早訂。',CHECK],
+ ['香嵐溪巴士','紅葉季臨時班次與時刻，出發前一個月看豐田市足助觀光協會公告。',CHECK],
+ ['名古屋港水族館（D2）','不需預約，現場買票；週一休館，D2 是週日。',OK],
+ ['μ-sky 車票','去回程都可以先買指定席。',CHECK],
+ ['旅遊保險、網路','出發前一週處理。',CHECK],
+ ['孩子的證件與常備藥','護照、退燒藥、暈車藥、防蚊。',CHECK] ];
+
+const SOURCES=[
+ ['るるぶ：名古屋麵包超人兒童博物館','https://rurubu.jp/andmore/spot/80024765'],
+ ['名古屋コンシェルジュ：拉格娜登堡','https://www.nagoya-info.jp/spot/detail/44/'],
+ ['MATCHA：名古屋在地購物','https://matcha-jp.com/jp/7258'],
+ ['名古屋城 官網','https://www.nagoyajo.city.nagoya.jp/'],
+ ['名古屋コンシェルジュ：名古屋紅葉特集','https://www.nagoya-info.jp/news/detail/1433/'],
+ ['Walker+：香嵐溪紅葉見頃','https://koyo.walkerplus.com/detail/ar0623e12994/data.html'],
+ ['Walker+：犬山寂光院紅葉','https://koyo.walkerplus.com/detail/ar0623e12734/data.html'],
+ ['Walker+：白鳥庭園紅葉','https://koyo.walkerplus.com/detail/ar0623e13199/data.html'],
+ ['犬山城 官網','https://inuyama-castle.jp/'],
+ ['JEEPE：犬山城交通與參觀時間','https://www.jeepe.jp/zh_TW/articles/inuyama-castle-aichi-guide-1183'],
+ ['Aichi Now：名古屋球鞋店特集','https://aichinow.pref.aichi.jp/news/detail/176/'],
+ ['名古屋コンシェルジュ：雨天特集','https://www.nagoya-info.jp/feature/detail/18/'],
+ ['名古屋氣候平年值（1991–2020）','https://weather.time-j.net/climate/chart/nagoya'],
+ ['名古屋市交通局','https://www.kotsu.city.nagoya.jp/'],
+ ['名鐵','https://www.meitetsu.co.jp/'],
+ ['中部國際機場','https://www.centrair.jp/'] ];
+
+/* ===== App ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stCls=s=>s===OK?'ok':s===CHECK?'chk':'alt';
+const chip=s=>s?`<span class="st ${stCls(s)}">${s}</span>`:'';
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const kidLabel=n=>n>=5?'非常適合':n===4?'適合':'看孩子狀態';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ARR='<span class="ar">›</span>';
+const VIEWS=[['home','Home','首頁'],['depart','Depart','出發・天氣'],['local','Aichi','風土'],['eat','Eat','吃・買'],['days','Itinerary','行程'],['map','Map','地圖'],['shop','Shopping','購物'],['stay','Stay','住宿'],['transport','Transport','交通'],['season','Season','季節限定'],['family','Family','帶小沐'],['notes','Notes','備忘']];
+
+/* ---- 日期 ---- */
+function jstNow(){const d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000)}
+function tripIndex(){const n=jstNow();const k=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();
+  const i=[20291117,20291125,20291126,20291127,20291128].indexOf(k);return i}
+function daysToGo(){const n=jstNow();const t=new Date(2029,10,17);return Math.ceil((t-n)/86400000)}
+
+/* ---- 首頁 ---- */
+let curDay=+(store.get('ng-day')||1);
+if(tripIndex()>=0)curDay=tripIndex()+1;
+function ngCastle(){const tier=(y,w,h,rw)=>`<rect x="${195-w/2}" y="${y}" width="${w}" height="${h}" fill="#F4F1EA"/><path d="M${195-rw/2} ${y} Q${195-rw/2+6} ${y-6} ${195-rw/2+14} ${y-10} L${195-w/2+6} ${y-26} H${195+w/2-6} L${195+rw/2-14} ${y-10} Q${195+rw/2-6} ${y-6} ${195+rw/2} ${y}Z" fill="#4E8577"/><path d="M${195-w/2} ${y} h${w}" stroke="#2F5C51" stroke-width="2"/>`;
+ const win=(y,w)=>Array.from({length:Math.floor(w/22)},(_,i)=>`<rect x="${195-w/2+8+i*22}" y="${y+8}" width="8" height="10" fill="#3A3F3C"/>`).join('');
+ const tree=(x,y,r,c)=>`<g>${[[0,0,1],[-.6,.3,.75],[.6,.35,.7],[-.2,-.5,.7],[.35,-.4,.6]].map(([dx,dy,k],i)=>`<circle cx="${x+dx*r}" cy="${y+dy*r}" r="${r*k}" fill="${c[i%c.length]}"/>`).join('')}<rect x="${x-3}" y="${y+r*.6}" width="6" height="${r}" fill="#5A3A28"/></g>`;
+ const shachi=(x,f)=>`<g transform="translate(${x} 150) scale(${f} 1)"><path d="M0 0 C-2 -14 6 -24 14 -28 C10 -20 12 -14 18 -12 C10 -8 6 -2 4 6Z" fill="#E2B64A" stroke="#9C7A22" stroke-width="1.2"/><circle cx="8" cy="-20" r="1.4" fill="#5A4210"/></g>`;
+ return `<svg class="ng-art" viewBox="0 0 390 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="ngS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D6DA"/><stop offset=".6" stop-color="#F1DDBF"/><stop offset="1" stop-color="#F3CFA6"/></linearGradient></defs>
+ <rect width="390" height="560" fill="url(#ngS)"/>
+ ${shachi(166,1)}${shachi(224,-1)}
+ ${tier(166,64,26,108)}${win(166,64)}${tier(212,104,30,150)}${win(212,104)}${tier(262,140,34,190)}${win(262,140)}${tier(316,176,36,226)}${win(316,176)}${tier(372,208,40,256)}${win(372,208)}
+ <path d="M84 412 H306 L330 470 H60Z" fill="#9A958C"/><g stroke="#7E796F" stroke-width="1">${[424,436,448,460].map(y=>`<path d="M${70+(470-y)*.4} ${y} H${320-(470-y)*.4}"/>`).join('')}</g>
+ ${tree(40,420,46,['#B8322A','#D2552F','#9E2A23'])}${tree(350,410,52,['#E3A23A','#D2552F','#B8322A'])}${tree(108,470,30,['#E8B931','#D98B2B'])}${tree(296,476,34,['#C8452E','#E8B931'])}
+ <rect y="470" width="390" height="90" fill="#6F8F87"/><path d="M0 476 H390" stroke="#9FB8B1" stroke-width="2"/>
+ <g class="ng-fall">${[[60,60,'#B8322A'],[150,110,'#E8B931'],[300,70,'#D2552F'],[340,200,'#B8322A'],[30,240,'#E3A23A']].map(([x,y,c],i)=>`<path class="lf l${i}" d="M${x} ${y} l4 -9 l3 6 l6 -3 l-2 7 l7 2 l-7 4 l2 6 l-6 -2 l-3 6 l-3 -6 l-6 2 l2 -6 l-7 -4 l7 -2 l-2 -7 l6 3Z" fill="${c}"/>`).join('')}</g>
+ </svg>`}
+function ngCal(){const S=SEASON.filter(e=>e.days.length&&e.id!=='e_holiday');
+ return `<div class="ng-cal" role="table" aria-label="哪一天看哪裡的紅葉"><div class="ng-r ng-hd" role="row"><span role="columnheader"></span>${DAYS.map(d=>`<span role="columnheader"><b>${d.date.split('/')[1]}</b>${d.dow}</span>`).join('')}</div>
+ <div class="ng-r ng-hol" role="row"><span role="rowheader">週末人較多</span>${DAYS.map(d=>`<span class="${d.n<=2?'on':''}">${d.n<=2?'週末':''}</span>`).join('')}</div>
+ ${S.map(e=>`<div class="ng-r" role="row"><span role="rowheader"><button data-place="${e.place}">${esc(e.name)}</button><small>${esc(e.peak)}</small></span>${DAYS.map(d=>`<span>${e.days.includes(d.n)?`<i class="ng-lf" title="Day ${d.n}"></i>`:''}</span>`).join('')}</div>`).join('')}</div>`}
+function eatHTML(){
+ const MESHI=[['味噌豬排','みそかつ','八丁味噌的甜鹹醬汁淋在炸豬排上'],['鰻魚飯三吃','ひつまぶし','原味、加佐料、泡茶各吃一次'],['手羽先','手羽先','胡椒很重的炸雞翅，居酒屋必點'],['棊子麵','きしめん','扁平寬麵，車站月台就吃得到'],['味噌煮込烏龍','味噌煮込みうどん','砂鍋煮的硬烏龍麵，冷天剛好'],['天むす','天むす','炸蝦飯糰，小孩也喜歡'],['早餐套餐','モーニング','早上點一杯咖啡，就附吐司和水煮蛋'],['小倉吐司','小倉トースト','烤吐司抹奶油和紅豆，咖啡店早餐']];
+ const GOODS=[['瀨戶燒・常滑燒','愛知是陶器產地，常滑的朱泥茶壺最有名'],['八丁味噌','岡崎的豆味噌，名古屋菜甜鹹的來源，真空包好帶'],['蝦仙貝','坂角「ゆかり」等名古屋老牌'],['外郎糕','米粉做的 Q 軟和菓子，青柳、大須外郎']];
+ const EAT=[["名古屋站", [["コンパル", "サンロード地下街（名古屋站）", "1947 年創業的老喫茶，點飲料就附早餐；炸蝦三明治", "D2、D5 早餐", "コンパル サンロード店"], ["住よし", "JR 名古屋站月台", "站著吃的きしめん，湯頭清淡", "D4 晚餐，小沐吃得下", "住よし 名古屋駅 きしめん"], ["金鯱橫丁", "名古屋城旁", "義直區的鰻魚飯、味噌煮込老店；宗春區是新店", "D2 午餐｜週日排隊，提早去", "金シャチ横丁"], ["山本屋本店", "名駅周邊多家", "味噌煮込烏龍，砂鍋上桌", "冷天的晚餐", "山本屋本店 名駅"], ["伍味酉 本店", "榮", "1956 年創業，手羽先、味噌串炸；開到清晨", "D1 晚餐", "伍味酉 本店 栄"]]], ["榮・大須・矢場町", [["味処 叶", "大須・上前津", "元祖味噌豬排丼", "D3 晚餐", "味処 叶 名古屋"], ["スパゲッティハウス ヨコイ", "榮", "あんかけスパ（勾芡醬汁義大利麵）", "想吃特別的名古屋めし", "スパゲッティハウス ヨコイ 住吉本店"], ["千寿", "大須", "天むす（炸蝦飯糰），可外帶", "D3 傍晚大須", "千寿 天むす 大須"], ["李さんの台湾名物屋台", "大須", "整塊的台灣炸雞，邊走邊吃", "D3 傍晚大須", "李さんの台湾名物屋台 大須"], ["コンパル 大須本店", "大須", "老喫茶的炸蝦三明治、冰咖啡，08:00–19:00", "D3 下午大須", "コンパル 大須本店"]]], ["熱田・犬山・香嵐溪", [["あつた蓬莱軒 神宮店", "熱田神宮旁", "鰻魚飯三吃（ひつまぶし）", "D2 晚餐｜排隊為主，早點去", "あつた蓬莱軒 神宮店"], ["犬山城下町 本町通", "犬山", "五平餅、田樂、櫻花糰子，邊走邊吃", "D3 早午餐", "犬山城下町 本町通り"], ["足助老街", "香嵐溪", "五平餅、香魚鹽烤（季節限定）", "D4 午餐", "足助 町並み"]]]],BUY=[["蝦仙貝「ゆかり」", "坂角総本舗", "整隻蝦壓成的仙貝", "名古屋站、松坂屋", "坂角総本舗 名古屋駅"], ["外郎糕（ういろう）", "青柳総本家・大須ういろ", "米粉做的 Q 軟和菓子", "名古屋站、D3 大須", "大須ういろ 本店"], ["和菓子「千なり」", "両口屋是清", "銅鑼燒，尾張藩御用的老舖", "名古屋站、榮", "両口屋是清 名古屋駅"], ["八丁味噌", "カクキュー・まるや", "岡崎的豆味噌，真空包好帶", "名古屋站的伴手禮區", "名古屋駅 八丁味噌 土産"], ["ぴよりん", "名古屋站內", "小雞造型的布丁蛋糕，當天吃", "D5｜很容易壓壞", "ぴよりんSTATION 名古屋駅"], ["Noritake 餐具", "Noritake 之森", "名古屋起家的瓷器，有暢貨區", "D5", "ノリタケの森"]];
+ const GQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ const it=x=>`<li><a href="${GQ(x[4])}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><i>${esc(x[1])}</i></a><span>${esc(x[2])}</span><small>${esc(x[3])}</small></li>`;
+ return `<div class="vh"><span class="eyebrow">Eat & Buy</span><h2>吃・買</h2><p>先看名古屋めし是什麼，再看具體的店；點店名開 Google 地圖。行程裡已經排進去的會標 D 幾。</p></div>
+ <section class="ng-sec"><h2>名古屋めし</h2><div class="ng-meshi">${MESHI.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[2]}</small></div>`).join('')}</div></section>
+ <section class="ng-sec"><h2>特產</h2><ul class="ng-goods">${GOODS.map(g=>`<li><b>${g[0]}</b>${g[1]}</li>`).join('')}</ul><p class="ng-note">有松絞染、Noritake、金鯱小物和哪裡買，在<a href="#shop">購物</a>頁。</p></section>
+ <section class="ng-sec"><h2>去哪吃</h2>${EAT.map(g=>`<div class="rx"><h4>${g[0]}</h4><ul>${g[1].map(it).join('')}</ul></div>`).join('')}</section>
+ <section class="ng-sec"><h2>特產去哪買</h2><div class="rx"><ul>${BUY.map(it).join('')}</ul></div><p class="ng-note">店名與招牌菜以 2026 年現況整理；營業時間、公休日與價格出發前再查一次。日本的肉製品不能帶回台灣。更多店（大須古著、球鞋、有松絞）在<a href="#shop">購物</a>頁。</p></section>`}
+function localHTML(){
+ const MESHI=[['味噌豬排','みそかつ','八丁味噌的甜鹹醬汁淋在炸豬排上'],['鰻魚飯三吃','ひつまぶし','原味、加佐料、泡茶各吃一次'],['手羽先','手羽先','胡椒很重的炸雞翅，居酒屋必點'],['棊子麵','きしめん','扁平寬麵，車站月台就吃得到'],['味噌煮込烏龍','味噌煮込みうどん','砂鍋煮的硬烏龍麵，冷天剛好'],['天むす','天むす','炸蝦飯糰，小孩也喜歡'],['早餐套餐','モーニング','早上點一杯咖啡，就附吐司和水煮蛋'],['小倉吐司','小倉トースト','烤吐司抹奶油和紅豆，咖啡店早餐']];
+ const GOODS=[['瀨戶燒・常滑燒','愛知是陶器產地，常滑的朱泥茶壺最有名'],['八丁味噌','岡崎的豆味噌，名古屋菜甜鹹的來源，真空包好帶'],['蝦仙貝','坂角「ゆかり」等名古屋老牌'],['外郎糕','米粉做的 Q 軟和菓子，青柳、大須外郎']];
+ return `<div class="vh"><span class="eyebrow">Aichi & Nagoya</span><h2>名古屋這個地方</h2><p>名古屋是愛知縣的縣廳所在地，在東京和大阪的中間。江戶時代是尾張德川家的城下町，今天是汽車與製造業的城市（豐田就在旁邊）。吃的口味偏濃，八丁味噌、紅豆、炸物是「名古屋めし」的主角。</p></div>
+ <p class="ng-note">名古屋めし、特產，和去哪裡吃、去哪裡買，在<a href="#eat">吃・買</a>頁。</p>`}
+function departHTML(){return `  <section class="ng-byobu"><h2>出發那一週</h2><dl>
+   <div><dt>去程</dt><dd><b>11/17（六）桃園 → 中部國際機場 ${chip(CHECK)}</b>2029 航班尚未開放；落地後名鐵 μ-sky 約 28 分到名古屋站</dd></div>
+   <div><dt>避開假日</dt><dd><b>11/23 勤勞感謝日的三連休</b>那個週末全日本出遊，所以整趟提前一週；前兩天是一般週末，香嵐溪排平日 Day 4</dd></div>
+   <div><dt>天黑</dt><dd><b>日落約 16:45</b>傍晚的點燈就在晚餐前，孩子還有精神</dd></div>
+   <div><dt>回程</dt><dd><b>11/21（三）目標傍晚抵台 ${chip(CHECK)}</b>以現有航班時段與歷史班表規劃，開放後再確認</dd></div></dl></section>
+`+weatherHTML()}
+function homeHTML(){
+  const dt=daysToGo();
+  const cnt=tripIndex()>=0?`旅行中・第 ${tripIndex()+1} 天`:dt>0?`還有 ${dt} 天`:'旅程已結束';
+  const IX=[['days','行程','五天怎麼走'],['map','地圖','城、港、犬山'],['shop','購物','大須、名古屋站'],['family','親子','小沐的版本'],['stay','住宿','名古屋站 4 晚'],['transport','交通','地下鐵與名鐵'],['weather','天氣','晚秋穿著'],['season','季節','紅葉與點燈'],['notes','備忘','要先訂的']];
+  return `<header class="ng-hero">${ngCastle()}<h1>名古屋</h1><p class="ng-sub">金鯱與紅葉<br>2029 年 11 月 17 日（六）—21 日（三）<br>大人兩位、小沐一位</p><span class="ng-cd">${cnt}</span></header>
+  <section class="ng-sec"><h2>五天</h2><ol class="ng-days">${DAYS.map(d=>`<li><a href="#days" data-open="${d.n}"><span class="ng-dn">${d.date}<small>${d.dow}</small></span><b>${esc(d.theme)}</b><em>${esc(d.area)}</em></a></li>`).join('')}</ol></section>
+  <details class="ng-live"><summary>旅行當天用：現在該去哪</summary><div class="card now" id="now">${nowHTML()}</div></details>`;
+}
+function nextStop(d){
+  if(tripIndex()+1!==d.n)return d.stops.find(s=>s.id||s.p);
+  const n=jstNow(),m=n.getHours()*60+n.getMinutes();
+  return d.stops.find(s=>{const r=/^(\d{1,2}):(\d{2})$/.exec(s.t);return r&&(+r[1]*60+ +r[2])>=m})||d.stops[d.stops.length-1];
+}
+function nowHTML(){
+  const d=DAYS[curDay-1],live=tripIndex()+1===d.n;
+  const ns=nextStop(d),np=ns.id?P[ns.id]:null;
+  const need=d.stops.filter(s=>(s.id&&P[s.id].status===CHECK)||s.st===CHECK).map(s=>s.id?P[s.id].name:s.p);
+  const shops=d.shops.slice(0,4).map(id=>SHOPS.find(x=>x.id===id).name);
+  const rows=[
+    ['今天的行程',`${esc(d.theme)}<small>${esc(d.sights)}</small>`,`data-open="${d.n}"`],
+    ['要預約嗎',need.length?`${esc(need.join('、'))}<small>標示「待確認」，出發前要處理</small>`:'今天沒有需要預約的地方',`data-go="notes"`],
+    ['孩子累了',`看 KIDS RESET PLAN<small>${esc(d.reset.A)}</small>`,`data-reset="${d.n}"`],
+    ['今天逛哪',`${esc(shops.join('、'))}`,`data-shopday="${d.n}"`],
+    ['晚上回飯店',`${esc(d.night)}`,`data-open="${d.n}"`],
+    ['明天注意',`${esc(d.tomorrow)}`,`data-open="${d.n}"`] ];
+  const ev=SEASON.filter(e=>e.days.includes(d.n));
+  return `<div class="now-h"><h3>${live?'Today':'快速查看'} · Day ${d.n}</h3><span class="mono small">${d.date}（${d.dow}）</span></div>
+  <div class="dpick">${DAYS.map(x=>`<button data-pick="${x.n}" class="${x.n===d.n?'on':''}" aria-pressed="${x.n===d.n}"><b>D${x.n}</b><span>${x.date}</span></button>`).join('')}</div>
+  <button class="today" data-open="${d.n}"><span class="k">今天的行程</span><b>${esc(d.theme)}</b><span class="sg">${esc(d.sights)}</span>
+    <span class="must">MUST DO　${esc(d.must.join('・'))}</span></button>
+  <ul class="qa">${rows.slice(1).map(r=>`<li><button ${r[2]}><span class="k">${r[0]}</span><span class="v">${r[1]}</span>${ARR}</button></li>`).join('')}
+  ${ev.length?`<li><button data-go="season"><span class="k">季節限定</span><span class="v">${esc(ev.map(e=>e.name).join('、'))}<small>${esc(ev[0].fit)}</small></span>${ARR}</button></li>`:''}</ul>`;
+}
+
+/* ---- 行程 ---- */
+function moodAdvice(d,m){
+  const f=d.flex.join('、');
+  return m==='good'?`精神很好：照原計畫走，${esc(f)} 都可以排進去。`
+   :m==='tired'?`有點累：先做 B 或 C，休息 30–45 分鐘、喝水吃點心，再決定要不要去 ${esc(f)}。`
+   :`沒電了：直接 E（取消 ${esc(f)}），再看 A 回飯店。今天的 MUST DO 完成就算成功。`;
+}
+function resetHTML(d,m='tired'){
+  const hi=m==='good'?[]:m==='tired'?['B','C']:['A','E'];
+  const L={A:'回飯店',B:'附近公園',C:'購物中心',D:'室內兒童',E:'取消下一個 FLEX'};
+  return `<div class="reset" data-reset-box="${d.n}">
+    <div class="mood">${[['good','還有電'],['tired','有點累'],['empty','沒電了']].map(x=>`<button data-mood="${x[0]}" data-d="${d.n}" class="${x[0]===m?'on':''}" aria-pressed="${x[0]===m}">${x[1]}</button>`).join('')}</div>
+    <div class="advice">${moodAdvice(d,m)}</div>
+    <ul class="rs">${'ABCDE'.split('').map(k=>`<li class="${hi.includes(k)?'hi':''}"><b>${k}</b><span>${L[k]}</span><span>${esc(d.reset[k])}</span></li>`).join('')}</ul></div>`;
+}
+function stopHTML(s){
+  const p=s.id?P[s.id]:null,nm=p?p.name:s.p;
+  const inner=`<span class="tm">${esc(s.t)}</span><span class="nm"><b>${esc(nm)}</b> ${s.flex?'<span class="tag">FLEX</span>':''} ${s.st?chip(s.st):''}<span>${esc(s.a)}</span></span>`;
+  const ml=s.ml?`<div class="mlx"><div class="mlh">${s.ml.length} 選 1</div>${s.ml.map((x,k)=>`<div><span class="mk">${'ABCDE'[k]}</span><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}<a href="${G(x[2])}" target="_blank" rel="noopener">地圖</a></div>`).join('')}</div>`:'';
+  return `<li class="${s.flex?'flex':''}">${p?`<button data-place="${s.id}">${inner}${ARR}</button>`:`<div class="row">${inner}</div>`}${ml}</li>`;
+}
+function dayHTML(d){
+  return `<article class="card day" id="day-${d.n}" data-day="${d.n}">
+  <button class="dhead" aria-expanded="false" data-toggle="${d.n}">
+    <span class="num"><b>${d.n}</b><span>DAY</span></span>
+    <span class="body">
+      <span class="date">2029/${d.date}（${d.dow}）</span>
+      <h3>${esc(d.theme)}</h3>
+      <dl class="kv"><dt>區域</dt><dd>${esc(d.area)}</dd><dt>景點</dt><dd>${esc(d.sights)}</dd><dt>交通</dt><dd>${esc(d.transport)}</dd></dl>
+      <span class="mfc">
+        <div class="m"><i>MUST DO</i><span>${esc(d.must.join('、'))}</span></div>
+        <div class="f"><i>FLEXIBLE</i><span>${esc(d.flex.join('、'))}</span></div>
+        <div class="c"><i>CUT FIRST</i><span>${esc(d.cut.join('、'))}</span></div>
+      </span>
+    </span>
+    <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="dbody">
+    <div class="dsec"><h4>時間表 <small>TIMELINE</small></h4><ul class="tl">${d.stops.map(s=>stopHTML(s)+(s.opts&&d.options?`<div class="opts">${d.options.map(o=>`<div><b>${o[0]}・${esc(o[1])}</b>${esc(o[2])}</div>`).join('')}</div>`:'')).join('')}</ul></div>
+    ${d.planB?`<div class="dsec"><h4>備案 <small>PLAN B</small></h4><button class="pb" data-place="${d.planB.id}"><b>${esc(d.planB.title)}</b><span>${esc(d.planB.body)}</span></button></div>`:''}
+    ${d.seasonNote?`<div class="dsec"><h4>季節限定 <small>SEASONAL</small></h4><p class="plain">${esc(d.seasonNote)}</p></div>`:''}
+    <div class="dsec" id="reset-${d.n}"><h4>孩子累了？ <small>KIDS RESET PLAN</small></h4>${resetHTML(d)}</div>
+    <div class="dsec"><h4>為什麼搭大眾運輸 <small>NO CAR</small></h4><p class="plain">${esc(d.why)}</p></div>
+    <div class="dsec"><h4>今天經過的店 <small>SHOPS</small></h4><div class="chips">${d.shops.map(id=>{const s=SHOPS.find(x=>x.id===id);return `<button data-shop="${id}">${esc(s.name)}</button>`}).join('')}</div></div>
+    <div class="dsec"><h4>晚上回飯店 <small>NIGHT</small></h4><p class="plain">${esc(d.night)}</p></div>
+    <div class="dsec"><h4>明天注意 <small>TOMORROW</small></h4><p class="plain">${esc(d.tomorrow)}</p></div>
+  </div></article>`;
+}
+let NGD=1;
+function daysHTML(){return `<div class="vh"><span class="eyebrow">Itinerary</span><h2>五天行程</h2><p>上方選一天，直接看那天的重點與時間表；往下滑時日期列會留在上方，隨時切換。點地點看地址、交通、營業時間與地圖。</p></div>
+<nav class="dpick" id="dpick" aria-label="選擇日期">${DAYS.map(d=>`<button data-dp="${d.n}" class="${d.n===NGD?'on':''}" aria-pressed="${d.n===NGD}"><b>D${d.n}</b><small>${d.date}（${d.dow}）</small></button>`).join('')}</nav>
+<div class="days">${DAYS.map(d=>{let h=dayHTML(d);if(d.n===NGD)h=h.replace('class="card day"','class="card day cur open"').replace('aria-expanded="false"','aria-expanded="true"');
+ return h.replace(/<\/article>$/,`<nav class="dstep">${d.n>1?`<button data-dp="${d.n-1}">‹ Day ${d.n-1}</button>`:'<span></span>'}${d.n<DAYS.length?`<button data-dp="${d.n+1}">Day ${d.n+1} ›</button>`:'<span></span>'}</nav></article>`)}).join('')}</div>`}
+function dpTop(){const h=$('.top');if(h)document.documentElement.style.setProperty('--toph',h.getBoundingClientRect().height+'px')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dp]');if(!b)return;e.preventDefault();openDay(+b.dataset.dp)});
+window.addEventListener('resize',dpTop);setTimeout(dpTop,0);
+function openDay(n,scrollTo){
+  NGD=+n;dpTop();
+  document.querySelectorAll('.day').forEach(el=>{const on=+el.dataset.day===+n;el.classList.toggle('open',on);el.classList.toggle('cur',on);el.querySelector('.dhead').setAttribute('aria-expanded',on)});
+  document.querySelectorAll('#dpick button').forEach(b=>{const on=+b.dataset.dp===+n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const el=$(scrollTo||'#day-'+n);if(el)setTimeout(()=>{const th=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--toph'))||60,dp=$('#dpick'),off=th+(dp?dp.offsetHeight:0)+8,r=el.getBoundingClientRect().top;if(scrollTo||r<off)window.scrollTo({top:r+window.scrollY-off,behavior:'smooth'})},30);
+}
+
+/* ---- 地圖 ---- */
+const NODES={
+ inuyama:[150,44,'犬山','犬山城・城下町',['inuyamajo','jokamachi','sanko']],
+ castle:[196,168,'名古屋城','市役所站',['castle','kinshachi']],
+ noritake:[112,176,'則武之森','',['noritake']],
+ station:[128,212,'名古屋站','★ 飯店',['s_station_souv','s_endoji','s_yanagibashi'],'l'],
+ fushimi:[166,222,'伏見','科學館',['science'],'b'],
+ sakae:[208,214,'榮','Oasis 21',['oasis','hisaya','mirai'],'b'],
+ osu:[200,256,'大須・矢場町','古著・球鞋',['s_osu','s_vintage','s_shoeget','s_komehyo','pokemon']],
+ higashi:[272,222,'東山公園','動植物園',['higashiyama'],'a'],
+ jousui:[310,256,'淨水','轉巴士',[],'l'],
+ korankei:[346,306,'香嵐溪','紅葉・足助',['korankei'],'b'],
+ tokugawa:[244,172,'德川園','紅葉',['tokugawa'],'r'],
+ shiratori:[184,288,'熱田・白鳥庭園','點燈',['shiratori'],'l'],
+ meijo:[194,132,'名城公園','紅葉',['meijopark'],'r'],
+ kinjo:[74,330,'金城埠頭','LEGOLAND・鐵道館',['legoland','scmaglev','sealife']],
+ port:[176,330,'名古屋港','水族館（D2）',['aquarium']],
+ airport:[132,420,'中部國際機場','μ-sky 28 分',['airport']] };
+const LINES=[
+ ['meitetsu','#8E5A3C','M150 44 C 140 110, 132 160, 128 212',[3]],
+ ['meitetsu2','#8E5A3C','M128 212 C 136 280, 112 350, 132 420',[1,5]],
+ ['higashiyama','#C99A2E','M128 212 L 166 222 L 208 214 L 272 222',[1,2,3,4]],
+ ['tsurumai','#4F8FA8','M166 222 C 200 270, 260 266, 310 256',[4]],
+ ['bus','#86634A','M310 256 L 346 306',[4]],
+ ['meijo2','#7A5C8C','M196 168 L 194 132',[2]],
+ ['meijo','#7A5C8C','M208 214 L 196 168 M208 214 L 200 256 L 184 288',[2,3]],
+ ['aonami','#5E7C93','M128 212 C 110 260, 86 300, 74 330',[]],
+ ['meiko','#7A5C8C','M184 288 L 176 330',[2]],
+ ['walk','#A6442F','M128 212 L 112 176',[5]] ];
+const DAYNODES={1:['airport','station','sakae'],2:['station','castle','meijo','sakae','osu','shiratori','port'],3:['station','inuyama','sakae','osu'],4:['station','fushimi','jousui','korankei'],5:['station','noritake','airport']};
+function mapHTML(){
+  return `<div class="vh"><span class="eyebrow">Map</span><h2>名古屋路線圖</h2><p>不是比例地圖，是「從飯店怎麼去」的示意圖。選一天看路線，點站名看那裡的景點。</p></div>
+  <div class="chips" id="mapDays"><button data-md="0" class="on">全部</button>${DAYS.map(d=>`<button data-md="${d.n}">D${d.n} ${d.date}</button>`).join('')}</div>
+  <div class="card mapwrap" style="margin-top:12px"><svg id="msvg" viewBox="0 0 380 450" role="img" aria-label="名古屋交通示意圖">
+    <defs><pattern id="wv" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q2.5 0 5 3 T10 3" fill="none" stroke="var(--line)" stroke-width=".8"/></pattern></defs>
+    <path d="M0 360 C 60 350, 120 372, 180 360 S 300 350, 380 370 L380 450 L0 450Z" fill="url(#wv)"/>
+    <text x="300" y="410" font-size="10" fill="var(--ink-3)" font-family="var(--f-mono)">伊勢灣</text>
+    <path d="M0 70 C 40 60, 90 85, 150 70 S 260 60, 380 80" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+    <text x="226" y="62" font-size="10" fill="var(--ink-3)" font-family="var(--f-mono)">木曾川</text>
+    <g id="mlines">${LINES.map(l=>`<path class="mline" data-l="${l[0]}" data-days="${l[3].join(',')}" d="${l[2]}" stroke="${l[1]}"/>`).join('')}</g>
+    <g id="mnodes">${Object.entries(NODES).map(([k,v])=>{const big=k==='station';const pos=v[5]||'r';let lx=pos==='l'?-12:pos==='r'?10:0,anc=pos==='l'?'end':pos==='r'?'start':'middle',ty=pos==='b'?v[1]+18:pos==='a'?v[1]-22:v[1]-2;
+      return `<g class="map-node" data-node="${k}" tabindex="0" role="button" aria-label="${v[2]}">
+        <circle cx="${v[0]}" cy="${v[1]}" r="${big?9:6}" fill="var(--card)" stroke="${big?'var(--leaf)':'var(--ink)'}" stroke-width="${big?3:1.8}"/>
+        ${big?`<circle cx="${v[0]}" cy="${v[1]}" r="3" fill="var(--leaf)"/>`:''}
+        <text x="${v[0]+lx}" y="${ty}" text-anchor="${anc}" font-weight="${big?700:500}">${v[2]}</text>
+        ${v[3]?`<text class="lbl-sub" x="${v[0]+lx}" y="${ty+13}" text-anchor="${anc}">${v[3]}</text>`:''}</g>`}).join('')}</g>
+  </svg>
+  <div class="mlegend"><span><i style="background:#8E5A3C"></i>名鐵</span><span><i style="background:#C99A2E"></i>東山線</span><span><i style="background:#7A5C8C"></i>名城・名港線</span><span><i style="background:#4F8FA8"></i>鶴舞線・豐田線</span><span><i style="background:#86634A"></i>巴士</span><span><i style="background:#5E7C93"></i>Aonami 線</span><span><i style="background:#A6442F"></i>步行</span></div></div>
+  <div id="mapInfo" style="margin-top:14px"></div>`;
+}
+function mapDay(n){
+  const svg=$('#msvg');svg.classList.toggle('dim',!!+n);
+  svg.querySelectorAll('.mline').forEach(p=>p.classList.toggle('hl',p.dataset.days.split(',').includes(String(n))));
+  svg.querySelectorAll('.map-node').forEach(g=>g.classList.toggle('hl',(DAYNODES[n]||[]).includes(g.dataset.node)));
+  document.querySelectorAll('#mapDays button').forEach(b=>{b.classList.toggle('on',b.dataset.md==String(n))});
+  const d=DAYS[n-1];
+  $('#mapInfo').innerHTML=d?`<div class="card" style="padding:14px 16px"><div class="eyebrow">Day ${d.n} · ${d.date}</div><b style="font-family:var(--f-head);font-size:16px">${esc(d.theme)}</b><p class="plain muted" style="margin-top:4px">${esc(d.transport)}。${esc(d.why)}</p><div class="chips" style="margin-top:10px"><a href="#days" data-open="${d.n}">看 Day ${d.n} 行程 ›</a></div></div>`:'';
+}
+function nodeSheet(k){
+  const v=NODES[k];const ids=v[4];
+  const rows=ids.map(id=>{const p=P[id];if(p)return `<button class="item" data-place="${id}"><span class="t"><b>${esc(p.name)}</b><span>${esc(p.brief.slice(0,40))}…</span></span><span class="r">${ARR}</span></button>`;
+    const s=SHOPS.find(x=>x.id===id);return s?`<button class="item" data-shop="${id}"><span class="t"><b>${esc(s.name)}</b><span>${esc(s.kind)}</span></span><span class="r">${ARR}</span></button>`:''}).join('');
+  openSheet(`<span class="eyebrow">Station</span><h2>${esc(v[2])}</h2><p class="jp">${esc(v[3])}</p>${rows?`<div class="list">${rows}</div>`:'<p class="muted">轉乘站：鶴舞線直通名鐵豐田線到淨水，再轉巴士到香嵐溪。</p>'}`);
+}
+
+/* ---- 購物 ---- */
+let shopCat='all',shopDay=0;
+function shopHTML(){
+  return `<div class="vh"><span class="eyebrow">Shopping</span><h2>名古屋購物</h2><p>只列名古屋才有的：老街商店街、古著與在地球鞋店、職人工藝、市場和名古屋限定伴手禮。標「必去」的是在地人和旅客最常推薦的。行程頁只列當天會經過的店。</p></div>
+  <div class="catgrid" id="cats"><button data-cat="all" class="on"><b>All</b><span>全部</span></button>${SHOP_CATS.map(c=>`<button data-cat="${c[0]}"><b>${c[1].split(' ')[0]}</b><span>${c[2]}</span></button>`).join('')}</div>
+  <div class="chips" id="shopDays" style="margin-bottom:6px"><button data-sd="0" class="on">不限日期</button>${DAYS.map(d=>`<button data-sd="${d.n}">D${d.n} 順路</button>`).join('')}</div>
+  <div class="list" id="shopList"></div>`;
+}
+function renderShops(){
+  const L=SHOPS.filter(s=>(shopCat==='all'||s.cat===shopCat)&&(!shopDay||s.day.includes(shopDay))).sort((a,b)=>(b.must||0)-(a.must||0));
+  $('#shopList').innerHTML=L.length?L.map(s=>`<button class="item" data-shop="${s.id}"><span class="t"><b>${esc(s.name)}</b><span>${esc(s.area)} · ${esc(s.kind)}</span></span><span class="r">${s.must?'<span class="st chk">必去</span>':`<span class="tag">${esc(SHOP_CATS.find(c=>c[0]===s.cat)[2])}</span>`}<span>${esc(s.worth)}</span></span></button>`).join(''):'<p class="muted">這個組合沒有店，換個分類看看。</p>';
+  document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.cat===shopCat));
+  document.querySelectorAll('#shopDays button').forEach(b=>b.classList.toggle('on',+b.dataset.sd===shopDay));
+}
+function shopSheet(id){
+  const s=SHOPS.find(x=>x.id===id);const cat=SHOP_CATS.find(c=>c[0]===s.cat);
+  openSheet(`<span class="eyebrow">${cat[1]} · ${cat[2]}</span><h2>${esc(s.name)}</h2><p class="jp">${esc(s.area)} · ${esc(s.kind)}</p>
+  <p>${esc(s.why)}</p>
+  <dl class="fields"><dt>區域</dt><dd>${esc(s.area)}</dd><dt>類型</dt><dd>${esc(s.kind)}</dd><dt>適合誰</dt><dd>${esc(s.who)}</dd><dt>值得專程</dt><dd>${esc(s.worth)}</dd><dt>營業時間</dt><dd>${esc(s.hours)}（2029 以官網為準）</dd><dt>行程</dt><dd>${s.day.length?s.day.map(n=>`D${n}`).join('、')+' 會經過':'不在行程上，有時間再專程'}</dd></dl>
+  <div class="links"><a class="pri" href="${G(s.map)}" target="_blank" rel="noopener">開地圖</a><a href="${s.url}" target="_blank" rel="noopener">${s.url.includes('google.com/search')?'搜尋官網':'官網'}</a></div>`);
+}
+
+/* ---- 地點卡 ---- */
+function placeSheet(id){
+  const p=P[id];
+  const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  openSheet(`<span class="eyebrow">${esc(p.area)}</span><h2>${esc(p.name)} ${chip(p.status)}</h2><p class="jp">${esc(p.jp||'')}</p>
+  <p>${esc(p.brief)}</p>
+  ${p.kid?`<p class="small"><span class="stars">${stars(p.kid)}</span> 4 歲：${kidLabel(p.kid)}${p.rain?'　<span class="tag">雨天可</span>':''}</p>`:''}
+  ${p.hist?`<h5>歷史</h5><p class="small">${esc(p.hist)}</p>`:''}
+  ${p.high?`<h5>必看</h5>${li(p.high)}`:''}
+  ${p.zones?`<h5>園區</h5><dl class="fields">${p.zones.map(z=>`<dt>${esc(z[0])}</dt><dd>${esc(z[1])}</dd>`).join('')}</dl>`:''}
+  ${p.photo?`<h5>拍照點</h5>${li(p.photo)}`:''}
+  ${p.kids?`<h5>帶孩子</h5>${li(p.kids)}`:''}
+  <h5>資訊</h5>
+  <dl class="fields">
+   <dt>地址</dt><dd>${esc(p.addr)}</dd><dt>交通</dt><dd>${esc(p.access)}</dd>
+   ${p.stay?`<dt>建議停留</dt><dd>${esc(p.stay)}</dd>`:''}
+   <dt>營業時間</dt><dd>${esc(p.hours)}</dd><dt>門票</dt><dd>${esc(p.ticket)}</dd><dt>預約</dt><dd>${esc(p.reserve)}</dd>
+   ${p.stroller?`<dt>推車</dt><dd>${esc(p.stroller)}</dd>`:''}
+   ${p.note?`<dt>注意</dt><dd>${esc(p.note)}</dd>`:''}
+  </dl>
+  <div class="links"><a class="pri" href="${G(p.map)}" target="_blank" rel="noopener">開地圖</a><a href="${p.url}" target="_blank" rel="noopener">${p.url.includes('google.com/search')?'搜尋官網':'官網'}</a></div>`);
+}
+
+/* ---- 親子 ---- */
+let famGrp='全部';
+function familyHTML(){
+  return `<div class="vh"><span class="eyebrow">Family</span><h2>帶 4 歲孩子</h2><p>每個地方都標了適合程度。孩子活潑、需要放電，但不能走太久；先看星星再決定。</p></div>
+  <div class="legend" style="margin-bottom:12px"><span><span class="stars">★★★★★</span> 非常適合</span><span><span class="stars">★★★★☆</span> 適合</span><span><span class="stars">★★★☆☆</span> 看孩子狀態</span></div>
+  <div class="chips" id="famG">${['全部','公園','室內','戶外','餐廳','雨天'].map(g=>`<button data-fg="${g}" class="${g===famGrp?'on':''}">${g}</button>`).join('')}</div>
+  <div class="list" id="famList" style="margin-top:6px"></div>
+  <h3 class="sec">親子樂園怎麼選 <small>4 歲 × 路程</small></h3>
+  <p class="small muted" style="margin-top:-6px">從名古屋站出發比較。選了兩個：名古屋港水族館排進 D2，東山動植物園當 D4 香嵐溪的備案（動物＋紅葉）。</p>
+  <div class="kc">${KIDCMP.map(k=>`<button class="card kcard ${k.win?'win':''}" data-place="${k.id}">
+    <span class="kh"><b>${esc(P[k.id].name)}</b><span class="st ${k.win?'chk':'alt'}">${esc(k.pick)}</span></span>
+    <span class="kg"><span><i>年齡</i>${esc(k.age)}</span><span><i>路程</i>${esc(k.go)}</span><span><i>需要</i>${esc(k.time)}</span></span>
+    <span class="small muted">${esc(k.why)}</span></button>`).join('')}</div>
+  <h3 class="sec">設施與備案 <small>Facilities</small></h3>
+  <div class="card panel">${FACILITIES.map((f,i)=>`<details class="acc"${i===0?' open':''}><summary>${f[0]}</summary><div class="ac">${esc(f[1])}</div></details>`).join('')}</div>`;
+}
+function renderFam(){
+  const L=FAMILY.filter(f=>famGrp==='全部'||(famGrp==='雨天'?P[f.id].rain:f.grp===famGrp));
+  $('#famList').innerHTML=L.map(f=>{const p=P[f.id];return `<button class="item" data-place="${f.id}"><span class="t"><b>${esc(p.name)}</b><span>${esc(p.area)} · ${f.grp}${p.rain?' · 雨天可':''}</span></span><span class="r"><span class="stars">${stars(p.kid)}</span><span>${kidLabel(p.kid)}</span></span></button>`}).join('');
+  document.querySelectorAll('#famG button').forEach(b=>b.classList.toggle('on',b.dataset.fg===famGrp));
+}
+
+/* ---- 住宿 ---- */
+function stayHTML(){
+  return `<div class="vh"><span class="eyebrow">Stay</span><h2>住哪裡</h2><p>決定標準：交通、購物、晚上帶孩子回飯店方不方便。四晚住同一間，不換飯店。</p></div>
+  <div class="card" style="padding:16px">
+    <div class="eyebrow">Decision</div>
+    <h3 style="font-family:var(--f-head);font-size:20px;margin:4px 0 6px">住名古屋站 ${chip(CHECK)}</h3>
+    <p class="plain">五天裡每天的起點都在名古屋站：機場 μ-sky、犬山名鐵直達，香嵐溪也是從這裡出發。榮與大須的購物集中在 D1、D3 晚上，地下鐵 5–15 分鐘就到。</p>
+    <div class="note" style="margin-top:10px"><b>晚上帶孩子好不好回？</b>名古屋站周邊飯店多半有地下街或車站連通，下雨、孩子睡著都不用在外面走太久。這是選名古屋站的最大理由。</div>
+  </div>
+  <h3 class="sec">名古屋站 vs 榮 <small>Compare</small></h3>
+  <div class="card tbl" style="padding:4px 12px"><table><thead><tr><th style="width:24%">比較</th><th>名古屋站</th><th>榮 Sakae</th></tr></thead><tbody>
+   ${STAY_CMP.map(r=>`<tr><td><b>${r[0]}</b></td><td class="${r[3]==='station'?'win':''}">${esc(r[1])}</td><td class="${r[3]==='sakae'?'win':''}">${esc(r[2])}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h3 class="sec">候選飯店 <small>Hotels</small></h3>
+  <p class="small muted" style="margin-top:-6px">條件：名古屋站步行 5 分內、Google 評價 4.3 以上、房間 15㎡ 以上（這趟三人，以 25㎡ 為目標）。評價為 2026/11 查詢、經 Wanderlog 轉載的 Google 評價，訂房前再看一次；2029 房價與房型尚未開放。</p>
+  <div class="card panel">${HOTELS.map((h,i)=>`<details class="acc"${i===0?' open':''}><summary><span>${esc(h.name)} ${chip(h.st)}</span></summary><div class="ac">
+   <dl class="fields"><dt>Google 評價</dt><dd>${esc(h.g||'待確認')}</dd><dt>區域</dt><dd>${esc(h.area)}</dd><dt>房型</dt><dd>${esc(h.room)}</dd><dt>價格</dt><dd>${chip(h.price)}</dd><dt>距離車站</dt><dd>${esc(h.dist)}</dd><dt>機場交通</dt><dd>${esc(h.air)}</dd><dt>超市</dt><dd>${esc(h.super)}</dd><dt>餐廳</dt><dd>${esc(h.food)}</dd><dt>購物</dt><dd>${esc(h.shop)}</dd><dt>孩子方便</dt><dd>${esc(h.kid)}</dd><dt>房間大小</dt><dd>${esc(h.size)}</dd><dt>洗衣</dt><dd>${esc(h.laundry)}</dd><dt><b>晚上回飯店</b></dt><dd><b>${esc(h.night)}</b></dd></dl>
+   <div class="links"><a href="${G(h.name)}" target="_blank" rel="noopener">開地圖</a><a href="${h.url}" target="_blank" rel="noopener">搜尋官網</a></div></div></details>`).join('')}</div>
+  <h3 class="sec">訂房條件 <small>Checklist</small></h3>
+  <div class="card panel"><ul style="margin:12px 0;padding-left:18px;font-size:14px"><li>可住 2 大 1 小（4 歲），確認是否要加床或算人頭</li><li>房間 25㎡ 以上，放得下兩個大行李箱</li><li>不需要早餐（站內老喫茶的モーニング就能解決）</li><li>樓下或附近有餐廳、超市</li><li>有投幣洗衣機更好</li><li>連住 4 晚：11/17 入住、11/21 退房，可寄放行李</li><li>紅葉季週末房價偏高，早點訂</li></ul></div>`;
+}
+
+/* ---- 交通 ---- */
+function transportHTML(){
+  return `<div class="vh"><span class="eyebrow">Getting Around Nagoya</span><h2>交通</h2><p>原則：市區不開車。名古屋的地下鐵、名鐵加上一段巴士，能到這次所有地方。</p></div>
+  <div class="card panel">${TRANSPORT.map((t,i)=>`<details class="acc"${i===0?' open':''}><summary><span><span style="font-family:var(--f-latin);font-size:19px;font-weight:400">${t.k}</span> <span class="muted small">${t.zh}</span></span></summary><div class="ac"><dl class="fields"><dt>路線</dt><dd>${esc(t.lines)}</dd><dt>這次用在</dt><dd>${esc(t.use)}</dd><dt>小技巧</dt><dd>${esc(t.tip)}</dd></dl><div class="links"><a href="${t.url}" target="_blank" rel="noopener">官網</a></div></div></details>`).join('')}</div>
+  <h3 class="sec">Day Trip <small>近郊怎麼去</small></h3>
+  <div class="who">${DAYTRIP.map(x=>`<div class="card"><h4>${esc(x[0])}</h4><p class="plain">${esc(x[1])}</p></div>`).join('')}</div>
+  <h3 class="sec">每天怎麼搭 <small>By Day</small></h3>
+  <div class="card panel">${DAYS.map(d=>`<div class="item" style="cursor:default"><span class="t"><b>D${d.n} ${d.date} · ${esc(d.transport)}</b><span>${esc(d.why)}</span></span></div>`).join('')}</div>`;
+}
+
+/* ---- 天氣 ---- */
+function weatherHTML(){
+  const w=WEATHER,lo=0,hi=20,pct=v=>(v-lo)/(hi-lo)*100;
+  return `<div class="vh"><span class="eyebrow">Nagoya in Late November</span><h2>十一月下旬的名古屋</h2><p>晚秋，紅葉最紅的時候。以下是 1991–2020 年的 11 月平均值；11 月下旬通常比月平均再冷一些，白天約 14–15°C，早晚可能低於 8°C。</p></div>
+  <div class="wx"><div class="card"><b>${w.hi}°</b><span>11 月平均最高</span></div><div class="card"><b>${w.lo}°</b><span>11 月平均最低</span></div><div class="card"><b>${Math.round(w.rain)}</b><span>雨量 mm／月</span></div></div>
+  <div class="card" style="padding:14px 16px;margin-top:10px">
+    <div class="small"><b>一天的溫差</b> 約 ${(w.hi-w.lo).toFixed(1)}°C</div>
+    <div class="bar"><i style="left:${pct(w.lo)}%;right:${100-pct(w.hi)}%"></i><span style="left:${pct(w.lo)}%">早晚 ${w.lo}°</span><span style="left:${pct(w.hi)}%">午後 ${w.hi}°</span></div>
+    <div class="scale"><span>0°</span><span>5°</span><span>10°</span><span>15°</span><span>20°</span></div>
+    <p class="plain muted" style="margin-top:10px">11 月是名古屋雨比較少的月份，晴天多、空氣乾。紅葉點燈在傍晚以後，體感比白天冷很多。香嵐溪在山谷裡，比市區再冷 2–3°C。</p>
+  </div>
+  <h3 class="sec">穿什麼 <small>For Each of Us</small></h3>
+  <div class="who">
+   <div class="card"><h4>媽媽・怕冷</h4><ul><li>保暖外套或輕羽絨一定要帶，傍晚點燈時穿</li><li>發熱衣＋毛衣，室內暖氣熱了脫毛衣</li><li>圍巾、手套，香嵐溪與白鳥庭園晚上會冷</li><li>暖暖包放包包，好走的鞋</li></ul></div>
+   <div class="card"><h4>爸爸・怕熱</h4><ul><li>不穿發熱衣，短袖或薄長袖當底層</li><li>外層用好脫的連帽外套或薄羽絨</li><li>地下鐵、商場、球鞋店都有暖氣，進室內就脫外套</li><li>帶小包或後背包放外套</li></ul></div>
+   <div class="card"><h4>孩子・溫差與活動量</h4><ul><li>跑完會流汗，汗濕後吹風容易著涼，帶替換上衣</li><li>薄長袖＋背心＋好穿脫的外套</li><li>帽子、手套，推車加一條小毯子</li><li>傍晚活動前先換上乾的衣服</li></ul></div>
+  </div>`;
+}
+
+/* ---- 季節限定 ---- */
+function seasonHTML(){
+  return `  <section class="ng-sec"><h2>哪一天，看哪裡的紅葉</h2>${ngCal()}<p class="ng-note">日期以往年舉辦資訊推估，2029 年公布後再確認。</p></section>
+<div class="vh"><span class="eyebrow">Autumn in Nagoya</span><h2>季節限定</h2><p>11 月下旬名古屋一帶的紅葉與點燈。日期以 2026 年的舉辦資訊為參考，2029 年的日期公布前一律待確認。</p></div>
+  <div class="slist">${SEASON.map(e=>`<article class="card sev ${e.days.length?'':'off'}">
+    <div class="sev-h"><span class="eyebrow">${esc(e.when)}</span>${chip(e.st)}</div>
+    <h4>${esc(e.name)} <small>${esc(e.jp)}</small></h4>
+    ${e.peak&&e.peak!=='—'?`<p class="small" style="margin:0 0 4px">🍁 ${esc(e.peak)}</p>`:''}
+    <p class="fit">${e.days.length?e.days.map(n=>`<a href="#days" data-open="${n}">Day ${n}</a>`).join(' '):'旅程外'}　${esc(e.fit)}</p>
+    <p class="plain">${esc(e.body)}</p>
+    ${e.place?`<div class="chips" style="margin-top:8px"><button data-place="${e.place}">看地點資訊</button></div>`:''}</article>`).join('')}</div>`;
+}
+
+/* ---- 備忘 ---- */
+function notesHTML(){
+  return `<div class="vh"><span class="eyebrow">Notes</span><h2>備忘與待辦</h2><p>沒有訂好的事一律標「待確認」。訂好之後再改成「已確認」。</p></div>
+  <div class="card panel">${CHECKLIST.map(c=>`<div class="item" style="cursor:default"><span class="t"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></span><span class="r">${chip(c[2])}</span></div>`).join('')}</div>
+  <h3 class="sec">小提醒 <small>Tips</small></h3>
+  <div class="card panel">
+   <details class="acc" open><summary>為什麼這樣排</summary><div class="ac">名古屋港水族館、白鳥庭園、德川園、東山動植物園、科學館多為週一休，所以週一（D3）排犬山。香嵐溪週末塞車嚴重，排在週二平日。白鳥庭園點燈只在週末，排在週日（D2）。</div></details>
+   <details class="acc"><summary>紅葉狀況</summary><div class="ac">紅葉每年早晚不同。出發前一週看 tenki.jp 或 Walker+ 的紅葉情報；如果香嵐溪已經過了最紅的時候，D4 直接改 Plan B 市區賞楓。</div></details>
+   <details class="acc"><summary>免稅</summary><div class="ac">百貨公司與大型商店可辦免稅，帶護照。2029 年的免稅制度以當時規定為準。</div></details>
+   <details class="acc"><summary>交通 IC 卡</summary><div class="ac">地下鐵、名鐵都能用交通 IC 卡。孩子 4 歲通常免費（需大人陪同），以當時規定為準。</div></details>
+   <details class="acc"><summary>行李</summary><div class="ac">D5 退房後行李寄飯店；名古屋站也有投幣置物櫃，但大型櫃常滿。</div></details>
+  </div>
+  <h3 class="sec">資料來源 <small>Sources</small></h3>
+  <div class="card panel"><ul style="margin:12px 0;padding-left:18px;font-size:13.5px">${SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>`;
+}
+
+/* ---- Sheet ---- */
+let lastFocus=null;
+function openSheet(html){lastFocus=document.activeElement;$('#sheetBody').innerHTML=html;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#closeSheet').focus(),50)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function moreSheet(){openSheet(`<span class="eyebrow">More</span><h2>更多</h2><div class="more" style="margin-top:12px">${VIEWS.slice(4).map(v=>`<a href="#${v[0]}"><b>${v[1]}</b><span>${v[2]}</span></a>`).join('')}</div>`)}
+
+/* ---- 搜尋 ---- */
+const SYN=[[/鞋|球鞋|sneaker|nike|nb|new ?balance|運動鞋/i,['sneaker','street']],[/潮|街頭|streetwear|古著|衣服/i,['street','select']],
+ [/小孩|孩子|兒童|親子|kid|小朋友|寶寶|4歲/i,['family']],[/雨|室內|下雨|indoor/i,['rain']],[/飯店|住|hotel|住宿/i,['hotel']],
+ [/吃|餐|早餐|晚餐|午餐|美食|food/i,['food']],[/交通|地鐵|電車|車|名鐵|巴士|subway|train/i,['move']],[/伴手禮|名產|souvenir/i,['souv']],[/祭|活動|季節|限定|楓|紅葉|秋|點燈|夜景/i,['season']],[/古著|二手/i,['street']],[/老街|商店街/i,['local']],[/工藝|手作|瓷器/i,['craft']],[/市場/i,['market']],[/樂高|lego|水族|麵包超人|樂園/i,['family']]];
+function buildIdx(){
+  const I=[];
+  Object.entries(P).forEach(([k,p])=>p.type!=='shop'&&I.push({g:{sight:'景點',food:'餐廳',shop:'購物',kids:'親子',move:'交通'}[p.type],t:p.name,s:p.area+' · '+p.brief,a:`data-place="${k}"`,txt:[p.name,p.jp,p.area,p.brief,p.note,p.access].join(' '),tags:[p.type,p.rain?'rain':'',p.kid>=4?'family':''].concat(p.type==='kids'?['family']:[])}));
+  SHOPS.forEach(s=>I.push({g:'購物',t:s.name,s:s.area+' · '+s.kind,a:`data-shop="${s.id}"`,txt:[s.name,s.area,s.kind,s.why,s.who].join(' '),tags:[s.cat].concat(s.cat==='kids'?['family']:[])}));
+  DAYS.forEach(d=>I.push({g:'行程',t:`Day ${d.n} · ${d.theme}`,s:d.date+' · '+d.sights,a:`href="#days" data-open="${d.n}"`,txt:[d.theme,d.area,d.sights,d.transport,d.night].join(' '),tags:[]}));
+  HOTELS.forEach(h=>I.push({g:'住宿',t:h.name,s:h.area+' · '+h.dist,a:'href="#stay"',txt:[h.name,h.area,h.kid].join(' '),tags:['hotel']}));
+  TRANSPORT.forEach(t=>I.push({g:'交通',t:t.k+' '+t.zh,s:t.use,a:'href="#transport"',txt:[t.k,t.zh,t.lines,t.use].join(' '),tags:['move']}));
+  FACILITIES.forEach(f=>I.push({g:'親子',t:f[0],s:f[1],a:'href="#family"',txt:f.join(' '),tags:['family'].concat(f[0]==='雨天備案'?['rain']:[])}));
+  SEASON.forEach(e=>I.push({g:'季節',t:e.name,s:e.when+' · '+e.fit,a:'href="#season"',txt:[e.name,e.jp,e.body,e.when].join(' '),tags:['season']}));
+  I.push({g:'天氣',t:'十一月下旬的名古屋',s:'氣溫、溫差、穿著',a:'href="#depart"',txt:'天氣 氣溫 穿 衣服 冷 熱 外套 weather 雨',tags:[]});
+  return I;
+}
+let IDX=null;
+function doSearch(q){
+  IDX=IDX||buildIdx();q=q.trim();const res=$('#res');
+  if(!q){res.innerHTML=`<p class="hint">試試：<span class="chips" style="display:inline-flex;margin-top:8px">${['鞋','古著','小孩','雨天','楓葉','點燈','伴手禮','飯店'].map(x=>`<button data-q="${x}">${x}</button>`).join('')}</span></p>`;return}
+  const want=new Set();SYN.forEach(([re,t])=>{if(re.test(q))t.forEach(x=>want.add(x))});
+  const ql=q.toLowerCase();
+  const hit=IDX.map(it=>{let sc=0;if(it.t.toLowerCase().includes(ql))sc+=5;if(it.txt.toLowerCase().includes(ql))sc+=2;if(it.tags.some(t=>want.has(t)))sc+=3;return [sc,it]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  if(!hit.length){res.innerHTML='<p class="hint">找不到。換個關鍵字，例如「鞋」「小孩」「雨天」。</p>';return}
+  const groups={};hit.forEach(([,it])=>{(groups[it.g]=groups[it.g]||[]).push(it)});
+  res.innerHTML=Object.entries(groups).map(([g,L])=>`<div class="grp">${g}</div><div class="list">${L.slice(0,8).map(it=>`<${it.a.startsWith('href')?'a':'button'} class="item" ${it.a} data-closesearch="1" style="text-decoration:none"><span class="t"><b>${esc(it.t)}</b><span>${esc(it.s.slice(0,56))}</span></span><span class="r">${ARR}</span></${it.a.startsWith('href')?'a':'button'}>`).join('')}</div>`).join('');
+}
+function openSearch(){$('#srch').classList.add('on');doSearch($('#q').value);setTimeout(()=>$('#q').focus(),30)}
+function closeSearch(){$('#srch').classList.remove('on')}
+
+/* ---- Router ---- */
+const RENDER={home:homeHTML,depart:departHTML,local:localHTML,eat:eatHTML,days:daysHTML,map:mapHTML,shop:shopHTML,family:familyHTML,stay:stayHTML,transport:transportHTML,weather:weatherHTML,season:seasonHTML,notes:notesHTML};
+const done={};
+function show(v){
+  if(!RENDER[v])v='home';document.body.dataset.v=v;
+  if(!done[v]){$('#v-'+v).innerHTML=RENDER[v]();done[v]=1;
+    if(v==='shop')renderShops();if(v==='family')renderFam();if(v==='home')startHero();if(v==='map')mapDay(0)}
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.bnav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='more'&&VIEWS.slice(4).some(x=>x[0]===v))));
+  document.querySelectorAll('#tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v==='home')resizeHero();
+}
+function route(){const h=(location.hash||'#home').slice(1);show(h);if(!pendingOpen)window.scrollTo(0,0)}
+let pendingOpen=null;
+$('#tnav').innerHTML=VIEWS.map(v=>`<a href="#${v[0]}">${v[2]}</a>`).join('');
+window.addEventListener('hashchange',()=>{route();if(pendingOpen){const p=pendingOpen;pendingOpen=null;openDay(p.n,p.sel)}});
+
+/* ---- 事件 ---- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-place],[data-shop],[data-open],[data-pick],[data-toggle],[data-mood],[data-md],[data-node],[data-cat],[data-sd],[data-fg],[data-go],[data-reset],[data-shopday],[data-q]');
+  if(e.target.closest('[data-closesearch]'))closeSearch();
+  if(!t)return;
+  const d=t.dataset;
+  if(d.place){e.preventDefault();placeSheet(d.place);return}
+  if(d.shop){e.preventDefault();shopSheet(d.shop);return}
+  if(d.q){$('#q').value=d.q;doSearch(d.q);return}
+  if(d.pick){curDay=+d.pick;store.set('ng-day',curDay);$('#now').innerHTML=nowHTML();return}
+  if(d.toggle){const el=t.closest('.day'),on=!el.classList.contains('open');el.classList.toggle('open',on);t.setAttribute('aria-expanded',on);return}
+  if(d.mood){const day=DAYS[+d.d-1];t.closest('.reset').outerHTML=resetHTML(day,d.mood);return}
+  if(d.md!==undefined){mapDay(+d.md);return}
+  if(d.node){nodeSheet(d.node);return}
+  if(d.cat){shopCat=d.cat;renderShops();return}
+  if(d.sd!==undefined){shopDay=+d.sd;renderShops();return}
+  if(d.fg){famGrp=d.fg;renderFam();return}
+  if(d.go){e.preventDefault();closeSheet();location.hash=d.go;return}
+  if(d.shopday){e.preventDefault();shopDay=+d.shopday;shopCat='all';if(location.hash==='#shop'){renderShops()}else{location.hash='shop'}setTimeout(()=>{if(done.shop)renderShops()},0);return}
+  const n=d.open||d.reset;
+  if(n){e.preventDefault();closeSheet();const sel=d.reset?'#reset-'+n:null;
+    if(location.hash==='#days'){show('days');openDay(n,sel)}else{pendingOpen={n,sel};location.hash='days'}}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSheet();closeSearch()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.map-node')){e.preventDefault();nodeSheet(e.target.dataset.node)}
+});
+$('#scrim').onclick=closeSheet;$('#closeSheet').onclick=closeSheet;
+$('#openMore').onclick=moreSheet;
+$('#sheetBody').addEventListener('click',e=>{if(e.target.closest('.more a'))closeSheet()});
+$('#openSearch').onclick=openSearch;$('#closeSearch').onclick=closeSearch;
+$('#q').addEventListener('input',e=>doSearch(e.target.value));
+
+/* ---- Hero 畫布：遠山、城市天際線、落葉 ---- */
+let heroRAF=0,heroCv,heroCtx,W=0,H=0,leaves=[],t0=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function startHero(){
+  heroCv=$('#heroCv');if(!heroCv)return;heroCtx=heroCv.getContext('2d');
+  leaves=Array.from({length:14},(_,i)=>({x:Math.random(),y:Math.random(),s:6+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,vy:.00018+Math.random()*.00025,ph:Math.random()*6.28,c:i%3}));
+  if(window.ResizeObserver)new ResizeObserver(resizeHero).observe(heroCv);
+  resizeHero();cancelAnimationFrame(heroRAF);heroRAF=requestAnimationFrame(drawHero);
+}
+function resizeHero(){if(!heroCv)return;const r=heroCv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;heroCv.width=W*dpr;heroCv.height=H*dpr;heroCtx.setTransform(dpr,0,0,dpr,0,0);if(reduce)drawHero(performance.now())}
+function ridge(c,base,amp,f,ph,col){c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8){c.lineTo(x,base-amp*(Math.sin(x*f+ph)*.6+Math.sin(x*f*2.3+ph*1.7)*.4))}c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill()}
+function leafPath(c,s){c.beginPath();c.moveTo(0,-s);c.quadraticCurveTo(s*.75,-s*.1,0,s*.8);c.quadraticCurveTo(-s*.75,-s*.1,0,-s);c.closePath()}
+function drawHero(now){
+  if(!heroCtx||!W)return;const c=heroCtx,t=(now-t0)/1000;
+  const sky=css('--sky'),sky2=css('--sky-2'),ink=css('--ink'),line=css('--line'),paper=css('--paper'),leaf=css('--leaf'),brown=css('--brown'),maple=css('--maple');
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,sky);g.addColorStop(1,sky2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* 緩慢移動的光 */
+  const lx=W*(.7+.12*Math.sin(t*.05)),ly=H*.32;const rg=c.createRadialGradient(lx,ly,0,lx,ly,Math.max(W,H)*.6);
+  rg.addColorStop(0,'rgba(255,214,170,.32)');rg.addColorStop(1,'rgba(255,214,170,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  /* 遠山（犬山方向）*/
+  c.globalAlpha=.55;ridge(c,H*.70,18,.006,.8+t*.003,line);c.globalAlpha=1;
+  /* 城市 */
+  const base=H*.86,u=Math.min(1.25,Math.max(.75,W/520));
+  c.fillStyle=ink;c.globalAlpha=.22;
+  let x=0;const seed=[34,52,28,64,40,22,58,36,46,30,70,26,44,38,54,32,48,24,60,42];let i=0;
+  while(x<W){const w=(18+(seed[i%20]%14))*u,h=seed[(i*7)%20]*u*.9;c.fillRect(x,base-h,w-3,h);x+=w;i++}
+  c.globalAlpha=.42;
+  /* 名古屋站雙塔 */
+  const sx=W*.22;c.fillRect(sx,base-150*u,24*u,150*u);c.beginPath();c.arc(sx+12*u,base-150*u,12*u,Math.PI,0);c.fill();c.fillRect(sx+30*u,base-130*u,22*u,130*u);
+  /* MIRAI TOWER */
+  const tx=W*.6;c.beginPath();c.moveTo(tx-16*u,base);c.lineTo(tx-3*u,base-150*u);c.lineTo(tx+3*u,base-150*u);c.lineTo(tx+16*u,base);c.closePath();c.globalAlpha=.16;c.fill();
+  c.globalAlpha=.5;c.strokeStyle=ink;c.lineWidth=1;for(let k=1;k<9;k++){const yy=base-k*16*u,ww=16*u*(1-k*16/150);c.beginPath();c.moveTo(tx-ww,yy);c.lineTo(tx+ww,yy);c.stroke()}
+  c.fillStyle=ink;c.fillRect(tx-9*u,base-96*u,18*u,7*u);c.fillRect(tx-1*u,base-178*u,2*u,30*u);
+  /* 名古屋城 */
+  const cx=W*.82;c.globalAlpha=.45;c.fillRect(cx-30*u,base-22*u,60*u,22*u);
+  [[38,22,12],[30,40,12],[22,56,10],[15,70,9]].forEach(([w,y,h])=>{c.beginPath();c.moveTo(cx-w*u,base-y*u);c.lineTo(cx+w*u,base-y*u);c.lineTo(cx+(w-8)*u,base-(y+h)*u);c.lineTo(cx-(w-8)*u,base-(y+h)*u);c.closePath();c.fill()});
+  c.fillStyle='#C9A13A';c.globalAlpha=.9;c.fillRect(cx-14*u,base-83*u,3*u,5*u);c.fillRect(cx+11*u,base-83*u,3*u,5*u);c.fillStyle=ink;
+  c.globalAlpha=1;
+  /* 前景秋樹 */
+  const trees=[[.04,30,leaf],[.12,22,brown],[.36,26,leaf],[.46,18,maple],[.7,24,brown],[.93,28,leaf]];
+  trees.forEach(([fx,r,col],j)=>{const tx2=W*fx,sw=Math.sin(t*.4+j)*1.2;c.globalAlpha=.55;c.fillStyle=col;c.beginPath();c.ellipse(tx2+sw,base-r*.6*u,r*u,r*.8*u,0,0,6.28);c.fill();c.globalAlpha=.6;c.fillStyle=ink;c.fillRect(tx2-1.5,base-r*.2*u,3,r*.5*u)});
+  c.globalAlpha=1;c.fillStyle=paper;c.fillRect(0,base,W,H-base);
+  c.strokeStyle=line;c.beginPath();c.moveTo(0,base+.5);c.lineTo(W,base+.5);c.stroke();
+  /* 落葉 */
+  const cols=[leaf,brown,maple];
+  leaves.forEach(l=>{if(!reduce){l.y+=l.vy*16;l.r+=l.vr;if(l.y>1.05){l.y=-.05;l.x=Math.random()}}
+    const px=(l.x+Math.sin(t*.5+l.ph)*.025)*W,py=l.y*H;c.save();c.translate(px,py);c.rotate(l.r);c.globalAlpha=.6;c.fillStyle=cols[l.c];leafPath(c,l.s);c.fill();c.globalAlpha=.35;c.strokeStyle=ink;c.lineWidth=.6;c.beginPath();c.moveTo(0,-l.s*.8);c.lineTo(0,l.s*1.1);c.stroke();c.restore()});
+  c.globalAlpha=1;
+  if(!reduce&&document.getElementById('v-home').classList.contains('on'))heroRAF=requestAnimationFrame(drawHero);
+}
+window.addEventListener('hashchange',()=>{if((location.hash||'#home')==='#home'&&!reduce){cancelAnimationFrame(heroRAF);heroRAF=requestAnimationFrame(drawHero)}});
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>reduce&&drawHero(performance.now()));
+
+route();
+
+</script>
+
+<!--mt-back--><style>a[href="../../../index.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){return e.getBoundingClientRect().top<=1});return hd[0]||null}function add(){if(document.querySelector("a.mt-back"))return;var h=header();if(!h)return;var inner=h;var f=h.firstElementChild;if(f){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f}var a=document.createElement("a");a.className="mt-back";a.href="../../../index.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行";inner.insertBefore(a,inner.firstChild);if(!/flex|grid/.test(getComputedStyle(inner).display)){a.style.position="absolute";a.style.top="10px";a.style.left="10px";a.style.zIndex="50";a.style.background="rgba(30,30,30,.82)";a.style.color="#fff";a.style.borderRadius="999px";a.style.padding="6px 11px";a.style.minHeight="0";a.style.border="0";a.style.opacity="1"}}function on(){document.documentElement.classList.add("mt-owner");add();setTimeout(add,300)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back--><!--gn--><style>#gn-b{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;z-index:99998;padding:7px 13px;border-radius:999px;border:0;background:#2F5D50;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}#gn-s{position:fixed;left:0;right:0;bottom:0;max-height:74vh;overflow:auto;z-index:99999;background:#fff;color:#222;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:14px 16px calc(22px + env(safe-area-inset-bottom));font:14px/1.6 system-ui,sans-serif;display:none;box-sizing:border-box}#gn-s.on{display:block}#gn-s h3{margin:0 0 10px;font-size:16px}#gn-s .gn-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#gn-s .gn-t button{padding:9px 6px;border:1px solid #cfd8d4;border-radius:10px;background:#f5f8f6;font:600 13px system-ui;cursor:pointer}#gn-s .gn-t button[aria-pressed=true]{background:#2F5D50;color:#fff;border-color:#2F5D50}#gn-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}#gn-l li{margin:0;padding:11px 13px;border-radius:10px;background:#f5f8f6;border-left:4px solid #2F5D50;width:100%;box-sizing:border-box}#gn-l li b{display:block;font-size:14px;margin-bottom:2px}#gn-l li span{display:block;color:#444}#gn-x{float:right;border:0;background:none;font-size:18px;cursor:pointer;padding:0 2px}</style><button id="gn-b" type="button">注意事項</button><div id="gn-s" role="dialog" aria-label="注意事項"><button id="gn-x" type="button" aria-label="關閉">✕</button><h3>注意事項</h3><div class="gn-t"><button type="button" data-k="n" aria-pressed="true">常識注意事項</button><button type="button" data-k="e" aria-pressed="false">當時的特色活動</button></div><ul id="gn-l"></ul></div><script type="application/json" id="gn-d">{"n": [["天氣", "11 月日夜溫差大，早晚約 10°C，白天約 18°C。"], ["交通", "JR、名鐵與地鐵都可用，一日券是否划算依行程而定（待確認）。"], ["香嵐溪", "假日人多，建議早班車，停車與排隊時間會增加。"], ["禮儀", "神社與寺廟保持安靜。"], ["付款", "部分小店仍只收現金。"]], "e": [["香嵐溪紅葉", "約 11 月下旬至 12 月上旬（待確認）。"], ["犬山城秋季活動", "年度不一（待確認）。"], ["秋季祭典", "名古屋周邊的秋季祭典，年度不一（待確認）。"]]}</script><script>(function(){var d=JSON.parse(document.getElementById("gn-d").textContent),S=document.getElementById("gn-s"),L=document.getElementById("gn-l"),cur="n";function render(){L.textContent="";d[cur].forEach(function(t){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=t[0];s.textContent=t[1];li.appendChild(b);li.appendChild(s);L.appendChild(li)});S.querySelectorAll("[data-k]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===cur)})}document.getElementById("gn-b").onclick=function(){S.classList.add("on");render()};document.getElementById("gn-x").onclick=function(){S.classList.remove("on")};S.querySelectorAll("[data-k]").forEach(function(x){x.onclick=function(){cur=x.dataset.k;render()}})})()</script><!--/gn-->
+
+
+
+
+
+<!--mp-fix--><style id="mpf-css">
+.mtj{display:none!important}
+#gn-b,#gn-s{display:none!important}
+.gn-in{margin:12px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(255,255,255,.9);color:#262b31;font:14px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.gn-in summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;font-weight:700;cursor:pointer}
+.gn-in summary::-webkit-details-marker{display:none}
+.gn-in summary small{font-weight:500;color:#6b7178;flex:1;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn-in summary::after{content:"＋";color:#6b7178}
+.gn-in[open] summary::after{content:"－"}
+.gn-in .gn-tabs{display:flex;gap:6px;padding:0 14px 6px;flex-wrap:wrap}
+.gn-in .gn-tabs button{border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.gn-in .gn-tabs button[aria-pressed=true]{background:#262b31;color:#fff;border-color:#262b31}
+.gn-in ul{margin:0;padding:0 14px 12px 30px}
+.gn-in li{margin:6px 0}
+.gn-in li b{display:block}
+[data-mpf-row]{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;scrollbar-width:none}
+[data-mpf-row]>*{flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0 2px!important;white-space:nowrap}
+.mpo-nav-on{position:fixed!important;left:0;right:0;bottom:0;z-index:70}
+</style><script id="mpf-js">
+(function(){
+/* 1. 注意事項：拿掉浮動按鈕，內容改成可展開的一行，放在頁面內 */
+var gd=document.getElementById('gn-d');var GN=null;try{GN=gd?JSON.parse(gd.textContent):null}catch(e){}
+var LAB={n:'注意',t:'交通',m:'錢',w:'天氣',s:'安全',h:'健康',e:'緊急',c:'文化'};
+window.MPF_GN=function(open){if(!GN)return '';var ks=Object.keys(GN);var first=(GN[ks[0]]&&GN[ks[0]][0])?GN[ks[0]][0][0]:'';
+ return '<details class="gn-in"'+(open?' open':'')+'><summary>注意事項<small>'+first.replace(/[<>&]/g,'')+'…</small></summary>'+(ks.length>1?'<div class="gn-tabs">'+ks.map(function(k,i){return '<button type="button" data-gnk="'+k+'" aria-pressed="'+(i===0)+'">'+(LAB[k]||k)+'</button>'}).join('')+'</div>':'')+'<ul data-gnl>'+li(ks[0])+'</ul></details>'};
+function li(k){return (GN[k]||[]).map(function(t){return '<li><b>'+esc2(t[0])+'</b>'+esc2(t[1])+'</li>'}).join('')}
+function esc2(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-gnk]');if(!b)return;var d=b.closest('.gn-in');[].forEach.call(d.querySelectorAll('[data-gnk]'),function(x){x.setAttribute('aria-pressed',x===b)});d.querySelector('[data-gnl]').innerHTML=li(b.dataset.gnk)});
+function host(){if(window.MP_SHELL)return null;var ov=document.getElementById('ov');if(ov&&!ov.hidden)return ov;var app=document.getElementById('app')||document.querySelector('main')||document.body;return app}
+function placeGN(){if(!GN||window.MP_SHELL)return;var h=host();if(!h||h.querySelector('.gn-in'))return;var w=document.createElement('div');w.innerHTML=MPF_GN(false);var el=w.firstChild;
+ var h2=h.querySelector('h2');var at=h2;while(at&&at.parentNode!==h&&at.parentNode!==h.querySelector('main'))at=at.parentNode;if(at&&h2){at.insertAdjacentElement('beforebegin',el)}else{var f=h.firstElementChild;if(f)f.insertAdjacentElement('afterend',el);else h.appendChild(el)}}
+/* 2. 總覽（ov）頁也看得到同一條分頁導覽，並在導覽裡加「總覽」 */
+var NAV=window.MPF_NAV;
+function navFix(){if(!NAV)return;var app=document.getElementById('app'),ov=document.getElementById('ov');var n=app&&app.querySelector(NAV);if(!n)return;
+ if(!n.querySelector('[data-mpf-home]')){var f=[].filter.call(n.querySelectorAll('a,button'),function(a){return !/我的旅行|⌕|搜尋/.test(a.textContent)})[0];if(f){var c=f.cloneNode(false);c.setAttribute('data-mpf-home','');c.removeAttribute('data-p');c.removeAttribute('aria-current');c.classList.remove('on');if(c.tagName==='A')c.setAttribute('href','#home');else c.addEventListener('click',function(){location.hash='home'});c.textContent='總覽';f.parentNode.insertBefore(c,f);f.parentNode.setAttribute('data-mpf-row','')}}
+ if(ov&&!ov.hidden&&!ov.querySelector('.mpf-ovnav')){var k=n.cloneNode(true);k.classList.add('mpf-ovnav');[].forEach.call(k.querySelectorAll('a,button'),function(a){a.removeAttribute('aria-current');a.classList.remove('on');if(a.hasAttribute('data-mpf-home')){a.setAttribute('aria-current','page');a.classList.add('on')}else if(a.tagName==='BUTTON'){var orig=null;}});
+  var cs=getComputedStyle(n);if(cs.position==='fixed'){ov.appendChild(k)}else{ov.insertAdjacentElement('afterbegin',k)}}}
+function tick(){placeGN();navFix()}
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});setTimeout(tick,300);addEventListener('hashchange',function(){setTimeout(tick,60)});
+})();
+</script><!--/mp-fix-->
+
+</body></html>

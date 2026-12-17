@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Melbourne 2031</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+
+/* 共用結構（各站用 token 與自己的 CSS 改造） */
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:var(--fs,15px);line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bar,var(--bg))}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+[data-search]{text-align:center;display:inline-grid;place-items:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:inherit}
+p{margin:0}
+.wrap{max-width:var(--maxw,720px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{padding-block:18px 40px}
+.view[hidden]{display:none}
+.eyebrow{font-family:var(--font-l);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.vh{display:flex;flex-direction:column;gap:6px;margin:6px 0 20px}
+.vh h2{font-family:var(--font-h);font-size:30px;line-height:1.25}
+.sub{color:var(--sub);font-size:14px}
+.txt{font-size:14.5px}
+h3.sec{font-family:var(--font-h);font-size:18px;margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
+h3.sec small{font-family:var(--font-l);font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.story{font-family:var(--font-l);font-size:13px;letter-spacing:.06em;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.story i{font-style:normal;color:var(--acc)}
+
+/* 狀態 */
+.st{display:inline-flex;align-items:center;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;font-weight:500;vertical-align:middle;margin-left:6px;font-family:var(--font-b);letter-spacing:0}
+.st-chk{border:1px solid var(--acc);color:var(--acc)}
+.st-cur{border:1px solid var(--sub);color:var(--sub)}
+.st-hist{border:1px dashed var(--sub);color:var(--sub)}
+.st-ok{background:var(--fg);color:var(--bg)}
+.st-alt{border:1px dashed var(--line);color:var(--sub)}
+
+/* 今天模式 */
+.tmode{border:1px solid var(--line);border-radius:var(--r,14px);padding:14px 16px;background:var(--card);margin-bottom:22px;display:flex;flex-direction:column;gap:8px}
+.tm-h{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.tm-k{font-family:var(--font-l);letter-spacing:.2em;font-size:12px;color:var(--acc)}
+.tm-picks{display:grid;grid-template-columns:repeat(var(--nd,5),1fr);gap:6px}
+.tm-picks button{border:1px solid var(--line);border-radius:8px;text-align:center;padding:5px 0;font-family:var(--font-l);font-size:13px}
+.tm-picks button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tm-row{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:14.5px;align-items:baseline}
+.tm-row>span{color:var(--sub);font-size:12.5px}
+.tm-row b{font-weight:600}
+.tm-row b.sm{font-weight:400;font-size:13.5px}
+.tm-row.hi b{color:var(--acc)}
+.tap{cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lnk{color:var(--acc);font-size:14px;padding:6px 0;min-height:36px}
+
+/* 一天 */
+.days{display:flex;flex-direction:column;gap:26px}
+.day{border-top:1px solid var(--line);padding-top:16px}
+.dh{display:grid;grid-template-columns:62px 1fr;gap:14px}
+.dh-n{display:flex;flex-direction:column;font-family:var(--font-l);line-height:1}
+.dh-n span{font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.dh-n b{font-size:40px;font-weight:400}
+.dh-t{min-width:0;display:flex;flex-direction:column;gap:4px}
+.dh-d{font-size:12.5px;color:var(--sub)}
+.mood{align-self:flex-start;font-family:var(--font-l);font-size:10.5px;letter-spacing:.2em;padding:3px 8px;border:1px solid var(--acc);color:var(--acc);border-radius:3px}
+.dh h3{font-family:var(--font-h);font-size:20px;line-height:1.35}
+.line{color:var(--sub);font-size:14px}
+.today-list{margin:14px 0 6px}
+.lbl{font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li>button,.tl li>.row{display:grid;grid-template-columns:52px 1fr 12px;gap:10px;width:100%;padding:7px 0;align-items:start}
+.tl li>.row{grid-template-columns:52px 1fr}
+.tm{font-family:var(--font-l);font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:1px}
+.nm{min-width:0}
+.nm b{font-weight:500}
+.nm small{display:block;color:var(--sub);font-size:13px;line-height:1.55}
+.fx{font-style:normal;font-family:var(--font-l);font-size:10px;letter-spacing:.1em;border:1px dashed var(--sub);color:var(--sub);padding:1px 5px;margin-left:6px;border-radius:3px;vertical-align:middle}
+.tl li.key .nm b{color:var(--acc);font-weight:700}
+.ar{color:var(--sub)}
+.mfc{display:grid;gap:4px;margin:10px 0;font-size:13.5px}
+.mfc div{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:baseline}
+.mfc i{font-style:normal;font-family:var(--font-l);font-size:10.5px;letter-spacing:.08em;text-align:center;padding:2px 0;border-radius:3px}
+.mfc .m i{background:var(--fg);color:var(--bg)}
+.mfc .f i{border:1px solid var(--sub);color:var(--sub)}
+.mfc .c i{border:1px dashed var(--acc2,var(--acc));color:var(--acc2,var(--acc))}
+.more-btn{display:flex;justify-content:space-between;width:100%;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:14px;color:var(--sub);min-height:44px;align-items:center}
+.dbody section{margin-top:18px}
+.dbody h4{font-family:var(--font-h);font-size:15px;margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:4px 0}
+.cn{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--card);line-height:1.3}
+.cn b{font-size:13px;font-weight:500}
+.cn small{font-size:11px;color:var(--sub)}
+.cn.end{border-color:var(--acc)}
+.cl{width:16px;height:1px;background:var(--sub)}
+.pick{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--card);font-size:14px}
+.pk-l{font-family:var(--font-l);font-size:10.5px;letter-spacing:.16em;color:var(--acc);white-space:nowrap}
+.bk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.bk-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.bk-tabs button{text-align:center;padding:8px 4px;font-size:13px;border-bottom:1px solid var(--line);min-height:40px}
+.bk-tabs button.on{background:var(--fg);color:var(--bg)}
+.bk-body{padding:10px 12px;font-size:14px}
+.bk-when{padding:0 12px 10px;font-size:12px;color:var(--sub)}
+
+/* 地圖 */
+.dsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dsel button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;min-height:36px}
+.dsel button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mcard{border:1px solid var(--line);border-radius:var(--r,14px);padding:14px 16px;background:var(--card);margin-bottom:12px}
+.mcard h3{font-family:var(--font-h);font-size:17px;margin:2px 0 8px}
+.fullmap{border:1px solid var(--line);border-radius:var(--r,14px);background:var(--card);padding:0 12px}
+.fullmap summary{padding:12px 0;cursor:pointer;font-size:14px;color:var(--acc)}
+.mwrap{overflow:hidden}
+.msvg{display:block;width:100%;height:auto;max-height:440px}
+.ml{fill:none;stroke-width:3;stroke-linecap:round;opacity:.85}
+.msvg.dim .ml{opacity:.15}.msvg.dim .ml.hl{opacity:1;stroke-width:4}
+.mn circle{fill:var(--card);stroke:var(--fg);stroke-width:1.6}
+.mn.base circle{stroke:var(--acc);stroke-width:3}
+.mn text{font-size:11px;fill:var(--fg);font-family:var(--font-b)}
+.mn text.sub{font-size:9px;fill:var(--sub)}
+.msvg.dim .mn{opacity:.3}.msvg.dim .mn.hl{opacity:1}
+.mn{cursor:pointer}
+
+/* 美食・購物 */
+.taste{display:grid;gap:0}
+.tst{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.tst b{font-family:var(--font-h);font-size:17px}
+.tst .loc{font-size:12px;color:var(--sub);align-self:center;text-align:right}
+.tst p{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.tst .when{grid-column:1/-1;font-size:12px;color:var(--acc)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.fc b{font-size:14.5px}
+.fc span{font-size:11.5px;color:var(--acc)}
+.fc small{font-size:12.5px;color:var(--sub);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slist,.list{display:flex;flex-direction:column}
+.si,.item{display:grid;grid-template-columns:1fr 14px;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);width:100%;align-items:center}
+.si span,.item span{min-width:0}
+.si b,.item b{font-weight:500;display:block}
+.si small,.item small{display:block;color:var(--sub);font-size:12.5px}
+
+/* 住宿 */
+.stays{display:flex;flex-direction:column;gap:22px}
+.leg{border:1px solid var(--line);border-radius:var(--r,14px);padding:16px;background:var(--card)}
+.leg-h{display:flex;flex-direction:column;gap:2px}
+.nights{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.leg h3{font-family:var(--font-h);font-size:20px}
+.why{margin:10px 0;font-size:14.5px}
+.why span{display:block;font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.cond{margin:0 0 10px;padding-left:18px;font-size:13.5px;color:var(--sub)}
+.hotel{border-top:1px solid var(--line)}
+.hotel summary{padding:10px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hotel summary::-webkit-details-marker{display:none}
+.fields{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:13.5px;margin:0 0 10px}
+.fields dt{color:var(--sub)}
+.fields dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.links a{border:1px solid var(--fg);border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none}
+.links a.pri{background:var(--fg);color:var(--bg)}
+
+/* 交通 */
+.flights .fl{border-top:1px solid var(--line);padding:12px 0}
+.fl-h{display:flex;align-items:center;gap:6px}
+.fl-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:6px 0}
+.ap{font-family:var(--font-l);font-size:20px}
+.fl-l{height:1px;border-top:1px dashed var(--sub)}
+.ref{font-size:13px;color:var(--sub);margin-top:6px}
+.ref .st{margin-left:0;margin-right:4px}
+.alert{border-left:3px solid var(--acc);padding:8px 12px;background:var(--card);font-size:14px;margin-bottom:8px}
+.routes{display:flex;flex-direction:column;gap:12px}
+.rt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.rt-h{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.rt-h span{color:var(--sub);font-size:13px;white-space:nowrap}
+.note-box{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.note-box b{display:block;margin-bottom:4px}
+
+/* 天氣 */
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wx div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.wx b{display:block;font-family:var(--font-l);font-size:30px;line-height:1.1;font-weight:400}
+.wx span{font-size:12px;color:var(--sub)}
+.src{font-size:12.5px;color:var(--sub);margin-top:8px}
+.src .st{margin-left:0}
+.wear{display:grid;gap:10px}
+@media (min-width:760px){.wear{grid-template-columns:repeat(3,1fr)}}
+.wr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.wr ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.bklist{display:flex;flex-direction:column}
+.bkl{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bkl b{grid-row:span 2;font-family:var(--font-l);font-weight:400}
+.bkl i{font-style:normal;font-family:var(--font-l);color:var(--acc);margin-right:6px}
+
+/* 備忘 */
+.checks{display:flex;flex-direction:column}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.ck b{display:block;font-weight:500}
+.ck small{display:block;color:var(--sub);font-size:13px}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{padding:11px 0;cursor:pointer;font-weight:500}
+.acc .txt{padding-bottom:12px}
+.srcs{padding-left:18px;font-size:13.5px}
+
+/* 跳出卡 */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:86vh;overflow:auto;background:var(--sheet,var(--card));color:var(--fg);border-radius:18px 18px 0 0;max-width:720px;margin:0 auto;
+ transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.grab{position:sticky;top:0;background:inherit;padding:10px 0 4px;display:flex;justify-content:flex-end;z-index:2}
+.xbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-align:center}
+.sheet h2{font-family:var(--font-h);font-size:22px;line-height:1.3}
+.sheet .jp{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.sheet h5{margin:16px 0 6px;font-family:var(--font-l);font-size:11px;letter-spacing:.16em;color:var(--acc);font-weight:400;text-transform:uppercase}
+.sheet ul{margin:0;padding-left:18px;font-size:14px}
+.sheet .txt{margin-top:8px}
+.toc{display:flex;flex-direction:column;margin-top:10px}
+.toc a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.toc span{font-family:var(--font-l);color:var(--sub);font-size:13px}
+.toc b{font-family:var(--font-h);font-size:17px;font-weight:500}
+.toc small{font-family:var(--font-l);font-size:12px;color:var(--sub);letter-spacing:.08em}
+
+/* 搜尋 */
+.srch{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+.srch.on{display:flex}
+.sbar{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.sbar input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--fg)}
+.res{overflow:auto;flex:1;padding:6px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.grp{font-family:var(--font-l);font-size:11px;letter-spacing:.16em;color:var(--acc);margin:16px 0 2px}
+.hint{color:var(--sub);font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qh{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.foot{font-size:12px;color:var(--sub);text-align:center;padding:10px 0 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 高容錯行程 ===== */
+.pr{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;font-weight:500;white-space:nowrap}
+.pr-c{background:var(--fg);color:var(--bg)}
+.pr-o{border:1px solid var(--sub);color:var(--sub)}
+.pr-x{border:1px dashed var(--sub);color:var(--sub)}
+.nn{border:1px solid var(--acc);border-radius:var(--r,14px);padding:12px 14px;margin:14px 0;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.nn-now{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+.nn-now select{width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:15px;padding:0 8px}
+.nn-next{display:flex;flex-direction:column;gap:4px}
+.nn-next .k{font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.nn-next>b{font-family:var(--font-h);font-size:19px;line-height:1.3}
+.nn-t{font-size:13px;color:var(--sub)}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:4px 0;font-size:14px}
+.steps span{padding:2px 10px;border-left:2px solid var(--acc)}
+.steps i{font-style:normal;color:var(--sub);font-size:11px;padding-left:6px;line-height:1.1}
+.steps em{font-style:normal;font-size:12px;color:var(--sub);margin-top:4px}
+.go1{font-size:13.5px;color:var(--sub)}
+.nn-do{font-size:14px}
+.nn-after,.nn-skip{font-size:13px;color:var(--sub)}
+.nn-skip{border-left:2px dashed var(--sub);padding-left:8px}
+.nn-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.nn-btn button{border:1px solid var(--fg);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.nn-btn button:first-child{background:var(--fg);color:var(--bg)}
+.adj{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
+.adj button{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--fg);min-height:36px}
+.adj button.on{border-color:var(--acc);color:var(--acc)}
+.adj-r{font-size:13.5px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.adj-l{list-style:none;margin:6px 0 0;padding:0}
+.adj-l li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.adj-l em{font-style:normal;font-size:12.5px;white-space:nowrap}
+.adj-l li.keep em{color:var(--fg)}.adj-l li.short em{color:var(--acc)}.adj-l li.drop{opacity:.6}.adj-l li.drop span{text-decoration:line-through}
+.skel{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:13.5px}
+.skel li{display:inline-flex;gap:4px;align-items:baseline}
+.skel li:not(:last-child)::after{content:"→";color:var(--sub);margin:0 6px}
+.skel li span{font-family:var(--font-l);font-size:11.5px;color:var(--sub)}
+.skel li.sk-x{color:var(--sub)}
+.skel li.k-meal{color:var(--acc)}
+.modes{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:flex-start;flex-wrap:wrap}
+.seg button{padding:6px 14px;font-size:13.5px;min-height:36px}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.mode-h{font-size:13px;color:var(--sub)}
+.stops{list-style:none;margin:6px 0 0;padding:0}
+.sp{border-bottom:1px solid var(--line)}
+.sp summary{display:grid;grid-template-columns:48px 1fr 16px;gap:10px;padding:10px 0;cursor:pointer;list-style:none;align-items:start}
+.sp summary::-webkit-details-marker{display:none}
+.sp .pm{color:var(--sub);font-size:14px}
+.sp details[open] .pm{transform:rotate(45deg)}
+.sp.past{opacity:.5}
+.sp.k-meal .nm b{color:var(--acc)}
+.sp.ins{background:linear-gradient(90deg,var(--card),transparent)}
+.alt-t{font-size:10.5px;margin-left:6px;padding:2px 6px;border-radius:3px;background:var(--acc);color:var(--bg)}
+.sd{padding:0 0 12px 58px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:420px){.sd{padding-left:0}}
+.dt-go .k{font-size:12px;color:var(--sub)}
+.meal{display:grid;gap:6px} .meal .ml-h{font-size:11px;color:var(--sub);letter-spacing:.04em} .meal a{color:var(--acc)}
+.meal div{display:grid;grid-template-columns:64px 1fr;gap:2px 8px;font-size:14px}
+.meal small{grid-column:2;font-size:12.5px;color:var(--sub)}
+.ml-k{font-size:11px;color:var(--acc);padding-top:3px}
+.tired,.shopins{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.tired h5,.shopins h5{margin:0 0 8px;font-family:var(--font-h);font-size:15px;font-weight:600}
+.si2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--line)}
+.si2 b{display:block;font-weight:500;font-size:14px}.si2 small{font-size:12.5px;color:var(--sub)}
+.si2 button{border:1px solid var(--fg);border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px}
+.si2 button.on{background:var(--fg);color:var(--bg)}
+.band{margin-top:10px}
+.band-l{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.summary{display:flex;flex-direction:column;gap:12px}
+.sm-feel{font-family:var(--font-h);font-size:18px;line-height:1.5}
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+@media (max-width:420px){.sm-grid{grid-template-columns:1fr}}
+.sm-grid h5{margin:0 0 4px;font-size:12px;color:var(--acc);font-weight:500;letter-spacing:.06em}
+.sm-grid ul{margin:0;padding-left:18px;font-size:13.5px}.sm-grid p{font-size:13.5px}
+.cmp-g{display:grid;gap:10px}
+@media (min-width:640px){.cmp-g{grid-template-columns:1fr 1fr}}
+.cmp-o{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.cmp-o.pick{border-color:var(--acc)}
+.cmp-o .pk{font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--acc);color:var(--bg)}
+.cmp-o ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.cmp .txt{margin-top:10px}
+.worth{display:grid;gap:8px}
+.wt{border-bottom:1px solid var(--line);padding:8px 0}.wt b{font-family:var(--font-h)}.wt p{font-size:13.5px;color:var(--sub)}
+.fday{padding:12px 0;border-bottom:1px solid var(--line)}
+.fd-n{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.fm{margin-top:8px}.fm-t{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+details.rt summary{list-style:none;cursor:pointer}
+details.rt summary::-webkit-details-marker{display:none}
+details.rt .txt{margin-top:8px}
+.bkl{grid-template-columns:52px 1fr auto}
+
+.mytrips{font-size:12.5px;text-decoration:none;color:var(--sub);white-space:nowrap;margin-right:10px;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+
+.nn-next .pr,.nn-next .st{align-self:flex-start;margin-left:0}
+.adj-l li{align-items:baseline}
+.adj-l li span{flex:none;max-width:48%}
+.adj-l em{white-space:normal;text-align:right}
+
+/* ---- 首頁（統整）共用骨架；顏色字體由各站 .ov 的 --ov-* 決定 ---- */
+.ov{--ov-bg:var(--bg);--ov-ink:var(--fg);--ov-mut:var(--sub);--ov-ac:var(--acc);--ov-p:var(--p1);--ov-card:var(--card);--ov-line:var(--line);--ov-h:var(--font-h);--ov-r:14px;background:var(--ov-bg);color:var(--ov-ink);min-height:100vh;padding-bottom:40px}
+#app[hidden],.ov[hidden]{display:none!important}
+.ov-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--ov-p);color:#fff}
+.ov-top a{color:inherit;font-size:13px;text-decoration:none}.ov-top b{flex:1;text-align:center;font-family:var(--ov-h);font-size:16px}.ov-top button{color:inherit;font-size:18px;min-width:34px;min-height:34px}
+.ov-hero{position:relative;padding:22px 16px 6px}.ov-eb{margin:0 0 6px;font-size:12px;color:var(--ov-mut);letter-spacing:.08em}
+.ov-hero>h1{margin:0;font-family:var(--ov-h);font-size:34px;line-height:1.15;color:var(--ov-ink)}.ov-hero>h1 span{display:block;font-size:15px;font-weight:500;color:var(--ov-mut);margin-top:6px;letter-spacing:.02em}
+.ov-cd{display:flex;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px;background:var(--ov-p);color:#fff;border-radius:var(--ov-r)}
+.ov-cd p{margin:0;display:flex;flex-direction:column;align-items:center;min-width:72px}.ov-cd p b{font-family:var(--ov-h);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.ov-cd p small{font-size:11.5px;opacity:.85;margin-top:4px}
+.ov-cd div{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.45;border-left:1px solid rgba(255,255,255,.35);padding-left:14px}
+.ov>section{margin:22px 16px 0}.ov>section>h2{margin:0 0 10px;font-family:var(--ov-h);font-size:20px;line-height:1.3;color:var(--ov-ink)}
+.ov-in p{margin:0 0 10px;font-size:15px;line-height:1.8}.ov-in .ov-feel{font-size:16.5px;font-weight:700;line-height:1.65}
+.ov-rt ol{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-rt li{display:flex;flex-direction:column;padding:8px 12px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r)}
+.ov-rt li.ar{padding:0;background:none;border:0;color:var(--ov-ac);font-weight:700}.ov-rt li b{font-size:14.5px}.ov-rt li small{font-size:12px;color:var(--ov-mut)}
+.ov-rt>p{margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--ov-mut)}.ov-fl{font-size:13px!important}.ov-fl b{margin-right:6px;color:var(--ov-ink)}
+.ov-dy ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ov-line)}.ov-dy a{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--ov-line);text-decoration:none;color:var(--ov-ink)}
+.ov-dy i{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--ov-ac);color:#fff;font-family:var(--ov-h)}
+.ov-dy span{display:flex;flex-direction:column}.ov-dy small{font-size:12px;color:var(--ov-mut)}.ov-dy b{font-size:15px;line-height:1.45}
+.ov-wx>div{display:flex;gap:8px;margin-bottom:8px}.ov-wx>div p{flex:1;margin:0;padding:10px 6px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r);text-align:center}.ov-wx>div b{display:block;font-family:var(--ov-h);font-size:21px}.ov-wx>div small{font-size:11.5px;color:var(--ov-mut)}
+.ov-wx>p{margin:0 0 8px;font-size:14px;line-height:1.7}.ov-wx dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px;line-height:1.6}.ov-wx dt{font-weight:700;color:var(--ov-ac)}.ov-wx dd{margin:0}
+.ov-ss ul{list-style:none;margin:0;padding:0}.ov-ss li{padding:9px 0;border-bottom:1px solid var(--ov-line);font-size:14px;line-height:1.65}.ov-ss b{margin-right:8px;color:var(--ov-ac)}
+.ov-tr{display:grid;gap:10px}.ov-tr h2{margin-bottom:0}.ov-tr>div{padding:12px 14px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r)}.ov-tr h3{margin:0 0 4px;font-size:13px;color:var(--ov-ac)}.ov-tr ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}.ov-tr p{margin:0;font-size:14px;line-height:1.7}
+.ov-go{display:block;margin:26px 16px 0;padding:15px;border-radius:var(--ov-r);background:var(--ov-ac);color:#fff;text-align:center;font-weight:700;font-size:16px;text-decoration:none}
+.ov-more{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 0}.ov-more a,.ov-more button{padding:8px 14px;text-align:center;border-radius:999px;border:1px solid var(--ov-line);background:var(--ov-card);color:var(--ov-ink);font-size:13.5px;text-decoration:none}
+#app .ov-home{align-self:center;flex:0 1 auto;margin:0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-h);font-weight:700;font-size:15px;text-decoration:none;color:inherit;padding:0 6px;border:0;background:none}
+.ov-tl{cursor:pointer}
+
+:root{--bg:#F5F1EA;--fg:#23201C;--sub:#6C655C;--line:#DDD4C6;--card:#FFFCF7;--acc:#C2572B;--p1:#23464F;--p2:#2F6E7E;--r:6px;--bar:#F5F1EA;--topbg:rgba(245,241,234,.95);
+ --navbg:#23201C;--navfg:#B8AFA2;--navon:#E2A54A;--navonfg:#FFFFFF;--mbg:#23464F;--mfg:#F5F1EA;--mk:#E2A54A;--micon:radial-gradient(circle,#F5F1EA 0 30%,#C2572B 32% 58%,#23201C 60%);
+ --jline:linear-gradient(#2F6E7E,#E2A54A,#C2572B);--t1:#F2E2CC;--t2:#E2ECEC;--herobg:#E8DCC8;--heroh:300px;
+ --font-h:"DM Serif Display","Noto Serif TC",serif;--font-b:"Noto Sans TC","PingFang TC",sans-serif;--font-l:"Inter",sans-serif;color-scheme:light}
+:root{--mb-green:#2F6B45;--mb-gold:#E3B04B;--mb-stone:#3B4048;--mb-cream:#F3EEE2}
+body{background:var(--mb-cream);color:#23201C;font-family:var(--font-b);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.mb-hero{position:relative;height:min(62svh,500px);min-height:420px;overflow:hidden}
+.mb-art{position:absolute;inset:0;width:100%;height:100%}
+.mb-tl{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 18px 0}.mb-tl .mytrips,.mb-tl button{color:#23201C;font-weight:600;font-size:13px}
+.mb-hero h1{position:absolute;left:18px;top:52px;margin:0;font-family:"Josefin Sans",sans-serif;font-weight:700;font-size:48px;letter-spacing:.02em;color:#23201C}
+.mb-sub{position:absolute;left:18px;top:122px;margin:0;font-size:13.5px;color:#3B4048}
+.mb-tram{animation:mbTram 1.4s ease-out both}@keyframes mbTram{from{transform:translateX(-260px)}to{transform:none}}@media (prefers-reduced-motion:reduce){.mb-tram{animation:none}}
+.mb-ph{display:flex;justify-content:space-between;max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px 0}.mb-ph .mytrips,.mb-ph button{font-size:13px;font-weight:600;color:#23201C}
+.mb-sec{max-width:640px;margin:0 auto;padding:24px 18px 10px}
+.mb-sec h2{font-family:"Josefin Sans","Noto Sans TC",sans-serif;font-weight:700;font-size:23px;margin:0 0 10px;color:var(--mb-green)}
+.mb-sec h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;margin:22px 0 8px}
+.mb-p{font-size:14.5px;line-height:1.8;margin:0 0 10px;color:#3E3A34}
+.mb-svg{width:100%;height:auto;display:block;font-family:var(--font-b)}
+.mb-svg .ring{fill:none;stroke:#D6CDBA;stroke-dasharray:3 4}
+.mb-svg .sp{cursor:pointer}.mb-svg .sp line{stroke:var(--mb-green);stroke-width:2.5;opacity:.4}.mb-svg .sp circle{fill:#fff;stroke:var(--mb-green);stroke-width:2.5}
+.mb-svg .sp .n{font-size:12px;font-weight:700;fill:var(--mb-green);text-anchor:middle}.mb-svg .sp .l{font-size:11.5px;fill:#23201C}
+.mb-svg .sp.on line{opacity:1;stroke:#C58C2E;stroke-width:4}.mb-svg .sp.on circle{fill:#E3B04B;stroke:#C58C2E}.mb-svg .sp.on .n{fill:#23201C}.mb-svg .sp.on .l{font-weight:700}
+.mb-svg .hub{fill:var(--mb-green)}.mb-svg .hub-t{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.mb-svg .hub-s{fill:#fff;opacity:.8;font-size:10px;text-anchor:middle}
+.mb-rhythm{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;align-items:end;height:70px;margin:8px 0 14px}
+.mb-rhythm button{display:grid;align-content:end;justify-items:center;border-radius:6px 6px 2px 2px;background:#E2DAC8;color:#23201C;padding:4px 0}
+.mb-rhythm .r0{height:34%}.mb-rhythm .r1{height:52%}.mb-rhythm .r2{height:76%}.mb-rhythm .r3{height:100%}.mb-rhythm b{font-family:"Josefin Sans",sans-serif;font-size:15px}.mb-rhythm small{font-size:9.5px}
+.mb-rhythm .on{background:var(--mb-green);color:#fff}
+.mb-day{background:#fff;border-top:5px solid var(--mb-gold);padding:14px 16px}
+.mb-k{font-family:"Josefin Sans",sans-serif;font-size:12px;letter-spacing:.06em;color:#8A6A2E}.mb-day h3{margin:2px 0 6px;font-size:20px}
+.mb-how{font-size:14px;margin:0 0 8px}.mb-how b{font-size:11px;background:var(--mb-green);color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px}
+.mb-chain{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13.5px;margin:0 0 10px}.mb-chain span{padding:3px 10px;border-radius:999px;background:var(--mb-cream);cursor:pointer}.mb-chain i{font-style:normal;color:#8A8F96}
+.mb-day blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid #C58C2E;font-weight:700}.mb-day blockquote small{display:block;font-weight:400;font-size:12.5px;color:#6C655C}
+.mb-go{width:100%;padding:12px;border-radius:6px;background:var(--mb-green);color:#fff;font-size:14.5px}
+.mb-tk{margin:0;background:#fff;border:2px solid var(--mb-stone);padding:4px 14px}
+.mb-tk>div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #CFC6B4}.mb-tk>div:last-child{border:0}
+.mb-tk dt{font-weight:700;color:var(--mb-green);font-size:14px}.mb-tk dd{margin:0;font-size:13.5px;line-height:1.6;color:#5C564D}.mb-tk dd b{display:block;color:#23201C;font-size:15px}.mb-tk small{display:block;font-size:12px;color:#8A8276}
+.mb-wx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.mb-wx div{display:grid;justify-items:center;padding:12px 4px;background:var(--mb-green);color:#fff}.mb-wx b{font-family:"Josefin Sans",sans-serif;font-size:24px}.mb-wx small{font-size:11px;opacity:.85}
+.mb-li{list-style:none;margin:0;padding:0}.mb-li li{padding:9px 0;border-bottom:1px solid #DDD4C6;font-size:13.5px;line-height:1.6;color:#5C564D}.mb-li b{display:block;font-size:15px;color:#23201C}
+.mb-food{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mb-food p{margin:0;padding:12px;background:#fff;border-left:4px solid var(--mb-gold);font-size:12.5px;line-height:1.55;color:#5C564D}.mb-food b{display:block;font-family:"Josefin Sans","Noto Sans TC",sans-serif;font-size:16px;color:#23201C}
+.hx{margin-bottom:14px}.hx h3{font-size:15px;margin:10px 0 6px;display:flex;justify-content:space-between;align-items:baseline}.hx h3 small{font-size:11px;color:#8A8276;font-weight:400;font-family:var(--font-b)}
+.hx details{background:#fff;margin-bottom:6px;padding:0 12px;border-left:4px solid var(--mb-green)}.hx summary{cursor:pointer;padding:11px 0;display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.hx dl{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:0 0 8px;font-size:13px;line-height:1.55}.hx dt{color:#8A8276}.hx dd{margin:0}.hx details>a{display:inline-block;font-size:13px;color:var(--mb-green);margin-bottom:10px}.hx-src{font-size:12px;color:#8A8276}
+.mb-more{display:grid;margin-top:14px;border-top:2px solid var(--mb-stone)}.mb-more button{text-align:left;padding:13px 0;border-bottom:1px solid #DDD4C6;font-size:15px;font-weight:600}
+.mb-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#1E1E1E}
+.mb-nav a{text-align:center;padding:9px 2px;font-family:monospace,var(--font-b);font-size:13px;color:#8A7A50;text-decoration:none;border-radius:3px;background:#2A2A2A}
+.mb-nav a[aria-current=page]{color:#F2B33D;background:#111;box-shadow:inset 0 0 0 1px #F2B33D}
+.mb-sec>h3{margin-top:26px}
+.rx-in{font-size:13px;line-height:1.7;color:#5C564D;margin:16px 0 0}
+.rx h4{font-size:13px;color:#2F6B45;margin:16px 0 4px}
+.rx ul{list-style:none;margin:0;padding:0}.rx li{padding:11px 0;border-bottom:1px solid #DDD4C6;font-size:13.5px;line-height:1.6;color:#23201C}
+.rx a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;text-decoration:none;color:#23201C}.rx a b{font-size:15px}.rx a b::after{content:" ↗";font-size:11px;color:#C2572B}
+.rx a i{font-style:normal;font-size:12px;color:#6C655C}.rx span{display:block;color:#5C564D}.rx small{display:block;font-size:12px;color:#C2572B;font-weight:700}
+.rx-src{font-size:12px;line-height:1.6;color:#5C564D;margin:14px 0 0;padding:10px 12px;background:#EFE6D6;border-radius:4px}
+
+.ov .ov-hero{padding:0}.ov .mb-hero{margin:0}
+
+
+/* 日期快捷：當天頁內的一排天數，捲動時固定在上方，不用回到頂端換天 */
+.mb-dq{position:sticky;top:0;z-index:6;display:flex;gap:5px;overflow-x:auto;padding:8px 2px;margin:8px 0 10px;background:#f3efe6;scrollbar-width:none}
+.mb-dq::-webkit-scrollbar{display:none}
+.mb-dq-b{flex:0 0 auto;min-width:40px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 6px 4px;border:1px solid #1d4e56;background:transparent;color:#1d4e56;font:inherit;cursor:pointer;border-radius:4px}
+.mb-dq-b b{font-family:var(--font-h,serif);font-weight:400;font-size:17px;line-height:1.1}
+.mb-dq-b small{font-size:10px;line-height:1.2;opacity:.75}
+.mb-dq-b[aria-current="true"]{background:#1d4e56;color:#ffffff;opacity:1}
+.mb-dq-b:focus-visible{outline:2px solid #1d4e56;outline-offset:2px}
+</style></head><body class="L-melbourne">
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"><button class="xbtn" id="closeSheet" aria-label="關閉">✕</button></div><div id="sheetBody"></div></div>
+<div class="srch" id="srch" role="dialog" aria-label="搜尋"><div class="sbar"><input id="q" type="search" placeholder="搜尋景點、美食、交通…" autocomplete="off"><button class="xbtn" id="closeSearch" aria-label="關閉搜尋">✕</button></div><div class="res" id="res"></div></div>
+<script>
+const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const GS=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+/* 行程節點：S(時間, 地點id或名稱, 到了做什麼, {go:'步驟|步驟', mv:'移動時間', stay:'建議停留', pr:'c 核心/o 可放棄/x 有時間再去', kind:'sight/meal/move/rest/hotel/shop/free',
+   why, worth, rain, who, skip:'不去的話', short:'縮短版', drop:'放棄條件', meal:[[主選,說明],[替代,說明]], early:'提早時', band}) */
+const S=(t,p,a,o)=>Object.assign({t,p,a,pr:'c',kind:'sight'},o||{});
+const TRIP={"id": "mel2031", "short": "Melbourne 2031", "tz": 11, "itinTitle": "春天的墨爾本八天", "story": ["長途飛行", "市區", "動物園", "大洋路", "休息", "蒸汽火車", "企鵝", "回家"], "pickLabel": "MELBOURNE TASTE", "tipLabel": "帶孩子的提醒", "normalLabel": "晴天版", "mainline": "第一次比較完整的長程旅行：一間飯店住到底，市區坐免費電車，遠的地方交給一日團。", "who": "一家三口；小沐 6 歲 1 個月，長途飛行後第一天只排輕鬆的", "searchHints": ["動物園", "企鵝", "大洋路", "咖啡", "電車", "雨天"], "syn": [["雨|室內", ["水族館", "科學館", "市場"]], ["動物|企鵝|無尾熊", ["動物園", "企鵝", "大洋路"]], ["吃|咖啡", ["咖啡", "市場", "甜甜圈"]]], "summary": {"feel": "一趟不用自己開車的長程旅行：市區住一間，遠的地方交給一日團，每兩天排一個休息日。", "best": ["動物園的袋鼠", "日落後的小企鵝", "蒸汽火車把腳伸出窗外"], "tiring": ["D3 大洋路 12 小時", "D6 企鵝團晚歸"], "firstCut": "D6 上午的聖基爾達；再來是 D2 傍晚的河邊散步。", "prep": ["大洋路一日團、企鵝半日團", "myki 或感應信用卡", "長途飛行的孩子用品"], "buy": ["Tim Tam", "羊毛製品", "蜂蜜"], "photo": ["十二使徒岩", "蒸汽火車", "市場甜甜圈車"], "weather": ["大洋路（風雨）", "企鵝遊行（雨衣）", "兒童花園"]}, "food": {"label": "Melbourne Taste", "title": "咖啡城市", "intro": "咖啡、市場、各國料理；孩子可以吃的很多。", "taste": [{"name": "Flat white", "local": "", "why": "墨爾本的咖啡。", "when": "每天"}, {"name": "果醬甜甜圈", "local": "Jam Donut", "why": "市場老牌。", "when": "D1"}, {"name": "炸魚薯條", "local": "Fish & Chips", "why": "海邊必吃。", "when": "D2、D6"}, {"name": "Meat pie", "local": "", "why": "澳洲國民點心。", "when": "隨時"}, {"name": "司康", "local": "Scone", "why": "山上茶屋。", "when": "D5"}]}, "shop": {"title": "這趟值得買的", "intro": "超市與市場最好買。", "worth": [["Tim Tam", "Woolworths、Coles"], ["Haigh's 巧克力", "Block Arcade"], ["Koko Black", "Royal Arcade"], ["T2 茶、Aesop", "市中心各處"], ["木瓜霜", "Chemist Warehouse"], ["羊毛製品", "市中心"]], "groups": [{"name": "市中心", "items": ["qvm"]}]}, "stay": {"strategy": "6 nights / 1 hotel", "summary": "市中心免費電車區一間住到底；大洋路、企鵝、蒸汽火車都從市區出發，不用換飯店。", "legs": [{"nights": "6 NIGHTS", "where": "市中心（Flinders Street 一帶）", "why": "為了一日團集合點與電車：所有團都在市中心集合。", "cond": ["免費電車區內", "家庭房或公寓式飯店（有小廚房）", "附近有超市", "Google 評價 4.3 以上；三人房 15㎡ 以上（公寓式優先）"], "hotels": [{"name": "Treasury on Collins Hotel", "st": "備選", "f": [["位置", "394 Collins St，市中心；走到 Flinders Street 站約 10 分"], ["房間", "公寓式，有廚房（面積訂房時確認）"], ["Google 評價", "4.7（約 690 則）"], ["適合", "一家三口住 6 晚，可以自己煮早餐、洗衣"], ["價格", "2031 待確認"]], "map": "Treasury on Collins Hotel Melbourne"}, {"name": "Quay West Suites Melbourne", "st": "備選", "f": [["位置", "Southbank 河岸，過 Princes Bridge 到 Flinders Street 站約 8–10 分"], ["房間", "家庭公寓房型，有廚房"], ["Google 評價", "4.6（約 970 則）"], ["適合", "房間大、河景；晚上沿河散步回來"], ["價格", "2031 待確認"]], "map": "Quay West Suites Melbourne"}, {"name": "DoubleTree by Hilton Melbourne Flinders Street", "st": "備選", "f": [["位置", "270 Flinders St，就在 Flinders Street 站旁"], ["房間", "一般飯店房型（面積訂房時確認，選 15㎡ 以上）"], ["Google 評價", "4.3（約 1,670 則）"], ["適合", "一日團集合、電車最近"], ["價格", "2031 待確認"]], "map": "DoubleTree by Hilton Melbourne Flinders Street"}]}], "src": "2026/11 查詢，經 Wanderlog 轉載的 Google 評價"}, "flights": {"alert": "桃園⇄墨爾本是否有直飛要看 2031 年班表；夜班機去、日間班機回。", "out": {"label": "去程（前一晚）", "from": "TPE", "to": "MEL", "st": "待確認", "text": "晚上出發，早上到，孩子在飛機上睡。", "ref": "現有航線參考：桃園⇄墨爾本直飛（中華航空，季節性）"}, "back": {"label": "回程 10/26（日）", "from": "MEL", "to": "TPE", "st": "待確認", "text": "上午起飛、晚上到。", "ref": ""}, "note": "不虛構 2031 航班號碼。"}, "transport": {"title": "電車＋一日團", "intro": "市中心免費電車區；遠的地方都跟團，不自己長途開車。", "routes": [{"name": "機場 → 市中心", "time": "30 分", "go": "SkyBus|南十字星車站", "tip": ""}, {"name": "市中心 → 動物園", "time": "20 分", "go": "電車 58 號", "tip": "myki 或感應卡。"}, {"name": "市中心 → Belgrave", "time": "1 小時 10 分", "go": "火車 Belgrave 線", "tip": ""}], "car": "不租車：大洋路單程 4 小時以上，跟團最輕鬆。"}, "weather": {"title": "十月的墨爾本", "intro": "春天，白天舒服、早晚涼；一天四季，常有陣雨。", "nums": [["21°", "平均最高"], ["11°", "平均最低"], ["約 66", "雨量 mm／月"]], "src": "BOM Melbourne (Olympic Park) 歷年平均", "wear": [["白天", ["長袖＋薄外套", "防曬（紫外線強）"]], ["晚上・企鵝", ["羽絨背心或厚外套", "雨衣"]]]}, "notes": {"checks": [["日期", "2031/10/19–10/26（十年規劃建議 10 月春天，待確認）", "待確認"], ["航班", "2031 班表待確認。", "待確認"], ["一日團", "大洋路、企鵝。", "待確認"], ["簽證", "澳洲 ETA。", "待確認"]], "tips": [["紫外線", "澳洲紫外線強，孩子一定擦防曬、戴帽子。"], ["ETA", "出發前申請澳洲電子旅行許可。"]]}, "sources": [["Visit Melbourne", "https://www.visitmelbourne.com/"], ["Phillip Island Nature Parks", "https://www.penguins.org.au/"], ["Puffing Billy", "https://puffingbilly.com.au/"]], "ia": {"type": "城市基地＋一日遊 × 親子", "trips": [[2, "墨爾本動物園", "市區電車"], [3, "大洋路・十二使徒岩", "一日團，車程長"], [4, "休息日", "植物園兒童花園玩水"], [5, "普芬比利蒸汽火車", "火車穿過森林"], [6, "菲利普島企鵝", "傍晚出發，晚歸"], [7, "自由日", "想去哪就去哪"]], "nav": [["home", "首頁"], ["trips", "一日遊"], ["days", "行程"], ["map", "路線"]], "views": {"trips": {"title": "一日遊與市區日", "en": "From the City", "sub": "住同一間，每天從市中心出發；遠的一日遊和輕鬆的市區日交錯排。", "blocks": ["trips", ["route", "怎麼去"]]}}}, "places": {"mel": {"cat": "交通", "name": "墨爾本機場", "local": "Melbourne Airport", "area": "機場", "st": "目前資訊", "brief": "SkyBus 到南十字星車站約 30 分，或計程車 30 分。", "lat": -37.669, "lng": 144.841}, "cbd": {"cat": "住宿", "name": "市中心飯店（免費電車區）", "local": "Melbourne CBD", "area": "市中心", "st": "待確認", "brief": "一間住到底：免費電車區內，Flinders Street 與南十字星車站都近。", "map": "Flinders Street Melbourne hotel", "lat": -37.8136, "lng": 144.9631}, "qvm": {"cat": "美食", "name": "維多利亞女王市場", "local": "Queen Victoria Market", "area": "市中心", "st": "目前資訊", "brief": "大型露天市場：熟食、水果、甜甜圈車。週一、三休市（以官網為準）。", "map": "Queen Victoria Market", "lat": -37.8136, "lng": 144.9631}, "zoo": {"cat": "親子", "name": "墨爾本動物園", "local": "Melbourne Zoo", "area": "帕克維爾", "st": "目前資訊", "brief": "澳洲動物區有袋鼠、無尾熊、鴨嘴獸；兒童農場可以摸小動物。", "stay": "半天", "map": "Melbourne Zoo", "lat": -37.7841, "lng": 144.9515}, "sealife": {"cat": "親子", "name": "SEA LIFE 墨爾本水族館", "local": "SEA LIFE Melbourne", "area": "南岸", "st": "目前資訊", "brief": "亞拉河邊的水族館，國王企鵝館。雨天備案。", "map": "SEA LIFE Melbourne Aquarium", "lat": -37.8304, "lng": 144.9796}, "gor": {"cat": "自然", "name": "大洋路・十二使徒岩", "local": "Great Ocean Road", "area": "大洋路", "st": "待確認", "brief": "參加一日團：沿海公路、十二使徒岩、沿途看野生無尾熊。來回約 12 小時，孩子在車上睡。", "map": "Twelve Apostles", "lat": -38.6655, "lng": 143.1046}, "penguin": {"cat": "自然", "name": "菲利普島企鵝遊行", "local": "Penguin Parade", "area": "菲利普島", "st": "待確認", "brief": "日落後小藍企鵝成群上岸。參加半日團，晚上 10 點多回市區。", "map": "Penguin Parade Phillip Island", "lat": -38.5106, "lng": 145.1497}, "puffing": {"cat": "體驗", "name": "普芬比利蒸汽火車", "local": "Puffing Billy", "area": "丹德農山脈", "st": "目前資訊", "brief": "百年蒸汽火車穿過森林，坐在車窗邊把腳伸出去。", "map": "Puffing Billy Railway", "lat": -37.9096, "lng": 145.3555}, "stkilda": {"cat": "海邊", "name": "聖基爾達海灘", "local": "St Kilda", "area": "聖基爾達", "st": "目前資訊", "brief": "坐電車到海邊，傍晚棧橋看小企鵝（不打擾、不閃光），月神樂園在旁邊。", "map": "St Kilda Pier", "lat": -37.8676, "lng": 144.9741}, "botanic": {"cat": "自然", "name": "皇家植物園兒童花園", "local": "Ian Potter Children’s Garden", "area": "南亞拉", "st": "目前資訊", "brief": "植物園裡的兒童花園，有小溪、竹林、玩水。", "map": "Ian Potter Foundation Childrens Garden", "lat": -37.8304, "lng": 144.9796}, "lanes": {"cat": "美食", "name": "巷弄咖啡", "local": "Degraves St・Centre Place", "area": "市中心", "st": "目前資訊", "brief": "墨爾本的咖啡巷，站著喝一杯 flat white。", "map": "Degraves Street", "lat": -37.8136, "lng": 144.9631}, "scienceworks": {"cat": "親子", "name": "Scienceworks 科學館", "local": "Scienceworks", "area": "威廉斯敦", "st": "目前資訊", "brief": "可以動手玩的科學館，雨天備案。", "map": "Scienceworks Melbourne", "lat": -37.8676, "lng": 144.9741}}, "days": [{"full": "2031-10-19", "dateLabel": "10/19（日）", "mood": "NIGHT FLIGHT", "theme": "晚上飛，早上到", "line": "前一晚的夜班機，早上落地墨爾本；先寄行李，市場吃早午餐，入住休息 1 小時；下午咖啡巷、塗鴉巷、聯邦廣場，晚上中國城。", "moment": ["市場的熱甜甜圈", "Jam Donut", "維多利亞女王市場的老牌甜甜圈車，排隊也很快。"], "pick": "Flat white：墨爾本的咖啡。", "tomorrow": "動物園：8:30 出門吃早餐，9:30 開門。", "n": 1, "stops": [{"t": "07:30", "p": "mel", "a": "桃園前一晚起飛（轉機或直飛以 2031 班表為準）", "pr": "c", "kind": "move", "go": "入境、SkyBus 到市區", "mv": "約 30 分", "st": "待確認"}, {"t": "08:00", "p": "緩衝 60 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "09:00", "p": "cbd", "a": "寄行李（入住時間以飯店為準）", "pr": "c", "kind": "hotel"}, {"t": "09:45", "p": "qvm", "a": "American Doughnut Kitchen 的熱甜甜圈、Market Lane Coffee、熟食區", "pr": "c", "kind": "sight", "go": "免費電車 10 分", "stay": "1.5 小時", "why": "第一餐就在市場，孩子可以邊走邊吃。", "rain": "有頂棚區"}, {"t": "11:20", "p": "午餐", "a": "市場；週一、三休市", "pr": "c", "kind": "meal", "meal": [["QVM 的土耳其 Borek（起司菠菜酥餅）", "市場熟食區現烤，邊走邊吃", "Queen Victoria Market borek"], ["QVM 的 bratwurst 熱狗", "市場熟食區的烤德國香腸", "Queen Victoria Market bratwurst"], ["Ferguson Plarre Bakehouse（Dairy Hall）", "1901 年起的老麵包店，派、蛋糕；飯後再去 American Doughnut Kitchen（1950 年起）買熱果醬甜甜圈", "Ferguson Plarre Queen Victoria Market"]], "stay": "40 分"}, {"t": "12:00", "p": "緩衝 15 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:15", "p": "入住・休息 1 小時", "a": "夜班機，先補眠", "pr": "c", "kind": "rest"}, {"t": "13:30", "p": "State Library Victoria", "a": "圓頂閱覽室，免費；兒童區可以坐下來看書", "pr": "o", "kind": "sight", "go": "步行 10 分", "stay": "45 分"}, {"t": "14:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "14:30", "p": "lanes", "a": "Degraves St、Centre Place 咖啡巷；Block Arcade 的馬賽克地板", "pr": "o", "kind": "sight", "stay": "1 小時"}, {"t": "15:45", "p": "Hosier Lane 塗鴉巷・Federation Square", "a": "整條巷子的街頭塗鴉，對面就是 Fed Square 與 Flinders Street 車站", "pr": "o", "kind": "sight", "go": "步行 5 分", "stay": "1 小時"}, {"t": "17:00", "p": "ACMI 動態影像博物館", "a": "聯邦廣場裡，免費常設展：電玩、動畫（開放時間以官網為準）", "pr": "o", "kind": "sight", "go": "步行 3 分", "stay": "50 分"}, {"t": "18:00", "p": "晚餐", "a": "中國城一帶", "pr": "c", "kind": "meal", "meal": [["Shanghai Street Dumpling（中國城）", "小籠包、煎餃", "Shanghai Street Dumpling Melbourne"], ["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"]], "go": "步行 10 分", "stay": "1 小時"}, {"t": "19:10", "p": "Bourke Street Mall 夜晚散步", "a": "百貨櫥窗與街頭藝人", "pr": "o", "kind": "sight", "go": "步行 5 分", "stay": "40 分"}, {"t": "20:00", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去；Pellegrini's 週日休", "pr": "c", "kind": "meal", "meal": [["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"]]}], "mini": [0, 2, 3, 4, 6, 12, 14, 15], "tired": {"cut": "先刪State Library Victoria，再刪巷弄咖啡", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["Shanghai Street Dumpling（中國城）", "Supper Inn（Celestial Ave）", "Stalactites（Lonsdale St）"]}, "route": [["墨爾本機場", ""], ["市中心飯店（免費電車區）", "免費電車 10 分"], ["維多利亞女王市場", "步行 10 分"], ["State Library Victoria", ""], ["巷弄咖啡", "步行 5 分"], ["Hosier Lane 塗鴉巷・Federation Square", "步行 3 分"], ["ACMI 動態影像博物館", "步行 5 分"], ["Bourke Street Mall 夜晚散步", ""]]}, {"full": "2031-10-20", "dateLabel": "10/20（一）", "mood": "ZOO MORNING", "theme": "動物園的澳洲動物", "line": "8:30 早餐，動物園看袋鼠、無尾熊；回飯店休息 1 小時，下午南岸與 Eureka 觀景台，晚上河邊吃飯散步。", "moment": ["袋鼠", "Kangaroo", "澳洲動物區可以近距離看袋鼠，不要餵食。"], "pick": "南岸的炸魚薯條。", "tomorrow": "大洋路一日團 7:00 集合（這天例外），帶外套與暈車藥。", "n": 2, "stops": [{"t": "08:30", "p": "早餐", "a": "市中心", "pr": "c", "kind": "meal", "meal": [["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "09:30", "p": "zoo", "a": "澳洲動物區、兒童農場", "pr": "c", "kind": "sight", "go": "電車 58 號|動物園", "mv": "約 20 分", "stay": "2 小時 45 分", "why": "這趟的主角之一：孩子第一次看到袋鼠。", "rain": "有室內館"}, {"t": "12:15", "p": "午餐", "a": "動物園內", "pr": "c", "kind": "meal", "meal": [["Lakeside Café（動物園內）", "園內唯一有室內座位的餐廳，日本庭園旁", "Lakeside Cafe Melbourne Zoo"], ["Meerkat Café（動物園入口）", "咖啡、糕點、輕食", "Meerkat Cafe Melbourne Zoo"], ["野餐區吃早上買的三明治", "孩子可以邊吃邊玩", "Melbourne Zoo picnic"]], "stay": "45 分"}, {"t": "13:25", "p": "回飯店休息 1 小時", "a": "", "pr": "c", "kind": "rest", "go": "電車 20 分"}, {"t": "14:45", "p": "Eureka Skydeck", "a": "南岸 88 樓觀景台，看整個市區（付費）", "pr": "o", "kind": "sight", "go": "步行 15 分", "stay": "1 小時"}, {"t": "15:45", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "16:00", "p": "亞拉河南岸散步", "a": "河岸步道、Southbank 的噴泉", "pr": "o", "kind": "sight", "stay": "1 小時"}, {"t": "17:00", "p": "緩衝 30 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "17:30", "p": "晚餐", "a": "南岸", "pr": "c", "kind": "meal", "meal": [["南岸河邊的炸魚薯條", "坐在河邊吃", "Southbank fish and chips"], ["Southgate 美食街", "冷氣、選擇多", "Southgate Melbourne"], ["Crown 的餐廳街", "選擇多", "Crown Melbourne restaurants"]], "stay": "1 小時 15 分"}, {"t": "18:50", "p": "Crown 河邊的火焰柱（Gas Brigades）", "a": "天黑後河邊的噴火表演（時間以當地為準）", "pr": "o", "kind": "sight", "go": "步行 5 分", "stay": "40 分", "st": "待確認"}, {"t": "19:35", "p": "回飯店", "a": "", "pr": "c", "kind": "move", "go": "步行過橋|或電車", "mv": "約 20 分"}, {"t": "20:00", "p": "到飯店，洗澡休息", "a": "", "pr": "c", "kind": "hotel"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"]]}], "mini": [0, 1, 2, 3, 8, 10, 11, 12], "alts": [{"k": "rain", "label": "雨天版", "note": "下雨：動物園改 SEA LIFE 水族館。", "swap": {"1": {"p": "sealife", "a": "雨天改水族館", "rain": "室內"}}}], "tired": {"cut": "先刪Eureka Skydeck，再刪亞拉河南岸散步", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["南岸河邊的炸魚薯條", "Southgate 美食街", "Crown 的餐廳街"]}, "route": [["墨爾本動物園", "步行 15 分"], ["Eureka Skydeck", ""], ["亞拉河南岸散步", "步行 5 分"], ["Crown 河邊的火焰柱（Gas Brigades）", "約 20 分"], ["回飯店", ""]]}, {"full": "2031-10-21", "dateLabel": "10/21（二）", "mood": "OCEAN ROAD", "theme": "大洋路一日團", "line": "整天跟團（集合早，這天例外）：海岸公路、十二使徒岩、看野生無尾熊；孩子在車上睡。", "moment": ["十二使徒岩", "Twelve Apostles", "海裡的石灰岩柱，風大，帶外套。"], "tired": {"cut": "這天跟團，沒辦法刪", "end": "在車上睡", "homeWay": "團回到市區集合點", "dinner": ["Stalactites（Lonsdale St）", "Supper Inn（Celestial Ave）", "Shanghai Street Dumpling（中國城）"]}, "pick": "團的午餐通常在海邊小鎮（Apollo Bay）的炸魚薯條。", "tomorrow": "明天睡晚一點也沒關係，但還是 8:30 出門吃早餐。", "n": 3, "stops": [{"t": "06:30", "p": "早餐", "a": "07:00 集合，先準備好", "pr": "c", "kind": "meal", "meal": [["前一晚在超市買的麵包、水果", "06:30 集合太早，前一晚先買好", "Woolworths Melbourne Central"], ["飯店早餐（含早餐的房型）", "訂房時確認幾點開", "Melbourne CBD hotel breakfast"], ["Stalactites 外帶", "若前一晚沒買，深夜先外帶希臘烤肉捲當早餐", "Stalactites Restaurant Melbourne"]], "stay": "25 分"}, {"t": "07:00", "p": "一日團集合", "a": "", "pr": "c", "kind": "move", "go": "集合點（依團）|大型巴士", "mv": "", "st": "待確認"}, {"t": "11:30", "p": "沿途看野生無尾熊", "a": "Kennett River 一帶", "pr": "c", "kind": "sight", "stay": "30 分"}, {"t": "12:00", "p": "緩衝 30 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:30", "p": "午餐", "a": "Apollo Bay（依團）", "pr": "c", "kind": "meal", "meal": [["Apollo Bay Fishermen's Co-op", "漁港上的炸魚薯條，魚是早上剛卸下的", "Apollo Bay Fishermens Co-op"], ["Apollo Bay Bakery", "名物干貝派", "Apollo Bay Bakery"], ["團的午餐", "依團安排", "Apollo Bay"]], "stay": "1 小時"}, {"t": "13:30", "p": "沿大洋路往西", "a": "雨林步道停一下（依團）；孩子在車上睡", "pr": "c", "kind": "move", "go": "巴士", "mv": "約 1.5 小時"}, {"t": "15:00", "p": "gor", "a": "十二使徒岩觀景步道", "pr": "c", "kind": "sight", "stay": "1 小時", "why": "這趟最壯觀的海岸。", "rain": "風雨大時只在觀景台看一下"}, {"t": "16:10", "p": "Loch Ard Gorge（依團）", "a": "十二使徒岩旁的小海灣與階梯", "pr": "o", "kind": "sight", "stay": "30 分"}, {"t": "16:45", "p": "回市區", "a": "", "pr": "c", "kind": "move", "go": "巴士|集合點（內陸路線較快）", "mv": "約 3.5 小時"}, {"t": "20:20", "p": "晚餐", "a": "回到市區已經晚了，就近吃", "pr": "c", "kind": "meal", "meal": [["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Shanghai Street Dumpling（中國城）", "小籠包、煎餃", "Shanghai Street Dumpling Melbourne"]], "go": "步行 5 分", "stay": "40 分"}, {"t": "21:00", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel"}, {"t": "21:15", "p": "宵夜", "a": "今天很累，想吃再去", "pr": "c", "kind": "meal", "meal": [["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"]]}], "mini": [0, 1, 2, 4, 5, 6, 8, 9, 10, 11], "route": [["一日團集合", ""], ["沿途看野生無尾熊", "約 1.5 小時"], ["沿大洋路往西", ""], ["大洋路・十二使徒岩", ""], ["Loch Ard Gorge（依團）", "約 3.5 小時"], ["回市區", ""], ["回飯店", ""]]}, {"full": "2031-10-22", "dateLabel": "10/22（三）", "mood": "SLOW DAY", "theme": "植物園玩水、卡爾頓義大利街", "line": "前一天很累：8:30 早餐，上午兒童花園玩水，回飯店休息 1 小時；下午咖啡巷，傍晚卡爾頓的義大利街吃晚餐、吃 gelato。", "moment": ["兒童花園", "", "有小溪可以玩水，帶替換衣服。"], "pick": "Brunetti Classico 的 gelato 與義式甜點。", "tomorrow": "蒸汽火車：8:30 早餐，9:15 搭火車到 Belgrave。", "n": 4, "stops": [{"t": "08:30", "p": "早餐", "a": "市中心", "pr": "c", "kind": "meal", "meal": [["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "09:15", "p": "緩衝 20 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "09:45", "p": "botanic", "a": "兒童花園的小溪、竹林（10 點開）", "pr": "c", "kind": "sight", "go": "電車 10 分", "stay": "2 小時", "why": "孩子放電，大人坐著。", "rain": "關閉時改科學館"}, {"t": "11:45", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:00", "p": "午餐", "a": "", "pr": "c", "kind": "meal", "meal": [["The Terrace（植物園湖邊）", "湖景，平日 08:00–16:00", "The Terrace Royal Botanic Gardens"], ["The Observatory（植物園）", "玻璃屋裡的歐式早午餐，08:00–16:00", "The Observatory Royal Botanic Gardens Melbourne"], ["植物園草地野餐", "早上在 Hardware Lane 或市場外帶", "Royal Botanic Gardens Melbourne"]], "stay": "1 小時"}, {"t": "13:00", "p": "緩衝 20 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:20", "p": "回飯店休息 1 小時", "a": "", "pr": "c", "kind": "rest"}, {"t": "14:40", "p": "lanes", "a": "Pellegrini's 的義式咖啡，或 Lune 可頌（下午常賣完）", "pr": "o", "kind": "sight", "stay": "1 小時"}, {"t": "15:50", "p": "Melbourne Museum（卡爾頓）", "a": "恐龍、兒童區 Pauline Gandel Children's Gallery", "pr": "o", "kind": "sight", "go": "電車 15 分", "stay": "1 小時 30 分", "rain": "室內"}, {"t": "17:30", "p": "晚餐", "a": "卡爾頓的義大利街", "pr": "c", "kind": "meal", "meal": [["Tiamo（Lygon St）", "1978 年起的義大利家庭餐館", "Tiamo Lygon Street"], ["University Cafe（Lygon St）", "卡爾頓最老的義大利咖啡館之一，披薩、義大利麵", "University Cafe Lygon Street"], ["Brunetti Classico", "飯後 gelato 與義式甜點，也有披薩", "Brunetti Classico Carlton"]], "go": "步行 10 分", "stay": "1 小時 15 分"}, {"t": "18:50", "p": "Brunetti Classico", "a": "飯後 gelato 與義式甜點", "pr": "o", "kind": "sight", "go": "步行 3 分", "stay": "40 分"}, {"t": "19:35", "p": "回飯店", "a": "", "pr": "c", "kind": "move", "go": "電車", "mv": "約 15 分"}, {"t": "19:55", "p": "到飯店，洗澡休息", "a": "", "pr": "c", "kind": "hotel"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"], ["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"]]}], "mini": [0, 2, 4, 6, 9, 11, 12, 13], "alts": [{"k": "rain", "label": "雨天版", "note": "下雨：兒童花園改 Scienceworks。", "swap": {"2": {"p": "scienceworks", "a": "雨天改科學館", "rain": "室內"}}}], "tired": {"cut": "先刪巷弄咖啡，再刪Melbourne Museum（卡爾頓）", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["Tiamo（Lygon St）", "University Cafe（Lygon St）", "Brunetti Classico"]}, "route": [["皇家植物園兒童花園", ""], ["巷弄咖啡", "電車 15 分"], ["Melbourne Museum（卡爾頓）", "步行 3 分"], ["Brunetti Classico", "約 15 分"], ["回飯店", ""]]}, {"full": "2031-10-23", "dateLabel": "10/23（四）", "mood": "STEAM TRAIN", "theme": "坐蒸汽火車穿過森林", "line": "8:30 早餐，火車到 Belgrave 搭普芬比利蒸汽火車，山上小鎮吃司康；回飯店休息 1 小時，傍晚市中心逛街、中國城晚餐。", "moment": ["普芬比利", "Puffing Billy", "百年蒸汽火車，座位不分號，早點上車。"], "pick": "山上的司康（scone）配奶油。", "tomorrow": "菲利普島企鵝半日團下午出發，回來很晚（這天例外）。", "n": 5, "stops": [{"t": "08:30", "p": "早餐", "a": "市中心", "pr": "c", "kind": "meal", "meal": [["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "09:15", "p": "往 Belgrave", "a": "", "pr": "c", "kind": "move", "go": "市區火車|Belgrave 站", "mv": "約 1 小時 10 分"}, {"t": "10:30", "p": "puffing", "a": "坐窗邊、腳伸出去", "pr": "c", "kind": "sight", "stay": "2 小時", "why": "孩子會記得很久的一段火車。", "rain": "照開", "st": "待確認"}, {"t": "12:35", "p": "午餐", "a": "山上小鎮", "pr": "c", "kind": "meal", "meal": [["Miss Marple's Tearoom（Sassafras）", "司康配果醬與奶油，11:00 開，不接受預約", "Miss Marple's Tearoom Sassafras"], ["Pie in the Sky（Olinda）", "1993 年起的得獎肉派，10:00 開", "Pie in the Sky Olinda"], ["Earthly Pleasures（Belgrave）", "1930 年代老建築裡的咖啡館，離火車站近", "Earthly Pleasures Belgrave"]], "stay": "1 小時"}, {"t": "13:40", "p": "回市區", "a": "", "pr": "c", "kind": "move", "go": "火車|Flinders Street", "mv": "約 1 小時 10 分"}, {"t": "15:00", "p": "回飯店休息 1 小時", "a": "", "pr": "c", "kind": "rest"}, {"t": "16:15", "p": "Emporium・Melbourne Central", "a": "百貨與玩具店；Melbourne Central 的大鐘整點會動", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "1 小時 30 分"}, {"t": "17:50", "p": "晚餐", "a": "", "pr": "c", "kind": "meal", "meal": [["Shanghai Street Dumpling（中國城）", "小籠包、煎餃", "Shanghai Street Dumpling Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"], ["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"]], "stay": "1 小時"}, {"t": "19:00", "p": "Flinders Street 車站夜景", "a": "點燈的老車站與河邊", "pr": "o", "kind": "sight", "go": "步行 10 分", "stay": "40 分"}, {"t": "19:40", "p": "緩衝 20 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "20:00", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"]]}], "mini": [0, 1, 2, 3, 4, 5, 7, 10, 11], "tired": {"cut": "先刪Emporium・Melbourne Central，再刪Flinders Street 車站夜景", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["Shanghai Street Dumpling（中國城）", "Pellegrini's Espresso Bar", "Supper Inn（Celestial Ave）"]}, "route": [["往 Belgrave", ""], ["普芬比利蒸汽火車", "約 1 小時 10 分"], ["回市區", "步行 5 分"], ["Emporium・Melbourne Central", "步行 10 分"], ["Flinders Street 車站夜景", ""], ["回飯店", ""]]}, {"full": "2031-10-24", "dateLabel": "10/24（五）", "mood": "PENGUIN PARADE", "theme": "日落後看小企鵝上岸", "line": "8:30 早餐，上午聖基爾達海邊，回飯店休息 1 小時，下午跟半日團去菲利普島，晚上看企鵝（回市區很晚，這天例外）。", "moment": ["小藍企鵝", "Little Penguin", "禁止拍照，安靜地看。"], "tired": {"cut": "先刪聖基爾達", "end": "在車上睡", "homeWay": "團送回市區", "dinner": ["San Remo Fisherman's Co-op（Cowes）", "Pino's Trattoria（Cowes）", "企鵝中心的咖啡廳"]}, "pick": "Acland Street 的蛋糕。", "tomorrow": "明天還是 8:30 出門，但只排輕鬆的。", "n": 6, "stops": [{"t": "08:30", "p": "早餐", "a": "市中心", "pr": "c", "kind": "meal", "meal": [["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "09:30", "p": "stkilda", "a": "海灘、棧橋", "pr": "o", "kind": "sight", "go": "電車 96 號 25 分", "stay": "1.5 小時", "skip": "在飯店休息"}, {"t": "11:00", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "11:15", "p": "午餐", "a": "聖基爾達", "pr": "c", "kind": "meal", "meal": [["Monarch Cakes（Acland St）", "1934 年開到現在，墨爾本最老的蛋糕店，巧克力咕咕霍夫", "Monarch Cakes St Kilda"], ["Europa Cake Shop（Acland St）", "1982 年的波蘭蛋糕店，起司蛋糕", "Europa Cake Shop St Kilda"], ["Claypots（聖基爾達）", "1998 年起的海鮮館，想吃正餐", "Claypots St Kilda"]], "stay": "1 小時"}, {"t": "12:15", "p": "緩衝 30 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:45", "p": "回飯店休息 1 小時", "a": "", "pr": "c", "kind": "rest"}, {"t": "14:00", "p": "企鵝半日團", "a": "", "pr": "c", "kind": "move", "go": "集合點|巴士", "mv": "約 2 小時", "st": "待確認"}, {"t": "16:00", "p": "菲利浦島：無尾熊保護區或 Churchill Island（依團）", "a": "木棧道上看樹上的無尾熊", "pr": "c", "kind": "sight", "stay": "1.5 小時"}, {"t": "17:30", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "17:45", "p": "晚餐", "a": "Cowes 鎮上（依團）", "pr": "c", "kind": "meal", "meal": [["San Remo Fisherman's Co-op（Cowes）", "1948 年起的漁會炸魚薯條", "San Remo Fishermans Co-op Cowes"], ["Pino's Trattoria（Cowes）", "披薩、義大利麵，大家庭好坐", "Pinos Trattoria Cowes"], ["企鵝中心的咖啡廳", "看企鵝前在裡面等", "Phillip Island Penguin Parade Visitor Centre cafe"]], "stay": "1 小時"}, {"t": "18:45", "p": "緩衝 45 分", "a": "坐下來喝東西、補防曬；太累就在這裡多休息", "pr": "o", "kind": "rest", "buf": 1}, {"t": "19:30", "p": "penguin", "a": "看台上等小企鵝上岸", "pr": "c", "kind": "sight", "stay": "1.5 小時", "why": "這趟最期待的一晚。", "rain": "照常，帶雨衣（不能撐傘）"}, {"t": "21:00", "p": "回市區", "a": "", "pr": "c", "kind": "move", "go": "巴士", "mv": "約 2 小時"}, {"t": "23:00", "p": "宵夜", "a": "回到市區很晚，想吃再去", "pr": "c", "kind": "meal", "meal": [["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["China Bar（Elizabeth St）", "回到市區很晚，這家開到很晚", "China Bar Elizabeth Street Melbourne"]]}], "mini": [0, 3, 5, 6, 7, 9, 11, 12, 13], "route": [["聖基爾達海灘", "約 2 小時"], ["企鵝半日團", ""], ["菲利浦島：無尾熊保護區或 Churchill Island（依團）", ""], ["菲利普島企鵝遊行", "約 2 小時"], ["回市區", ""]]}, {"full": "2031-10-25", "dateLabel": "10/25（六）", "mood": "FREE DAY", "theme": "自由日：水族館、伴手禮", "line": "8:30 早餐，水族館，回飯店休息 1 小時，下午買伴手禮，傍晚河邊，最後一晚吃牛排。", "moment": ["最後一杯咖啡", "", "回家前在咖啡巷再喝一杯。"], "pick": "Hopetoun Tea Rooms 的蛋糕。", "n": 7, "stops": [{"t": "08:30", "p": "早餐", "a": "市中心", "pr": "c", "kind": "meal", "meal": [["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "09:30", "p": "sealife", "a": "國王企鵝館", "pr": "o", "kind": "sight", "go": "步行 15 分", "stay": "2 小時", "skip": "改在飯店泳池"}, {"t": "11:30", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "11:45", "p": "午餐", "a": "週六市場有開", "pr": "c", "kind": "meal", "meal": [["QVM 的土耳其 Borek（起司菠菜酥餅）", "市場熟食區現烤，邊走邊吃", "Queen Victoria Market borek"], ["QVM 的 bratwurst 熱狗", "市場熟食區的烤德國香腸", "Queen Victoria Market bratwurst"], ["Ferguson Plarre Bakehouse（Dairy Hall）", "1901 年起的老麵包店，派、蛋糕；飯後再去 American Doughnut Kitchen（1950 年起）買熱果醬甜甜圈", "Ferguson Plarre Queen Victoria Market"]], "stay": "1 小時"}, {"t": "12:45", "p": "緩衝 15 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:00", "p": "回飯店休息 1 小時", "a": "", "pr": "c", "kind": "rest"}, {"t": "14:15", "p": "伴手禮", "a": "Block Arcade 的 Haigh's 巧克力、Royal Arcade 的 Koko Black、T2、Aesop；超市買 Tim Tam", "pr": "o", "kind": "shop", "stay": "2 小時"}, {"t": "16:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "16:30", "p": "Hopetoun Tea Rooms（Block Arcade）", "a": "蛋糕櫥窗，坐下來喝茶", "pr": "o", "kind": "sight", "stay": "45 分"}, {"t": "17:20", "p": "回飯店放東西", "a": "", "pr": "c", "kind": "rest"}, {"t": "18:00", "p": "最後的晚餐", "a": "", "pr": "c", "kind": "meal", "meal": [["Flower Drum（Market Lane）", "1975 年開業的粵菜名店，先訂位", "Flower Drum Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"]], "go": "步行 10 分", "stay": "1 小時 15 分"}, {"t": "19:20", "p": "亞拉河夜景", "a": "Princes Bridge 上看市區夜景", "pr": "o", "kind": "sight", "go": "步行 10 分", "stay": "30 分"}, {"t": "19:50", "p": "緩衝 15 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "20:05", "p": "回飯店整理行李", "a": "", "pr": "c", "kind": "hotel"}, {"t": "20:45", "p": "宵夜", "a": "整理完行李，想吃再去", "pr": "c", "kind": "meal", "meal": [["Supper Inn（Celestial Ave）", "開了 35 年以上的粵菜館，17:30–翌 02:30，烤乳豬、鹹魚茄子煲", "Supper Inn Melbourne"], ["Stalactites（Lonsdale St）", "1978 年起同一個希臘家族經營，烤肉捲、炸起司；營業到深夜", "Stalactites Restaurant Melbourne"], ["Pellegrini's Espresso Bar", "1954 年的義式咖啡館，義大利麵、蘋果捲；08:00–21:00（週五六到 22:00），週日休", "Pellegrini's Espresso Bar"]]}], "mini": [0, 3, 5, 9, 10, 13, 14], "tired": {"cut": "先刪SEA LIFE 墨爾本水族館，再刪伴手禮", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["Flower Drum（Market Lane）", "Pellegrini's Espresso Bar", "Stalactites（Lonsdale St）"]}, "route": [["SEA LIFE 墨爾本水族館", ""], ["伴手禮", ""], ["Hopetoun Tea Rooms（Block Arcade）", "步行 10 分"], ["亞拉河夜景", ""], ["回飯店整理行李", ""]]}, {"full": "2031-10-26", "dateLabel": "10/26（日）", "mood": "HOMEWARD", "theme": "回家", "line": "回程日例外：早一點吃早餐，退房坐 SkyBus 到機場，搭日間班機回台灣。", "moment": ["機場的最後採買", "", "Tim Tam 機場也買得到。"], "pick": "機場的 meat pie。", "n": 8, "stops": [{"t": "07:30", "p": "早餐", "a": "08:20 退房前吃完", "pr": "c", "kind": "meal", "meal": [["Higher Ground（Little Collins St）", "挑高老建築裡的早午餐", "Higher Ground Melbourne"], ["Hardware Société（Hardware Lane）", "法式早午餐，週末排隊", "Hardware Societe Melbourne"], ["The Pancake Parlour", "孩子最愛的鬆餅店", "The Pancake Parlour Melbourne"]], "go": "飯店|步行 5 分", "stay": "45 分"}, {"t": "08:20", "p": "退房", "a": "", "pr": "c", "kind": "hotel"}, {"t": "08:45", "p": "往機場", "a": "", "pr": "c", "kind": "move", "go": "SkyBus|機場", "mv": "約 30 分"}, {"t": "09:15", "p": "機場：報到、安檢、出境（135 分）", "a": "國際線起飛前 2 小時開始報到；出境後再買伴手禮、吃點心", "pr": "c", "kind": "rest", "buf": 1}, {"t": "11:30", "p": "墨爾本起飛", "a": "", "pr": "c", "kind": "move", "go": "直飛或轉機（以 2031 班表為準）", "mv": "", "st": "待確認"}, {"t": "19:30", "p": "抵達桃園", "a": "", "pr": "c", "kind": "move", "go": "", "mv": "", "st": "待確認"}], "mini": [0, 1, 2, 4, 5], "tired": {"cut": "這天已經很鬆，直接照走", "end": "核心看完就回飯店", "home": "電車或計程車回市中心飯店", "dinner": ["飯店附近的越南河粉", "Woolworths 熟食"]}, "route": [["退房", "約 30 分"], ["往機場", "直飛或轉機（以 2031 班表為準）"], ["墨爾本起飛", ""], ["抵達桃園", ""]]}], "map": {"vb": "0 0 360 300", "deco": "", "nodes": {"apt": [253, 75, "墨爾本機場", "", "l", 0, ["mel"]], "zoo": [266, 92, "動物園", "", "l", 0, ["zoo"]], "cbd": [267, 96, "市中心", "飯店・市場", "r", 1, ["cbd", "qvm", "lanes"]], "sb": [269, 99, "南岸・植物園", "", "r", 0, ["sealife", "botanic"]], "sk": [269, 105, "聖基爾達", "海灘", "l", 0, ["stkilda", "scienceworks"]], "dd": [314, 111, "丹德農", "蒸汽火車", "r", 0, ["puffing"]], "pi": [289, 202, "菲利普島", "企鵝", "r", 0, ["penguin"]], "gor": [46, 225, "十二使徒岩", "大洋路", "r", 0, ["gor"]]}, "lines": [["#2F5E6E", "M253 75 L267 96", [1]], ["#C2572B", "M267 96 L266 92 L267 96 L269 99 L267 96", [2]], ["#7A8C3A", "M267 96 L46 225 L267 96", [3]], ["#B88A2E", "M267 96 L269 99 L267 96", [4]], ["#5B4A7A", "M267 96 L314 111 L267 96", [5]], ["#2F5E6E", "M267 96 L269 105 L267 96 L289 202 L267 96", [6]], ["#C2572B", "M267 96 L269 99 L267 96", [7]], ["#7A8C3A", "M267 96 L253 75", [8]]], "dayNodes": {"1": ["apt", "cbd"], "2": ["cbd", "zoo", "sb"], "3": ["cbd", "gor"], "4": ["cbd", "sb"], "5": ["cbd", "dd"], "6": ["cbd", "sk", "pi"], "7": ["cbd", "sb"], "8": ["cbd", "apt"]}}, "recs": {"intro": "墨爾本的咖啡店多半下午 3–4 點就打烊，咖啡在上午喝；維多利亞女王市場週一、週三休市。2031 年營業狀況出發前再查。", "eat": [["市中心・巷弄", [["American Doughnut Kitchen", "維多利亞女王市場", "現炸的果醬熱甜甜圈，1950 年代的老餐車", "D1 早午餐", "American Doughnut Kitchen"], ["Market Lane Coffee", "維多利亞女王市場", "flat white，市場裡的咖啡站", "D1", "Market Lane Coffee Queen Victoria Market"], ["Hardware Société", "Hardware Lane", "法式早午餐，週末排隊", "D2 或 D4 早餐", "Hardware Societe Melbourne"], ["Pellegrini's Espresso Bar", "Bourke Street", "1954 年的義式咖啡吧，吧台坐", "D4 下午", "Pellegrini's Espresso Bar"], ["Hopetoun Tea Rooms", "Block Arcade", "蛋糕櫥窗、下午茶", "D7｜常排隊", "Hopetoun Tea Rooms"], ["Lune Croissanterie", "Collins Street・Fitzroy", "可頌，常常下午前賣完", "D4 下午｜早點去", "Lune Croissanterie CBD"]]], ["卡爾頓・南墨爾本", [["Brunetti Classico", "Lygon Street", "義式甜點、gelato", "D4 晚餐後", "Brunetti Classico Carlton"], ["South Melbourne Market Dim Sims", "南墨爾本市場", "澳洲版大燒賣 dim sim", "市場週三、五、六、日開", "South Melbourne Market Dim Sims"]]], ["山上・海邊", [["Miss Marple's Tearoom", "Sassafras（丹德農山）", "司康配果醬與奶油", "D5 午餐｜不接受預約，早點到", "Miss Marple's Tearoom Sassafras"], ["Acland Street 蛋糕街", "St Kilda", "東歐風的蛋糕店一整排", "D6 午餐後", "Acland Street St Kilda"]]]], "buy": [["巧克力", "Haigh's Chocolates", "澳洲老牌巧克力，Block Arcade 有門市", "D7", "Haigh's Chocolates Block Arcade"], ["巧克力・熱可可", "Koko Black", "墨爾本起家，Royal Arcade 本店", "D7", "Koko Black Royal Arcade"], ["茶", "T2", "墨爾本起家的茶品牌，罐子好看", "市中心各處", "T2 Tea Melbourne Central"], ["保養品", "Aesop", "墨爾本起家，護手霜好送", "市中心各處", "Aesop Melbourne"], ["木瓜霜", "Lucas' Papaw Ointment", "澳洲家庭常備的萬用膏", "藥局（Chemist Warehouse）", "Chemist Warehouse Bourke Street"], ["Tim Tam", "Woolworths・Coles", "超市口味最多，比機場便宜", "隨時", "Woolworths Melbourne Central"]], "note": "澳洲對食品入境檢查嚴格（入境要申報食物）；回台灣不能帶肉製品。2031 年營業時間、價格待確認。"}, "home": {"eyebrow": "Spring City · 2031", "h1": "Melbourne", "meta": ["2031/10/19 — 10/26", "8 Days · 6 Nights", "🇦🇺 Australia"], "who": [["MOM", "媽媽"], ["DAD", "爸爸"], ["KID", "小沐 6 歲 1 個月"]], "plan": "日期是十年規劃的建議（10 月春天），航班開放後再確認。", "layout": "journey", "heroTags": ["TRAM", "LANES", "OCEAN ROAD"], "momentLabel": "TODAY", "stayBig": "6 nights", "staySmall": "市中心一間住到底", "flyBig": "TPE ⇄ MEL", "flySmall": "夜班機去、日間回", "daysTitle": "八天", "daysEn": "Eight Days", "blocks": ["hero", "intro", "plan", ["trips", "從市中心出發", "Day Trips"], ["today", "今天"], ["stayfly", "住在市中心"], ["wx", "十月的天氣"], ["flavour", "Melbourne Taste"]]}};
+/* 秋天的墨爾本：金色電車慢慢開過、梧桐葉落、遠方城市天際線 */
+function drawHero(c,W,H,t){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F2E3C6');g.addColorStop(1,'#E2C9A0');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#B9A88E';[[.05,.3],[.15,.45],[.27,.36],[.38,.55],[.5,.4],[.62,.6],[.74,.42],[.86,.5]].forEach(([x,h])=>c.fillRect(W*x,H*(.72-h),W*.09,H*h));
+ c.fillStyle='#7F6F58';c.fillRect(0,H*.72,W,H*.28);c.strokeStyle='#5D5040';c.lineWidth=2;c.beginPath();c.moveTo(0,H*.86);c.lineTo(W,H*.86);c.stroke();c.beginPath();c.moveTo(0,H*.25);c.lineTo(W,H*.25);c.stroke();
+ const x=((t*30)%(W+260))-200,y=H*.62;c.fillStyle='#2F6E7E';c.fillRect(x,y,180,48);c.fillStyle='#E2A54A';c.fillRect(x,y+30,180,8);
+ c.fillStyle='#F7EBD3';for(let i=0;i<6;i++)c.fillRect(x+10+i*28,y+8,20,16);c.strokeStyle='#23201C';c.beginPath();c.moveTo(x+90,y);c.lineTo(x+100,H*.25);c.stroke();
+ c.fillStyle='#23201C';c.beginPath();c.arc(x+30,y+50,7,0,6.28);c.arc(x+150,y+50,7,0,6.28);c.fill();
+ for(let i=0;i<16;i++){const lx=(i*61+t*14)%W,ly=(i*37+t*26)%H;c.save();c.translate(lx,ly);c.rotate(t*.6+i);c.fillStyle=i%2?'#C2572B':'#E2A54A';c.beginPath();c.moveTo(0,-6);c.lineTo(5,0);c.lineTo(0,6);c.lineTo(-5,0);c.closePath();c.fill();c.restore()}}
+/* ===== 旅行資料與執行元件（不含版面）：高精度規劃 × 高容錯率執行 =====
+   核心原則：可以刪景點，但不能刪掉下一步。
+   每個網站提供 TRIP（資料）與 SKIN（首頁、主視覺動畫），版面與配色由各站 CSS 決定。 */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={'待確認':'chk','歷史班表參考':'hist','歷史參考':'hist','歷年同期參考':'hist','現有航線參考':'cur','目前資訊':'cur','已確認':'ok','備選':'alt','替代方案':'chk'};
+const chip=s=>s?`<span class="st st-${ST[s]||'alt'}">${esc(s)}</span>`:'';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const WD0={now:'現在',next:'下一步',after:'接下來',arrive:'到了',skip:'跳過這站',done:'今天的行程走完了'};const WD=new Proxy({},{get:(o,k)=>((typeof LAYOUT!=='undefined'&&LAYOUT.words)||{})[k]||WD0[k]});
+const PR={c:['核心','pr-c'],o:['可放棄','pr-o'],x:['有時間再去','pr-x']};
+const prTag=s=>s.kind==='sight'||s.kind==='shop'||s.kind==='free'?`<span class="pr ${PR[s.pr][1]}">${PR[s.pr][0]}</span>`:'';
+
+/* ---- 時間 ---- */
+function localNow(){const d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+TRIP.tz*60)*60000)}
+const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+function liveIdx(){const k=ymd(localNow());return TRIP.days.findIndex(d=>+d.full.replace(/-/g,'')===k)}
+function daysToGo(){const [y,m,dd]=TRIP.days[0].full.split('-').map(Number);return Math.ceil((new Date(y,m-1,dd)-localNow())/864e5)}
+function countdown(){const i=liveIdx();if(i>=0)return `旅行中 · Day ${i+1}`;const n=daysToGo();return n>0?`距離出發 ${n} 天`:'旅程已結束'}
+let CUR=(()=>{const i=liveIdx();return i>=0?i:Math.min(+(store.get(TRIP.id+'-day')||0),TRIP.days.length-1)})();
+const mins=t=>{const r=/^(\d{1,2}):(\d{2})/.exec(t||'');return r?+r[1]*60+ +r[2]:null};
+const P=id=>TRIP.places[id];
+const pid=s=>s.p&&TRIP.places[s.p]?s.p:null;
+const stopName=s=>pid(s)?P(s.p).name:s.p;
+const tLabel=t=>mins(t)!=null?`${t} 左右`:(t||'');
+
+/* ---- 每天的執行狀態：現在在哪、跳過哪些、版本、天候、插入的購物 ---- */
+const DS={};
+function ds(d){if(!DS[d.n]){let s={};try{s=JSON.parse(store.get(TRIP.id+'-ds-'+d.n)||'{}')}catch(e){}
+  DS[d.n]={cur:s.cur??null,skip:new Set(s.skip||[]),mode:s.mode||'full',alt:s.alt||null,ins:new Set(s.ins||[]),adj:null}}return DS[d.n]}
+function save(d){const s=ds(d);store.set(TRIP.id+'-ds-'+d.n,JSON.stringify({cur:s.cur,skip:[...s.skip],mode:s.mode,alt:s.alt,ins:[...s.ins]}))}
+/* 依版本、天候、跳過、插入算出今天實際要走的節點 */
+function active(d){
+  const s=ds(d);const alt=s.alt?(d.alts||[]).find(a=>a.k===s.alt):null;
+  let L=d.stops.map((x,i)=>{let y=x;if(alt&&alt.swap&&alt.swap[i])y=Object.assign({},x,alt.swap[i],{altOn:alt.label});return {i:String(i),s:y}});
+  if(alt&&alt.drop)L=L.filter(o=>!alt.drop.includes(+o.i));
+  (d.shopIns||[]).forEach((x,k)=>{if(s.ins.has(k)){const at=L.findIndex(o=>o.i===String(x.after));L.splice(at+1,0,{i:'ins'+k,s:S(x.t||'',x.p,x.why,{pr:'x',kind:'shop',go:x.go,mv:x.mv,stay:x.time,inserted:1})})}});
+  if(s.mode==='lite')L=L.filter(o=>o.s.pr==='c'||['meal','move','hotel','rest'].includes(o.s.kind));
+  if(s.mode==='mini'&&d.mini)L=L.filter(o=>d.mini.includes(+o.i)||o.s.kind==='hotel');
+  return L.filter(o=>!s.skip.has(o.i));
+}
+function curIdx(d,L){const s=ds(d);if(s.cur!=null&&L.some(o=>o.i===s.cur))return L.findIndex(o=>o.i===s.cur);
+  if(liveIdx()===TRIP.days.indexOf(d)){const n=localNow(),m=n.getHours()*60+n.getMinutes();let k=0;L.forEach((o,j)=>{const t=mins(o.s.t);if(t!=null&&t<=m)k=j});return k}
+  return 0}
+function nextOf(d){const L=active(d),c=curIdx(d,L);return {L,c,cur:L[c],nx:L[c+1]||null,after:L[c+2]||null,live:liveIdx()===TRIP.days.indexOf(d)}}
+
+/* ---- 小元件 ---- */
+function steps(go,mv){if(!go)return mv?`<p class="go1">${esc(mv)}</p>`:'';return `<div class="steps">${go.split('|').map(x=>`<span>${esc(x)}</span>`).join('<i aria-hidden="true">↓</i>')}${mv?`<em>移動 ${esc(mv)}</em>`:''}</div>`}
+function mealHTML(m){if(!m)return '';return `<div class="meal"><div class="ml-h">${m.length>1?m.length+' 選 1':''}</div>${m.map((x,k)=>`<div><span class="ml-k">${m.length>1?'ABCDE'[k]:'推薦'}</span><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}${x[2]?`<small><a href="${GM(x[2])}" target="_blank" rel="noopener">地圖</a></small>`:''}</div>`).join('')}</div>`}
+function stopDetail(s){
+  const P2=pid(s)?P(s.p):null;const sg=['sight','shop','free'].includes(s.kind);const rows=[['為什麼',s.why],['建議停留',s.stay],['值得專程？',sg?(s.worth||(s.pr==='c'?'值得，這是今天的核心':s.pr==='o'?'順路就去，不必專程':'有時間才去')):null],['天氣影響',s.rain],['適合旅伴',sg?(s.who||TRIP.who):s.who],['如果不去',s.skip],['縮短版',s.short],['什麼時候放棄',s.drop]].filter(r=>r[1]);
+  return `${s.go||s.mv?`<div class="dt-go"><span class="k">怎麼去</span>${steps(s.go,s.mv)}</div>`:''}
+   ${mealHTML(s.meal)}
+   <dl class="fields">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+   ${P2?`<button class="lnk" data-place="${s.p}">地點介紹、地址、地圖 ›</button>`:''}`;
+}
+function stopRow(o,d,ci){
+  const s=o.s,k=o.i;const past=ci!=null&&d&&active(d).findIndex(x=>x.i===k)<ci;
+  return `<li class="sp k-${s.kind}${s.key?' key':''}${past?' past':''}${s.inserted?' ins':''}${s.altOn?' alt':''}">
+   <details><summary><span class="tm">${esc(s.t||'')}</span><span class="nm"><b>${esc(stopName(s))}</b>${prTag(s)}${s.st?chip(s.st):''}${s.altOn?`<span class="alt-t">${esc(s.altOn)}</span>`:''}<small>${esc(s.a||'')}</small></span><span class="pm" aria-hidden="true">＋</span></summary>
+   <div class="sd">${stopDetail(s)}</div></details></li>`;
+}
+/* 現在 → 下一步 */
+function nowNext(d){
+  const {L,c,cur,nx,after,live}=nextOf(d);const s=ds(d);
+  const opts=L.map((o,j)=>`<option value="${o.i}"${j===c?' selected':''}>${esc(o.s.t?o.s.t+' ':'')}${esc(stopName(o.s))}</option>`).join('');
+  const n=nx?nx.s:null;
+  return `<div class="nn" data-nn="${d.n}">
+   <label class="nn-now"><span>${WD.now}</span><select data-cur="${d.n}" aria-label="現在在哪裡">${opts}</select></label>
+   ${n?`<div class="nn-next"><span class="k">${WD.next}</span><b>${esc(stopName(n))}</b>${prTag(n)}<span class="nn-t">${n.t?esc(tLabel(n.t)):''}${n.stay?' · 停留 '+esc(n.stay):''}</span>
+     ${steps(n.go,n.mv)}${n.a?`<p class="nn-do">到了之後：${esc(n.a)}</p>`:''}
+     ${after?`<p class="nn-after">${WD.after}：${esc(stopName(after.s))}</p>`:''}
+     ${n.skip?`<p class="nn-skip">不想去：${esc(n.skip)}</p>`:''}
+     <div class="nn-btn"><button data-arrive="${d.n}">${WD.arrive}</button><button data-skip="${d.n}">${WD.skip}</button>${pid(n)?`<button data-place="${n.p}">介紹</button>`:''}</div></div>`
+    :`<div class="nn-next"><span class="k">${WD.next}</span><b>${WD.done}</b><p class="nn-do">${esc(d.night||'回飯店休息。')}</p></div>`}
+   <div class="adj"><span>進度</span><button data-adj="early" class="${s.adj==='early'?'on':''}">早 40 分</button><button data-adj="late30" class="${s.adj==='late30'?'on':''}">晚 30 分</button><button data-adj="late60" class="${s.adj==='late60'?'on':''}">晚 1 小時</button></div>
+   ${s.adj?adjHTML(d,L,c,s.adj):''}
+   ${s.skip.size?`<button class="lnk" data-unskip="${d.n}">恢復跳過的 ${s.skip.size} 站</button>`:''}
+  </div>`;
+}
+/* 進度落後／提前時，直接決定保留、縮短、放棄 */
+function adjHTML(d,L,c,a){
+  const rest=L.slice(c+1);
+  if(a==='early'){const n=rest[0]&&rest[0].s;return `<div class="adj-r"><b>提前 40 分：</b>${esc((n&&n.early)||d.early||'附近找咖啡或小店坐一下，或直接提早進下一站。')}</div>`}
+  const res=rest.map(o=>{const s=o.s;let v;
+    if(['hotel','move','rest'].includes(s.kind))v=['維持','keep'];
+    else if(s.kind==='meal')v=a==='late30'?['延後','keep']:['延後，或改附近替代'+(s.meal&&s.meal[1]?'：'+s.meal[1][0]:''),'short'];
+    else if(s.pr==='c')v=a==='late60'&&s.stay?['保留，停留縮短','short']:['保留','keep'];
+    else if(s.pr==='o')v=a==='late30'?['縮短','short']:['放棄','drop'];
+    else v=['放棄','drop'];
+    return {o,v}});
+  const drops=res.filter(r=>r.v[1]==='drop').map(r=>r.o.i);
+  return `<div class="adj-r"><b>${a==='late30'?'晚了 30 分':'晚了 1 小時'}，建議這樣調整：</b><ol class="adj-l">${res.map(r=>`<li class="${r.v[1]}"><span>${esc(stopName(r.o.s))}</span><em>${esc(r.v[0])}</em></li>`).join('')}</ol>
+   ${drops.length?`<button class="lnk" data-apply="${d.n}" data-ids="${drops.join(',')}">照這樣調整（跳過放棄的 ${drops.length} 站）</button>`:''}</div>`;
+}
+function modeBar(d){const s=ds(d);
+  return `<div class="modes"><div class="seg" role="tablist" aria-label="版本">${[['full','原本'],['lite','精簡'],['mini','極簡']].map(m=>`<button role="tab" data-mode="${m[0]}" aria-selected="${s.mode===m[0]}" class="${s.mode===m[0]?'on':''}">${m[1]}</button>`).join('')}</div>
+   ${(d.alts||[]).length?`<div class="seg wx-seg">${[{k:'',label:TRIP.normalLabel||'晴天版'}].concat(d.alts).map(a=>`<button data-alt="${a.k}" class="${(s.alt||'')===a.k?'on':''}">${esc(a.label)}</button>`).join('')}</div>`:''}
+   <p class="mode-h">${s.mode==='full'?'完整行程，照原本規劃走。':s.mode==='lite'?'只保留核心景點、吃飯與移動。':'只留吃飯、一個主要景點、購物或咖啡、回飯店。'}${s.alt?' '+esc(((d.alts||[]).find(a=>a.k===s.alt)||{}).note||''):''}</p></div>`}
+function tiredHTML(d){const t=d.tired;if(!t)return '';
+  return `<div class="tired"><h5>太累了怎麼辦</h5><dl class="fields"><dt>先刪</dt><dd>${esc(t.cut)}</dd><dt>提早結束</dt><dd>${esc(t.end)}</dd><dt>從哪回飯店</dt><dd>${esc(t.home)}</dd><dt>飯店附近吃</dt><dd>${esc((t.dinner||[]).join('、'))}</dd></dl><button class="lnk" data-mode="mini" data-d="${d.n}">切換成極簡版 ›</button></div>`}
+function shopInsHTML(d){if(!d.shopIns)return '';const s=ds(d);
+  return `<div class="shopins"><h5>突然想逛街</h5>${d.shopIns.map((x,k)=>`<div class="si2"><span><b>${esc(pid({p:x.p})?P(x.p).name:x.p)}</b><small>${esc(x.why)}${x.time?' · '+esc(x.time):''}</small></span><button data-ins="${k}" data-d="${d.n}" class="${s.ins.has(k)?'on':''}">${s.ins.has(k)?'已插入':'插入'}</button></div>`).join('')}<p class="sub">插入的店都標「有時間再去」，晚了會自動先放棄。</p></div>`}
+function derived(d,pr){return d.stops.filter(s=>s.pr===pr&&['sight','shop','free'].includes(s.kind)).map(stopName)}
+function mfc(d){const m=derived(d,'c'),f=derived(d,'o'),x=derived(d,'x');
+  return `<div class="mfc"><div class="m"><i>MUST DO</i><span>${esc(m.join('、')||'—')}</span></div><div class="f"><i>FLEXIBLE</i><span>${esc(f.join('、')||'—')}</span></div><div class="c"><i>CUT FIRST</i><span>${esc(x.join('、')||'—')}</span></div></div>`}
+function skeleton(d){const L=active(d);return `<ol class="skel">${L.map(o=>`<li class="k-${o.s.kind} sk-${o.s.pr}"><span>${esc(o.s.t||'')}</span>${esc(stopName(o.s))}</li>`).join('')}</ol>`}
+function bandsHTML(d,L,ci){const B=TRIP.bands;let h='',last=null;L.forEach(o=>{const b=o.s.band||last;if(b!==last){if(last)h+='</ol></div>';h+=`<div class="band b-${b}"><span class="band-l">${esc(B[b]||b)}</span><ol class="stops">`;last=b}h+=stopRow(o,d,ci)});if(last)h+='</ol></div>';return h}
+function dayBody(d){const L=active(d);const ci=curIdx(d,L);
+  return `${modeBar(d)}
+   <section><h4>完整時間軸 <small>點開看怎麼去、為什麼、不去怎麼辦</small></h4>${TRIP.bands?bandsHTML(d,L,ci):`<ol class="stops">${L.map(o=>stopRow(o,d,ci)).join('')}</ol>`}</section>
+   ${LAYOUT.dayExtra?LAYOUT.dayExtra(d):''}
+   ${tiredHTML(d)}${shopInsHTML(d)}
+   ${d.route?`<section><h4>今天的路線</h4>${routeChain(d)}<div class="mwrap">${mapSVG(d.n)}</div></section>`:''}
+   ${d.pick?`<div class="pick"><span class="pk-l">${esc(TRIP.pickLabel||'LOCAL PICK')}</span><span>${esc(d.pick)}</span></div>`:''}
+   ${d.night?`<section><h4>晚上回飯店</h4><p class="txt">${esc(d.night)}</p></section>`:''}
+   ${d.tomorrow?`<section><h4>明天注意</h4><p class="txt">${esc(d.tomorrow)}</p></section>`:''}`}
+function dayHTML(d){
+  return `<article class="day" id="day-${d.n}" data-day="${d.n}">
+   <header class="dh"><div class="dh-n"><span>DAY</span><b>${String(d.n).padStart(2,'0')}</b></div>
+     <div class="dh-t"><span class="dh-d">${esc(d.dateLabel)}</span><span class="mood">${esc(d.mood)}</span><h3>${esc(d.theme)}</h3><p class="line">${esc(d.line)}</p></div></header>
+   ${LAYOUT.dayTop?LAYOUT.dayTop(d):''}
+   <div class="nn-wrap">${nowNext(d)}</div>
+   <div class="today-list"><span class="lbl">TODAY</span>${skeleton(d)}</div>
+   ${mfc(d)}
+   <button class="more-btn" data-toggle="${d.n}" aria-expanded="false"><span>完整時間軸、天氣版本、太累怎麼辦</span><span class="pm">＋</span></button>
+   <div class="dbody" hidden></div></article>`;
+}
+function refreshDay(d,keepOpen){$$('#day-'+d.n).forEach(el=>{const b=el.querySelector('.dbody');const open=b&&!b.hidden;el.outerHTML=dayHTML(d);if(open||keepOpen)openDay(d.n,null,true)});if(LAYOUT.onState)LAYOUT.onState(d)}
+function routeChain(d){if(!d.route)return '';return `<div class="chain">${d.route.map((r,i)=>`<span class="cn${i===0||i===d.route.length-1?' end':''}"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span>`).join('<span class="cl" aria-hidden="true"></span>')}</div>`}
+/* 旅行摘要 */
+function summaryHTML(){const S2=TRIP.summary;if(!S2)return '';const L=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const lite=typeof LAYOUT!=='undefined'&&LAYOUT.ov;
+  return `<div class="summary">${lite?'':`<p class="sm-feel">${esc(S2.feel)}</p>`}<div class="sm-grid">
+   ${lite?'':`<div><h5>最值得期待</h5>${L(S2.best)}</div><div><h5>最容易累</h5>${L(S2.tiring)}</div><div><h5>如果刪行程，先刪</h5><p>${esc(S2.firstCut)}</p></div>`}
+   <div><h5>最值得提前準備</h5>${L(S2.prep)}</div><div><h5>最適合買</h5>${L(S2.buy)}</div><div><h5>最適合拍照</h5>${L(S2.photo)}</div><div><h5>最容易受天氣影響</h5>${L(S2.weather)}</div></div></div>`}
+
+/* ---- 地圖 ---- */
+function mapSVG(day){
+  const M=TRIP.map;const dn=day?M.dayNodes[day]||[]:null;
+  return `<svg class="msvg${day?' dim':''}" viewBox="${M.vb}" role="img" aria-label="路線示意圖">${M.deco||''}
+   ${M.lines.map(l=>`<path class="ml${day&&l[2].includes(+day)?' hl':''}" d="${l[1]}" stroke="${l[0]}"/>`).join('')}
+   ${Object.entries(M.nodes).map(([k,v])=>{const pos=v[4]||'r';const lx=pos==='l'?-10:pos==='r'?10:0,anc=pos==='l'?'end':pos==='r'?'start':'middle',ty=pos==='b'?v[1]+17:pos==='a'?v[1]-12:v[1]+4;
+     const hl=day&&dn.includes(k);return `<g class="mn${hl?' hl':''}${v[5]?' base':''}" data-node="${k}" tabindex="0" role="button" aria-label="${esc(v[2])}"><circle cx="${v[0]}" cy="${v[1]}" r="${v[5]?7:5}"/><text x="${v[0]+lx}" y="${ty}" text-anchor="${anc}">${esc(v[2])}</text>${v[3]?`<text class="sub" x="${v[0]+lx}" y="${ty+11}" text-anchor="${anc}">${esc(v[3])}</text>`:''}</g>`}).join('')}</svg>`;
+}
+function nodeSheet(k){const v=TRIP.map.nodes[k];const ids=v[6]||[];
+  openSheet(`<span class="eyebrow">Area</span><h2>${esc(v[2])}</h2><p class="jp">${esc(v[3]||'')}</p>${ids.length?`<div class="list">${ids.map(id=>P(id)?`<button class="item" data-place="${id}"><span><b>${esc(P(id).name)}</b><small>${esc((P(id).brief||'').slice(0,42))}…</small></span><span class="ar">›</span></button>`:'').join('')}</div>`:`<p class="txt">${esc(v[7]||'轉乘點。')}</p>`}`)}
+
+/* ---- 美食：走到哪吃到哪 ---- */
+function foodHTML(){const F=TRIP.food;
+  return `
+  <div class="taste">${F.taste.map(t=>`<div class="tst"><b>${esc(t.name)}</b><span class="loc">${esc(t.local||'')}</span><p>${esc(t.why)}</p>${t.when?`<span class="when">${esc(t.when)}</span>`:''}</div>`).join('')}</div>
+  <h3 class="sec">沿著行程吃 <small>Meals on the Route</small></h3>
+  ${TRIP.days.map(d=>{const M=d.stops.filter(s=>s.kind==='meal'&&s.meal);return M.length?`<div class="fday"><span class="fd-n">Day ${d.n}</span>${M.map(s=>`<div class="fm"><span class="fm-t">${esc(s.t)} · ${esc(stopName(s))}</span>${mealHTML(s.meal)}</div>`).join('')}</div>`:''}).join('')}`}
+/* ---- 購物 ---- */
+function shopHTML(){const S2=TRIP.shop;
+  return `
+  ${S2.worth?`<h3 class="sec">這趟旅行值得買什麼</h3><div class="worth">${S2.worth.map(w=>`<div class="wt"><b>${esc(w[0])}</b><p>${esc(w[1])}</p></div>`).join('')}</div>`:''}
+  ${S2.groups.map(g=>`<h3 class="sec">${esc(g.name)}</h3><div class="slist">${g.items.map(it=>`<button class="si" data-place="${it}"><span><b>${esc(P(it).name)}</b><small>${esc(P(it).area||'')}${P(it).kind?' · '+esc(P(it).kind):''}</small></span><span class="ar">›</span></button>`).join('')}</div>`).join('')}`}
+/* ---- 住宿 ---- */
+function stayHTML(){const S2=TRIP.stay;
+  return `
+  ${S2.compare?`<div class="cmp"><h3 class="sec">${esc(S2.compare.title)}</h3><div class="cmp-g">${S2.compare.options.map(o=>`<div class="cmp-o${o.pick?' pick':''}"><b>${esc(o.name)}</b>${o.pick?'<span class="pk">採用</span>':''}<ul>${o.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div><p class="txt">${esc(S2.compare.verdict)}</p></div>`:''}
+  ${S2.src&&!(typeof LAYOUT!=='undefined'&&LAYOUT.hotelsInline)?`<p class="sub">候選飯店的 Google 評價：${esc(S2.src)}，評價會變動，訂房前再看一次。</p>`:''}
+  <div class="stays">${S2.legs.map(l=>`<section class="leg"><div class="leg-h"><span class="nights">${esc(l.nights)}</span><h3>${esc(l.where)}</h3></div>
+   <p class="why"><span>WHY HERE?</span>${esc(l.why)}</p><ul class="cond">${l.cond.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+   ${(typeof LAYOUT!=='undefined'&&LAYOUT.hotelsInline)?'':l.hotels.map((h,hi)=>`<details class="hotel"${hi===0?" open":""}><summary><b>${esc(h.name)}</b>${chip(h.st||'備選')}</summary><dl class="fields">${h.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><div class="links"><a href="${GM(h.map||h.name)}" target="_blank" rel="noopener">地圖</a></div></details>`).join('')}</section>`).join('')}</div>`}
+/* ---- 交通 ---- */
+function flightHTML(){const F=TRIP.flights;
+  const leg=x=>`<div class="fl"><div class="fl-h"><b>${esc(x.label)}</b>${chip(x.st)}</div><div class="fl-r"><span class="ap">${esc(x.from)}</span><span class="fl-l"></span><span class="ap">${esc(x.to)}</span></div><p class="txt">${esc(x.text)}</p>${x.ref?`<p class="ref">${chip(x.refSt||'現有航線參考')} ${esc(x.ref)}</p>`:''}</div>`;
+  return `<section class="flights"><h3 class="sec">航班 <small>Flights</small></h3>${F.alert?`<p class="alert">${esc(F.alert)}</p>`:''}${leg(F.out)}${leg(F.back)}<p class="sub">${esc(F.note||'')}</p></section>`}
+function transportHTML(){const T=TRIP.transport;
+  return `${flightHTML()}
+  <h3 class="sec">下一步怎麼走 <small>Routes</small></h3>
+  <div class="routes">${T.routes.map(r=>`<details class="rt"><summary><span class="rt-h"><b>${esc(r.name)}</b><span>${esc(r.time||'')}</span></span>${r.go?steps(r.go):''}</summary><p class="txt">${esc(r.tip)}</p></details>`).join('')}</div>
+  ${T.car?`<div class="note-box"><b>要不要租車？</b>${esc(T.car)}</div>`:''}`}
+/* ---- 天氣 ---- */
+function weatherHTML(){const W=TRIP.weather;
+  return `
+  <div class="wx">${W.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><p class="src">${chip('歷史參考')} ${esc(W.src)}</p>
+  <h3 class="sec">穿什麼</h3><div class="wear">${W.wear.map(w=>`<div class="wr"><b>${esc(w[0])}</b><ul>${w[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <h3 class="sec">真的受天氣影響的行程</h3><div class="bklist">${TRIP.days.map(d=>(d.alts||[]).map(a=>`<div class="bkl"><b>Day ${d.n}</b><span><i>${esc(a.label)}</i>${esc(a.note)}</span><button class="lnk" data-open="${d.n}">看 Day ${d.n} ›</button></div>`).join('')).join('')||'<p class="sub">這趟沒有特別受天氣影響的行程。</p>'}</div>`}
+/* ---- 備忘 ---- */
+function notesHTML(){const N=TRIP.notes;
+  return `
+  <div class="checks">${N.checks.map(c=>`<div class="ck"><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span>${chip(c[2])}</div>`).join('')}</div>
+  ${N.tips?`<h3 class="sec">小提醒</h3>${N.tips.map((t,i)=>`<details class="acc"${i===0?' open':''}><summary>${esc(t[0])}</summary><p class="txt">${esc(t[1])}</p></details>`).join('')}`:''}
+  <h3 class="sec">${typeof LAYOUT!=='undefined'&&LAYOUT.ov?'準備、買、拍、天氣':'旅行摘要'}</h3>${summaryHTML()}
+  <h3 class="sec">資料來源</h3><ul class="srcs">${TRIP.sources.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>`}
+
+/* ---- 跳出卡 ---- */
+let lastFocus=null;
+function openSheet(h){lastFocus=document.activeElement;$('#sheetBody').innerHTML=h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#closeSheet').focus(),40)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function placeSheet(id){const p=P(id);const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const f=[['地址',p.addr],['交通',p.access],['停留',p.stay],['營業時間',p.hours],['門票・價格',p.ticket],['預約',p.reserve],['注意',p.note]].filter(x=>x[1]);
+  openSheet(`<span class="eyebrow">${esc(p.area||'')}</span><h2>${esc(p.name)} ${chip(p.st)}</h2>${p.local?`<p class="jp">${esc(p.local)}</p>`:''}
+   <p class="txt">${esc(p.brief)}</p>${p.high?`<h5>看什麼</h5>${li(p.high)}`:''}${p.tips?`<h5>${esc(TRIP.tipLabel||'小提醒')}</h5>${li(p.tips)}`:''}
+   ${f.length?`<h5>資訊</h5><dl class="fields">${f.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}
+   <div class="links"><a class="pri" href="${GM(p.map||p.local||p.name)}" target="_blank" rel="noopener">開地圖</a>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">官網</a>`:`<a href="${GS((p.local||p.name)+' 公式')}" target="_blank" rel="noopener">搜尋官網</a>`}</div>`)}
+
+
+/* ---- 搜尋 ---- */
+let IDX=null;
+function buildIdx(){const I=[];
+  Object.entries(TRIP.places).forEach(([k,p])=>I.push({g:p.cat||'地點',t:p.name,s:(p.area||'')+' · '+(p.brief||''),a:`data-place="${k}"`,x:[p.name,p.local,p.area,p.brief,p.kind].join(' ')}));
+  TRIP.days.forEach(d=>I.push({g:'行程',t:`Day ${d.n} ${d.theme}`,s:d.line,a:`data-open="${d.n}"`,x:[d.theme,d.line,d.mood,d.stops.map(s=>stopName(s)+' '+(s.a||'')+' '+(s.meal?s.meal.map(m=>m[0]).join(' '):'')).join(' ')].join(' ')}));
+  TRIP.food.taste.forEach(t=>I.push({g:'在地味道',t:t.name,s:t.why,a:'data-go="food"',x:[t.name,t.local,t.why].join(' ')}));
+  TRIP.stay.legs.forEach(l=>I.push({g:'住宿',t:l.where,s:l.why,a:'data-go="stay"',x:[l.where,l.why,'飯店 住宿 hotel'].join(' ')}));
+  TRIP.transport.routes.forEach(r=>I.push({g:'交通',t:r.name,s:r.tip,a:'data-go="transport"',x:[r.name,r.tip,'交通 電車 巴士'].join(' ')}));
+  I.push({g:'天氣',t:TRIP.weather.title,s:'氣溫、穿著、受天氣影響的行程',a:'data-go="weather"',x:'天氣 氣溫 穿 衣服 雨 雪 冷 熱 備案'});
+  I.push({g:'航班',t:'航班',s:'去程、回程與狀態',a:'data-go="transport"',x:'航班 飛機 機票 flight 機場'});
+  return I}
+function doSearch(q){IDX=IDX||buildIdx();q=q.trim().toLowerCase();const R2=$('#res');
+  if(!q){R2.innerHTML=`<p class="hint">試試：${(TRIP.searchHints||[]).map(h=>`<button class="qh" data-q="${esc(h)}">${esc(h)}</button>`).join('')}</p>`;return}
+  const syn=(TRIP.syn||[]).filter(s=>{try{return (s[0] instanceof RegExp?s[0]:new RegExp(typeof s[0]==='string'?s[0]:'(?!)','i')).test(q)}catch(e){return false}}).flatMap(s=>s[1]);
+  const hit=IDX.filter(it=>{const x=(it.t+' '+it.x).toLowerCase();return x.includes(q)||syn.some(w=>x.includes(w.toLowerCase()))});
+  if(!hit.length){R2.innerHTML='<p class="hint">找不到，換個關鍵字試試。</p>';return}
+  const G={};hit.forEach(h=>(G[h.g]=G[h.g]||[]).push(h));
+  R2.innerHTML=Object.entries(G).map(([g,L])=>`<div class="grp">${esc(g)}</div>${L.slice(0,8).map(h=>`<button class="item" ${h.a} data-cs="1"><span><b>${esc(h.t)}</b><small>${esc((h.s||'').slice(0,54))}</small></span><span class="ar">›</span></button>`).join('')}`).join('')}
+function openSearch(){$('#srch').classList.add('on');doSearch($('#q').value);setTimeout(()=>$('#q').focus(),30)}
+function closeSearch(){$('#srch').classList.remove('on')}
+
+/* ---- 路由：版面由每趟旅行自己的 LAYOUT 決定 ---- */
+function route(){const h=(location.hash||'').slice(1);if(LAYOUT.ov){if(h===''||h==='home'){ovShow();return}ovHide()}LAYOUT.route(h==='trip'?'':h);if(LAYOUT.ov)ovLink()}
+function fillBody(el){const b=el.querySelector('.dbody');if(b&&!b.dataset.f){b.innerHTML=dayBody(dayOf(el.dataset.day));b.dataset.f='1'}return b}
+function openDay(n,sel,quiet){const el=$('#day-'+n);if(!el)return false;const b=fillBody(el);if(b)b.hidden=false;const t=el.querySelector('[data-toggle]');if(t)t.setAttribute('aria-expanded','true');el.classList.add('open');if(!quiet)setTimeout(()=>(sel?$(sel):el).scrollIntoView({behavior:'smooth',block:'start'}),40);return true}
+function goDay(n){closeSheet();closeSearch();LAYOUT.openDay(n)}
+/* 預設：把一天的完整內容放進跳出卡 */
+function daySheet(n){const d=dayOf(n);openSheet(dayHTML(d));openDay(n,null,true)}
+const dayOf=n=>TRIP.days[+n-1];
+
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cur){const d=dayOf(t.dataset.cur);const s=ds(d);s.cur=t.value;s.adj=null;save(d);refreshDay(d)}});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-cs]'))closeSearch();if(e.target.closest('[data-search]')){openSearch();return}
+  const t=e.target.closest('[data-place],[data-open],[data-pick],[data-toggle],[data-md],[data-node],[data-go],[data-q],[data-nav-open],[data-arrive],[data-skip],[data-unskip],[data-adj],[data-apply],[data-mode],[data-alt],[data-ins]');
+  if(!t)return;const a=t.dataset;
+  if(a.place){e.preventDefault();placeSheet(a.place);return}
+  if(a.open){e.preventDefault();goDay(+a.open);return}
+  if(a.pick!==undefined){CUR=+a.pick;store.set(TRIP.id+'-day',CUR);if(LAYOUT.onPick)LAYOUT.onPick(CUR);return}
+  if(a.toggle){const el=t.closest('.day'),b=fillBody(el),on=b.hidden;b.hidden=!on;t.setAttribute('aria-expanded',on);el.classList.toggle('open',on);return}
+  const dEl=t.closest('[data-day]');const d=a.d?dayOf(a.d):dEl?dayOf(dEl.dataset.day):null;
+  if(a.arrive){const x=nextOf(d);if(x.nx){ds(d).cur=x.nx.i;ds(d).adj=null;save(d);refreshDay(d)}return}
+  if(a.skip){const x=nextOf(d);if(x.nx){ds(d).skip.add(x.nx.i);save(d);refreshDay(d)}return}
+  if(a.unskip){ds(d).skip.clear();save(d);refreshDay(d);return}
+  if(a.adj){const s=ds(d);s.adj=s.adj===a.adj?null:a.adj;refreshDay(d);return}
+  if(a.apply){const s=ds(d);a.ids.split(',').forEach(i=>s.skip.add(i));s.adj=null;save(d);refreshDay(d);return}
+  if(a.mode&&d){ds(d).mode=a.mode;save(d);refreshDay(d,true);return}
+  if(a.alt!==undefined&&d){ds(d).alt=a.alt||null;save(d);refreshDay(d,true);return}
+  if(a.ins!==undefined&&d){const s=ds(d),k=+a.ins;s.ins.has(k)?s.ins.delete(k):s.ins.add(k);save(d);refreshDay(d,true);return}
+  if(a.md!==undefined){if(LAYOUT.onMapDay)LAYOUT.onMapDay(+a.md);return}
+  if(a.node){nodeSheet(a.node);return}
+  if(a.go){e.preventDefault();closeSheet();closeSearch();LAYOUT.go(a.go,a);return}
+  if(a.q){$('#q').value=a.q;doSearch(a.q);return}
+  if(a.navOpen!==undefined){if(LAYOUT.toc)LAYOUT.toc();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeSearch()}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mn')){e.preventDefault();nodeSheet(e.target.dataset.node)}});
+$('#scrim').onclick=closeSheet;$('#closeSheet').onclick=closeSheet;
+$('#sheetBody').addEventListener('click',e=>{if(e.target.closest('.toc a,a[href^="#"]'))closeSheet()});
+$('#closeSearch').onclick=closeSearch;
+$('#q').addEventListener('input',e=>doSearch(e.target.value));
+window.addEventListener('hashchange',route);
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LOOP=null; /* 同時只有一個主視覺動畫；換頁回來時先釋放上一個（觀察器、動畫） */
+function canvasLoop(cv,draw){
+  if(LOOP){cancelAnimationFrame(LOOP.raf());if(LOOP.ro)LOOP.ro.disconnect();LOOP=null}
+  const ctx=cv.getContext('2d');let W=0,H=0,raf=0;const t0=performance.now();
+  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);frame(performance.now(),true)}
+  function frame(now,once){if(!W)return;draw(ctx,W,H,(now-t0)/1000);if(!REDUCE&&!once&&document.contains(cv)&&!document.hidden)raf=requestAnimationFrame(frame)}
+  const ro=window.ResizeObserver?new ResizeObserver(size):null;if(ro)ro.observe(cv);LOOP={ro,raf:()=>raf};size();cancelAnimationFrame(raf);if(!REDUCE)raf=requestAnimationFrame(frame);
+}
+
+
+/* ===== 共用小元件：只產生內容片段，不決定頁面結構 ===== */
+const backLink=(c='')=>`<a class="mytrips ${c}" href="../../../index.html">‹ 我的旅行</a>`;
+const srchBtn=(c='',t='搜尋')=>`<button class="${c}" data-search aria-label="搜尋">${t}</button>`;
+const pad2=n=>String(n).padStart(2,'0');
+const coreOf=d=>derived(d,'c');
+const areasOf=d=>(TRIP.map.dayNodes[d.n]||[]).map(k=>TRIP.map.nodes[k][2]);
+const H=TRIP.home||{};
+function kidLoad(d){const mv=d.stops.filter(s=>s.kind==='move'||(s.go&&s.kind!=='meal')).length,rest=d.stops.filter(s=>s.kind==='rest'&&!s.buf).length,see=d.stops.filter(s=>['sight','shop','free'].includes(s.kind)&&s.pr!=='x').length;
+ const v=Math.max(1,Math.min(5,Math.round(mv*0.6+see*0.7-rest*1.2)));return {v,mv,rest,see,lab:v<=2?'輕鬆':v===3?'普通':'較累'}}
+function legMap(){const S2=TRIP.stay,ia=TRIP.ia||{},off=ia.legStart||1;let n=off;
+ return S2.legs.map((l,i)=>{const k=parseInt(l.nights)||0;const days=[];for(let j=0;j<k;j++)if(n+j<=TRIP.days.length)days.push(n+j);n+=k;return {nights:l.nights,where:l.where,why:l.why,days,move:(ia.legMoves||[])[i]||''}})}
+function legOf(n){return legMap().find(l=>l.days.includes(n))}
+function startHero(){const cv=$('#cv');if(cv&&typeof drawHero==='function')canvasLoop(cv,drawHero)}
+const SEC={food:['吃',()=>foodHTML()],shop:['買',()=>shopHTML()],stay:['住',()=>stayHTML()],transport:['交通與航班',()=>transportHTML()],weather:['天氣與穿著',()=>weatherHTML()],notes:['出發前',()=>notesHTML()],map:['整趟地圖',()=>`<div class="mwrap">${mapSVG(0)}</div><p class="sub">不是比例地圖。點地名看那一區的地點。</p>`],summary:['這趟旅行',()=>summaryHTML()]};
+function secSheet(k){const s=SEC[k];if(!s)return false;openSheet(`<h2>${esc(s[0])}</h2>${s[1]()}`);if(k==='weather'||k==='stay'||k==='transport'||k==='food'||k==='shop'||k==='notes'){}return true}
+/* 頁內畫面切換（有些旅行用，有些不用） */
+function mkScreens(o){return function(h){const m=/^day(\d+)$/.exec(h);if(m&&o.day){o.day(+m[1]);return}
+  const id=o.screens[h]?h:o.def;$(o.el).innerHTML=o.screens[id]();$$('[data-scr]').forEach(a=>a.setAttribute('aria-current',a.dataset.scr===id?'page':'false'));document.body.dataset.scr=id;if(o.after)o.after(id);if(!o.keepScroll)window.scrollTo(0,0)}}
+function goHash(v){if(location.hash==='#'+v)route();else location.hash=v}
+const daysWord=['','一','二','三','四','五','六','七','八','九','十','十一'][TRIP.days.length]||TRIP.days.length;
+const plan=()=>H.plan?`<p class="planned">${chip('待確認')} ${esc(H.plan)}</p>`:'';
+
+function hotelsInline(){return TRIP.stay.legs.map(l=>`<section class="hx"><h3>${esc(l.where)}<small>${esc(l.nights)}</small></h3>${l.hotels.map((h,i)=>`<details${i===0?' open':''}><summary><b>${esc(h.name)}</b>${chip(h.st||'備選')}</summary><dl>${h.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><a href="${GM(h.map||h.name)}" target="_blank" rel="noopener">地圖</a></details>`).join('')}</section>`).join('')+(TRIP.stay.src?`<p class="hx-src">Google 評價：${esc(TRIP.stay.src)}，訂房前再看一次。</p>`:'')}
+
+/* 推薦店家與特產（TRIP.recs）：去哪吃、特產去哪買；每一家都連到 Google 地圖 */
+function recsHTML(){const R=TRIP.recs;if(!R)return '';
+ const it=x=>`<li><a href="${GM(x[4]||x[0])}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><i>${esc(x[1]||'')}</i></a><span>${esc(x[2])}</span>${x[3]?`<small>${esc(x[3])}</small>`:''}</li>`;
+ return `${R.intro?`<p class="rx-in">${esc(R.intro)}</p>`:''}${R.sets?`<h3>特色套餐</h3><section class="rx rx-set"><ul>${R.sets.map(it).join('')}</ul></section>`:''}${R.season?`<h3>季節限定</h3><section class="rx rx-season"><ul>${R.season.map(it).join('')}</ul></section>`:''}<h3>去哪吃</h3>${R.eat.map(g=>`<section class="rx"><h4>${esc(g[0])}</h4><ul>${g[1].map(it).join('')}</ul></section>`).join('')}
+ <h3>特產去哪買</h3><section class="rx rx-buy"><ul>${R.buy.map(it).join('')}</ul></section>${R.note?`<p class="rx-src">${esc(R.note)}</p>`:''}`}
+
+/* ---- 首頁（統整與介紹）：LAYOUT.ov 有設定的網站，打開先看這頁；「看行程」才進到原本的每日版面 ---- */
+function ovDays(){const t=new Date(TRIP.days[0].full+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+function ovHTML(){const O=LAYOUT.ov,T=TRIP,S=T.summary||{},H=T.home||{},W=T.weather,D=T.days,L=(T.stay&&T.stay.legs)||[],F=T.flights||{};
+ const left=ovDays(),last=D[D.length-1],dl=d=>/\//.test(d.dateLabel)?d.dateLabel:d.full.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');
+ const hero=O.hero?O.hero():`<p class="ov-eb">${esc(H.eyebrow||T.short||'')}</p><h1>${(H.h1||esc(T.short||'')).replace(/<span>(.{1,2})<\/span>/,' $1 ')}</h1>`;
+ const leg=L.map(l=>`<li><b>${esc(l.where||'')}</b><small>${esc((l.nights||'').replace(/NIGHTS?/,'晚').replace(/^(\d+) 晚/,'$1 晚'))}</small></li>`).join('<li class="ar" aria-hidden="true">→</li>');
+ const fl=F.out?`<p class="ov-fl"><b>${esc(F.out.from||'')} → ${esc(F.out.to||'')}</b>${esc(F.out.label||'')}${F.back?`　<b>${esc(F.back.from||'')} → ${esc(F.back.to||'')}</b>${esc(F.back.label||'')}`:''} ${chip('待確認')}</p>`:'';
+ const ul=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ return `<div class="ov-top">${backLink()}<b>${esc(O.name||T.short||'')}</b>${srchBtn('ov-s','⌕')}</div>
+ <header class="ov-hero">${hero}</header>
+ <section class="ov-cd"><p><b>${left>0?left:left===0?'今天':'已出發'}</b>${left>0?'<small>天後出發</small>':''}</p><div><span>${esc(dl(D[0]))} — ${esc(dl(last))}　${D.length} 天</span><span>${esc(T.who||'')}</span>${O.note?`<span>${esc(O.note)}</span>`:''}</div></section>
+ <section class="ov-in"><h2>${esc(O.title||'這一趟')}</h2><p class="ov-feel">${esc(S.feel||T.mainline||'')}</p>${O.intro?`<p>${esc(O.intro)}</p>`:''}</section>
+ ${L.length||fl?`<section class="ov-rt"><h2>住哪、怎麼去</h2>${L.length?`<ol>${leg}</ol>`:''}${T.stay&&T.stay.summary?`<p>${esc(T.stay.summary)}</p>`:''}${fl}</section>`:''}
+ <section class="ov-dy"><h2>${D.length} 天，一天一句</h2><ol>${D.map(d=>`<li><a href="#day${d.n}"><i>${d.n}</i><span><small>${esc(dl(d))}</small><b>${esc(d.theme)}</b></span></a></li>`).join('')}</ol></section>
+ ${O.wx!==false&&W?`<section class="ov-wx"><h2>${esc(W.title||'天氣')}</h2><div>${(W.nums||[]).map(n=>`<p><b>${esc(n[0])}</b><small>${esc(n[1])}</small></p>`).join('')}</div><p>${esc(W.intro||'')} ${chip('歷史參考')}</p>${W.wear?`<dl>${W.wear.map(w=>`<dt>${esc(w[0])}</dt><dd>${w[1].map(esc).join('、')}</dd>`).join('')}</dl>`:''}</section>`:''}
+ ${O.season&&O.season.length?`<section class="ov-ss"><h2>${esc(O.seasonTitle||'這時候在當地')}</h2><ul>${O.season.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}${x[2]?' '+chip(x[2]):''}</li>`).join('')}</ul></section>`:''}
+ ${S.best?`<section class="ov-tr"><h2>這趟的取捨</h2><div><h3>最值得期待</h3>${ul(S.best)}</div><div><h3>最容易累</h3>${ul(S.tiring)}</div>${S.firstCut?`<div><h3>來不及，先刪</h3><p>${esc(S.firstCut)}</p></div>`:''}</section>`:''}
+ <a class="ov-go" href="#trip">${esc(O.go||'看每天的行程')}</a>
+ ${O.links&&O.links.length?`<nav class="ov-more" aria-label="其他頁">${O.links.map(x=>x[0].startsWith('go:')?`<button data-go="${x[0].slice(3)}">${esc(x[1])}</button>`:`<a href="#${x[0]}">${esc(x[1])}</a>`).join('')}</nav>`:''}`}
+function ovShow(){if(LAYOUT.ovClose)LAYOUT.ovClose();if(typeof closeSheet==='function')closeSheet();let o=$('#ov');if(!o){o=document.createElement('main');o.id='ov';o.className='ov';document.body.insertBefore(o,$('#app').nextSibling)}o.innerHTML=ovHTML();o.hidden=false;$('#app').hidden=true;window.scrollTo(0,0)}
+function ovHide(){const o=$('#ov');if(o)o.hidden=true;$('#app').hidden=false}
+function ovLink(){const a=$('#app');if(!a)return;const m=a.querySelector('.mytrips');if(!m||m.parentElement.querySelector('.ov-tl,.ov-home'))return;
+ const t=[...m.parentElement.children].find(e=>e!==m&&/^(B|STRONG|H1|SPAN)$/.test(e.tagName)&&!e.querySelector('a,button')&&e.textContent.trim());
+ if(t){t.classList.add('ov-tl');t.setAttribute('role','link');t.tabIndex=0;t.setAttribute('aria-label','回到首頁：'+t.textContent.trim())}
+ else m.insertAdjacentHTML('afterend',`<a class="ov-home" href="#home">${esc(LAYOUT.ov.name||TRIP.short||'')}</a>`)}
+document.addEventListener('click',e=>{if(e.target.closest('.ov-tl')){location.hash='home'}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.ov-tl')){e.preventDefault();location.hash='home'}});
+
+/* 墨爾本 2031：Flinders Street 車站的黃色立面和綠色電車打開這一站。住市中心不換飯店，每天像輪輻一樣往外一趟再回來 */
+const SPOKE={1:[0,0,'抵達'],2:[.5,-55,'近'],3:[1,195,'最遠'],4:[.42,25,'休息'],5:[.68,90,'中'],6:[.88,140,'遠'],7:[.42,-125,'自由'],8:[0,0,'回家']};
+const MBP=[['hub','每天往哪'],['go','出發'],['eat','吃・買'],['stay','住宿']];
+function flinders(){const win=(x,y)=>`<path d="M${x} ${y+16} v-10 a6 6 0 0 1 12 0 v10Z" fill="#2B3A33"/>`;
+ return `<svg class="mb-art" viewBox="0 0 390 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="mbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC7D9"/><stop offset="1" stop-color="#EBD9B9"/></linearGradient></defs>
+ <rect width="390" height="470" fill="url(#mbSky)"/>
+ <rect x="268" y="70" width="40" height="230" fill="#6E8C94" opacity=".55"/><rect x="316" y="110" width="30" height="190" fill="#7E9AA1" opacity=".5"/><rect x="20" y="120" width="34" height="180" fill="#7E9AA1" opacity=".45"/>
+ <rect x="30" y="200" width="330" height="130" fill="#E3B04B"/><rect x="30" y="200" width="330" height="10" fill="#C58C2E"/>
+ ${[44,74,104,256,286,316].map(x=>win(x,226)).join('')}${[44,74,104,256,286,316].map(x=>win(x,268)).join('')}
+ <path d="M138 330 V250 a57 57 0 0 1 114 0 V330Z" fill="#C58C2E"/><path d="M152 330 V254 a43 43 0 0 1 86 0 V330Z" fill="#2B3A33"/>
+ <g fill="#F4EBD6" stroke="#2B3A33" stroke-width="1.5">${[160,180,200,220].map(x=>`<circle cx="${x+5}" cy="300" r="7"/>`).join('')}</g>
+ <path d="M150 200 C150 150 240 150 240 200Z" fill="#5E8E6E"/><rect x="190" y="138" width="10" height="20" fill="#5E8E6E"/><circle cx="195" cy="136" r="5" fill="#E3B04B"/>
+ <rect x="0" y="330" width="390" height="140" fill="#3B4048"/><path d="M0 372 H390 M0 380 H390" stroke="#8A8F96" stroke-width="2"/>
+ <g class="mb-tram"><rect x="40" y="318" width="190" height="58" rx="8" fill="#2F6B45"/><rect x="40" y="318" width="190" height="16" rx="6" fill="#E8DCBE"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="${52+i*29}" y="338" width="20" height="18" rx="2" fill="#CFE2EA"/>`).join('')}<rect x="54" y="321" width="44" height="10" fill="#1E1E1E"/><text x="76" y="329" text-anchor="middle" font-size="8" fill="#F2B33D" font-family="monospace">35 CITY</text>
+  <circle cx="72" cy="378" r="7" fill="#1E1E1E"/><circle cx="198" cy="378" r="7" fill="#1E1E1E"/><path d="M135 318 l12 -26 l12 26" stroke="#1E1E1E" stroke-width="2" fill="none"/></g>
+ </svg>`}
+function MBDQ(d){return `<nav class="mb-dq" aria-label="切換天數">${TRIP.days.map(x=>`<button type="button" class="mb-dq-b" aria-current="${x.n===d.n?'true':'false'}" onclick="LAYOUT.openDay(${x.n})"><b>${x.n}</b><small>${esc(x.dateLabel.split('（')[0])}</small></button>`).join('')}</nav>`}
+const LAYOUT={
+  dayTop:d=>MBDQ(d),
+ ov:{name:'Melbourne',title:'墨爾本這個城市',go:'看每天往哪個方向',
+  hero:()=>`<div class="mb-hero">${flinders()}<h1>Melbourne</h1><p class="mb-sub">2031 年 10 月 19 日—26 日（前一晚出發）· 一家三口 · 住市中心 6 晚</p></div>`,
+  intro:'維多利亞州的首府，澳洲第二大城。市中心是一格一格的棋盤街道，中間藏著塗鴉巷弄和咖啡店；綠色的電車在市中心免費坐。往外一個小時，是大洋路的海岸、丹德農山的森林和菲利普島的小企鵝。',
+  seasonTitle:'三月的活動',season:[['春天','10 月是墨爾本的春天，白天約 21 度、早晚約 11 度，常有陣雨','BOM 歷年平均'],['菲利普島 MotoGP','多在 10 月中下旬的週末，碰到同一週去企鵝島會很塞，訂一日團前查 2031 日期'],['維多利亞女王市場','週二、四、五、六、日開，週一、三休市'],['大洋路一日團','海邊風大，帶防風外套與暈車藥']],
+  links:[['go','出發'],['eat','吃・買'],['stay','住宿']]},
+ hotelsInline:true,words:{next:'下一段',after:'之後'},
+ mount(){$('#app').innerHTML=`<main id="mbPg"></main><nav class="mb-nav" aria-label="分頁">${MBP.map(x=>`<a href="#${x[0]}" data-p="${x[0]}">${x[1]}</a>`).join('')}</nav>`},
+ svg(){const T={};(TRIP.ia.trips||[]).forEach(x=>T[x[0]]=x);
+  let g='<circle r="125" class="ring"/><circle r="84" class="ring"/><circle r="42" class="ring"/>';
+  TRIP.days.forEach(d=>{const [r,a]=SPOKE[d.n];if(!r)return;const x=Math.cos(a*Math.PI/180)*r*125,y=Math.sin(a*Math.PI/180)*r*125;const t=T[d.n];const lx=x<-60?x-12:x>60?x+12:x;
+   g+=`<g class="sp" data-pick="${d.n-1}" tabindex="0" role="button" aria-label="Day ${d.n} ${esc(d.theme)}"><line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" class="n">${d.n}</text>
+   <text x="${lx.toFixed(1)}" y="${(y+(y<0?-18:26)).toFixed(1)}" text-anchor="${x<-60?'start':x>60?'end':'middle'}" class="l">${esc(t?t[1]:d.theme)}</text></g>`});
+  return g+`<circle r="30" class="hub"/><text y="-2" class="hub-t">市中心</text><text y="12" class="hub-s">6 晚</text>`},
+ page(k){const F=TRIP.flights,W=TRIP.weather,S=TRIP.summary;
+  if(k==='go')return `<header class="mb-ph">${backLink()}<button data-search>搜尋</button></header>
+  <section class="mb-sec"><h2>出發那一週</h2><dl class="mb-tk">
+   <div><dt>去程</dt><dd><b>10/18（六）晚上出發 ${chip('待確認')}</b>${esc(F.out.text)}<small>${esc(F.out.ref)}</small></dd></div>
+   <div><dt>落地那天</dt><dd><b>10/19（日）早上到，日落約 19:40</b>十月已經進入夏令時間，天黑得晚；第一天只排市場、咖啡和午睡</dd></div>
+   <div><dt>回程</dt><dd><b>10/26（日）上午起飛 ${chip('待確認')}</b>${esc(F.back.text)}</dd></div>
+   <div><dt>假日</dt><dd><b>沒有碰到維州假日</b>Labour Day 是 3/11，已經過了</dd></div>
+   <div><dt>要先訂</dt><dd><b>${S.prep.map(esc).join('、')}</b></dd></div></dl></section>`;
+  if(k==='eat')return `<header class="mb-ph">${backLink()}<button data-search>搜尋</button></header><section class="mb-sec"><h2>咖啡城市的味道</h2><p class="mb-p">${esc(TRIP.food.intro)}</p><div class="mb-food">${[['Flat White','澳洲式咖啡，咖啡店文化是墨爾本的招牌'],['早午餐','酪梨吐司、班尼迪克蛋，週末要排隊'],['熱甜甜圈','女王市場的果醬甜甜圈車'],['Dim Sim','澳洲版的大燒賣，市場小吃'],['肉派','Pie，配番茄醬'],['Lamington','椰絲巧克力海綿蛋糕']].map(f=>`<p><b>${f[0]}</b>${f[1]}</p>`).join('')}</div>
+   ${recsHTML()}<nav class="mb-more"><button data-go="food">每天每一餐的主選與備案</button></nav></section>`;
+  if(k==='stay')return `<header class="mb-ph">${backLink()}<button data-search>搜尋</button></header><section class="mb-sec"><h2>住市中心，6 晚不換</h2><p class="mb-p">${esc(TRIP.stay.legs[0].why)}</p>${hotelsInline()}
+   <nav class="mb-more"><button data-go="transport">電車、myki 與一日團集合點</button><button data-go="food">每天吃哪裡</button><button data-go="notes">出發前清單</button></nav></section>`;
+  return `<header class="mb-ph">${backLink()}<button data-search>搜尋</button></header>
+  <section class="mb-sec"><h2>每天往哪個方向</h2><p class="mb-p">圓心是飯店。線越長，那天離市中心越遠；遠的一天後面接一天近的。點一個數字看那天。</p>
+   <svg viewBox="-185 -150 370 300" class="mb-svg" role="img" aria-label="從市中心出發的一日遊">${this.svg()}</svg>
+   <div class="mb-rhythm">${TRIP.days.map((d,i)=>`<button data-pick="${i}" class="r${Math.round(SPOKE[d.n][0]*3)}"><b>${d.n}</b><small>${SPOKE[d.n][2]}</small></button>`).join('')}</div>
+   <div id="mbDay" class="mb-day"></div></section>`},
+ day(){const el=$('#mbDay');if(!el)return;const d=TRIP.days[CUR],t=(TRIP.ia.trips||[]).find(x=>x[0]===d.n);
+  $$('[data-pick]').forEach(b=>b.classList.toggle('on',+b.dataset.pick===CUR));
+  el.innerHTML=`<span class="mb-k">Day ${d.n} · ${esc(d.dateLabel)} · ${SPOKE[d.n][2]}</span><h3>${esc(d.theme)}</h3><p class="mb-p">${esc(d.line)}</p>
+   ${t?`<p class="mb-how"><b>怎麼去</b>${esc(t[2])}</p>`:''}
+   <p class="mb-chain">${active(d).filter(o=>pid(o.s)).map(o=>`<span data-place="${o.s.p}">${esc(stopName(o.s))}</span>`).join('<i>→</i>')}</p>
+   ${d.moment?`<blockquote>${esc(d.moment[0])}<small>${esc(d.moment[2]||'')}</small></blockquote>`:''}
+   <button class="mb-go" data-open="${d.n}">Day ${d.n} 的時間表與調整</button>`},
+ route(h){const m=/^day(\d+)$/.exec(h);const k=MBP.some(x=>x[0]===h)?h:'hub';if(m)CUR=+m[1]-1;
+  $('#mbPg').innerHTML=this.page(k);$$('.mb-nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.p===k?'page':'false'));if(k==='hub')this.day();window.scrollTo(0,0);if(m)daySheet(+m[1])},
+ openDay(n){CUR=n-1;this.day();daySheet(n)},onPick(){this.day()},go(v){secSheet(v)}
+};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sp')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+if(LAYOUT.mount)LAYOUT.mount();route();
+</script>
+<!--mt-hd--><style>.mtj{position:sticky;z-index:24;display:flex;align-items:stretch;background:var(--j-bg,#fff);color:var(--j-fg,#222);border-bottom:var(--j-bd,1px solid rgba(0,0,0,.08));box-shadow:0 10px 14px -14px rgba(0,0,0,.45)}.mtj-s{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 8px;flex:1;min-width:0}.mtj-s::-webkit-scrollbar{display:none}.mtj-s button{flex:none;font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;padding:7px 12px;cursor:pointer;color:inherit;background:none;border:0}.mtj-a{display:none;flex:none;width:30px;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}.mtj.mtj-ov .mtj-a{display:grid;place-items:center}.mtj-a:disabled{opacity:.22;cursor:default}.mt-meta{font-style:normal;white-space:nowrap;flex:none}.ov-top,.mb-ph{background:#141414!important;color:#F5B83D!important;position:sticky;top:0;z-index:30;border-bottom:4px solid #2E5B46}.ov-top b,.mb-ph .ov-home{font:700 18px "Josefin Sans",sans-serif!important;color:#F5B83D!important;letter-spacing:.14em;text-transform:uppercase;font-size:16px!important;text-shadow:0 0 8px rgba(245,184,61,.45)}.ov-top .mt-meta,.mb-ph .mt-meta{order:-1;font:700 11px "Josefin Sans",sans-serif;color:#141414;background:#F5B83D;border-radius:3px;padding:3px 6px;letter-spacing:.08em}.mb-ph [data-search]{font-size:0!important;width:34px;height:34px;padding:0!important}.mb-ph [data-search]::before{content:"⌕";font-size:17px}.ov-top a.mt-back,.mb-ph a.mt-back{color:#E8E2D0;border-right:1px solid #444;opacity:1;font-family:"Josefin Sans",sans-serif}.ov-top .ov-s,.mb-ph [data-search]{background:#2E5B46!important;color:#F5E9C8!important;border-radius:4px!important;padding:0 10px}.mtj{--j-bg:#2E5B46;--j-fg:#F5E9C8;--j-bd:0}.mtj-s button{font-family:"Josefin Sans",sans-serif;letter-spacing:.06em;border-radius:3px}.mtj-s button.on{background:#F5B83D;color:#141414}.ov-top,.mb-ph{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important}.ov-top b,.mb-ph .ov-home{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.ov-top [data-search],.mb-ph [data-search]{flex:none!important;white-space:nowrap!important}</style><script>window.__MTHD={"meta": "ROUTE 35", "metaIn": ".ov-top,.mb-ph"};(function(){var C=window.__MTHD||{};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function vis(e){if(!e||e.offsetParent===null&&getComputedStyle(e).position!=='fixed')return false;var r=e.getBoundingClientRect();return r.height>0&&r.width>0}function hdr(){var c=[].slice.call(document.querySelectorAll('header,nav,div')).filter(function(e){if(e.classList.contains('mtj'))return false;var cs=getComputedStyle(e);if(!(cs.position==='sticky'||cs.position==='fixed'))return false;var r=e.getBoundingClientRect();return vis(e)&&r.top<=1&&r.height<=140&&r.width>innerWidth*.8});return c[0]||null}var M={'住哪、怎麼去':'住與交通','這趟的取捨':'取捨','簡單介紹':'介紹','注意事項':'注意','出發前想查的':'章節','翻到想看的章節':'章節','旅程地圖':'地圖','這次的海岸線':'地圖','路線圖':'地圖','一個人的三條規則':'三條規則','四天，一天一句':'每天'};function lab(t){t=t.replace(/\s+/g,' ').trim();if(C.map&&C.map[t])return C.map[t];if(M[t])return M[t];if(/天，一天一句$/.test(t))return '每天';t=t.split(/[，,：:]/)[0];return t.length>7?t.slice(0,7):t}/* 頁首的小資訊（日期、期數） */function meta(){if(!C.meta)return;[].slice.call(document.querySelectorAll(C.metaIn||'header')).forEach(function(h){if(!vis(h)||h.querySelector('.mt-meta'))return;var s=document.createElement('i');s.className='mt-meta';s.textContent=C.meta;var b=h.querySelector('[data-search]');if(b&&b.parentNode===h)h.insertBefore(s,b);else h.appendChild(s)})}/* 長頁面的跳段列：只在這個畫面沒有其他固定列時出現 */var bar=null,H=[],sig='',hh=0,ticking=false;function off(){return hh+(bar?bar.offsetHeight:0)+8}function build(){if(bar){bar.remove();bar=null}H=[]; var hs=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return vis(h)&&!h.closest('#sheet,.sheet,.srch,[role=dialog],.mtj')}); if(hs.length<3||document.documentElement.scrollHeight<innerHeight*2)return; var h=hdr();var oth=[].slice.call(document.querySelectorAll('body *')).filter(function(e){if(h&&(e===h||h.contains(e)))return false;if(e.closest('#sheet,.sheet,.srch'))return false;return getComputedStyle(e).position==='sticky'&&vis(e)&&e.getBoundingClientRect().height<130}); if(oth.length)return; H=hs;hh=h?h.getBoundingClientRect().height:0; bar=document.createElement('nav');bar.className='mtj';bar.setAttribute('aria-label','跳到段落'); bar.innerHTML='<button type="button" class="mtj-a mtj-l" aria-label="往左">‹</button><div class="mtj-s">'+hs.map(function(x,i){return '<button type="button" data-j="'+i+'"><span>'+esc(lab(x.textContent))+'</span></button>'}).join('')+'</div><button type="button" class="mtj-a mtj-r" aria-label="往右">›</button>'; if(h){h.parentNode.insertBefore(bar,h.nextSibling)}else{var r=[].slice.call(document.querySelectorAll('#ov,#app,main')).filter(vis)[0]||document.body;r.insertBefore(bar,r.firstChild)} bar.style.top=hh+'px'; var s=bar.querySelector('.mtj-s'); bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();  if(b.classList.contains('mtj-a')){s.scrollBy({left:(b.classList.contains('mtj-l')?-1:1)*s.clientWidth*.7,behavior:'smooth'});return}  var t=H[+b.getAttribute('data-j')];if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off(),behavior:'smooth'})}); s.addEventListener('scroll',arrows,{passive:true});arrows();spy()}function arrows(){if(!bar)return;var s=bar.querySelector('.mtj-s');var o=s.scrollWidth>s.clientWidth+2;bar.classList.toggle('mtj-ov',o);bar.querySelector('.mtj-l').disabled=!o||s.scrollLeft<4;bar.querySelector('.mtj-r').disabled=!o||s.scrollLeft+s.clientWidth>=s.scrollWidth-4}function spy(){if(!bar)return;var k=0,y=off()+6;H.forEach(function(h,i){if(h.getBoundingClientRect().top<=y)k=i}); if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1; [].forEach.call(bar.querySelectorAll('[data-j]'),function(b,i){var on=i===k;if(b.classList.contains('on')!==on){b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','true');var s=bar.querySelector('.mtj-s');var l=b.offsetLeft-(s.clientWidth-b.offsetWidth)/2;s.scrollTo({left:l,behavior:'smooth'})}else b.removeAttribute('aria-current')}})}function check(){meta();var hs=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return vis(h)&&!h.closest('#sheet,.sheet,.srch,[role=dialog],.mtj')});var g=hs.map(function(h){return h.textContent}).join('|')+'#'+location.hash;if(g!==sig||(bar&&!bar.isConnected)){sig=g;build()}}function later(t){setTimeout(check,t)}addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;spy()})},{passive:true});addEventListener('resize',function(){sig='';later(100)});addEventListener('hashchange',function(){later(150);later(600)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mtj'))return;later(300)},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){later(200);later(900)});else{later(200);later(900)}})();</script><!--/mt-hd--><!--mt-an--><style>@media (prefers-reduced-motion:no-preference){@keyframes mtSway{0%,100%{transform:rotate(-1.8deg) skewX(1.4deg)}50%{transform:rotate(1.8deg) skewX(-1.4deg)}}@keyframes mtTw{0%,100%{transform:scale(.55);opacity:.5}50%{transform:scale(1.5);opacity:1}}@keyframes mtTwL{0%,100%{transform:scale(.82)}50%{transform:scale(1.18)}}@keyframes mtOp{0%,100%{opacity:1}50%{opacity:.3}}@keyframes mtGl{0%,100%{opacity:1}50%{opacity:.8}}@keyframes mtBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes mtWave{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}@keyframes mtBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}@keyframes mtDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,7px)}}@keyframes mtSpin{to{transform:rotate(360deg)}}@keyframes mtCloud{from{transform:translateX(-90px)}to{transform:translateX(440px)}}@keyframes mtFall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(-50px,330px) rotate(330deg);opacity:0}}@keyframes mtRock{0%,100%{transform:rotate(-.7deg) translateY(0)}50%{transform:rotate(.7deg) translateY(-2px)}}@keyframes mtSmoke{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:.7}100%{transform:translate(-26px,-30px) scale(1.8);opacity:0}}@keyframes mtSail{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(0,-60px) rotate(3deg)}}@keyframes mtFerry{0%,100%{transform:translate(0,0)}25%{transform:translate(18px,-2px)}50%{transform:translate(36px,0)}75%{transform:translate(18px,-2px)}}@keyframes mtSwing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}.mb-art .mt-leaf{transform-box:fill-box;transform-origin:center; animation:mtFall 12s linear infinite}}</style><script>window.__MTAN={sel:".mb-art",fn:function(s,W,A,NS){var L=[[70,'#C58C2E',0],[180,'#D99A3A',-4],[290,'#B5762A',-7.5],[345,'#E3B04B',-2.5]];L.forEach(function(a){A(s,'<g transform="translate('+a[0]+' 30)"><path class="mt-leaf" style="animation-delay:'+a[2]+'s" d="M0 -9C6 -6 8 0 0 9C-8 0 -6 -6 0 -9ZM0 -9V12" fill="'+a[1]+'" stroke="#8A5A1C" stroke-width="1"/></g>')})}};(function(){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var NS='http://www.w3.org/2000/svg';
+function W(el,cls){var g=document.createElementNS(NS,'g');g.setAttribute('class',cls);el.parentNode.insertBefore(g,el);g.appendChild(el);return g}
+function A(s,h){s.insertAdjacentHTML('beforeend',h)}
+var C=window.__MTAN;if(!C||!C.sel)return;
+function run(){[].forEach.call(document.querySelectorAll(C.sel),function(s){if(s.getAttribute('data-mtan'))return;s.setAttribute('data-mtan','1');try{C.fn(s,W,A,NS)}catch(e){}})}
+var t=0;function soon(){clearTimeout(t);t=setTimeout(run,120)}
+run();new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',soon)})();</script><!--/mt-an--><!--mt-mapan--><style>@media (prefers-reduced-motion:no-preference){@keyframes mtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}@keyframes mtDashF{to{stroke-dashoffset:-16}}@keyframes mtSwayB{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}.msvg .ml.hl{stroke-dasharray:10 6;animation:mtDashF 1.4s linear infinite}.msvg .mn.base>circle,svg g.home>:first-child{transform-box:fill-box;transform-origin:center;animation:mtPulse 2.8s ease-in-out infinite}.msvg .mn.hl:not(.base)>circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3.6s ease-in-out infinite}.sd-arc .pt circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3s ease-in-out infinite}.sd-arc .pt:nth-of-type(2n) circle{animation-delay:-1s}.sd-arc .pt:nth-of-type(3n) circle{animation-delay:-2s}.ms-chart .leg{stroke-dasharray:8 8;animation:mtDashF 1.8s linear infinite}.ms-chart .pt circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3.2s ease-in-out infinite}.ms-chart .pt:nth-of-type(2n) circle{animation-delay:-1.4s}.ms-chart .rose path{transform-box:fill-box;transform-origin:center;animation:mtNeedle 5s ease-in-out infinite}@keyframes mtNeedle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}.pq-scn>:not(rect):not(:nth-child(2)){transform-box:fill-box;transform-origin:50% 100%;animation:mtSwayB 5s ease-in-out infinite}}</style><script>(function(){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function run(){[].forEach.call(document.querySelectorAll('svg[class*="map"],svg.mb-svg,svg.sd-arc'),function(s){[].forEach.call(s.querySelectorAll('polyline,path,line'),function(e){if(e.__mtd||!e.animate)return;var d=e.getAttribute('stroke-dasharray')||getComputedStyle(e).strokeDasharray;if(!d||d==='none')return;var a=d.split(/[ ,]+/).map(parseFloat).filter(function(x){return x>0});if(!a.length)return;var per=a.reduce(function(t,x){return t+x},0)*(a.length%2?2:1);e.__mtd=1;e.animate([{strokeDashoffset:0},{strokeDashoffset:-per}],{duration:per*110,iterations:Infinity})})})}var t=0;function soon(){clearTimeout(t);t=setTimeout(run,150)}run();new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true})})();</script><!--/mt-mapan--><!--mt-back--><style>a[href="../../../index.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){if(e.classList.contains("mt-back"))return false;var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){var r=e.getBoundingClientRect();return r.top<=1&&r.height>0});return hd[0]||null}var PIN={position:"absolute",top:"10px",left:"10px",zIndex:"60",background:"rgba(30,30,30,.82)",color:"#fff",borderRadius:"999px",padding:"6px 11px",minHeight:"0",border:"0",opacity:"1"};function style(a,pin){for(var k in PIN)a.style[k]=pin?PIN[k]:"";if(pin)a.setAttribute("data-pin","1");else a.removeAttribute("data-pin")}function hidden(a){return !a.isConnected||a.offsetParent===null&&getComputedStyle(a).position!=="fixed"||a.getBoundingClientRect().width===0}function place(){if(!document.documentElement.classList.contains("mt-owner"))return;var a=document.querySelector("a.mt-back"); if(a&&!hidden(a)&&!a.hasAttribute("data-pin"))return;var h=header(); if(a&&!h&&!hidden(a))return; if(!a){a=document.createElement("a");a.className="mt-back";a.href="../../../index.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行"} if(!h){style(a,true);if(a.parentElement!==document.body)document.body.insertBefore(a,document.body.firstChild);return} var inner=h;var f=h.firstElementChild;if(f&&f!==a){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f} if(inner.firstElementChild!==a)inner.insertBefore(a,inner.firstChild);style(a,!/flex|grid/.test(getComputedStyle(inner).display))}function later(t){setTimeout(place,t)}function on(){document.documentElement.classList.add("mt-owner");place();later(300);later(1000);addEventListener("hashchange",function(){later(80);later(400)});document.addEventListener("click",function(){later(150)},true)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back--><!--gn--><style>#gn-b{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;z-index:99998;padding:7px 13px;border-radius:999px;border:0;background:#2F5D50;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}#gn-s{position:fixed;left:0;right:0;bottom:0;max-height:74vh;overflow:auto;z-index:99999;background:#fff;color:#222;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:14px 16px calc(22px + env(safe-area-inset-bottom));font:14px/1.6 system-ui,sans-serif;display:none;box-sizing:border-box}#gn-s.on{display:block}#gn-s h3{margin:0 0 10px;font-size:16px}#gn-s .gn-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#gn-s .gn-t button{padding:9px 6px;border:1px solid #cfd8d4;border-radius:10px;background:#f5f8f6;font:600 13px system-ui;cursor:pointer}#gn-s .gn-t button[aria-pressed=true]{background:#2F5D50;color:#fff;border-color:#2F5D50}#gn-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}#gn-l li{margin:0;padding:11px 13px;border-radius:10px;background:#f5f8f6;border-left:4px solid #2F5D50;width:100%;box-sizing:border-box}#gn-l li b{display:block;font-size:14px;margin-bottom:2px}#gn-l li span{display:block;color:#444}#gn-x{float:right;border:0;background:none;font-size:18px;cursor:pointer;padding:0 2px}</style><button id="gn-b" type="button">注意事項</button><div id="gn-s" role="dialog" aria-label="注意事項"><button id="gn-x" type="button" aria-label="關閉">✕</button><h3>注意事項</h3><div class="gn-t"><button type="button" data-k="n" aria-pressed="true">常識注意事項</button><button type="button" data-k="e" aria-pressed="false">當時的特色活動</button></div><ul id="gn-l"></ul></div><script type="application/json" id="gn-d">{"n": [["天氣", "墨爾本天氣多變，一天可能經歷四季，要帶防雨外套。"], ["交通", "myki 卡搭電車與巴士，首次使用前先買卡（待確認）。"], ["防曬", "春天紫外線已經很強，防曬與帽子要帶。"], ["大洋路", "車輛靠左行駛；山路與海岸段行車時間較長。"], ["小費", "一般不強制，有服務費的店家除外。"]], "e": [["菲利普島 MotoGP", "多在 10 月中下旬的週末，碰到同一週島上很塞、飯店變貴（2031 日期待確認）。"], ["植物園春天", "10 月皇家植物園花開，白天約 20 度。"], ["企鵝遊行", "菲利普島傍晚的企鵝歸巢，常態（待確認）。"]]}</script><script>(function(){var d=JSON.parse(document.getElementById("gn-d").textContent),S=document.getElementById("gn-s"),L=document.getElementById("gn-l"),cur="n";function render(){L.textContent="";d[cur].forEach(function(t){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=t[0];s.textContent=t[1];li.appendChild(b);li.appendChild(s);L.appendChild(li)});S.querySelectorAll("[data-k]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===cur)})}document.getElementById("gn-b").onclick=function(){S.classList.add("on");render()};document.getElementById("gn-x").onclick=function(){S.classList.remove("on")};S.querySelectorAll("[data-k]").forEach(function(x){x.onclick=function(){cur=x.dataset.k;render()}})})()</script><!--/gn-->
+
+
+
+
+
+<script id="mp-cfg">window.MPF_NAV=".mb-nav"</script><!--mp-fix--><style id="mpf-css">
+.mtj{display:none!important}
+#gn-b,#gn-s{display:none!important}
+.gn-in{margin:12px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(255,255,255,.9);color:#262b31;font:14px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.gn-in summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;font-weight:700;cursor:pointer}
+.gn-in summary::-webkit-details-marker{display:none}
+.gn-in summary small{font-weight:500;color:#6b7178;flex:1;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn-in summary::after{content:"＋";color:#6b7178}
+.gn-in[open] summary::after{content:"－"}
+.gn-in .gn-tabs{display:flex;gap:6px;padding:0 14px 6px;flex-wrap:wrap}
+.gn-in .gn-tabs button{border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.gn-in .gn-tabs button[aria-pressed=true]{background:#262b31;color:#fff;border-color:#262b31}
+.gn-in ul{margin:0;padding:0 14px 12px 30px}
+.gn-in li{margin:6px 0}
+.gn-in li b{display:block}
+[data-mpf-row]{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;scrollbar-width:none}
+[data-mpf-row]>*{flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0 2px!important;white-space:nowrap}
+.mpo-nav-on{position:fixed!important;left:0;right:0;bottom:0;z-index:70}
+</style><script id="mpf-js">
+(function(){
+/* 1. 注意事項：拿掉浮動按鈕，內容改成可展開的一行，放在頁面內 */
+var gd=document.getElementById('gn-d');var GN=null;try{GN=gd?JSON.parse(gd.textContent):null}catch(e){}
+var LAB={n:'注意',t:'交通',m:'錢',w:'天氣',s:'安全',h:'健康',e:'緊急',c:'文化'};
+window.MPF_GN=function(open){if(!GN)return '';var ks=Object.keys(GN);var first=(GN[ks[0]]&&GN[ks[0]][0])?GN[ks[0]][0][0]:'';
+ return '<details class="gn-in"'+(open?' open':'')+'><summary>注意事項<small>'+first.replace(/[<>&]/g,'')+'…</small></summary>'+(ks.length>1?'<div class="gn-tabs">'+ks.map(function(k,i){return '<button type="button" data-gnk="'+k+'" aria-pressed="'+(i===0)+'">'+(LAB[k]||k)+'</button>'}).join('')+'</div>':'')+'<ul data-gnl>'+li(ks[0])+'</ul></details>'};
+function li(k){return (GN[k]||[]).map(function(t){return '<li><b>'+esc2(t[0])+'</b>'+esc2(t[1])+'</li>'}).join('')}
+function esc2(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-gnk]');if(!b)return;var d=b.closest('.gn-in');[].forEach.call(d.querySelectorAll('[data-gnk]'),function(x){x.setAttribute('aria-pressed',x===b)});d.querySelector('[data-gnl]').innerHTML=li(b.dataset.gnk)});
+function host(){if(window.MP_SHELL)return null;var ov=document.getElementById('ov');if(ov&&!ov.hidden)return ov;var app=document.getElementById('app')||document.querySelector('main')||document.body;return app}
+function placeGN(){if(!GN||window.MP_SHELL)return;var h=host();if(!h||h.querySelector('.gn-in'))return;var w=document.createElement('div');w.innerHTML=MPF_GN(false);var el=w.firstChild;
+ var h2=h.querySelector('h2');var at=h2;while(at&&at.parentNode!==h&&at.parentNode!==h.querySelector('main'))at=at.parentNode;if(at&&h2){at.insertAdjacentElement('beforebegin',el)}else{var f=h.firstElementChild;if(f)f.insertAdjacentElement('afterend',el);else h.appendChild(el)}}
+/* 2. 總覽（ov）頁也看得到同一條分頁導覽，並在導覽裡加「總覽」 */
+var NAV=window.MPF_NAV;
+function navFix(){if(!NAV)return;var app=document.getElementById('app'),ov=document.getElementById('ov');var n=app&&app.querySelector(NAV);if(!n)return;
+ if(!n.querySelector('[data-mpf-home]')){var f=[].filter.call(n.querySelectorAll('a,button'),function(a){return !/我的旅行|⌕|搜尋/.test(a.textContent)})[0];if(f){var c=f.cloneNode(false);c.setAttribute('data-mpf-home','');c.removeAttribute('data-p');c.removeAttribute('aria-current');c.classList.remove('on');if(c.tagName==='A')c.setAttribute('href','#home');else c.addEventListener('click',function(){location.hash='home'});c.textContent='總覽';f.parentNode.insertBefore(c,f);f.parentNode.setAttribute('data-mpf-row','')}}
+ if(ov&&!ov.hidden&&!ov.querySelector('.mpf-ovnav')){var k=n.cloneNode(true);k.classList.add('mpf-ovnav');[].forEach.call(k.querySelectorAll('a,button'),function(a){a.removeAttribute('aria-current');a.classList.remove('on');if(a.hasAttribute('data-mpf-home')){a.setAttribute('aria-current','page');a.classList.add('on')}else if(a.tagName==='BUTTON'){var orig=null;}});
+  var cs=getComputedStyle(n);if(cs.position==='fixed'){ov.appendChild(k)}else{ov.insertAdjacentElement('afterbegin',k)}}}
+function tick(){placeGN();navFix()}
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});setTimeout(tick,300);addEventListener('hashchange',function(){setTimeout(tick,60)});
+})();
+</script><!--/mp-fix-->
+
+</body></html>
