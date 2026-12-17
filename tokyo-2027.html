@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>東京 4 天 3 夜｜日光・表參道・六本木</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<style>
+:root{
+  --paper:#F1F3F7; --card:#FFFFFF; --ink:#151B33; --mute:#5E6478;
+  --green:#1E4A9B; --leaf:#F39700; --red:#E0457B; --night:#2A1F5C; --neon:#C9B8FF;
+  --rule:#D9DDE6;
+  --G:#F39700; --H:#9CAEB7; --JR:#36A13C; --KS:#1E4A9B; --TB:#0F8A6E; --EN:#7AB800; --A:#E85298; --E:#B6007A;
+  --num:"Barlow Condensed","DIN Alternate","Arial Narrow",system-ui,sans-serif;
+  --sans:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--sans)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* top bar: station-sign style */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#F2F4EF}
+.bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:52px}
+.mt-back{display:none;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:0 10px 0 0;margin-right:2px;border-right:1px solid rgba(255,255,255,.35);opacity:.9}
+html.mt-owner .mt-back{display:inline-flex}
+.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;white-space:nowrap}
+.logo b{font:600 22px/1 var(--num);letter-spacing:.06em}
+.logo span{font-size:12px;opacity:.7}
+.tabs{max-width:760px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;text-decoration:none;font-size:14px;color:#C9D1CB;border-bottom:3px solid transparent}
+.tabs a i{font:600 13px/1 var(--num);font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--G)}
+
+main{max-width:760px;margin:0 auto;padding:18px 16px 90px}
+.page[hidden]{display:none}
+h1,h2,h3{line-height:1.3;margin:0}
+h2{font-size:21px;margin:4px 0 14px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.sm{font-size:13px}
+
+/* hero */
+.hero{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#2B2D6E 0%,#6B3A86 42%,#D9577F 72%,#F2A65A 100%);color:#fff;padding:22px 20px 0}
+.hero>*{position:relative;z-index:1}
+.sky{position:absolute;left:0;right:0;bottom:0;z-index:0;line-height:0}
+.sky svg{width:100%;height:auto;display:block}
+.win{animation:tw 9s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.95}}
+.hero .kanji{text-shadow:0 2px 18px rgba(20,10,60,.35);font-weight:800;font-size:clamp(76px,24vw,132px);line-height:.95;letter-spacing:.02em;margin:0 0 6px}
+.hero .sub{font-size:19px;font-weight:700;margin:0 0 4px}
+.hero .date{font:600 16px/1.3 var(--num);letter-spacing:.06em;opacity:.9}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+.cd div{background:rgba(21,27,51,.28);border:1px solid rgba(255,255,255,.28);border-radius:12px;text-align:center;padding:8px 0 6px}
+.cd b{display:block;font:600 30px/1 var(--num)}
+.cd span{font-size:12px;opacity:.85}
+.line{margin:14px -4px 0;position:relative;padding-bottom:112px}
+.line svg{display:block;width:100%;height:auto}
+.tag{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.92);color:#6B3A86;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+
+/* route list on home */
+.route{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.route:before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:6px;border-radius:3px;background:linear-gradient(var(--G),var(--TB) 33%,var(--JR) 66%,var(--KS))}
+.route li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:8px 0}
+.route .st{flex:none;width:48px;height:48px;border-radius:12px;background:var(--card);border:5px solid var(--ink);display:grid;place-items:center;font:600 17px/1 var(--num);z-index:1}
+.route li.night .st{border-color:var(--night)}
+.route a{flex:1;display:block;text-decoration:none;background:var(--card);border-radius:14px;padding:10px 14px;border:1px solid var(--rule)}
+.route a b{font-size:16px}
+.route a small{display:block;color:var(--mute);font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E3E6EE;border-radius:12px;padding:4px;margin:22px 0 12px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;font-weight:700;font-size:13.5px;color:var(--mute);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(21,27,51,.15)}
+.pn0[hidden]{display:none}
+.hh{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:5px solid var(--G)}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dates a{text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:8px 6px;text-align:center;line-height:1.25}
+.dates b{display:block;font:600 22px/1 var(--num)}.dates i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin:2px 0 4px}
+.dates span{display:block;font-size:11.5px;color:var(--ink)}
+.wxn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.wxn div{background:linear-gradient(180deg,#EEF0FB,#fff);border-radius:10px;padding:8px;text-align:center}
+.wxn b{display:block;font:600 22px/1.1 var(--num);color:#6B3A86}.wxn span{font-size:11.5px;color:var(--mute)}
+.ul{margin:0;padding-left:18px;font-size:14px}.ul li{margin:2px 0}
+.src{font-size:12px;color:var(--mute);margin:8px 0 0}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:14px;border-bottom:1px dashed var(--rule);padding-bottom:6px}
+.ck b{color:var(--ink)}.ck span{color:var(--mute)}
+.ev{display:grid;gap:8px}
+.e{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;border-left:5px solid var(--H)}
+.e em{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;background:#E6E9EE}
+.e-a{border-left-color:var(--JR)}.e-a em{background:#DDF1DE;color:#1E6B24}
+.e-b{border-left-color:var(--G)}.e-b em{background:#FCEBD0;color:#8A5300}
+.e b{font-size:14.5px}.e span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.facts div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:600 24px/1.1 var(--num)}
+.facts span{font-size:13px;color:var(--mute)}
+
+/* day pages */
+.daysw{display:flex;gap:6px;margin:0 0 16px;overflow-x:auto}
+.daysw a{flex:none;text-decoration:none;min-height:44px;min-width:58px;padding:6px 10px;border-radius:12px;background:var(--card);border:1px solid var(--rule);text-align:center;line-height:1.2}
+.daysw a b{display:block;font:600 18px/1.1 var(--num)}
+.daysw a span{font-size:12px;color:var(--mute)}
+.daysw a[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.daysw a[aria-current=true] span{color:#C9D1CB}
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.dayhead .d{font:600 44px/0.9 var(--num)}
+.dayhead h2{margin:0;font-size:20px}
+.dayhead .w{font-size:13px;color:var(--mute);text-align:right}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.tl time{font:600 17px/1.3 var(--num);color:var(--green)}
+.tl li.mv time{color:var(--mute)}
+.tl li.ng time{color:var(--night)}
+.tl b{display:block;font-size:15.5px}
+.tl small{display:block;color:var(--mute);font-size:13.5px;line-height:1.6}
+.tl .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:#E4E9F5;color:var(--green)}
+.ln{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:6px;font:600 13px/1 var(--num);color:#fff;margin-right:6px;vertical-align:1px}
+.tl li.ng{background:linear-gradient(90deg,rgba(42,31,92,.06),transparent)}
+.tl li.ng .pill{background:var(--night);color:var(--neon)}
+.tl li.mv .pill{background:#E6E9EC;color:var(--mute)}
+.meal{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.meal li{display:grid;grid-template-columns:24px 1fr;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
+.meal li i{font:600 15px/22px var(--num);font-style:normal;color:#fff;background:var(--ink);border-radius:6px;text-align:center;height:22px}
+.meal li b{font-size:14.5px}
+.meal li small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.tl li.ml time{color:var(--red)}
+.tl li.ml .pill{background:#FBE1EA;color:#B8285A}
+.inf{margin:8px 0 0;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.inf summary{cursor:pointer;min-height:40px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--green);list-style:none}
+.inf summary::-webkit-details-marker{display:none}
+.inf summary:after{content:"＋";margin-left:auto;font-weight:400}
+.inf[open] summary:after{content:"－"}
+.inf .g{padding:0 12px 10px}
+.ws{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;padding:0 12px 8px;font-size:13px}
+.ws dt{color:var(--mute)}.ws dd{margin:0}
+.inf .g b{display:block;font-size:12.5px;margin-bottom:2px}
+.inf .g-do b{color:var(--green)}.inf .g-feat b{color:#6B3A86}.inf .g-tip b{color:#B8285A}
+.tl .inf ul li{display:list-item;padding:1px 0;border:0;background:none}
+.inf ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.note{background:var(--card);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:10px 14px;margin:16px 0 0;font-size:14px}
+.pn{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pn a{text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--rule);font-size:14px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.dark{background:radial-gradient(120% 90% at 100% 0%,#5B2E8F 0%,var(--night) 60%);color:#EEEAFB;border-color:var(--night);box-shadow:inset 0 0 0 1px rgba(201,184,255,.25)}
+.card.dark h3{text-shadow:0 0 12px rgba(224,69,123,.7)}
+.card.dark .mute{color:#BDB5DE}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:8px 0 0}
+.kv dt{color:var(--mute)}
+.card.dark .kv dt{color:#BDB5DE}
+.kv dd{margin:0}
+.flt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 4px}
+.flt .t{font:600 34px/1 var(--num)}
+.flt .a{font-size:13px;color:var(--mute)}
+.flt .r{text-align:right}
+.flt .mid{font:600 13px/1 var(--num);color:var(--mute);text-align:center;letter-spacing:.08em}
+.price{font:600 26px/1 var(--num)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;font-family:var(--num);font-size:16px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:2px solid var(--ink)}
+.bar-meter{height:14px;border-radius:7px;background:#DDE3DB;position:relative;overflow:hidden;margin:10px 0 4px}
+.bar-meter span{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:7px}
+.bar-meter i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.todo input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.todo label{flex:1}
+.todo small{display:block;color:var(--mute);font-size:13px}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.train{display:none}.win{animation:none;opacity:.7}}
+
+body{background-color:#E4EEEA;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Ctext x='0' y='14' font-size='9' font-family='Arial' fill='%23dae7e2'%3ETOKYO JR METRO%3C/text%3E%3Ctext x='60' y='34' font-size='9' font-family='Arial' fill='%23dae7e2'%3E%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%BA%E5%86%85%3C/text%3E%3C/svg%3E")}
+.tk{position:relative;background:#DCEAF3;background-image:repeating-linear-gradient(45deg,rgba(30,74,155,.05) 0 2px,transparent 2px 7px);border-radius:6px;padding:18px 18px 14px;color:#152A55;box-shadow:0 2px 0 #b8cbe0,0 10px 24px rgba(21,42,85,.12);border:1px solid #b8cbe0;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #152A55;padding-bottom:6px;font-weight:800;letter-spacing:.3em;font-size:15px}
+.tk-no{font:600 14px var(--num);letter-spacing:.1em;color:#C8102E}
+.tk-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin:14px 0 6px;text-align:center}
+.tk-route small{display:block;font-size:12px;color:#4a5d86}
+.tk-route b{font-size:clamp(44px,15vw,64px);line-height:1;font-weight:900;letter-spacing:.06em}
+.tk-arr{font:600 34px/1 var(--num);color:#C8102E;padding:0 6px 6px}
+.tk-via{text-align:center;font-size:13px;border-top:1px dashed #8aa0c4;border-bottom:1px dashed #8aa0c4;padding:5px 0;margin:6px 0 10px}
+.tk-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}
+.tk-row b{font-weight:800}
+.tk .cd div{background:#fff;border:1px solid #b8cbe0;color:#152A55}
+.tk .cd b{color:#152A55}
+.tk-foot{display:flex;justify-content:space-between;font-size:11.5px;color:#4a5d86;letter-spacing:.15em;margin-top:6px}
+.tk-stamp{position:absolute;left:calc(50% - 32px);bottom:-8px;width:64px;height:64px;transform:rotate(14deg);opacity:.82;mix-blend-mode:multiply}
+.route:before{display:none}
+.route li{padding:6px 0;display:block}
+.tix{display:grid!important;grid-template-columns:70px 1fr 74px;align-items:center;gap:10px;background:#FFFDF8!important;border:1px solid #d8d2c4!important;border-radius:6px!important;padding:10px 8px 10px 0!important;position:relative;-webkit-mask:radial-gradient(circle 7px at 70px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 70px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tix-l{text-align:center;border-right:2px dashed #d8d2c4;padding:2px 0;color:var(--ink2)}
+.tix-l i{display:block;font:600 13px/1 var(--num);font-style:normal;letter-spacing:.1em}
+.tix-l b{display:block;font:600 24px/1.1 var(--num)!important}
+.tix-l span{font-size:12px}
+.tix-m b{font-size:15.5px;display:block}
+.tix-m small{font-size:12.5px;color:var(--mute)}
+.stp{width:72px;height:72px;mix-blend-mode:multiply;opacity:.88}
+.seg{background:#cfded8}
+.dates a{background:#FFFDF8;border-color:#d8d2c4}
+
+.bar{--hh:96px}
+.daysw{position:sticky;top:var(--hh,96px);z-index:15;display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin:-18px -16px 14px!important;padding:10px 16px;background:rgba(228,238,234,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #cfded8;overflow:visible!important}
+.daysw a{min-width:0!important;border-radius:6px!important;background:#FFFDF8!important;border:1px solid #d8d2c4!important;border-top:4px solid var(--dk)!important;padding:5px 2px!important;color:var(--ink)}
+.daysw a i{display:block;font:600 12px/1 var(--num);font-style:normal;color:var(--dk);letter-spacing:.1em}
+.daysw a b{display:block;font:600 19px/1.15 var(--num)!important}
+.daysw a span{font-size:11.5px!important;color:var(--mute)!important}
+.daysw a[aria-current=true]{background:var(--dk)!important;border-color:var(--dk)!important;color:#fff}
+.daysw a[aria-current=true] i,.daysw a[aria-current=true] span{color:#fff!important}
+.dh{display:grid;grid-template-columns:64px 1fr 76px;align-items:center;gap:10px;background:#FFFDF8;border:1px solid #d8d2c4;border-radius:6px;padding:10px 8px 10px 0;margin-bottom:12px}
+.dh-l{text-align:center;color:var(--dk);border-right:2px dashed #d8d2c4}
+.dh-l i{display:block;font:600 12px/1 var(--num);font-style:normal;letter-spacing:.2em}
+.dh-l b{display:block;font:600 46px/1 var(--num)}
+.dh-m small{display:block;color:var(--mute);font-size:12.5px}
+.dh-m h2{margin:2px 0;font-size:19px}
+.dh-m span{font-size:12.5px;color:var(--dk);font-weight:700}
+.memo{background:#fff;border:1px solid #d8d2c4;border-left:6px solid var(--dk);border-radius:6px;padding:10px 12px;margin:0 0 14px;font-size:14px}
+.memo b{display:block;color:var(--dk);font-size:12.5px;letter-spacing:.1em}
+.tl2{list-style:none;margin:0;padding:0 0 0 0;position:relative}
+.tl2:before{content:"";position:absolute;left:28px;top:6px;bottom:6px;width:3px;background:repeating-linear-gradient(var(--dk) 0 8px,transparent 8px 14px);opacity:.5}
+.tl2>li{display:grid;grid-template-columns:58px 1fr;gap:8px;margin:0 0 10px;position:relative}
+.tl2>li>time{align-self:start;justify-self:center;z-index:1;background:#151B33;color:#FFD27A;font:600 15px/1 var(--num);padding:6px 6px;border-radius:5px;letter-spacing:.04em;box-shadow:0 0 0 3px #E4EEEA}
+.tl2>li.mv>time{background:#E4EEEA;color:var(--mute);box-shadow:none;font-size:14px}
+.mvb{padding:4px 0 6px;font-size:13.5px}
+.mvb b{font-size:14px}
+.mvb small{display:block;color:var(--mute);font-size:12.5px}
+.mvtip{display:block;font-style:normal;font-size:12px;color:#8A5300;margin-top:2px}
+.cd2{background:#fff;border:1px solid #d8d2c4;border-radius:8px;overflow:hidden}
+.cd2-h{padding:10px 12px 8px}
+.cd2-h b{display:block;font-size:16px;line-height:1.35}
+.cd2-h small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tag2{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--dk);border-radius:3px;padding:1px 7px;margin-bottom:4px}
+li.ml .tag2{background:#B8285A}
+li.ng .cd2{background:radial-gradient(120% 120% at 100% 0%,#5B2E8F,#2A1F5C 65%);border-color:#2A1F5C;color:#EEEAFB}
+li.ng .cd2-h small,li.ng .meta{color:#C9B8FF}
+li.ng .tag2{background:#E0457B}
+li.ng .ifo{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.15)}
+li.ng .g2 ul{color:#EEEAFB}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 12px 8px;font-size:12.5px;color:var(--mute)}
+.ifo{background:#FAFBF6;border-top:1px dashed #d8d2c4;padding:8px 12px 6px;display:grid;gap:6px}
+.g2 b{display:inline-block;font-size:11.5px;font-weight:800;padding:0 6px;border-radius:3px;margin-bottom:2px}
+.g2-do b{background:#DDF1DE;color:#1E6B24}.g2-feat b{background:#EBE2F6;color:#5B2E8F}.g2-tip b{background:#FBE1EA;color:#B8285A}
+.g2 ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.6}
+.menu{list-style:none;margin:0;padding:6px 10px 10px;display:grid;gap:6px;border-top:1px dashed #d8d2c4;background:#FFFDF8}
+.menu li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.menu li i{font:600 14px/24px var(--num);font-style:normal;text-align:center;color:#B8285A;border:2px solid #B8285A;border-radius:50%;width:24px;height:24px;transform:rotate(-8deg)}
+.menu li b{font-size:14.5px}.menu li small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
+
+/* ===== unified 切符 × 駅スタンプ theme ===== */
+:root{--ink:#152A55;--paper:#EEF3F0;--card:#FBFCF7;--mint:#DDEDE4;--rule:#C9D9CF;--red:#C8102E;--mute:#5A6B7E;--green:#152A55}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='44'%3E%3Ctext x='0' y='15' font-size='9' font-family='Arial' letter-spacing='2' fill='%23dfe9e3'%3ETOKYO%E3%83%BB%E9%83%BD%E5%8C%BA%E5%86%85%3C/text%3E%3Ctext x='70' y='37' font-size='9' font-family='Arial' letter-spacing='2' fill='%23dfe9e3'%3EJR%E3%83%BBMETRO%3C/text%3E%3C/svg%3E")}
+.bar{background:var(--ink);border-bottom:3px dashed var(--paper)}
+.tabs a{color:#B9C6DC}.tabs a[aria-current=page]{border-bottom-color:var(--red)}
+.tk{background-color:var(--mint);background-image:repeating-linear-gradient(45deg,rgba(21,42,85,.045) 0 2px,transparent 2px 7px);border-color:var(--rule);box-shadow:0 2px 0 var(--rule),0 10px 24px rgba(21,42,85,.10);color:var(--ink)}
+.tk .cd div{background:var(--card);border-color:var(--rule)}
+.tix,.dh,.dates a,.daysw a,.cd2,.memo,.card{background:var(--card)!important;border-color:var(--rule)!important}
+.tix-l,.dh-l{border-right-color:var(--rule)}
+.daysw{background:rgba(238,243,240,.95)}
+.seg{background:var(--mint)}
+.card{border-radius:8px}
+.card h3{color:var(--ink)}
+.cd2{border-radius:6px}
+.ifo,.menu{background:#F5F8F3}
+.ifo,.menu{border-top-color:var(--rule)}
+.tl2>li>time{background:var(--ink);color:#fff;box-shadow:0 0 0 3px var(--paper)}
+.tl2>li.mv>time{background:transparent;color:var(--mute)}
+.g2 b{background:none!important;border:1.5px solid currentColor;border-radius:3px}
+.g2-do b{color:var(--dk)!important}.g2-feat b{color:var(--ink)!important}.g2-tip b{color:var(--red)!important}
+li.ml .tag2{background:var(--red)}
+.menu li i{color:var(--red);border-color:var(--red)}
+.meta em{font-style:normal;font-size:11px;font-weight:800;color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-right:4px}
+/* night = ink card with red stamp */
+li.ng .cd2{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+li.ng .cd2-h small,li.ng .meta{color:#B9C6DC}
+li.ng .meta em{color:#fff;border-color:#45608f}
+li.ng .tag2{background:var(--red)}
+li.ng .ifo{background:#1c3566;border-top-color:#2b4a82}
+li.ng .g2-do b,li.ng .g2-feat b{color:#fff!important}
+li.ng .g2-tip b{color:#ff8fa3!important}
+.card.dark{background:var(--ink)!important;border-color:var(--ink)!important;box-shadow:none}
+.card.dark h3{text-shadow:none;color:#fff}
+.card.dark .kv dt,.card.dark .mute{color:#B9C6DC}
+.e{background:var(--card);border-color:var(--rule)}
+.wxn div{background:var(--mint)}.wxn b{color:var(--ink)}
+th{color:var(--mute)}tr.tot td{border-bottom-color:var(--ink)}
+.bar-meter span{background:var(--red)}
+.todo input{accent-color:var(--red)}
+.hh{border-left-color:var(--red)}
+.note{border-left-color:var(--red);background:var(--card)}
+
+.dha{background:var(--card);border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;padding:10px 10px 0;margin-bottom:-1px}
+.dha .art{display:block;width:100%;height:auto}
+.dha+.dh{border-radius:0 0 6px 6px!important;border-top:2px dashed var(--rule)!important}
+.tix{overflow:hidden}
+.tix-art{position:absolute;right:64px;bottom:-6px;width:170px;opacity:.16;pointer-events:none}
+.tix-art .art{width:100%;height:auto;display:block}
+.tix>div,.tix>svg{position:relative}
+.menu li em.kd{display:inline-block;margin-left:6px;font-style:normal;font-size:11.5px;color:var(--ink);background:var(--mint);border-radius:3px;padding:1px 6px;vertical-align:2px}
+.menu li .rc{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.menu li .rc span{display:inline-block;font-size:11px;color:#fff;background:var(--red);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mt-back" href="my-portal-999.html" aria-label="回到我的旅行">‹ 我的旅行</a>
+    <a class="logo" href="#home"><b>TOKYO</b><span>2027.05</span></a>
+  </div>
+  <nav class="tabs" aria-label="頁面">
+    <a href="#home" data-p="home"><i>0</i>總覽</a>
+    <a href="#day1" data-p="day"><i>1</i>每日</a>
+    <a href="#move" data-p="move"><i>2</i>交通</a>
+    <a href="#stay" data-p="stay"><i>3</i>住宿</a>
+    <a href="#night" data-p="night"><i>4</i>夜秀</a>
+    <a href="#money" data-p="money"><i>5</i>預算</a>
+    <a href="#todo" data-p="todo"><i>6</i>待辦</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+<footer>機票與房價為 2026/12/14 在 Google 航班、Google 飯店查到的最低價，實際以訂購時為準。</footer>
+
+<script type="application/json" id="trip">{
+ "start": "2027-05-26T08:30:00+08:00",
+ "days": [
+  {
+   "n": 1,
+   "date": "5/26",
+   "wd": "三",
+   "title": "抵達・淺草・63 ANGEL",
+   "area": "淺草 → 六本木",
+   "items": [
+    [
+     "08:30",
+     "桃園 T1 起飛",
+     "星宇 JX800，12:55 抵達成田 T2",
+     "mv",
+     "飛行"
+    ],
+    [
+     "13:40",
+     "Skyliner 成田 T2 → 京成上野",
+     "約 41 分鐘，2027/3/13 起單程 ¥2,780",
+     "mv",
+     "電車",
+     null,
+     {
+      "do": [
+       "在成田 B1 京成櫃台或售票機買 Skyliner 票（也能先在京成官網買）"
+      ],
+      "feat": [
+       "全車指定席，最快 36 分鐘到日暮里"
+      ],
+      "tip": [
+       "大件行李放車廂兩端的行李區",
+       "順便買或儲值交通 IC 卡，之後地鐵都刷卡"
+      ],
+      "where": "成田第 2 航廈 B1 京成線",
+      "stay": "41 分鐘"
+     }
+    ],
+    [
+     "14:30",
+     "三井 Garden 上野 寄放行李",
+     "15:00 才能 check-in，先寄行李再出門",
+     "",
+     "住宿",
+     null,
+     {
+      "do": [
+       "櫃台寄行李，順便問晚上回來的時間"
+      ],
+      "tip": [
+       "check-in 是 15:00，晚上回來再辦入住也可以"
+      ]
+     }
+    ],
+    [
+     "14:50",
+     "銀座線 上野 → 淺草",
+     "5 分鐘",
+     "mv",
+     "移動"
+    ],
+    [
+     "15:00",
+     "午餐（晚一點的午餐）",
+     "淺草",
+     "",
+     "餐",
+     [
+      [
+       "洋食 ヨシカミ",
+       "老字號洋食，11:30–21:30，週四休",
+       "洋食",
+       "オムライス（蛋包飯）、ビーフシチュー（燉牛肉）"
+      ],
+      [
+       "尾張屋 本店",
+       "大隻炸蝦天婦羅蕎麥麵，11:30–20:00，週五休",
+       "蕎麥麵・天婦羅",
+       "天ぷらそば：兩尾大炸蝦蓋滿碗的招牌"
+      ],
+      [
+       "大黒家天麩羅 本店",
+       "1887 年創業，麻油炸的炸蝦天丼，11:00–20:30",
+       "天丼",
+       "海老天丼：麻油炸、醬汁偏濃的江戶風天丼"
+      ]
+     ],
+     null
+    ],
+    [
+     "16:00",
+     "淺草寺・仲見世通・雷門",
+     "傍晚人潮比白天少",
+     "",
+     "散步",
+     null,
+     {
+      "do": [
+       "雷門大燈籠前拍照",
+       "仲見世通邊走邊吃：人形燒、炸饅頭",
+       "本堂參拜、看五重塔",
+       "抽籤（求籤）"
+      ],
+      "feat": [
+       "東京最古老的寺院，西元 645 年創建"
+      ],
+      "tip": [
+       "仲見世多數店家傍晚就收，想買伴手禮趁 17 點前",
+       "抽到凶籤綁在旁邊的架子上就好"
+      ],
+      "where": "台東區淺草 2-3-1（銀座線淺草站 1 號出口 5 分鐘）",
+      "stay": "1 小時"
+     }
+    ],
+    [
+     "17:05",
+     "都營淺草線 淺草 → 東銀座",
+     "直達不用轉車，約 15 分鐘",
+     "mv",
+     "移動",
+     null,
+     null
+    ],
+    [
+     "17:20",
+     "晚餐：五代目 花山うどん 銀座店",
+     "東銀座站 A3 出口步行 3 分鐘，平日晚餐 17:30 開",
+     "",
+     "餐",
+     [
+      [
+       "五代目 花山うどん 銀座店（指定）",
+       "群馬館林 1894 年創業，招牌寬麵「鬼ひも川」；平日 17:30–21:30，不收預約，依發券機順序入座",
+       "群馬烏龍麵",
+       "鬼ひも川（超寬麵，冷沾或熱湯）；鬼釜（上州麥豚＋溫泉蛋）"
+      ],
+      [
+       "銀座木挽町うどん 太常",
+       "花山客滿時的備案，東銀座 4 分鐘，平日晚上 17:00–22:30，可預約",
+       "讚岐系烏龍麵・野菜天婦羅",
+       "アボカドうどん（酪梨烏龍麵）、九条葱うどん、舞茸天"
+      ],
+      [
+       "蓮香楼 六本木店",
+       "到六本木再吃的備案，廣東菜、點心，平日 17:00–22:00",
+       "廣東菜・點心",
+       "廣州 1889 年老字號：港式叉燒、燒賣等點心"
+      ]
+     ],
+     {
+      "where": "銀座 3-14-13（歌舞伎座後面）",
+      "stay": "約 1 小時",
+      "do": [
+       "點招牌「鬼釜」：剛煮好的鬼ひも川，加上州麥豬和溫泉蛋，淋高湯醬油",
+       "也可以點冷的沾麵吃寬麵原味"
+      ],
+      "feat": [
+       "麵寬約 5 公分，口感 Q 彈",
+       "「鬼釜」連續 3 年在日本烏龍麵大賽奪冠"
+      ],
+      "tip": [
+       "17:30 開門前 10–15 分鐘到，排隊最短",
+       "中午和週末排隊很長；麵賣完會提早結束",
+       "日本橋店通常比銀座店好排，但不在這天的路線上"
+      ]
+     }
+    ],
+    [
+     "19:00",
+     "日比谷線 東銀座 → 六本木",
+     "直達，約 6 分鐘",
+     "mv",
+     "移動",
+     null,
+     null
+    ],
+    [
+     "19:50",
+     "63 ANGEL",
+     "日拓ビル B2F，用招待券，場次以預約為準",
+     "ng",
+     "夜秀",
+     null,
+     {
+      "do": [
+       "看歌舞、鋼管、花魁主題的表演",
+       "入場後先點飲料再找位子"
+      ],
+      "feat": [
+       "前身是 Burlesque Tokyo，2024 年 5 月改名 ROKUSAN ANGEL",
+       "一場約 1.5 小時，現場氣氛很熱鬧，女生也很多"
+      ],
+      "tip": [
+       "店內可以買打賞用的代幣給舞者，不買也沒關係",
+       "營業到午夜 12 點",
+       "用招待券前先確認場次與入場時間"
+      ],
+      "where": "港區六本木 3-8-15 日拓ビル B2F（日比谷線六本木站 6 號出口 3 分鐘）",
+      "stay": "約 1.5–2 小時"
+     }
+    ],
+    [
+     "21:20",
+     "宵夜",
+     "六本木或回上野再吃",
+     "",
+     "宵夜",
+     [
+      [
+       "香妃園",
+       "就在同一棟大樓 2F，1963 年老店雞湯麵，營業到凌晨，週日休",
+       "中華料理",
+       "特製鶏煮込みそば（土鍋雞湯麵）；隱藏版ポークカレー"
+      ],
+      [
+       "博多ラーメン長浜や 上野店",
+       "上野站淺草口 1 分鐘，營業到凌晨 4 點",
+       "博多豚骨拉麵",
+       "長濱拉麵細麵＋替え玉（加麵）"
+      ],
+      [
+       "上野牛魔王牛肉ラーメン",
+       "手拉牛肉麵，平日 11:00–翌 6:00",
+       "手拉牛肉麵・中華居酒屋",
+       "現拉牛肉ラーメン；評價多的還有麻婆豆腐、黑醋糖醋肉"
+      ]
+     ]
+    ],
+    [
+     "22:00",
+     "日比谷線 六本木 → 上野",
+     "直達不用轉車，約 20 分鐘",
+     "mv",
+     "移動"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "date": "5/27",
+   "wd": "四",
+   "title": "日光一日遊（不走山路）",
+   "area": "日光",
+   "items": [
+    [
+     "07:30",
+     "早餐",
+     "上野",
+     "",
+     "餐",
+     [
+      [
+       "ラ ココリコ 上野本店",
+       "上野站旁，早餐自助 7:00–10:00",
+       "法義小酒館",
+       "早上吃自助早餐；店名物是薩摩香草雞的ロティサリーチキン（烤全雞）"
+      ],
+      [
+       "親父の製麺所 上野店",
+       "JR 上野站內讚岐烏龍麵，7:00 開",
+       "讚岐烏龍麵",
+       "現煮讚岐烏龍麵，搭天婦羅或飯糰當早餐"
+      ],
+      [
+       "Bosco il Chianti",
+       "飯店 1 樓自助早餐 7:00–10:00（付費）",
+       "義式・飯店自助早餐",
+       "麵包、蛋料理、沙拉吧，不用出門"
+      ]
+     ]
+    ],
+    [
+     "08:35",
+     "銀座線 上野 → 淺草",
+     "步行到東武淺草站月台",
+     "mv",
+     "移動"
+    ],
+    [
+     "09:00",
+     "Spacia X 3 號 淺草 → 東武日光",
+     "10:50 抵達，Spacia X 單程 ¥3,340（Kegon ¥3,050）",
+     "mv",
+     "電車",
+     null,
+     {
+      "do": [
+       "上車前在淺草站買早點或飲料",
+       "1 號車有咖啡吧台"
+      ],
+      "feat": [
+       "2023 年上路的東武觀光特急，有標準席、包廂、沙發座"
+      ],
+      "tip": [
+       "2 人包廂（ボックスシート）加 ¥400，可在預約時選",
+       "乘車日一個月前在「トブチケ」開放預約"
+      ],
+      "where": "東武淺草站（銀座線淺草站步行 2 分鐘）",
+      "stay": "1 小時 50 分"
+     }
+    ],
+    [
+     "11:00",
+     "世界遺產巡迴巴士 → 神橋",
+     "東武日光站搭「世界遺産めぐりバス」約 7 分鐘，都是平地市區路段；也可以步行",
+     "mv",
+     "巴士",
+     null,
+     {
+      "where": "東武日光站 2B 乘車處",
+      "stay": "7 分鐘",
+      "tip": [
+       "這趟完全不上伊呂波坂、不去中禪寺湖，不會走山路",
+       "暈車的話直接步行到神橋，沿日光街道一路緩坡"
+      ]
+     }
+    ],
+    [
+     "11:15",
+     "神橋",
+     "日光山內入口的朱紅木橋，4–10 月 8:30–16:30",
+     "",
+     "景點",
+     null,
+     {
+      "where": "神橋巴士站旁",
+      "stay": "20 分鐘",
+      "do": [
+       "在橋前拍照，可付費上橋走一段"
+      ],
+      "feat": [
+       "日光山內的入口，「日光の社寺」1999 年列入世界遺產"
+      ],
+      "tip": [
+       "橋上不能停太久，拍照用橋邊的觀景點"
+      ]
+     }
+    ],
+    [
+     "11:45",
+     "午餐",
+     "神橋～東照宮一帶",
+     "",
+     "餐",
+     [
+      [
+       "西洋料理 明治の館",
+       "明治洋館蛋包飯，11:00–19:30",
+       "明治洋館洋食",
+       "オムレツライス（蛋包飯）、ビーフシチューつぼ焼き；甜點起司蛋糕「日瑠華（ニルバーナ）」"
+      ],
+      [
+       "元祖日光ゆば料理 恵比寿家",
+       "創業百年以上的湯波套餐 ¥2,400 起，11:30–14:30，週二休",
+       "日光湯波料理",
+       "湯波套餐 C ¥2,400／B ¥3,500／A ¥5,000，最受歡迎的是湯波刺身"
+      ],
+      [
+       "カフェレストラン ふじもと",
+       "東照宮東側，湯波蛋包飯 ¥1,980，週一到週四 11:00–17:00，週三休",
+       "法式洋食",
+       "日光湯波のオムレツライス（湯波蛋包飯）"
+      ]
+     ],
+     null
+    ],
+    [
+     "14:30",
+     "日光東照宮・二荒山神社",
+     "¥1,600，4–10 月 9:00–17:00，最後入場 16:30",
+     "",
+     "世界遺產",
+     null,
+     {
+      "do": [
+       "陽明門（又叫「日暮門」，看一整天也看不膩）",
+       "神廄舍的「三猿」",
+       "眠り猫，再往上走到奧宮",
+       "走到旁邊的二荒山神社"
+      ],
+      "feat": [
+       "祭祀德川家康，國寶 8 棟、重要文化財 34 棟"
+      ],
+      "tip": [
+       "最後入場 16:30，晚了就進不去",
+       "往奧宮有 200 多階石階，穿好走的鞋",
+       "語音導覽一天 ¥500"
+      ],
+      "where": "日光市山內 2301（神橋巴士站步行約 8 分鐘）",
+      "stay": "2–2.5 小時"
+     }
+    ],
+    [
+     "15:30",
+     "日光山輪王寺",
+     "東照宮旁步行可到",
+     "",
+     "寺院",
+     null,
+     {
+      "where": "日光山內",
+      "stay": "40 分鐘",
+      "do": [
+       "三佛堂",
+       "逛完沿表參道慢慢走下山"
+      ],
+      "feat": [
+       "766 年勝道上人開山，比東照宮更早"
+      ],
+      "tip": [
+       "門票另外買，不包含在東照宮的票裡"
+      ]
+     }
+    ],
+    [
+     "16:30",
+     "回東武日光站",
+     "巴士或步行，買伴手禮",
+     "mv",
+     "移動",
+     null,
+     {
+      "where": "東武日光站",
+      "do": [
+       "站前買日光湯波、羊羹當伴手禮"
+      ],
+      "tip": [
+       "17:44 那班不要錯過，最後一班特急是 18:41"
+      ]
+     }
+    ],
+    [
+     "17:44",
+     "Spacia X 12 號 東武日光 → 淺草",
+     "19:35 抵達",
+     "mv",
+     "電車",
+     null,
+     {
+      "tip": [
+       "17:44 這班錯過的話，最後一班特急是 18:41"
+      ]
+     }
+    ],
+    [
+     "19:45",
+     "晚餐",
+     "淺草",
+     "",
+     "餐",
+     [
+      [
+       "江戸もんじゃ ひょうたん",
+       "文字燒，營業到清晨 5 點",
+       "文字燒・大阪燒",
+       "明太もちチーズもんじゃ（明太子麻糬起司）；想吃特別的點マーボーもんじゃ"
+      ],
+      [
+       "浅草すし若 雷門店",
+       "雷門旁握壽司，11:00–02:00",
+       "江戶前握壽司",
+       "特上握り（綜合握壽司）"
+      ],
+      [
+       "天ぷら 中清",
+       "1870 年創業的天丼老店，11:30–21:00，LO 20:00，到了直接點",
+       "天丼",
+       "雷神揚げ（蝦、小柱厚炸什錦）的天丼"
+      ]
+     ],
+     null
+    ],
+    [
+     "21:15",
+     "銀座線 淺草 → 上野",
+     "5 分鐘",
+     "mv",
+     "移動"
+    ],
+    [
+     "21:30",
+     "宵夜",
+     "上野",
+     "",
+     "宵夜",
+     [
+      [
+       "肉の大山 上野店",
+       "阿美橫町炸肉餅、牛排，LO 22:00",
+       "炸物・牛排",
+       "現炸メンチカツ（炸肉餅）、コロッケ"
+      ],
+      [
+       "豚坊",
+       "上野站旁居酒屋，平日 16:00–23:00",
+       "烤豬內臟居酒屋（高架橋下）",
+       "名物大根煮（燉蘿蔔）、やきとん（烤豬串）"
+      ],
+      [
+       "上野 戸みら伊本舗",
+       "豚骨魚介拉麵，週一到週六營業到清晨 6 點",
+       "豚骨魚介拉麵・沾麵",
+       "豚骨魚介拉麵（捲曲中粗麵），沾麵也有名"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "date": "5/28",
+   "wd": "五",
+   "title": "表參道・澀谷・新宿・SUPER SPARK",
+   "area": "表參道 → 澀谷 → 新宿 → 六本木",
+   "items": [
+    [
+     "08:00",
+     "早餐",
+     "上野",
+     "",
+     "餐",
+     [
+      [
+       "王城",
+       "昭和純喫茶，8:00–19:00",
+       "昭和純喫茶",
+       "早餐點厚切りトースト；午後可點ナポリタン、クリームソーダ"
+      ],
+      [
+       "カフェ・ラパン",
+       "自家烘焙咖啡，7:00 開，早餐 7:00–11:00",
+       "自家烘焙咖啡",
+       "早餐吐司套餐＋手沖咖啡"
+      ],
+      [
+       "Coffee Shop ギャラン",
+       "1977 年純喫茶，8:00 開，只收現金",
+       "昭和純喫茶",
+       "ピザトーストセット（披薩吐司套餐，附優格、沙拉、飲料）"
+      ]
+     ]
+    ],
+    [
+     "09:30",
+     "銀座線 上野 → 表參道",
+     "一線直達，約 30 分鐘",
+     "mv",
+     "移動",
+     null,
+     null
+    ],
+    [
+     "10:00",
+     "表參道散步",
+     "表參道之丘、骨董通",
+     "",
+     "逛街",
+     null,
+     {
+      "where": "表參道站 A2 出口",
+      "stay": "1 小時",
+      "do": [
+       "表參道之丘的選物店",
+       "骨董通的小店"
+      ],
+      "feat": [
+       "東京的時尚大道，兩旁是櫸木行道樹"
+      ],
+      "tip": [
+       "店家多 11:00 才開，先走街景"
+      ]
+     }
+    ],
+    [
+     "11:00",
+     "午餐：yellow 表參道",
+     "骨董通 2F，11:00 開門就進",
+     "",
+     "餐",
+     [
+      [
+       "yellow 表参道（指定）",
+       "2025 年 10 月開的蛋包飯專門店，11:00–22:00，不定休",
+       "蛋包飯專門店",
+       "雙層起司漢堡排蛋包飯，店員在桌邊劃開蛋"
+      ],
+      [
+       "ESPRESSO D' WORKS yellow 渋谷",
+       "同品牌的澀谷店，排隊常 1 小時以上，想去先預約",
+       "蛋包飯專門店",
+       "同品牌蛋包飯；排隊多，要先預約"
+      ],
+      [
+       "Little Pool Coffee",
+       "表參道的便當盒蛋包飯，蛋包飯 11:00–16:30",
+       "咖啡廳",
+       "便當盒裝蛋包飯"
+      ]
+     ],
+     {
+      "where": "港區南青山 5-10-1 H2 AOYAMA 2F（表參道站 3 分鐘）",
+      "stay": "1 小時",
+      "do": [
+       "點招牌「雙層起司漢堡排蛋包飯」，店員會在面前劃開蛋",
+       "甜點可以點「飲めるフレンチトースト」"
+      ],
+      "feat": [
+       "三家分店（澀谷、表參道、池袋）中，表參道店最新、空間大"
+      ],
+      "tip": [
+       "澀谷、池袋店排隊常 1–2 小時，表參道店開門時段最好排",
+       "池袋店只收無現金付款，表參道店出發前再確認"
+      ]
+     }
+    ],
+    [
+     "12:15",
+     "原宿：竹下通・明治神宮",
+     "從表參道走過去約 10 分鐘",
+     "",
+     "逛街",
+     null,
+     {
+      "where": "JR 原宿站",
+      "stay": "1 小時 15 分",
+      "do": [
+       "竹下通的可麗餅、雜貨",
+       "明治神宮的森林參道"
+      ],
+      "feat": [
+       "明治神宮是森林中的神社，跟竹下通只隔一條馬路"
+      ],
+      "tip": [
+       "竹下通很擠，包包背前面",
+       "時間不夠就只走竹下通，明治神宮留到下次"
+      ]
+     }
+    ],
+    [
+     "13:30",
+     "JR 原宿 → 澀谷",
+     "山手線 1 站",
+     "mv",
+     "電車"
+    ],
+    [
+     "13:40",
+     "澀谷",
+     "十字路口・SHIBUYA109・MIYASHITA PARK",
+     "",
+     "逛街",
+     null,
+     {
+      "where": "JR 澀谷站",
+      "stay": "1 小時 40 分",
+      "do": [
+       "澀谷十字路口",
+       "SHIBUYA109",
+       "MIYASHITA PARK"
+      ],
+      "tip": [
+       "戰利品太多可以先寄在車站置物櫃，晚上看秀前不必回飯店"
+      ]
+     }
+    ],
+    [
+     "15:20",
+     "JR 澀谷 → 新宿",
+     "山手線約 7 分鐘，直達",
+     "mv",
+     "電車"
+    ],
+    [
+     "15:30",
+     "新宿",
+     "東口 3D 貓・伊勢丹・歌舞伎町哥吉拉・思い出橫丁",
+     "",
+     "逛街",
+     null,
+     {
+      "where": "JR 新宿站東口",
+      "stay": "2 小時",
+      "do": [
+       "東口廣場看「クロス新宿ビジョン」的 3D 巨大三花貓",
+       "伊勢丹新宿店、新宿三丁目一帶逛街",
+       "歌舞伎町一番街，抬頭看格拉斯麗飯店頂樓的哥吉拉",
+       "思い出橫丁（回憶橫丁）的小巷拍照"
+      ],
+      "feat": [
+       "3D 貓是 2021 年起的新宿地標，會打哈欠、伸懶腰、晚上睡覺",
+       "新宿是東京最大的轉運站，百貨和藥妝最集中"
+      ],
+      "tip": [
+       "新宿站很大，約好走「東口」集合不會走散",
+       "17:30 前回到大江戶線新宿站，才趕得上 18:00 晚餐"
+      ]
+     }
+    ],
+    [
+     "17:35",
+     "大江戶線 新宿 → 六本木",
+     "都營大江戶線約 10 分鐘，不用轉車",
+     "mv",
+     "移動"
+    ],
+    [
+     "18:00",
+     "晚餐",
+     "六本木",
+     "",
+     "餐",
+     [
+      [
+       "手打ち蕎麦 欅",
+       "六本木 Hills West Walk 5F，11:00–23:00",
+       "手打蕎麥麵",
+       "天種せいろ（芝海老炸什錦＋冷蕎麥，限量）、鴨南蛮そば、出汁巻き玉子"
+      ],
+      [
+       "中国飯店 六本木店",
+       "老牌中菜，17:30–24:00，偏貴",
+       "上海菜",
+       "黑醋糖醋肉、北京烤鴨；小籠包（上海蟹是秋冬限定）"
+      ],
+      [
+       "CEDAR THE CHOP HOUSE&BAR",
+       "美式牛排，晚餐 17:30–22:30",
+       "美式餐廳（Remm 六本木 2F）",
+       "美東鄉土菜、煙燻與低溫烹調的肉類；晚上加收服務費 10%"
+      ]
+     ]
+    ],
+    [
+     "20:00",
+     "SUPER SPARK TOKYO",
+     "日拓ビル B1F，20:00–22:00 場，用招待券",
+     "ng",
+     "夜秀",
+     null,
+     {
+      "do": [
+       "看歌舞表演，可以跟著一起嗨"
+      ],
+      "feat": [
+       "表演者是雜誌模特兒和網紅",
+       "超過 400 盞燈光，觀眾和舞台很近"
+      ],
+      "tip": [
+       "週日公休",
+       "提早 15 分鐘到，比較好選位子"
+      ],
+      "where": "港區六本木 3-8-15 日拓ビル B1F（六本木站 6 號出口 3 分鐘）",
+      "stay": "2 小時"
+     }
+    ],
+    [
+     "22:00",
+     "宵夜",
+     "六本木",
+     "",
+     "宵夜",
+     [
+      [
+       "蕎麦六本",
+       "週五營業到清晨 5 點，蕎麥＋天婦羅",
+       "蕎麥麵・天婦羅",
+       "桜海老と小柱のかき揚げそば（櫻花蝦干貝柱炸什錦蕎麥）"
+      ],
+      [
+       "麺匠 竹虎 六本木店",
+       "11:00–翌 9:00，無休",
+       "豚骨醬油拉麵・沾麵",
+       "魚介豚骨沾麵；限量「裏竹虎ラーメン」超濃湯配極粗麵"
+      ],
+      [
+       "焼き鳥ショウチャン 六本木店",
+       "六本木站 10 秒，週一到六 17:00–翌 8:00",
+       "燒鳥×義式",
+       "山梨朝〆健味鶏燒鳥（每串 ¥190 起，50 多種部位）"
+      ]
+     ]
+    ],
+    [
+     "23:00",
+     "日比谷線 六本木 → 上野",
+     "直達",
+     "mv",
+     "移動"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "date": "5/29",
+   "wd": "六",
+   "title": "酒々井 Outlet・回台",
+   "area": "上野 → 成田 → 酒々井",
+   "items": [
+    [
+     "07:30",
+     "早餐",
+     "上野，8:30 前吃完",
+     "",
+     "餐",
+     [
+      [
+       "Bosco il Chianti",
+       "飯店 1 樓自助早餐 7:00–10:00（付費），吃完直接退房",
+       "義式・飯店自助早餐",
+       "麵包、蛋料理、沙拉吧，不用出門"
+      ],
+      [
+       "ラ ココリコ 上野本店",
+       "上野站旁，早餐自助 7:00–10:00；D2 沒選它的話這天試",
+       "法義小酒館",
+       "自助早餐；店名物是薩摩香草雞烤全雞"
+      ],
+      [
+       "親父の製麺所 上野店",
+       "JR 上野站內，7:00 開，最快",
+       "讚岐烏龍麵",
+       "現煮讚岐烏龍麵，搭天婦羅或飯糰"
+      ]
+     ]
+    ],
+    [
+     "08:15",
+     "退房",
+     "行李一起帶走",
+     "mv",
+     "住宿"
+    ],
+    [
+     "08:40",
+     "京成上野 → 成田 T2",
+     "Skyliner 約 41 分鐘，¥2,780",
+     "mv",
+     "電車",
+     null,
+     {
+      "where": "京成上野站（飯店步行約 8 分鐘）",
+      "stay": "41 分鐘",
+      "tip": [
+       "搭 8:40 前後的班次，9:20 左右到 T2，趕得上 9:47 的 Outlet 巴士",
+       "Skyliner 全車指定席，先在京成官網買好"
+      ]
+     }
+    ],
+    [
+     "09:25",
+     "T2 寄放行李",
+     "大行李寄在機場，輕裝去 Outlet",
+     "mv",
+     "住宿",
+     null,
+     {
+      "where": "成田機場第 2 航廈",
+      "stay": "15 分鐘",
+      "tip": [
+       "Outlet 也有置物櫃和宅配服務，但大行李箱放機場最省事",
+       "星宇櫃台開放時間出發前再確認，能先託運就先託運"
+      ]
+     }
+    ],
+    [
+     "09:47",
+     "成田 T2 → 酒々井 Outlet",
+     "京成直達高速巴士，¥500，約 20 分鐘",
+     "mv",
+     "巴士",
+     null,
+     {
+      "where": "T2 巴士 3 號乘車處",
+      "stay": "20 分鐘（10:07 到）",
+      "tip": [
+       "不能預約、先到先上，上車付現或刷交通卡、感應式信用卡",
+       "下一班 10:45，錯過的話逛街時間會少一小時"
+      ]
+     }
+    ],
+    [
+     "10:07",
+     "酒々井 Premium Outlets",
+     "成田機場旁最大的 Outlet，約 220 家店",
+     "",
+     "Outlet",
+     null,
+     {
+      "where": "千葉縣印旛郡酒々井町飯積 2-4-1",
+      "stay": "約 3 小時（含午餐）",
+      "do": [
+       "先到資訊中心出示護照，問海外旅客優惠券",
+       "服飾、運動戶外、鞋包、生活雜貨一次逛完",
+       "最後在 Outlet 把退稅商品整理好再上巴士"
+      ],
+      "feat": [
+       "從機場搭巴士 15–20 分鐘，回台灣那天最順路的 Outlet",
+       "美式 Art Deco 街景、全部一層樓，推行李也好走",
+       "官網有全年發放的海外觀光客 WEB 優惠券"
+      ],
+      "tip": [
+       "商店 10:00–20:00，餐廳 11:00 才開",
+       "退稅商品要隨身帶上飛機，不能拆封",
+       "5 月底有時會碰到換季特賣，出發前看官網活動"
+      ]
+     }
+    ],
+    [
+     "11:30",
+     "午餐",
+     "Outlet 內",
+     "",
+     "餐",
+     [
+      [
+       "すし 銚子丸",
+       "千葉老牌迴轉壽司（台灣沒有），餐廳 11:00 開",
+       "千葉迴轉壽司",
+       "銚子港直送握壽司、炙燒干貝；用整條魚的魚骨熬的あら汁（魚骨味噌湯）"
+      ],
+      [
+       "創作手延べうどん びんむぎ",
+       "美食街，10:00 開，最快",
+       "手延烏龍麵",
+       "酒々井店限定：千葉縣產大和芋山藥泥烏龍麵；天婦羅現炸"
+      ],
+      [
+       "ロッカウェイバーガー",
+       "美式漢堡，10:00–20:00",
+       "美式漢堡",
+       "プレミアムプルドポークバーガー（手撕豬肉漢堡）"
+      ]
+     ]
+    ],
+    [
+     "13:20",
+     "酒々井 Outlet → 成田 T2",
+     "京成直達高速巴士，¥500，13:38 到 T2",
+     "mv",
+     "巴士",
+     null,
+     {
+      "where": "Outlet 巴士站",
+      "stay": "18 分鐘",
+      "tip": [
+       "這班是最後保險班，前一班 12:30 也可以",
+       "到 T2 領回行李、託運、退稅商品隨身"
+      ]
+     }
+    ],
+    [
+     "16:20",
+     "成田 T2 起飛",
+     "星宇 JX803，19:00 抵達桃園，晚餐吃機上餐",
+     "mv",
+     "飛行"
+    ]
+   ]
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+var T=JSON.parse(document.getElementById('trip').textContent);
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function skySVG(){
+  var b=[[0,40,30],[32,22,48],[58,34,36],[96,26,62],[124,14,90],[134,6,112],[144,30,70],[176,20,52],[198,38,40],[238,24,58],[264,30,44],[296,18,76],[316,34,50],[352,26,40],[380,20,66]];
+  var s='<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+  b.forEach(function(r){s+='<rect x="'+r[0]+'" y="'+(120-r[2])+'" width="'+r[1]+'" height="'+r[2]+'" fill="#151B33"/>'});
+  s+='<path d="M131 120 L134 28 L136 28 L139 120 Z" fill="#151B33"/><circle cx="135" cy="26" r="2.2" fill="#E0457B"/>';
+  var k=0;b.forEach(function(r){for(var y=120-r[2]+8;y<116;y+=10)for(var x=r[0]+4;x<r[0]+r[1]-4;x+=8){k++;if(k%3)continue;s+='<rect class="win" x="'+x+'" y="'+y+'" width="3" height="4" fill="#FFD27A" style="animation-delay:'+((k*37)%90)/10+'s"/>'}});
+  return s+'</svg>';
+}
+function lineSVG(){
+  var st=[['淺草',0],['日光',1],['澀谷',2],['成田',3]];
+  var w=360,x0=22,dx=(w-44)/3,y=34,s='<svg viewBox="0 0 360 64" role="img" aria-label="路線：淺草、日光、澀谷、成田">';
+  s+='<path id="rt" d="M'+x0+' '+y+' H'+(w-22)+'" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>';
+  st.forEach(function(p,i){var x=x0+dx*i;s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#151B33" stroke="#fff" stroke-width="3.5"/><text x="'+x+'" y="'+(y+25)+'" fill="#F4F7F1" font-size="13" font-weight="700" text-anchor="middle">'+p[0]+'</text><text x="'+x+'" y="'+(y-15)+'" fill="#F4F7F1" opacity=".75" font-size="12" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif">D'+(i+1)+'</text>'});
+  s+='<circle class="train" r="4.5" fill="#F39700"><animateMotion dur="40s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.85;1"><mpath href="#rt"/></animateMotion></circle>';
+  return s+'</svg>';
+}
+
+var INK=['#C8102E','#6A2C91','#1E7B4F','#1E4A9B'];
+function stamp(n,place,c){
+  var ic={1:'<rect x="-9" y="-13" width="18" height="24" rx="8" fill="none" stroke="C" stroke-width="2.4"/><line x1="-9" y1="-4" x2="9" y2="-4" stroke="C" stroke-width="1.6"/><line x1="-9" y1="3" x2="9" y2="3" stroke="C" stroke-width="1.6"/><line x1="0" y1="-17" x2="0" y2="-13" stroke="C" stroke-width="2.4"/>',
+          2:'<path d="M-14 -10 Q0 -15 14 -10" fill="none" stroke="C" stroke-width="3"/><line x1="-11" y1="-5" x2="11" y2="-5" stroke="C" stroke-width="2.4"/><line x1="-7" y1="-10" x2="-8" y2="12" stroke="C" stroke-width="3"/><line x1="7" y1="-10" x2="8" y2="12" stroke="C" stroke-width="3"/>',
+          3:'<circle cx="-9" cy="-4" r="6" fill="none" stroke="C" stroke-width="2"/><circle cx="0" cy="-9" r="7" fill="none" stroke="C" stroke-width="2"/><circle cx="9" cy="-4" r="6" fill="none" stroke="C" stroke-width="2"/><line x1="-9" y1="2" x2="-9" y2="12" stroke="C" stroke-width="2"/><line x1="0" y1="-2" x2="0" y2="12" stroke="C" stroke-width="2"/><line x1="9" y1="2" x2="9" y2="12" stroke="C" stroke-width="2"/><line x1="-15" y1="12" x2="15" y2="12" stroke="C" stroke-width="2"/>',
+          4:'<path d="M-15 2 L15 -6 L17 -2 L2 4 L-2 13 L-6 13 L-4 6 L-13 9Z" fill="none" stroke="C" stroke-width="2.2" stroke-linejoin="round"/>'}[n].replace(/C/g,c);
+  var rot=[-8,6,-4,9][n-1];
+  return '<svg class="stp" viewBox="-40 -40 80 80" style="transform:rotate('+rot+'deg)" aria-hidden="true"><circle r="36" fill="none" stroke="'+c+'" stroke-width="2.6"/><circle r="31" fill="none" stroke="'+c+'" stroke-width="1" stroke-dasharray="2 2"/><g transform="translate(0,-4)">'+ic+'</g><text y="25" text-anchor="middle" font-size="10" font-weight="700" fill="'+c+'">'+place+'</text><text y="-22" text-anchor="middle" font-size="7.5" fill="'+c+'" font-family="Barlow Condensed,Arial Narrow,sans-serif" letter-spacing="1">2027.5.'+(25+n)+'</text></svg>';
+}
+function home(){
+  var r='<section class="tk">'+
+   '<div class="tk-top"><span>乗車券</span><span class="tk-no">No. 0526</span></div>'+
+   '<div class="tk-route"><div><small>桃園</small><b>台北</b></div><div class="tk-arr">→</div><div><small>都区内</small><b>東京</b></div></div>'+
+   '<div class="tk-via">経由：淺草・日光・表參道・六本木</div>'+
+   '<div class="tk-row"><span>2027年 5月26日（三）から</span><b>4日間有効</b></div>'+
+   '<div class="tk-row"><span>大人 2 名・夫婦</span><b>星宇 JX800 / JX803</b></div>'+
+   '<div class="cd" id="cd"><div><b>–</b><span>天</span></div><div><b>–</b><span>時</span></div><div><b>–</b><span>分</span></div><div><b>–</b><span>秒</span></div></div>'+
+   '<div class="tk-foot"><span>出發まで</span><span>下車前途無効</span></div>'+
+   '<svg class="tk-stamp" viewBox="-40 -40 80 80" aria-hidden="true"><circle r="34" fill="none" stroke="#C8102E" stroke-width="3"/><circle r="28" fill="none" stroke="#C8102E" stroke-width="1"/><text y="-2" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">東京</text><text y="16" text-anchor="middle" font-size="8" fill="#C8102E" letter-spacing="1">TOKYO 2027</text></svg>'+
+   '</section>';
+  r+='<ol class="route">';
+  T.days.forEach(function(d){
+    var c=INK[d.n-1],pl=['淺草','日光','表參道','酒々井'][d.n-1];
+    r+='<li><a class="tix" href="#day'+d.n+'" style="--ink2:'+c+'"><div class="tix-l"><i>D'+d.n+'</i><b>'+d.date+'</b><span>週'+d.wd+'</span></div><div class="tix-m"><b>'+esc(d.title)+'</b><small>'+esc(d.area)+'</small></div>'+stamp(d.n,pl,c)+'</a></li>';
+  });
+  r+='</ol>';
+  r+='<div class="seg" role="tablist"><button role="tab" data-s="1" aria-selected="true">天氣</button><button role="tab" data-s="2">穿著</button><button role="tab" data-s="3">展覽・活動</button></div><div class="pn0" data-p="1"><div class="card wx"><div class="wxn"><div><b>20°C</b><span>5 月下旬均溫</span></div><div><b>59mm</b><span>下旬 10 天雨量</span></div><div><b>65h</b><span>下旬 10 天日照</span></div></div>'+
+   '<ul class="ul"><li>天氣大約幾天換一次：晴天、陰雨輪流，出發前一週再看預報。</li><li>白天穿短袖剛好，早晚和冷氣房會涼。</li><li>日光在山裡，比東京涼，東照宮一帶樹多、石階多。</li><li>5 月底還沒正式進梅雨季，但也可能碰到連續陰雨。</li></ul>'+
+   '<p class="src">平年值：日本氣象廳東京管區氣象台（1991–2020 年平均）</p></div></div>';
+  r+='<div class="pn0" data-p="2" hidden><div class="card"><ul class="ck">'+
+   [['短袖＋薄外套','早晚、日光、夜秀冷氣都用得到'],['好走的鞋','東照宮石階多；表參道到澀谷一天走很多'],['折疊傘','5 月底陰雨天不少'],['看秀穿輕便','兩場秀都站著跟著嗨的時間多，包包越小越好'],['日圓現金','ギャラン、王城等老喫茶只收現金'],['交通 IC 卡','地鐵、JR、巴士都刷卡，省得買票'],['行動電源','整天用地圖和拍照']].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ul></div></div>';
+  r+='<div class="pn0" data-p="3" hidden><div class="ev">'+
+   [['順路','4/20–6/13','東京國立博物館「國寶 三井寺のすべて」','上野公園內，D4 上午可以順路進去'],
+    ['可去','5/28（五）11:00','小網神社 例大祭','日本橋，每年 5/28 舉行，D3 不在路線上'],
+    ['順路','5 月下旬（日期未公布）','Tokyo Coffee Festival','青山一帶，D3 逛表參道時可以留意'],
+    ['可去','4/10–6/27','靜嘉堂「日本のやきもの」','丸之內，京燒、古伊萬里'],
+    ['可去','到 5/30','東京ラーメンストリート「雨は、やさしく」','東京站八重洲地下，札幌拉麵限定店'],
+    ['可去','到 5/31','Sanrio characters Exhibition','新宿 Hotel Floria Tokyo'],
+    ['可去','到 5/30','東京都現代美術館「MOTアニュアル2027」','清澄白河，不在路線上'],
+    ['回台當天','5/29–5/30','Design Festa（春季）','東京 Big Sight，回台日開始，時間不夠']
+   ].map(function(x){return '<div class="e e-'+(x[0]==='順路'?'a':x[0]==='可去'?'b':'c')+'"><em>'+x[0]+'</em><b>'+x[2]+'</b><span>'+x[1]+'・'+x[3]+'</span></div>'}).join('')+
+   '<p class="src">已經結束、這趟碰不到：三社祭（5/14–16）、神田祭（5 月中旬）、大相撲夏場所（5/9–23）。</p></div></div>';
+  return r;
+}
+
+function lines(t){var L=[['銀座線','G','--G'],['日比谷線','H','--H'],['Skyliner','KS','--KS'],['京成','KS','--KS'],['Spacia','TB','--TB'],['東武','TB','--TB'],['JR','JR','--JR'],['江之電','EN','--EN'],['淺草線','A','--A'],['大江戶線','E','--E']],o='',seen={};L.forEach(function(x){if(t.indexOf(x[0])>-1&&!seen[x[1]]){seen[x[1]]=1;o+='<span class="ln" style="background:var('+x[2]+')">'+x[1]+'</span>'}});return o}
+function art(n,c){
+  var K='#152A55',W='stroke="'+K+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"',g='';
+  var gr='<line x1="0" y1="112" x2="360" y2="112" '+W+'/>';
+  if(n===1){g='<line x1="40" y1="112" x2="40" y2="14" '+W+'/><line x1="36" y1="40" x2="44" y2="40" '+W+'/><line x1="34" y1="60" x2="46" y2="60" '+W+'/><circle cx="40" cy="12" r="2" fill="'+c+'"/>'+
+   '<path d="M110 46 Q180 26 250 46" '+W+'/><path d="M100 50 L260 50" '+W+'/><rect x="120" y="50" width="10" height="62" '+W+'/><rect x="230" y="50" width="10" height="62" '+W+'/><rect x="118" y="58" width="124" height="6" '+W+'/>'+
+   '<rect x="160" y="66" width="40" height="40" rx="16" fill="'+c+'" opacity=".9"/><line x1="160" y1="78" x2="200" y2="78" stroke="#fff" stroke-width="1.5"/><line x1="160" y1="94" x2="200" y2="94" stroke="#fff" stroke-width="1.5"/><text x="180" y="90" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">雷門</text><line x1="180" y1="62" x2="180" y2="66" '+W+'/>'+
+   [0,1,2,3,4].map(function(i){var y=28+i*16,w=34-i*3;return '<path d="M'+(300-w)+' '+(y+12)+' L'+(300+w)+' '+(y+12)+'" '+W+'/><rect x="'+(296-w/2)+'" y="'+(y+12)+'" width="'+(w+8)+'" height="4" '+W+'/>'}).join('')+'<line x1="300" y1="14" x2="300" y2="40" '+W+'/>';}
+  if(n===2){for(var i=0;i<9;i++){var x=14+i*40,h=50+((i*37)%30);g+='<path d="M'+x+' '+(112-h)+' L'+(x-16)+' 112 L'+(x+16)+' 112Z" '+W+'/><line x1="'+x+'" y1="'+(112-h+14)+'" x2="'+(x-8)+'" y2="'+(112-h+26)+'" '+W+'/>'}
+   g+='<path d="M70 104 Q180 60 290 104" stroke="#C8102E" stroke-width="7" fill="none"/><line x1="100" y1="92" x2="100" y2="112" stroke="#C8102E" stroke-width="5"/><line x1="260" y1="92" x2="260" y2="112" stroke="#C8102E" stroke-width="5"/>'+
+   '<path d="M20 118 Q60 114 100 118 T180 118 T260 118 T340 118" '+W+'/>'+
+   '<path d="M150 34 Q180 28 210 34" stroke="#C8102E" stroke-width="5" fill="none"/><line x1="156" y1="42" x2="204" y2="42" stroke="#C8102E" stroke-width="4"/><line x1="164" y1="34" x2="166" y2="70" stroke="#C8102E" stroke-width="5"/><line x1="196" y1="34" x2="194" y2="70" stroke="#C8102E" stroke-width="5"/>';}
+  if(n===3){for(var i=0;i<5;i++){var x=18+i*30;g+='<line x1="'+x+'" y1="112" x2="'+x+'" y2="80" '+W+'/><circle cx="'+x+'" cy="70" r="14" fill="'+c+'" opacity=".25" '+W.replace('fill="none"','')+'/>'}
+   for(var j=0;j<6;j++)g+='<rect x="'+(170+j*14)+'" y="100" width="8" height="12" fill="'+K+'"/>';
+   g+='<rect x="180" y="30" width="60" height="64" '+W+'/><rect x="188" y="38" width="44" height="22" fill="'+c+'" opacity=".8"/><rect x="250" y="44" width="34" height="50" '+W+'/>'+
+   '<path d="M300 112 L318 40 L336 112" fill="'+c+'" opacity=".18"/><path d="M330 112 L344 34 L358 112" fill="#C8102E" opacity=".18"/><circle cx="318" cy="38" r="4" fill="'+K+'"/><circle cx="344" cy="32" r="4" fill="'+K+'"/>';}
+  if(n===4){for(var i=0;i<7;i++){g+='<path d="M'+(10+i*26)+' 70 L'+(36+i*26)+' 70 L'+(32+i*26)+' 82 L'+(14+i*26)+' 82Z" fill="'+(i%2?c:'#fff')+'" stroke="'+K+'" stroke-width="1.5"/>'}
+   g+='<rect x="12" y="82" width="180" height="30" '+W+'/><circle cx="50" cy="98" r="6" fill="#C8102E" opacity=".8"/><circle cx="66" cy="98" r="6" fill="'+c+'" opacity=".7"/><circle cx="82" cy="98" r="6" fill="#C8102E" opacity=".5"/>'+
+   '<path d="M230 98 Q290 84 340 40" stroke="'+K+'" stroke-width="2" stroke-dasharray="4 5" fill="none"/>'+
+   '<g transform="translate(322 44) rotate(-34)"><path d="M-22 0 L20 -3 Q26 0 20 3 L-22 0Z" fill="'+c+'"/><path d="M-2 -1 L-12 -14 L-6 -14 L8 -1Z" fill="'+c+'"/><path d="M-2 1 L-12 14 L-6 14 L8 1Z" fill="'+c+'"/><path d="M-20 0 L-26 -8 L-22 -8 L-14 0Z" fill="'+c+'"/></g>';}
+  return '<svg class="art" viewBox="0 0 360 124" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+g+gr+'</svg>';
+}
+function day(n){
+  var d=T.days[n-1],c=INK[n-1];
+  var r='<nav class="daysw" aria-label="選擇日期">';
+  T.days.forEach(function(x){r+='<a href="#day'+x.n+'" style="--dk:'+INK[x.n-1]+'" aria-current="'+(x.n===n)+'"><i>D'+x.n+'</i><b>'+x.date+'</b><span>週'+x.wd+'</span></a>'});
+  var pl=['淺草','日光','表參道','酒々井'][n-1];
+  r+='</nav><div class="dh" style="--dk:'+c+'"><div class="dh-l"><i>DAY</i><b>'+n+'</b></div><div class="dh-m"><small>'+d.date+'（週'+d.wd+'）・'+esc(d.area)+'</small><h2>'+esc(d.title)+'</h2><span>'+(n<T.days.length?'住 三井 Garden 上野':'回台灣')+'</span></div>'+stamp(n,pl,c)+'</div>';
+  var notes={1:'63 ANGEL 每天三場，各來源寫的開演時間不一樣，用招待券預約時先確認場次。',2:'這天不搭伊呂波坂、不上中禪寺湖，全程只有平地市區巴士 7 分鐘。Spacia X 全車指定席，乘車日前一個月在「トブチケ」預約。',3:'路線一路往北：表參道 → 原宿 → 澀谷 → 新宿，最後大江戶線直達六本木不用轉車。yellow 表參道 11:00 開門就去最好排；SUPER SPARK 週五有開。',4:'整天的關鍵是 9:47 從 T2 出發的 Outlet 巴士：8:40 前後搭 Skyliner，行李寄在機場，回程搭 13:20（或 12:30）巴士回 T2。'};
+  if(notes[n])r+='<p class="memo" style="--dk:'+c+'"><b>今日提醒</b>'+notes[n]+'</p>';
+  r+='<ol class="tl2" style="--dk:'+c+'">';
+  d.items.forEach(function(i){
+    var m=i[5],k=m?'ml':(i[3]||'sp');
+    if(k==='mv'){r+='<li class="mv"><time>'+i[0]+'</time><div class="mvb">'+lines(i[1]+i[2])+'<b>'+esc(i[1])+'</b><small>'+esc(i[2])+'</small></div></li>';
+      var inf0=i[6];if(inf0&&inf0.tip){r=r.replace(/<\/small><\/div><\/li>$/,'</small><em class="mvtip">'+esc(inf0.tip.join('；'))+'</em></div></li>')}
+      return}
+    r+='<li class="'+k+'"><time>'+i[0]+'</time><div class="cd2"><div class="cd2-h"><span class="tag2">'+(m?esc(i[4])+'・3 選 1':esc(i[4]))+'</span><b>'+esc(i[1])+'</b><small>'+esc(i[2])+'</small></div>';
+    var inf=i[6];
+    if(inf){
+      if(inf.where||inf.stay)r+='<div class="meta">'+(inf.where?'<span><em>地點</em>'+esc(inf.where)+'</span>':'')+(inf.stay?'<span><em>停留</em>'+esc(inf.stay)+'</span>':'')+'</div>';
+      r+='<div class="ifo">';
+      [['do','要做什麼'],['feat','特色'],['tip','注意']].forEach(function(g){if(inf[g[0]]){r+='<div class="g2 g2-'+g[0]+'"><b>'+g[1]+'</b><ul>';inf[g[0]].forEach(function(x){r+='<li>'+esc(x)+'</li>'});r+='</ul></div>'}});
+      r+='</div>';
+    }
+    if(m){r+='<ol class="menu">';m.forEach(function(o,q){r+='<li><i>'+'ABC'[q]+'</i><div><b>'+esc(o[0])+'</b>'+(o[2]?'<em class="kd">'+esc(o[2])+'</em>':'')+'<small>'+esc(o[1])+'</small>'+(o[3]?'<p class="rc"><span>推薦</span>'+esc(o[3])+'</p>':'')+'</div></li>'});r+='</ol>'}
+    r+='</div></li>';
+  });
+  return r+'</ol>';
+}
+
+function move(){
+  return '<h2>交通</h2>'+
+  '<div class="card"><h3>去程・5/26（三）</h3><div class="flt"><div><div class="t">08:30</div><div class="a">桃園 T1</div></div><div class="mid">JX800<br>星宇</div><div class="r"><div class="t">12:55</div><div class="a">成田 T2</div></div></div></div>'+
+  '<div class="card"><h3>回程・5/29（六）</h3><div class="flt"><div><div class="t">16:20</div><div class="a">成田 T2</div></div><div class="mid">JX803<br>星宇</div><div class="r"><div class="t">19:00</div><div class="a">桃園 T1</div></div></div><p class="sm mute" style="margin:8px 0 0">來回每人 NT$16,263（2026/12/14 Google 航班查到的最低價）。</p></div>'+
+  '<div class="card"><h3>車票與門票（每人）</h3><table><tr><th>項目</th><th>怎麼搭／在哪</th><th class="n">¥</th></tr>'+
+  '<tr><td>成田 ↔ 京成上野</td><td>Skyliner，約 41 分鐘，2027/3/13 起調漲</td><td class="n">2,780 ×2</td></tr>'+
+  '<tr><td>淺草 ↔ 東武日光</td><td>Spacia X（Kegon 為 ¥3,050）</td><td class="n">3,340 ×2</td></tr>'+
+  '<tr><td>成田 T2 ↔ 酒々井 Outlet</td><td>京成直達高速巴士，約 15–20 分鐘，不能預約</td><td class="n">500 ×2</td></tr>'+
+  '<tr><td>日光東照宮</td><td>4–10 月 9:00–17:00</td><td class="n">1,600</td></tr>'+
+  '<tr class="tot"><td colspan="2">已查到的合計</td><td class="n">14,840</td></tr></table>'+
+  '<p class="sm mute" style="margin:8px 0 0">日光市區巴士、JR、地鐵和輪王寺的費用還沒查，沒算進去。</p></div>'+
+  '<div class="card"><h3>常用路線</h3><table><tr><th>區間</th><th>怎麼搭</th><th>約</th></tr>'+
+  '<tr><td>上野 ↔ 淺草</td><td>東京 Metro 銀座線</td><td>5 分</td></tr>'+
+  '<tr><td>上野 ↔ 六本木</td><td>東京 Metro 日比谷線，一線直達</td><td>20 分</td></tr>'+
+  '<tr><td>淺草 → 東銀座</td><td>都營淺草線，直達</td><td>15 分</td></tr>'+
+  '<tr><td>東銀座 → 六本木</td><td>日比谷線，直達</td><td>6 分</td></tr>'+
+  '<tr><td>東武日光 → 神橋</td><td>世界遺產巡迴巴士，平地市區</td><td>7 分</td></tr>'+
+  '<tr><td>上野 → 表參道</td><td>銀座線，直達</td><td>30 分</td></tr>'+
+  '<tr><td>原宿 → 澀谷 → 新宿</td><td>JR 山手線</td><td>2＋7 分</td></tr>'+
+  '<tr><td>新宿 → 六本木</td><td>都營大江戶線，直達</td><td>10 分</td></tr>'+
+  '<tr><td>成田 T2 → 酒々井 Outlet</td><td>T2 3 號乘車處 9:47／10:45／11:33…</td><td>20 分</td></tr>'+
+  '<tr><td>酒々井 Outlet → 成田 T2</td><td>11:15／12:30／13:20／14:15…</td><td>18 分</td></tr></table></div>';
+}
+
+function stay(){
+  return '<h2>住宿</h2><div class="card"><p class="sm mute" style="margin:0">5/26 – 5/29・3 晚・同一間</p><h3 style="font-size:19px">三井 Garden 上野</h3><p class="sm mute">三井ガーデンホテル上野</p><dl class="kv">'+
+  '<dt>地址</dt><dd>台東區東上野 3-19-7</dd>'+
+  '<dt>車站</dt><dd>JR 上野站淺草口 2 分鐘；銀座線、日比谷線上野站 1 號出口 1 分鐘</dd>'+
+  '<dt>房型</dt><dd>全室 18 m² 以上，雙人床 140 cm</dd>'+
+  '<dt>Google</dt><dd>4.2 ★</dd>'+
+  '<dt>入住／退房</dt><dd>15:00／11:00，可寄放行李</dd>'+
+  '<dt>早餐</dt><dd>不含；1 樓 Bosco il Chianti 自助早餐 7:00–10:00（付費）</dd></dl></div>'+
+  '<div class="card"><h3>為什麼選這間</h3><p class="sm" style="margin:0">日比谷線直達六本木，兩晚看完秀都不用轉車；銀座線 5 分鐘到淺草搭東武特急去日光；京成上野搭 Skyliner 直達成田。</p></div>'+
+  '<div class="card"><h3>房價（兩人一晚）</h3><table><tr><th>日期</th><th class="n">NT$</th></tr><tr><td>5/26（三）</td><td class="n">4,581</td></tr><tr><td>5/27（四）</td><td class="n">4,581</td></tr><tr><td>5/28（五）</td><td class="n">5,236</td></tr><tr class="tot"><td>3 晚合計</td><td class="n">14,398</td></tr></table><p class="sm mute" style="margin:8px 0 0">2026/12/14 Google 飯店月曆最低價，訂房時選 18 m² 以上的雙人房。</p></div>';
+}
+
+function night(){
+  function s(day,name,fl,time,price,tip){return '<div class="card dark"><p class="sm mute" style="margin:0">'+day+'</p><h3 style="font-size:20px;color:#fff">'+name+'</h3><dl class="kv"><dt>地點</dt><dd>六本木 3-8-15 日拓ビル '+fl+'</dd><dt>場次</dt><dd>'+time+'</dd><dt>票券</dt><dd>'+price+'</dd></dl><p class="sm" style="margin:10px 0 0">'+tip+'</p></div>'}
+  return '<h2>六本木夜秀</h2><p class="mute sm">兩家在同一棟大樓，日比谷線六本木站步行約 3 分鐘，看完直接搭日比谷線回上野。</p>'+
+  s('D1・5/26（三）','63 ANGEL（ROKUSAN ANGEL）','B2F','一晚三場，本行程看 19:50 左右那場','招待券','各來源寫的場次時間不一樣，用招待券預約時先確認場次。一場加上入場、點飲料約 2–3 小時。')+
+  s('D3・5/28（五）','SUPER SPARK TOKYO','B1F','18:00／20:00／22:00 三場，本行程看 20:00–22:00','招待券','週日公休。觀眾和舞台距離很近，建議提早 15 分鐘到。');
+}
+
+function money(){
+  var rows=[['機票（星宇來回）',16263],['飯店 3 晚（14,398 ÷ 2）',7199]];
+  var tot=rows.reduce(function(a,b){return a+b[1]},0);
+  var r='<h2>預算（每人）</h2><div class="card"><table><tr><th>項目</th><th class="n">NT$</th></tr>';
+  rows.forEach(function(x){r+='<tr><td>'+x[0]+'</td><td class="n">'+x[1].toLocaleString()+'</td></tr>'});
+  r+='<tr class="tot"><td>機加酒合計</td><td class="n">'+tot.toLocaleString()+'</td></tr></table>'+
+   '<div class="bar-meter" aria-hidden="true"><span style="width:'+Math.min(100,tot/30000*100)+'%"></span><i style="left:'+(20000/30000*100)+'%"></i></div>'+
+   '<p class="sm mute" style="margin:0">黑線是機加酒目標 NT$20,000，目前多約 3,500。飯店上限是整趟每人 NT$6,000，目前 7,199。</p></div>'+
+   '<div class="card"><h3>另外要準備</h3><table><tr><th>項目</th><th class="n">約</th></tr>'+
+   '<tr><td>已查到的車票、門票（交通頁）</td><td class="n">¥14,840</td></tr>'+
+   '<tr><td>換算台幣（0.2072）</td><td class="n">NT$3,075</td></tr>'+
+   '<tr><td>兩場夜秀</td><td class="n">招待券</td></tr></table>'+
+   '<p class="sm mute" style="margin:8px 0 0">三餐、市內地鐵、日光市區巴士、JR 還沒算進去。</p></div>';
+  return r;
+}
+
+var TODO=[
+ ['f','訂機票','星宇 JX800／JX803，5/26 去、5/29 回'],
+ ['h','訂三井 Garden 上野','5/26–5/29 三晚，選 18 m² 以上雙人房'],
+ ['s1','用招待券預約 63 ANGEL','5/26（三）晚上場'],
+ ['s2','用招待券預約 SUPER SPARK TOKYO','5/28（五）20:00 場'],
+ ['t1','預約 Spacia X','5/27 淺草 09:00 → 東武日光，回程 17:44'],
+ ['t2','買 Skyliner','5/26 成田 → 京成上野、5/29 京成上野 8:40 前後 → 成田'],
+ ['o','存酒々井 Outlet 海外旅客優惠券','官網中文版全年發放，到資訊中心出示護照'],
+ ['x','查飯店事故物件紀錄','出發前再查一次'],
+ ['c','準備日圓現金','ギャラン等老喫茶只收現金']
+];
+function todo(){
+  var st={};try{st=JSON.parse(localStorage.getItem('tk27-todo')||'{}')}catch(e){}
+  var r='<h2>待辦</h2><ul class="todo">';
+  TODO.forEach(function(t){r+='<li><input type="checkbox" id="td-'+t[0]+'" data-k="'+t[0]+'"'+(st[t[0]]?' checked':'')+'><label for="td-'+t[0]+'"><b>'+t[1]+'</b><small>'+t[2]+'</small></label></li>'});
+  return r+'</ul>';
+}
+
+var timer=null;
+function countdown(){
+  var el=document.getElementById('cd');if(!el)return;
+  var t=new Date(T.start)-new Date();if(t<0)t=0;
+  var v=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60];
+  el.querySelectorAll('b').forEach(function(b,i){b.textContent=v[i]});
+}
+
+function route(){
+  var h=(location.hash||'#home').slice(1),p='home',html;
+  var m=/^day([1-4])$/.exec(h);
+  if(m){p='day';html=day(+m[1])}
+  else if(h==='move'){p='move';html=move()}
+  else if(h==='stay'){p='stay';html=stay()}
+  else if(h==='night'){p='night';html=night()}
+  else if(h==='money'){p='money';html=money()}
+  else if(h==='todo'){p='todo';html=todo()}
+  else html=home();
+  app.innerHTML='<section class="page">'+html+'</section>';
+  document.querySelectorAll('.tabs a').forEach(function(a){if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  clearInterval(timer);if(p==='home'){countdown();timer=setInterval(countdown,1000);app.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){app.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-selected',x===b)});app.querySelectorAll('.pn0').forEach(function(q){q.hidden=q.dataset.p!==b.dataset.s})}})}
+  if(p==='todo')app.querySelectorAll('input[data-k]').forEach(function(c){c.onchange=function(){var st={};try{st=JSON.parse(localStorage.getItem('tk27-todo')||'{}')}catch(e){}st[c.dataset.k]=c.checked;try{localStorage.setItem('tk27-todo',JSON.stringify(st))}catch(e){}}});
+}
+function hh(){var b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--hh',b.offsetHeight+'px')}window.addEventListener('resize',hh);hh();
+window.addEventListener('hashchange',route);
+route();
+
+/* owner-only back link */
+(function(){var n=0;function go(){var c=window.claude;if(!c||!c.use){if(n++<40)return setTimeout(go,150);return}c.use('user').then(function(u){if(u&&u.isOwner&&u.isOwner())document.documentElement.classList.add('mt-owner')}).catch(function(){})}go()})();
+})();
+</script>
+</body>
+</html>

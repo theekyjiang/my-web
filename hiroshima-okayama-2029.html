@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Setouchi Solo 2029</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+
+/* 共用結構（各站用 token 與自己的 CSS 改造） */
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:var(--fs,15px);line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bar,var(--bg))}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+[data-search]{text-align:center;display:inline-grid;place-items:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:inherit}
+p{margin:0}
+.wrap{max-width:var(--maxw,720px);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{padding-block:18px 40px}
+.view[hidden]{display:none}
+.eyebrow{font-family:var(--font-l);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.vh{display:flex;flex-direction:column;gap:6px;margin:6px 0 20px}
+.vh h2{font-family:var(--font-h);font-size:30px;line-height:1.25}
+.sub{color:var(--sub);font-size:14px}
+.txt{font-size:14.5px}
+h3.sec{font-family:var(--font-h);font-size:18px;margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
+h3.sec small{font-family:var(--font-l);font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.story{font-family:var(--font-l);font-size:13px;letter-spacing:.06em;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.story i{font-style:normal;color:var(--acc)}
+
+/* 狀態 */
+.st{display:inline-flex;align-items:center;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;font-weight:500;vertical-align:middle;margin-left:6px;font-family:var(--font-b);letter-spacing:0}
+.st-chk{border:1px solid var(--acc);color:var(--acc)}
+.st-cur{border:1px solid var(--sub);color:var(--sub)}
+.st-hist{border:1px dashed var(--sub);color:var(--sub)}
+.st-ok{background:var(--fg);color:var(--bg)}
+.st-alt{border:1px dashed var(--line);color:var(--sub)}
+
+/* 今天模式 */
+.tmode{border:1px solid var(--line);border-radius:var(--r,14px);padding:14px 16px;background:var(--card);margin-bottom:22px;display:flex;flex-direction:column;gap:8px}
+.tm-h{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.tm-k{font-family:var(--font-l);letter-spacing:.2em;font-size:12px;color:var(--acc)}
+.tm-picks{display:grid;grid-template-columns:repeat(var(--nd,5),1fr);gap:6px}
+.tm-picks button{border:1px solid var(--line);border-radius:8px;text-align:center;padding:5px 0;font-family:var(--font-l);font-size:13px}
+.tm-picks button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tm-row{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:14.5px;align-items:baseline}
+.tm-row>span{color:var(--sub);font-size:12.5px}
+.tm-row b{font-weight:600}
+.tm-row b.sm{font-weight:400;font-size:13.5px}
+.tm-row.hi b{color:var(--acc)}
+.tap{cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lnk{color:var(--acc);font-size:14px;padding:6px 0;min-height:36px}
+
+/* 一天 */
+.days{display:flex;flex-direction:column;gap:26px}
+.day{border-top:1px solid var(--line);padding-top:16px}
+.dh{display:grid;grid-template-columns:62px 1fr;gap:14px}
+.dh-n{display:flex;flex-direction:column;font-family:var(--font-l);line-height:1}
+.dh-n span{font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.dh-n b{font-size:40px;font-weight:400}
+.dh-t{min-width:0;display:flex;flex-direction:column;gap:4px}
+.dh-d{font-size:12.5px;color:var(--sub)}
+.mood{align-self:flex-start;font-family:var(--font-l);font-size:10.5px;letter-spacing:.2em;padding:3px 8px;border:1px solid var(--acc);color:var(--acc);border-radius:3px}
+.dh h3{font-family:var(--font-h);font-size:20px;line-height:1.35}
+.line{color:var(--sub);font-size:14px}
+.today-list{margin:14px 0 6px}
+.lbl{font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li>button,.tl li>.row{display:grid;grid-template-columns:52px 1fr 12px;gap:10px;width:100%;padding:7px 0;align-items:start}
+.tl li>.row{grid-template-columns:52px 1fr}
+.tm{font-family:var(--font-l);font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:1px}
+.nm{min-width:0}
+.nm b{font-weight:500}
+.nm small{display:block;color:var(--sub);font-size:13px;line-height:1.55}
+.fx{font-style:normal;font-family:var(--font-l);font-size:10px;letter-spacing:.1em;border:1px dashed var(--sub);color:var(--sub);padding:1px 5px;margin-left:6px;border-radius:3px;vertical-align:middle}
+.tl li.key .nm b{color:var(--acc);font-weight:700}
+.ar{color:var(--sub)}
+.mfc{display:grid;gap:4px;margin:10px 0;font-size:13.5px}
+.mfc div{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:baseline}
+.mfc i{font-style:normal;font-family:var(--font-l);font-size:10.5px;letter-spacing:.08em;text-align:center;padding:2px 0;border-radius:3px}
+.mfc .m i{background:var(--fg);color:var(--bg)}
+.mfc .f i{border:1px solid var(--sub);color:var(--sub)}
+.mfc .c i{border:1px dashed var(--acc2,var(--acc));color:var(--acc2,var(--acc))}
+.more-btn{display:flex;justify-content:space-between;width:100%;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:14px;color:var(--sub);min-height:44px;align-items:center}
+.dbody section{margin-top:18px}
+.dbody h4{font-family:var(--font-h);font-size:15px;margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:4px 0}
+.cn{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--card);line-height:1.3}
+.cn b{font-size:13px;font-weight:500}
+.cn small{font-size:11px;color:var(--sub)}
+.cn.end{border-color:var(--acc)}
+.cl{width:16px;height:1px;background:var(--sub)}
+.pick{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--card);font-size:14px}
+.pk-l{font-family:var(--font-l);font-size:10.5px;letter-spacing:.16em;color:var(--acc);white-space:nowrap}
+.bk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.bk-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.bk-tabs button{text-align:center;padding:8px 4px;font-size:13px;border-bottom:1px solid var(--line);min-height:40px}
+.bk-tabs button.on{background:var(--fg);color:var(--bg)}
+.bk-body{padding:10px 12px;font-size:14px}
+.bk-when{padding:0 12px 10px;font-size:12px;color:var(--sub)}
+
+/* 地圖 */
+.dsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dsel button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;min-height:36px}
+.dsel button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mcard{border:1px solid var(--line);border-radius:var(--r,14px);padding:14px 16px;background:var(--card);margin-bottom:12px}
+.mcard h3{font-family:var(--font-h);font-size:17px;margin:2px 0 8px}
+.fullmap{border:1px solid var(--line);border-radius:var(--r,14px);background:var(--card);padding:0 12px}
+.fullmap summary{padding:12px 0;cursor:pointer;font-size:14px;color:var(--acc)}
+.mwrap{overflow:hidden}
+.msvg{display:block;width:100%;height:auto;max-height:440px}
+.ml{fill:none;stroke-width:3;stroke-linecap:round;opacity:.85}
+.msvg.dim .ml{opacity:.15}.msvg.dim .ml.hl{opacity:1;stroke-width:4}
+.mn circle{fill:var(--card);stroke:var(--fg);stroke-width:1.6}
+.mn.base circle{stroke:var(--acc);stroke-width:3}
+.mn text{font-size:11px;fill:var(--fg);font-family:var(--font-b)}
+.mn text.sub{font-size:9px;fill:var(--sub)}
+.msvg.dim .mn{opacity:.3}.msvg.dim .mn.hl{opacity:1}
+.mn{cursor:pointer}
+
+/* 美食・購物 */
+.taste{display:grid;gap:0}
+.tst{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.tst b{font-family:var(--font-h);font-size:17px}
+.tst .loc{font-size:12px;color:var(--sub);align-self:center;text-align:right}
+.tst p{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.tst .when{grid-column:1/-1;font-size:12px;color:var(--acc)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.fc b{font-size:14.5px}
+.fc span{font-size:11.5px;color:var(--acc)}
+.fc small{font-size:12.5px;color:var(--sub);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slist,.list{display:flex;flex-direction:column}
+.si,.item{display:grid;grid-template-columns:1fr 14px;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);width:100%;align-items:center}
+.si span,.item span{min-width:0}
+.si b,.item b{font-weight:500;display:block}
+.si small,.item small{display:block;color:var(--sub);font-size:12.5px}
+
+/* 住宿 */
+.stays{display:flex;flex-direction:column;gap:22px}
+.leg{border:1px solid var(--line);border-radius:var(--r,14px);padding:16px;background:var(--card)}
+.leg-h{display:flex;flex-direction:column;gap:2px}
+.nights{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.leg h3{font-family:var(--font-h);font-size:20px}
+.why{margin:10px 0;font-size:14.5px}
+.why span{display:block;font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.cond{margin:0 0 10px;padding-left:18px;font-size:13.5px;color:var(--sub)}
+.hotel{border-top:1px solid var(--line)}
+.hotel summary{padding:10px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hotel summary::-webkit-details-marker{display:none}
+.fields{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:13.5px;margin:0 0 10px}
+.fields dt{color:var(--sub)}
+.fields dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.links a{border:1px solid var(--fg);border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none}
+.links a.pri{background:var(--fg);color:var(--bg)}
+
+/* 交通 */
+.flights .fl{border-top:1px solid var(--line);padding:12px 0}
+.fl-h{display:flex;align-items:center;gap:6px}
+.fl-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:6px 0}
+.ap{font-family:var(--font-l);font-size:20px}
+.fl-l{height:1px;border-top:1px dashed var(--sub)}
+.ref{font-size:13px;color:var(--sub);margin-top:6px}
+.ref .st{margin-left:0;margin-right:4px}
+.alert{border-left:3px solid var(--acc);padding:8px 12px;background:var(--card);font-size:14px;margin-bottom:8px}
+.routes{display:flex;flex-direction:column;gap:12px}
+.rt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.rt-h{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.rt-h span{color:var(--sub);font-size:13px;white-space:nowrap}
+.note-box{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.note-box b{display:block;margin-bottom:4px}
+
+/* 天氣 */
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wx div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.wx b{display:block;font-family:var(--font-l);font-size:30px;line-height:1.1;font-weight:400}
+.wx span{font-size:12px;color:var(--sub)}
+.src{font-size:12.5px;color:var(--sub);margin-top:8px}
+.src .st{margin-left:0}
+.wear{display:grid;gap:10px}
+@media (min-width:760px){.wear{grid-template-columns:repeat(3,1fr)}}
+.wr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.wr ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.bklist{display:flex;flex-direction:column}
+.bkl{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bkl b{grid-row:span 2;font-family:var(--font-l);font-weight:400}
+.bkl i{font-style:normal;font-family:var(--font-l);color:var(--acc);margin-right:6px}
+
+/* 備忘 */
+.checks{display:flex;flex-direction:column}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.ck b{display:block;font-weight:500}
+.ck small{display:block;color:var(--sub);font-size:13px}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{padding:11px 0;cursor:pointer;font-weight:500}
+.acc .txt{padding-bottom:12px}
+.srcs{padding-left:18px;font-size:13.5px}
+
+/* 跳出卡 */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:86vh;overflow:auto;background:var(--sheet,var(--card));color:var(--fg);border-radius:18px 18px 0 0;max-width:720px;margin:0 auto;
+ transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.grab{position:sticky;top:0;background:inherit;padding:10px 0 4px;display:flex;justify-content:flex-end;z-index:2}
+.xbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-align:center}
+.sheet h2{font-family:var(--font-h);font-size:22px;line-height:1.3}
+.sheet .jp{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.sheet h5{margin:16px 0 6px;font-family:var(--font-l);font-size:11px;letter-spacing:.16em;color:var(--acc);font-weight:400;text-transform:uppercase}
+.sheet ul{margin:0;padding-left:18px;font-size:14px}
+.sheet .txt{margin-top:8px}
+.toc{display:flex;flex-direction:column;margin-top:10px}
+.toc a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.toc span{font-family:var(--font-l);color:var(--sub);font-size:13px}
+.toc b{font-family:var(--font-h);font-size:17px;font-weight:500}
+.toc small{font-family:var(--font-l);font-size:12px;color:var(--sub);letter-spacing:.08em}
+
+/* 搜尋 */
+.srch{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+.srch.on{display:flex}
+.sbar{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.sbar input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--fg)}
+.res{overflow:auto;flex:1;padding:6px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.grp{font-family:var(--font-l);font-size:11px;letter-spacing:.16em;color:var(--acc);margin:16px 0 2px}
+.hint{color:var(--sub);font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qh{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.foot{font-size:12px;color:var(--sub);text-align:center;padding:10px 0 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 高容錯行程 ===== */
+.pr{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;font-weight:500;white-space:nowrap}
+.pr-c{background:var(--fg);color:var(--bg)}
+.pr-o{border:1px solid var(--sub);color:var(--sub)}
+.pr-x{border:1px dashed var(--sub);color:var(--sub)}
+.nn{border:1px solid var(--acc);border-radius:var(--r,14px);padding:12px 14px;margin:14px 0;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.nn-now{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+.nn-now select{width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:15px;padding:0 8px}
+.nn-next{display:flex;flex-direction:column;gap:4px}
+.nn-next .k{font-family:var(--font-l);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.nn-next>b{font-family:var(--font-h);font-size:19px;line-height:1.3}
+.nn-t{font-size:13px;color:var(--sub)}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:4px 0;font-size:14px}
+.steps span{padding:2px 10px;border-left:2px solid var(--acc)}
+.steps i{font-style:normal;color:var(--sub);font-size:11px;padding-left:6px;line-height:1.1}
+.steps em{font-style:normal;font-size:12px;color:var(--sub);margin-top:4px}
+.go1{font-size:13.5px;color:var(--sub)}
+.nn-do{font-size:14px}
+.nn-after,.nn-skip{font-size:13px;color:var(--sub)}
+.nn-skip{border-left:2px dashed var(--sub);padding-left:8px}
+.nn-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.nn-btn button{border:1px solid var(--fg);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.nn-btn button:first-child{background:var(--fg);color:var(--bg)}
+.adj{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
+.adj button{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--fg);min-height:36px}
+.adj button.on{border-color:var(--acc);color:var(--acc)}
+.adj-r{font-size:13.5px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.adj-l{list-style:none;margin:6px 0 0;padding:0}
+.adj-l li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.adj-l em{font-style:normal;font-size:12.5px;white-space:nowrap}
+.adj-l li.keep em{color:var(--fg)}.adj-l li.short em{color:var(--acc)}.adj-l li.drop{opacity:.6}.adj-l li.drop span{text-decoration:line-through}
+.skel{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:13.5px}
+.skel li{display:inline-flex;gap:4px;align-items:baseline}
+.skel li:not(:last-child)::after{content:"→";color:var(--sub);margin:0 6px}
+.skel li span{font-family:var(--font-l);font-size:11.5px;color:var(--sub)}
+.skel li.sk-x{color:var(--sub)}
+.skel li.k-meal{color:var(--acc)}
+.modes{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:flex-start;flex-wrap:wrap}
+.seg button{padding:6px 14px;font-size:13.5px;min-height:36px}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.mode-h{font-size:13px;color:var(--sub)}
+.stops{list-style:none;margin:6px 0 0;padding:0}
+.sp{border-bottom:1px solid var(--line)}
+.sp summary{display:grid;grid-template-columns:48px 1fr 16px;gap:10px;padding:10px 0;cursor:pointer;list-style:none;align-items:start}
+.sp summary::-webkit-details-marker{display:none}
+.sp .pm{color:var(--sub);font-size:14px}
+.sp details[open] .pm{transform:rotate(45deg)}
+.sp.past{opacity:.5}
+.sp.k-meal .nm b{color:var(--acc)}
+.sp.ins{background:linear-gradient(90deg,var(--card),transparent)}
+.alt-t{font-size:10.5px;margin-left:6px;padding:2px 6px;border-radius:3px;background:var(--acc);color:var(--bg)}
+.sd{padding:0 0 12px 58px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:420px){.sd{padding-left:0}}
+.dt-go .k{font-size:12px;color:var(--sub)}
+.meal{display:grid;gap:6px} .meal .ml-h{font-size:11px;color:var(--sub);letter-spacing:.04em} .meal a{color:var(--acc)}
+.meal div{display:grid;grid-template-columns:64px 1fr;gap:2px 8px;font-size:14px}
+.meal small{grid-column:2;font-size:12.5px;color:var(--sub)}
+.ml-k{font-size:11px;color:var(--acc);padding-top:3px}
+.tired,.shopins{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.tired h5,.shopins h5{margin:0 0 8px;font-family:var(--font-h);font-size:15px;font-weight:600}
+.si2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--line)}
+.si2 b{display:block;font-weight:500;font-size:14px}.si2 small{font-size:12.5px;color:var(--sub)}
+.si2 button{border:1px solid var(--fg);border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px}
+.si2 button.on{background:var(--fg);color:var(--bg)}
+.band{margin-top:10px}
+.band-l{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.summary{display:flex;flex-direction:column;gap:12px}
+.sm-feel{font-family:var(--font-h);font-size:18px;line-height:1.5}
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+@media (max-width:420px){.sm-grid{grid-template-columns:1fr}}
+.sm-grid h5{margin:0 0 4px;font-size:12px;color:var(--acc);font-weight:500;letter-spacing:.06em}
+.sm-grid ul{margin:0;padding-left:18px;font-size:13.5px}.sm-grid p{font-size:13.5px}
+.cmp-g{display:grid;gap:10px}
+@media (min-width:640px){.cmp-g{grid-template-columns:1fr 1fr}}
+.cmp-o{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.cmp-o.pick{border-color:var(--acc)}
+.cmp-o .pk{font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--acc);color:var(--bg)}
+.cmp-o ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.cmp .txt{margin-top:10px}
+.worth{display:grid;gap:8px}
+.wt{border-bottom:1px solid var(--line);padding:8px 0}.wt b{font-family:var(--font-h)}.wt p{font-size:13.5px;color:var(--sub)}
+.fday{padding:12px 0;border-bottom:1px solid var(--line)}
+.fd-n{font-family:var(--font-l);font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.fm{margin-top:8px}.fm-t{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+details.rt summary{list-style:none;cursor:pointer}
+details.rt summary::-webkit-details-marker{display:none}
+details.rt .txt{margin-top:8px}
+.bkl{grid-template-columns:52px 1fr auto}
+
+.mytrips{font-size:12.5px;text-decoration:none;color:var(--sub);white-space:nowrap;margin-right:10px;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+
+.nn-next .pr,.nn-next .st{align-self:flex-start;margin-left:0}
+.adj-l li{align-items:baseline}
+.adj-l li span{flex:none;max-width:48%}
+.adj-l em{white-space:normal;text-align:right}
+
+/* ---- 首頁（統整）共用骨架；顏色字體由各站 .ov 的 --ov-* 決定 ---- */
+.ov{--ov-bg:var(--bg);--ov-ink:var(--fg);--ov-mut:var(--sub);--ov-ac:var(--acc);--ov-p:var(--p1);--ov-card:var(--card);--ov-line:var(--line);--ov-h:var(--font-h);--ov-r:14px;background:var(--ov-bg);color:var(--ov-ink);min-height:100vh;padding-bottom:40px}
+#app[hidden],.ov[hidden]{display:none!important}
+.ov-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--ov-p);color:#fff}
+.ov-top a{color:inherit;font-size:13px;text-decoration:none}.ov-top b{flex:1;text-align:center;font-family:var(--ov-h);font-size:16px}.ov-top button{color:inherit;font-size:18px;min-width:34px;min-height:34px}
+.ov-hero{position:relative;padding:22px 16px 6px}.ov-eb{margin:0 0 6px;font-size:12px;color:var(--ov-mut);letter-spacing:.08em}
+.ov-hero>h1{margin:0;font-family:var(--ov-h);font-size:34px;line-height:1.15;color:var(--ov-ink)}.ov-hero>h1 span{display:block;font-size:15px;font-weight:500;color:var(--ov-mut);margin-top:6px;letter-spacing:.02em}
+.ov-cd{display:flex;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px;background:var(--ov-p);color:#fff;border-radius:var(--ov-r)}
+.ov-cd p{margin:0;display:flex;flex-direction:column;align-items:center;min-width:72px}.ov-cd p b{font-family:var(--ov-h);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.ov-cd p small{font-size:11.5px;opacity:.85;margin-top:4px}
+.ov-cd div{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.45;border-left:1px solid rgba(255,255,255,.35);padding-left:14px}
+.ov>section{margin:22px 16px 0}.ov>section>h2{margin:0 0 10px;font-family:var(--ov-h);font-size:20px;line-height:1.3;color:var(--ov-ink)}
+.ov-in p{margin:0 0 10px;font-size:15px;line-height:1.8}.ov-in .ov-feel{font-size:16.5px;font-weight:700;line-height:1.65}
+.ov-rt ol{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-rt li{display:flex;flex-direction:column;padding:8px 12px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r)}
+.ov-rt li.ar{padding:0;background:none;border:0;color:var(--ov-ac);font-weight:700}.ov-rt li b{font-size:14.5px}.ov-rt li small{font-size:12px;color:var(--ov-mut)}
+.ov-rt>p{margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--ov-mut)}.ov-fl{font-size:13px!important}.ov-fl b{margin-right:6px;color:var(--ov-ink)}
+.ov-dy ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ov-line)}.ov-dy a{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--ov-line);text-decoration:none;color:var(--ov-ink)}
+.ov-dy i{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--ov-ac);color:#fff;font-family:var(--ov-h)}
+.ov-dy span{display:flex;flex-direction:column}.ov-dy small{font-size:12px;color:var(--ov-mut)}.ov-dy b{font-size:15px;line-height:1.45}
+.ov-wx>div{display:flex;gap:8px;margin-bottom:8px}.ov-wx>div p{flex:1;margin:0;padding:10px 6px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r);text-align:center}.ov-wx>div b{display:block;font-family:var(--ov-h);font-size:21px}.ov-wx>div small{font-size:11.5px;color:var(--ov-mut)}
+.ov-wx>p{margin:0 0 8px;font-size:14px;line-height:1.7}.ov-wx dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px;line-height:1.6}.ov-wx dt{font-weight:700;color:var(--ov-ac)}.ov-wx dd{margin:0}
+.ov-ss ul{list-style:none;margin:0;padding:0}.ov-ss li{padding:9px 0;border-bottom:1px solid var(--ov-line);font-size:14px;line-height:1.65}.ov-ss b{margin-right:8px;color:var(--ov-ac)}
+.ov-tr{display:grid;gap:10px}.ov-tr h2{margin-bottom:0}.ov-tr>div{padding:12px 14px;background:var(--ov-card);border:1px solid var(--ov-line);border-radius:var(--ov-r)}.ov-tr h3{margin:0 0 4px;font-size:13px;color:var(--ov-ac)}.ov-tr ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}.ov-tr p{margin:0;font-size:14px;line-height:1.7}
+.ov-go{display:block;margin:26px 16px 0;padding:15px;border-radius:var(--ov-r);background:var(--ov-ac);color:#fff;text-align:center;font-weight:700;font-size:16px;text-decoration:none}
+.ov-more{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 0}.ov-more a,.ov-more button{padding:8px 14px;text-align:center;border-radius:999px;border:1px solid var(--ov-line);background:var(--ov-card);color:var(--ov-ink);font-size:13.5px;text-decoration:none}
+#app .ov-home{align-self:center;flex:0 1 auto;margin:0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-h);font-weight:700;font-size:15px;text-decoration:none;color:inherit;padding:0 6px;border:0;background:none}
+.ov-tl{cursor:pointer}
+
+:root{--bg:#E8EEF0;--fg:#1E3442;--sub:#5E7380;--line:#C9D5DA;--card:#F6F8F8;--acc:#2C5873;--acc2:#DD4B2C;--plum:#E59AAE;--slate:#6F8796;--mist:#E8EEF0;--font-h:"Shippori Mincho B1","Noto Serif TC",serif;--font-b:"Noto Sans TC","PingFang TC",sans-serif;--font-l:"Shippori Mincho B1","Noto Serif TC",serif;--r:4px;--sheet:#F6F8F8}
+body{background:var(--mist);color:var(--fg);font-family:var(--font-b)}
+.ho-hero{position:relative;height:min(58svh,460px);min-height:400px;overflow:hidden}
+.ho-art{position:absolute;inset:0;width:100%;height:100%}
+.ho-tl{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 18px 0}.ho-tl .mytrips{color:#1E3442}.ho-tl button{font-size:13px;color:#1E3442;border-bottom:1px solid #1E3442}
+.ho-hero h1{position:absolute;right:26px;top:22px;margin:0;writing-mode:vertical-rl;font-family:var(--font-h);font-weight:800;font-size:46px;line-height:1.25;letter-spacing:.12em;color:#1E3442}
+.ho-sub{position:absolute;left:22px;top:30px;margin:0;font-family:var(--font-h);font-size:14px;line-height:1.9;color:#2C4A5C}
+.L-hiroshima-okayama h2{font-family:var(--font-h);font-weight:700;font-size:23px;margin:0 0 10px;color:#1E3442;letter-spacing:.04em}
+.ho-route,.ho-alm,.ho-solo{max-width:620px;margin:0 auto;padding:34px 20px 8px}
+.ho-route>p{font-size:14px;color:var(--sub);margin:0 0 8px;line-height:1.75}
+.ho-map{width:100%;height:auto;display:block;background:#DDE6EA;border-radius:4px;margin:6px 0 14px}
+.ho-map .isl{fill:#B9CAD1}.ho-map .lab{font-size:10px;fill:#6F8796;letter-spacing:.2em}
+.ho-map .sp{cursor:pointer}.ho-map .sp circle{fill:#F6F8F8;stroke:#1E3442;stroke-width:1.5}.ho-map .sp .n{font-size:11px;text-anchor:middle;fill:#1E3442;font-weight:700}
+.ho-map .sp .nm{font-family:var(--font-h);font-size:13px;fill:#1E3442;font-weight:700}.ho-map .sp.on circle{fill:#DD4B2C;stroke:#DD4B2C}.ho-map .sp.on .n{fill:#fff}
+.ho-d{background:var(--card);padding:20px 18px;border-left:3px solid #DD4B2C}
+.ho-dd{margin:0;font-size:12.5px;color:var(--sub);letter-spacing:.06em}
+.ho-d blockquote{margin:8px 0 12px;font-family:var(--font-h);font-weight:500;font-size:21px;line-height:1.7}
+.ho-d h3{font-size:14px;font-weight:500;color:var(--acc);margin:0 0 8px}
+.ho-d ol{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--line)}.ho-d li{display:grid;grid-template-columns:52px 1fr;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ho-d li span{font-family:var(--font-h);color:var(--sub);font-size:13px}.ho-d li b{font-weight:400}.ho-d li b[data-place]{font-weight:700;color:var(--acc)}
+.ho-d>button{font-family:var(--font-h);font-size:15px;color:#DD4B2C;border-bottom:1px solid #DD4B2C}
+.ho-namako{height:44px;margin:34px 0 0;background-color:#2B2B2B;background-image:linear-gradient(45deg,transparent 46%,#F2F2EE 46%,#F2F2EE 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#F2F2EE 46%,#F2F2EE 54%,transparent 54%);background-size:22px 22px}
+.ho-cal{background:var(--card);padding:14px;margin-bottom:16px}.ho-cal>b{font-family:var(--font-h);font-size:15px}
+.ho-wd,.ho-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.ho-wd span{font-size:11px;color:var(--sub);padding:6px 0}
+.ho-g span{font-family:var(--font-h);font-size:14px;padding:5px 0;min-height:40px;line-height:1.1}.ho-g small{display:block;font-family:var(--font-b);font-size:9.5px;margin-top:3px}
+.ho-g .on{background:#2C5873;color:#fff}.ho-g span:nth-child(7n+1){color:#DD4B2C}.ho-g .on:nth-child(7n+1){color:#fff}
+.ho-li{list-style:none;margin:0;padding:0}.ho-li li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}.ho-li b{display:block;font-family:var(--font-h);font-size:16px}
+.ho-fl{display:grid;gap:10px;margin-top:18px}.ho-fl div{display:grid;grid-template-columns:40px 1fr;gap:0 10px;padding:12px;background:#1E3442;color:#E8EEF0}
+.ho-fl>div>span{grid-row:1/3;font-family:var(--font-h);font-size:28px;color:#F6C7A8;line-height:1}.ho-fl b{font-size:15px}.ho-fl small{font-size:12px;line-height:1.6;opacity:.85}.ho-fl .st{background:transparent;color:#F6C7A8;border-color:#F6C7A8}
+.ho-solo p{font-size:14.5px;line-height:1.85;margin:0 0 12px}.ho-solo h3{font-family:var(--font-h);font-size:17px;margin:18px 0 6px}.ho-buy{color:var(--sub)}
+.ho-more{display:grid;margin:14px 0 40px;border-top:1px solid #1E3442}.ho-more button{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--font-h);font-size:16px}
+.ho-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 16px 0;background:rgba(232,238,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.ho-nav .mytrips{font-size:12px;color:var(--sub);flex:none}.ho-nav span{flex:1;display:flex;justify-content:center;gap:4px}
+.ho-nav a{font-family:var(--font-h);font-weight:700;font-size:16px;color:var(--sub);text-decoration:none;padding:10px 10px 9px;border-bottom:3px solid transparent}.ho-nav a[aria-current=page]{color:#1E3442;border-color:#DD4B2C}
+.ho-nav button{font-size:18px;color:#1E3442;flex:none;width:28px}
+.ho-route{padding-top:22px}.ho-sk{font-size:14px;line-height:1.9;margin:0 0 12px}.ho-sk b{font-weight:700;color:var(--acc);cursor:pointer}
+.ho-alm,.ho-solo{padding-top:22px}
+.ho-land{max-width:620px;margin:0 auto;padding:22px 20px 30px}.ho-land h2{margin-top:26px}.ho-land h2:first-child{margin-top:0}
+.ho-li0{font-size:14.5px;line-height:1.85;margin:0 0 12px}
+.ho-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ho-two article{background:var(--card);padding:14px 12px;border-top:3px solid #2C5873}.ho-two article:last-child{border-color:#DD4B2C}
+.ho-two h3{font-family:var(--font-h);font-size:24px;margin:0}.ho-two h3 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.ho-two p{font-size:12.5px;line-height:1.7;color:var(--sub);margin:6px 0 4px}.ho-two h4{font-family:var(--font-h);font-size:14px;margin:12px 0 4px;color:#1E3442}
+.ho-two ul{list-style:none;margin:0;padding:0}.ho-two li{font-size:12px;line-height:1.5;color:var(--sub);padding:5px 0;border-top:1px solid var(--line)}.ho-two li b{display:block;font-size:13.5px;color:var(--fg)}
+.ho-wx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.ho-wx div{display:grid;justify-items:center;padding:10px 4px;background:#1E3442;color:#E8EEF0}.ho-wx b{font-family:var(--font-h);font-size:22px}.ho-wx small{font-size:11px;opacity:.8}
+.ho-wear{display:grid;gap:0;border-top:1px solid #1E3442}.ho-wear div{font-size:13.5px;line-height:1.7;padding:8px 0;border-bottom:1px solid var(--line);color:var(--sub)}.ho-wear b{display:block;font-family:var(--font-h);font-size:15px;color:var(--fg)}
+.ho-ev{list-style:none;margin:0;padding:0}.ho-ev li{font-size:13.5px;line-height:1.7;color:var(--sub);padding:10px 0 10px 14px;border-left:3px solid #E59AAE;margin-bottom:6px;background:var(--card)}.ho-ev b{display:block;font-family:var(--font-h);font-size:16px;color:var(--fg)}
+.ho-nav a{padding:10px 7px 9px;font-size:15px}
+.ho-h3{font-family:var(--font-h);font-size:18px;margin:22px 0 8px}
+.hx{margin-bottom:14px}.hx h3{font-family:var(--font-h);font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}.hx h3 small{font-size:11px;color:var(--sub);font-family:var(--font-b)}
+.hx details{background:var(--card);margin-bottom:6px;padding:0 12px;border-left:3px solid #2C5873}.hx summary{cursor:pointer;padding:11px 0;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.hx dl{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:0 0 8px;font-size:13px;line-height:1.55}.hx dt{color:var(--sub)}.hx dd{margin:0}.hx details>a{display:inline-block;font-size:13px;color:#DD4B2C;margin-bottom:10px}.hx-src{font-size:12px;color:var(--sub)}
+.ho-nav a{padding:10px 6px 9px;font-size:14.5px;white-space:nowrap}.ho-nav span{gap:0}
+.ho-eat>h3{font-family:var(--font-h);font-size:20px;margin:26px 0 4px;color:#1E3442}
+.rx-in{font-size:13px;line-height:1.7;color:var(--sub);margin:18px 0 0}
+.rx h4{font-family:var(--font-h);font-size:14px;color:#DD4B2C;margin:16px 0 4px}
+.rx ul{list-style:none;margin:0;padding:0}.rx li{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.rx a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;text-decoration:none;color:var(--fg)}.rx a b{font-size:15.5px;font-family:var(--font-h)}.rx a b::after{content:" ↗";font-size:11px;color:#DD4B2C}
+.rx a i{font-style:normal;font-size:12px;color:var(--sub)}.rx span{display:block;color:var(--sub)}.rx small{display:block;font-size:12px;color:#2A6F8E;font-weight:700}
+.rx-src{font-size:12px;line-height:1.6;color:var(--sub);margin:16px 0 0}
+.ho-tt{margin:4px 0 12px}.ho-tt section{display:grid;grid-template-columns:34px 1fr;gap:0 8px;padding:10px 0;border-top:1px solid var(--line)}
+.ho-tt h4{margin:0;padding-top:6px;font-family:var(--font-h);font-size:13px;font-weight:500;color:#DD4B2C;writing-mode:vertical-rl;letter-spacing:.3em}
+.ho-tt ol{list-style:none;margin:0;padding:0;border:0}.ho-tt li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:7px 0;border:0;font-size:14.5px;line-height:1.55}
+.ho-tt time{font-family:var(--font-h);font-size:13.5px;color:var(--sub);padding-top:1px}
+.ho-tt b{font-weight:600}.ho-tt b[data-place]{color:#1E3442;cursor:pointer;text-decoration:underline;text-decoration-color:#DD4B2C;text-underline-offset:4px}
+.ho-tt small{display:block;font-size:13px;color:var(--sub)}.ho-tt em{display:inline-block;margin-top:2px;font-style:normal;font-size:11.5px;color:#2A6F8E;background:#E4EEF3;border-radius:3px;padding:0 6px}
+.ho-tt li.k-meal b{color:#B3432A}.ho-tt li.mv{padding:2px 0 2px;color:var(--sub);font-size:12.5px}.ho-tt li.mv time{font-size:12px;opacity:.8}.ho-tt li.mv small{display:inline;font-size:12px}
+.ho-tt li.k-rest b,.ho-tt li.k-hotel b{font-weight:400;color:var(--sub)}
+.ho-d>button.ho-adj{display:block;width:100%;min-height:46px;border:1px solid #DD4B2C;border-radius:2px;text-align:center;font-family:var(--font-h);font-size:15px;color:#DD4B2C}
+.ho-step{display:flex;justify-content:space-between;margin-top:12px}.ho-step button{min-height:44px;padding:0 14px;border-bottom:1px solid #1E3442;font-family:var(--font-h);font-size:15px;color:#1E3442}
+
+.ov .ov-hero{padding:0}.ov .ho-hero{margin:0}
+.ov{--ov-p:#33424F;--ov-ac:#C8432F}
+.ho-nav span{min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.ho-nav a{padding:10px 8px 9px}
+
+
+/* 日期快捷：當天頁內的一排天數，捲動時固定在上方，不用回到頂端換天 */
+.ho-dq{position:sticky;top:0;z-index:6;display:flex;gap:5px;overflow-x:auto;padding:8px 2px;margin:8px 0 10px;background:#eef3f5;scrollbar-width:none}
+.ho-dq::-webkit-scrollbar{display:none}
+.ho-dq-b{flex:0 0 auto;min-width:40px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 6px 4px;border:1px solid #33434f;background:transparent;color:#33434f;font:inherit;cursor:pointer;border-radius:4px}
+.ho-dq-b b{font-family:var(--font-h,serif);font-weight:400;font-size:17px;line-height:1.1}
+.ho-dq-b small{font-size:10px;line-height:1.2;opacity:.75}
+.ho-dq-b[aria-current="true"]{background:#33434f;color:#ffffff;opacity:1}
+.ho-dq-b:focus-visible{outline:2px solid #33434f;outline-offset:2px}
+</style></head><body class="L-hiroshima-okayama">
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"><button class="xbtn" id="closeSheet" aria-label="關閉">✕</button></div><div id="sheetBody"></div></div>
+<div class="srch" id="srch" role="dialog" aria-label="搜尋"><div class="sbar"><input id="q" type="search" placeholder="搜尋景點、美食、交通…" autocomplete="off"><button class="xbtn" id="closeSearch" aria-label="關閉搜尋">✕</button></div><div class="res" id="res"></div></div>
+<script>
+const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const GS=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+/* 行程節點：S(時間, 地點id或名稱, 到了做什麼, {go:'步驟|步驟', mv:'移動時間', stay:'建議停留', pr:'c 核心/o 可放棄/x 有時間再去', kind:'sight/meal/move/rest/hotel/shop/free',
+   why, worth, rain, who, skip:'不去的話', short:'縮短版', drop:'放棄條件', meal:[[主選,說明],[替代,說明]], early:'提早時', band}) */
+const S=(t,p,a,o)=>Object.assign({t,p,a,pr:'c',kind:'sight'},o||{});
+const TRIP={"id": "setouchi2029", "short": "Hiroshima → Okayama", "tz": 9, "itinTitle": "六天的瀨戶內筆記", "story": ["歷史", "宮島", "移動", "倉敷", "尾道", "一個人的最後一天"], "pickLabel": "SETOUCHI TASTE", "tipLabel": "慢慢看", "mainline": "一個人沿著瀨戶內慢慢走，不追景點，只留下真正想記住的地方。", "who": "一個人；可以慢、可以臨時改，累了就坐下", "normalLabel": "晴天版", "searchHints": ["宮島", "牡蠣", "廣島燒", "後樂園", "倉敷", "尾道", "白桃", "雨天", "自由散步"], "syn": [["雨|室內", ["資料館", "美術館", "商店街"]], ["吃|美食|餐", ["廣島燒", "牡蠣", "散壽司", "パフェ"]], ["水果|桃|葡萄", ["白桃", "麝香葡萄", "水果"]], ["咖啡|cafe", ["咖啡"]]], "places": {"peacepark": {"cat": "景點", "name": "原爆圓頂館・和平紀念公園", "local": "原爆ドーム・平和記念公園", "area": "廣島市中心", "st": "目前資訊", "brief": "1945 年原爆後留下的建築骨架，與河對岸的和平紀念公園。安靜地走一圈，比任何解說都有力量。", "high": ["元安川對岸看圓頂館", "原爆死沒者慰靈碑，正對著和平之燈與圓頂館", "原爆之子像旁的千羽鶴"], "addr": "廣島市中區大手町 1-10（圓頂館）", "access": "廣島站搭路面電車 2 或 6 號系統，原爆ドーム前下車，約 20 分", "stay": "1–1.5 小時", "url": "https://www.city.hiroshima.lg.jp/", "map": "原爆ドーム"}, "pmuseum": {"cat": "景點", "name": "廣島和平紀念資料館", "local": "広島平和記念資料館", "area": "和平紀念公園內", "st": "目前資訊", "brief": "用遺物、照片與證言記錄原爆。內容沉重，一個人看可以照自己的速度。", "access": "圓頂館步行約 8 分", "hours": "依季節調整（以官網為準）", "ticket": "需購票，2029 待確認", "stay": "1–1.5 小時", "url": "https://hpmmuseum.jp/", "map": "広島平和記念資料館"}, "okonomimura": {"cat": "美食", "name": "お好み村", "local": "お好み村", "area": "廣島・新天地", "st": "目前資訊", "brief": "一棟樓裡有二十多家廣島燒攤，每家都是鐵板吧台。一個人坐在鐵板前看老闆煎，最自在。", "access": "路面電車「八丁堀」或「胡町」步行約 5 分", "hours": "各店不同", "map": "お好み村 広島"}, "itsukushima": {"cat": "景點", "name": "嚴島神社・大鳥居", "local": "厳島神社", "area": "宮島", "st": "目前資訊", "brief": "建在海上的朱紅神社，漲潮時像浮在海面；退潮時可以走到大鳥居腳下。世界遺產。", "high": ["漲潮時從迴廊看大鳥居", "退潮時走到鳥居下（看潮汐表）", "傍晚的海與朱紅色"], "tips": ["出發前查潮汐時間：想走到鳥居要選退潮", "迴廊有屋頂，小雨也能看"], "access": "JR 宮島口站旁搭 JR 渡輪約 10 分，碼頭步行約 12 分", "hours": "依季節（以官網為準）", "ticket": "昇殿需購票，2029 待確認；入島需付宮島訪問稅（目前每人 ¥100）", "stay": "1 小時", "url": "https://www.itsukushimajinja.jp/", "map": "厳島神社"}, "omotesando": {"cat": "購物", "kind": "商店街", "name": "宮島表參道商店街", "local": "表参道商店街", "area": "宮島", "st": "目前資訊", "brief": "もみじ饅頭、烤牡蠣、杓子（飯杓）店一間接一間。邊走邊吃剛烤好的もみじ饅頭。", "access": "碼頭步行 5 分", "map": "宮島 表参道商店街"}, "machiya": {"cat": "景點", "name": "町家通り", "local": "町家通り", "area": "宮島", "st": "目前資訊", "brief": "表參道後面一條平行的老街，人少很多，木造町家改成咖啡和雜貨店，最適合一個人慢慢走。", "access": "表參道往山側一條街", "stay": "30–45 分", "map": "宮島 町家通り"}, "daishoin": {"cat": "景點", "name": "大聖院", "local": "大本山 大聖院", "area": "宮島", "st": "目前資訊", "brief": "宮島最古老的寺院，石階旁一排排小地藏與轉經輪。要爬坡，體力夠再去。", "access": "嚴島神社步行約 10 分（坡道）", "stay": "40 分", "map": "大聖院 宮島"}, "korakuen": {"cat": "景點", "name": "岡山後樂園", "local": "岡山後楽園", "area": "岡山", "st": "目前資訊", "brief": "日本三名園之一，大片草坪、池、茶屋，遠處是黑色的岡山城。3 月上旬梅林開花。", "high": ["3 月的梅林", "唯心山上看整個園", "茶屋的位置可以坐很久"], "addr": "岡山市北區後楽園 1-5", "access": "岡山站前搭路面電車（東山線）到「城下」，步行約 10 分", "hours": "依季節（以官網為準）", "ticket": "需購票，2029 待確認", "stay": "1–1.5 小時", "url": "https://okayama-korakuen.jp/", "map": "岡山後楽園"}, "okayamajo": {"cat": "景點", "name": "岡山城", "local": "岡山城（烏城）", "area": "岡山", "st": "目前資訊", "brief": "黑色外牆的「烏城」，從後樂園過月見橋就到。天守內是展示館。", "access": "後樂園南門過月見橋，步行約 10 分", "hours": "依官網", "ticket": "需購票，2029 待確認", "stay": "45–60 分", "url": "https://www.google.com/search?q=%E5%B2%A1%E5%B1%B1%E5%9F%8E%20%E5%85%AC%E5%BC%8F", "map": "岡山城"}, "fruit": {"cat": "美食", "name": "岡山水果甜點", "local": "フルーツパフェ", "area": "岡山站周邊", "st": "目前資訊", "brief": "岡山是「水果王國」。3 月是草莓聖代的季節；白桃（7–8 月）與麝香葡萄（8–10 月）這時吃到的多是果凍、果汁等加工品。", "access": "岡山站周邊的水果甜點店", "map": "岡山 フルーツパフェ"}, "bikan": {"cat": "景點", "name": "倉敷美觀地區", "local": "倉敷美観地区", "area": "倉敷", "st": "目前資訊", "brief": "倉敷川兩岸的白牆倉庫、柳樹與石橋。早上 9–10 點最安靜，光線最好。", "access": "JR 倉敷站步行約 10 分", "stay": "半天", "map": "倉敷美観地区"}, "ohara": {"cat": "景點", "name": "大原美術館", "local": "大原美術館", "area": "倉敷", "st": "目前資訊", "brief": "日本第一座西洋美術私立美術館，有艾爾葛雷柯、莫內、高更。希臘神殿式的本館就在倉敷川旁。", "access": "美觀地區內", "hours": "週一休館（以官網為準）", "ticket": "需購票，2029 待確認", "stay": "1–1.5 小時", "url": "https://www.ohara.or.jp/", "map": "大原美術館"}, "senkoji": {"cat": "景點", "name": "千光寺・千光寺公園", "local": "千光寺", "area": "尾道", "st": "目前資訊", "brief": "坐纜車上山，從寺院與展望台往下看尾道水道、對岸的向島和來往的渡船。尾道最經典的一個畫面。", "high": ["山頂展望台看尾道水道", "下山走「文學小路」的石階", "岩石間的朱紅寺院"], "access": "JR 尾道站步行約 15 分到山麓站，千光寺山纜車約 3 分", "hours": "纜車與展望台以官網為準", "ticket": "纜車需購票，2029 待確認", "stay": "1 小時", "url": "https://www.google.com/search?q=%E5%8D%83%E5%85%89%E5%AF%BA%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4", "map": "千光寺 尾道"}, "nekomichi": {"cat": "散步", "name": "貓之細道", "local": "猫の細道", "area": "尾道", "st": "目前資訊", "brief": "千光寺山腰一條窄小的石板路，牆上、石頭上畫著貓，偶爾真的有貓在曬太陽。下坡走最輕鬆。", "access": "千光寺下山途中", "stay": "30 分", "map": "猫の細道 尾道"}, "onohon": {"cat": "購物", "kind": "商店街", "name": "尾道本通り商店街", "local": "尾道本通り商店街", "area": "尾道", "st": "目前資訊", "brief": "沿著海平行的長長拱廊商店街，有老舖、帆布、柑橘點心和咖啡。有屋頂，下雨也能逛。", "access": "尾道站步行約 5 分", "stay": "45 分–1 小時", "map": "尾道本通り商店街"}, "onou2": {"cat": "美食", "name": "ONOMICHI U2", "local": "ONOMICHI U2", "area": "尾道", "st": "目前資訊", "brief": "倉庫改建的複合空間，有咖啡、麵包、選物店和自行車旅館。坐在窗邊看尾道水道，是一天最安靜的時段。", "access": "尾道站步行約 5 分（往西）", "hours": "各店不同（以官網為準）", "stay": "1 小時", "url": "https://www.onomichi-u2.com/", "map": "ONOMICHI U2"}, "kfree": {"cat": "散步", "name": "倉敷自由散步", "local": "本町通り・林源十郎商店・阿智神社", "area": "倉敷", "st": "目前資訊", "brief": "沒有硬性景點的半天。不知道去哪就走這條：本町通り → 林源十郎商店（雜貨與屋頂陽台）→ 阿智神社（石階上看整片屋瓦）→ 常春藤廣場 → 倉敷川邊咖啡。", "access": "美觀地區步行範圍", "stay": "13:30–17:00", "map": "倉敷 本町通り"}, "kshop": {"cat": "購物", "kind": "倉敷限定", "name": "倉敷帆布與紙膠帶", "local": "倉敷帆布・mt", "area": "倉敷", "st": "目前資訊", "brief": "倉敷是日本帆布的產地，包包耐用好看；紙膠帶品牌 mt 也來自倉敷。", "access": "美觀地區內", "map": "倉敷帆布 美観地区"}, "okstation": {"cat": "購物", "kind": "伴手禮", "name": "岡山站伴手禮", "local": "さんすて岡山", "area": "岡山站", "st": "目前資訊", "brief": "きびだんご、白桃與麝香葡萄的加工品、岡山限定點心集中在站內。", "access": "岡山站內", "map": "さんすて岡山"}, "hakata": {"cat": "交通", "name": "博多站", "local": "博多駅", "area": "福岡", "st": "目前資訊", "brief": "福岡機場地鐵 5 分；山陽新幹線起點。", "map": "博多駅"}, "fuk": {"cat": "交通", "name": "福岡機場", "local": "福岡空港", "area": "福岡", "st": "目前資訊", "brief": "國際線航廈與地鐵站（國內線）之間有免費接駁巴士約 15 分。", "url": "https://www.fukuoka-airport.jp/", "map": "福岡空港 国際線"}}, "days": [{"n": 1, "full": "2029-03-12", "dateLabel": "3/12（一）", "mood": "ARRIVAL · HISTORY", "theme": "從福岡坐新幹線，下午走進廣島的歷史", "line": "中午落地福岡，一小時新幹線到廣島。第一個下午只做一件事：安靜地走和平紀念公園。", "slow": "傍晚在元安川邊坐 30 分鐘，看圓頂館的燈亮起來。", "stops": [{"t": "08:00", "p": "桃園出發", "a": "長榮直飛福岡（現有航線參考：BR106 08:00→11:15）", "pr": "c", "kind": "move", "st": "待確認"}, {"t": "11:15", "p": "fuk", "a": "入境，搭地鐵到博多站", "pr": "c", "kind": "move", "go": "入境約 40 分|國際線→接駁巴士或計程車|地鐵空港線|博多站", "mv": "約 1 小時"}, {"t": "12:15", "p": "博多站午餐", "a": "12:45 新幹線，時間不多就買駅弁", "pr": "c", "kind": "meal", "stay": "30 分", "meal": [["因幡うどん 博多デイトス店", "1951 年創業的博多烏龍麵，招牌牛蒡天烏龍；站內就到", "因幡うどん 博多デイトス店"], ["博多站駅弁（上車吃）", "最省時，在新幹線上吃", "博多駅 駅弁"], ["海鮮丼 日の出 博多デイトス店", "芝麻鯖魚丼、海鮮丼，可改茶泡飯", "海鮮丼 日の出 博多デイトス"]]}, {"t": "12:45", "p": "新幹線往廣島", "a": "靠山側或海側都好，一個人坐窗邊", "pr": "c", "kind": "move", "go": "博多站|山陽新幹線 のぞみ／さくら|廣島站", "mv": "約 1 小時 5 分"}, {"t": "14:00", "p": "廣島站・飯店寄行李", "a": "", "pr": "c", "kind": "hotel", "go": "廣島站|步行 5 分"}, {"t": "14:45", "p": "peacepark", "a": "元安川對岸看圓頂館，再走進公園", "pr": "c", "kind": "sight", "go": "廣島站|路面電車 2 或 6 號系統|原爆ドーム前", "mv": "約 20 分", "stay": "1 小時", "why": "這趟的起點。先站在原地，再去讀資料。", "rain": "戶外，雨天縮短", "skip": "直接進資料館"}, {"t": "15:45", "p": "pmuseum", "a": "用自己的速度看", "pr": "o", "kind": "sight", "go": "步行 8 分", "stay": "1–1.5 小時", "why": "讀完再走一次公園，會看到不同的東西。", "rain": "室內", "skip": "在公園的慰靈碑、原爆之子像停留就好", "short": "只看本館主要展區，45 分", "drop": "太沉重、不想看時"}, {"t": "16:45", "p": "緩衝 25 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "17:15", "p": "元安川邊", "a": "坐下來，什麼都不做", "pr": "x", "kind": "free", "go": "步行 5 分", "stay": "30 分", "why": "今天的 Slow Moment。", "rain": "雨天改資料館內咖啡"}, {"t": "17:45", "p": "緩衝 25 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "18:15", "p": "晚餐", "a": "鐵板前一個人吃廣島燒", "pr": "c", "kind": "meal", "go": "路面電車到八丁堀|步行 5 分", "mv": "約 15 分", "stay": "1 小時", "meal": [["お好み村", "一棟樓二十多家，坐吧台", "お好み村 広島"], ["みっちゃん総本店", "八丁堀的老店", "みっちゃん総本店 八丁堀"], ["電光石火（駅前ひろば）", "廣島站南口 3 分，蛋包式廣島燒；米其林必比登；10:00–22:30", "電光石火 駅前ひろば"]]}, {"t": "19:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "19:30", "p": "本通商店街", "a": "有拱廊的商店街，慢慢逛回去", "pr": "x", "kind": "shop", "stay": "30 分", "skip": "直接回飯店"}, {"t": "20:15", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel", "go": "路面電車回廣島站", "mv": "約 15 分"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["エキニシ（廣島站西側小巷）", "小居酒屋一間接一間，牡蠣、小魚、廣島酒", "エキニシ 広島駅"], ["中華そば くにまつ", "廣島汁なし担担麵名店，一個人吃剛好", "中華そば くにまつ 広島"], ["麗ちゃん（ekie 1F）", "廣島站直結的老牌廣島燒，11:00–21:30", "麗ちゃん ekie 広島"]]}], "mini": [4, 5, 10, 13, 14], "alts": [{"k": "rain", "label": "雨天版", "note": "公園縮短，多留在資料館；河邊的 Slow Moment 改在本通拱廊商店街的咖啡店。", "swap": {"8": {"p": "本通的咖啡店", "a": "雨天在拱廊下找一家坐", "rain": "室內"}}}], "tired": {"cut": "先刪本通商店街，再把資料館縮短", "end": "看完圓頂館與公園就去吃", "home": "路面電車直接回廣島站（約 15 分）", "dinner": ["お好み村", "みっちゃん総本店", "電光石火（駅前ひろば）"]}, "shopIns": [{"after": 10, "p": "本通的文具與雜貨店", "why": "飯後順路", "time": "+30 分"}], "route": [["福岡機場", "地鐵 5 分"], ["博多站", "新幹線 65 分"], ["廣島站", "電車 20 分"], ["和平紀念公園", "電車 15 分"], ["お好み村", "電車 15 分"], ["飯店", ""]], "pick": "お好み村的廣島燒：麵、高麗菜、蛋一層層疊上去。", "night": "路面電車到 22 點多都有，回廣島站約 15 分。", "tomorrow": "宮島早上人少。9:00 出發，先查潮汐時間。"}, {"n": 2, "full": "2029-03-13", "dateLabel": "3/13（二）", "mood": "SLOW MORNING", "theme": "宮島，一個人慢慢走", "line": "早一點上島，看海上的鳥居，吃三月還是季節的牡蠣，然後找一條沒人的老街。", "slow": "在海邊的咖啡店坐 30 分鐘，看大鳥居和來回的渡輪。", "stops": [{"t": "08:30", "p": "早餐", "a": "", "pr": "c", "kind": "meal", "stay": "40 分", "meal": [["むさし ekie 店", "廣島名物大飯糰「むすび」", "むさし ekie 広島駅"], ["驛麺家 広島駅店", "站內的立食烏龍麵，06:00 開；經營者是 1901 年創業的廣島駅弁", "驛麺家 広島駅"], ["ルーエぶらじる", "1955 年開始供應「早餐套餐」的老喫茶，07:00 開；大手町", "ルーエぶらじる 広島"]], "go": "飯店|步行 5 分"}, {"t": "09:15", "p": "往宮島", "a": "", "pr": "c", "kind": "move", "go": "廣島站|JR 山陽本線（往岩國）|宮島口站|步行 5 分|JR 渡輪", "mv": "約 27 分＋渡輪 10 分"}, {"t": "09:42", "p": "緩衝 33 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "10:15", "p": "itsukushima", "a": "先看神社，人還少", "pr": "c", "kind": "sight", "go": "碼頭|步行 12 分（鹿很多）", "stay": "1 小時", "why": "這趟必看的一個地方。早上人少，光線也好。", "rain": "迴廊有屋頂，小雨照看", "short": "只從海邊看大鳥居，30 分"}, {"t": "11:30", "p": "omotesando", "a": "剛烤好的もみじ饅頭", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "30 分", "skip": "直接去吃午餐"}, {"t": "12:00", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:15", "p": "午餐", "a": "三月還是牡蠣季", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["牡蠣屋（表參道）", "烤牡蠣、牡蠣飯，三月還是產季", "牡蠣屋 宮島"], ["焼がきのはやし", "表參道上的烤牡蠣老店，牡蠣丼、牡蠣定食", "焼がきのはやし 宮島"], ["あなごめし うえの（宮島口）", "不吃牡蠣時；名店常排隊", "あなごめし うえの 宮島口"]]}, {"t": "13:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:30", "p": "machiya", "a": "人少的老街", "pr": "o", "kind": "sight", "go": "表參道往山側一條街", "stay": "45 分", "why": "宮島最安靜的地方，適合一個人。", "skip": "直接去海邊咖啡"}, {"t": "14:15", "p": "海邊咖啡", "a": "坐下來，看海上的鳥居", "pr": "c", "kind": "free", "stay": "30–45 分", "why": "今天的 Slow Moment。", "rain": "窗邊座位一樣看得到海"}, {"t": "14:45", "p": "緩衝 20 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "15:15", "p": "daishoin", "a": "石階與小地藏", "pr": "x", "kind": "sight", "go": "步行 10 分（坡道）", "stay": "40 分", "rain": "石階濕滑，雨天跳過", "skip": "直接回碼頭", "drop": "15:30 後或腳累"}, {"t": "15:55", "p": "緩衝 20 分", "a": "提早到車站：找月台、買票、上廁所", "pr": "o", "kind": "rest", "buf": 1}, {"t": "16:15", "p": "回廣島", "a": "", "pr": "c", "kind": "move", "go": "碼頭|JR 渡輪|宮島口站|JR 山陽本線|廣島站", "mv": "約 45 分"}, {"t": "17:00", "p": "飯店休息", "a": "", "pr": "c", "kind": "rest", "stay": "1 小時"}, {"t": "18:30", "p": "晚餐", "a": "", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["かき船 かなわ", "停在元安川上的牡蠣船料理，和平公園旁", "かき船 かなわ 広島"], ["エキニシ（廣島站西側小巷）", "小居酒屋一間接一間，牡蠣、小魚、廣島酒", "エキニシ 広島駅"], ["中華そば 陽氣 廣島站前店", "1957 年創業的廣島拉麵老店；營業時間短，出發前確認", "中華そば 陽気 広島駅前店"]]}, {"t": "19:45", "p": "廣島站 ekie 伴手禮", "a": "紅葉饅頭、牡蠣醬油", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "30 分"}, {"t": "20:20", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel", "go": "步行"}, {"t": "20:45", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["電光石火（駅前ひろば）", "廣島站南口 3 分，蛋包式廣島燒；米其林必比登；10:00–22:30", "電光石火 駅前ひろば"], ["お好み村", "一棟樓二十多家，坐吧台", "お好み村 広島"], ["中華そば くにまつ", "廣島汁なし担担麵名店，一個人吃剛好", "中華そば くにまつ 広島"]]}], "mini": [1, 3, 6, 9, 13, 15, 17, 18], "early": "提早看完神社：去町家通り找一家咖啡先坐。", "alts": [{"k": "rain", "label": "雨天版", "note": "神社迴廊照看；大聖院（石階）跳過，改宮島歷史民俗資料館（室內）。", "swap": {"11": {"p": "宮島歷史民俗資料館", "a": "雨天改看室內", "rain": "室內"}}}], "tired": {"cut": "先刪大聖院，再刪町家通り", "end": "吃完牡蠣、在海邊咖啡坐一下就回", "home": "碼頭搭渡輪＋JR 回廣島站", "dinner": ["かき船 かなわ", "エキニシ（廣島站西側小巷）", "中華そば 陽氣 廣島站前店"]}, "shopIns": [{"after": 4, "p": "宮島杓子店", "why": "宮島是飯杓的發源地，刻字的杓子是好伴手禮", "time": "+15 分"}], "route": [["廣島站", "JR 27 分"], ["宮島口", "渡輪 10 分"], ["嚴島神社", "步行 5 分"], ["表參道・町家通り", "渡輪＋JR 45 分"], ["廣島站", ""]], "pick": "表參道剛烤好的もみじ饅頭，和燒牡蠣。", "night": "今晚早點睡，明天換到岡山。", "tomorrow": "9:30 退房，新幹線 35–40 分到岡山。"}, {"n": 3, "full": "2029-03-14", "dateLabel": "3/14（三）", "mood": "MOVING DAY", "theme": "換到岡山，在三名園坐一個下午", "line": "上午移動，下午在後樂園的草坪與梅林之間，看黑色的岡山城。", "slow": "在後樂園的茶屋坐下來，看草坪和遠處的城，喝一杯茶。", "stops": [{"t": "08:30", "p": "早餐", "a": "", "pr": "c", "kind": "meal", "stay": "40 分", "meal": [["むさし ekie 店", "廣島名物大飯糰「むすび」", "むさし ekie 広島駅"], ["驛麺家 広島駅店", "站內的立食烏龍麵，06:00 開；經營者是 1901 年創業的廣島駅弁", "驛麺家 広島駅"], ["ルーエぶらじる", "1955 年開始供應「早餐套餐」的老喫茶，07:00 開；大手町", "ルーエぶらじる 広島"]], "go": "飯店|步行 5 分"}, {"t": "09:10", "p": "緩衝 20 分", "a": "提早到車站：找月台、買票、上廁所", "pr": "o", "kind": "rest", "buf": 1}, {"t": "09:30", "p": "退房・新幹線往岡山", "a": "", "pr": "c", "kind": "move", "go": "飯店|步行 5 分|山陽新幹線|岡山站", "mv": "約 35–40 分"}, {"t": "10:05", "p": "緩衝 25 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "10:30", "p": "岡山站周邊飯店寄行李", "a": "", "pr": "c", "kind": "hotel", "go": "步行 5 分"}, {"t": "11:00", "p": "korakuen", "a": "草坪、池、梅林", "pr": "c", "kind": "sight", "go": "岡山站前|路面電車（東山線）|城下|步行 10 分", "mv": "約 20 分", "stay": "1–1.5 小時", "why": "這趟的岡山核心；三月上旬梅林正好。", "rain": "戶外，雨天縮短"}, {"t": "12:00", "p": "緩衝 30 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:30", "p": "午餐", "a": "後樂園一帶", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["三好野本店「祭りずし」（岡山散壽司）", "岡山站買，後樂園裡吃", "三好野本店 岡山駅"], ["天神そば", "1970 年創業的岡山拉麵，城下電停旁；只有平日 10:30–14:30", "天神そば 岡山"], ["割烹ままかり", "表町魚島橫丁，瀨戶內天然魚、ままかり；午 11:30–13:00 LO，晚 17:00–21:00 LO，週日休", "割烹ままかり 岡山"]]}, {"t": "13:30", "p": "okayamajo", "a": "過月見橋到烏城", "pr": "o", "kind": "sight", "go": "後樂園南門|月見橋|步行 10 分", "stay": "45 分", "skip": "從後樂園遠看就好，直接去吃水果甜點", "rain": "天守內室內"}, {"t": "14:45", "p": "fruit", "a": "三月的草莓聖代", "pr": "o", "kind": "free", "go": "路面電車回岡山站", "mv": "約 15 分", "stay": "45 分", "why": "岡山是水果王國；這是今天的甜點時間。"}, {"t": "15:30", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "15:45", "p": "okstation", "a": "先看看伴手禮", "pr": "x", "kind": "shop", "stay": "30 分", "skip": "最後一天再買"}, {"t": "16:15", "p": "緩衝 15 分", "a": "慢慢走回去，順路補水、休息一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "16:30", "p": "入住・休息 1 小時", "a": "", "pr": "c", "kind": "rest", "stay": "1 小時"}, {"t": "17:40", "p": "AEON MALL 岡山", "a": "站前的大型商場，逛一圈等晚餐", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "45 分"}, {"t": "18:30", "p": "晚餐", "a": "", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["味司 野村（デミカツ丼）", "岡山特有的多蜜醬豬排丼", "味司 野村 岡山"], ["鳥好 駅前本店", "岡山站前的大眾居酒屋，ままかり握壽司、名物雞醋", "鳥好 駅前本店 岡山"], ["大衆居酒屋 魚炉八", "岡山站 5 分，一個人坐一樓吧台；鰆魚炙燒、ままかり", "魚炉八 岡山駅前"]]}, {"t": "19:45", "p": "西川綠道公園散步", "a": "岡山站附近的水道步道", "pr": "o", "kind": "sight", "go": "步行 10 分", "stay": "30 分"}, {"t": "20:20", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel", "go": "步行"}, {"t": "20:45", "p": "宵夜", "a": "週三山冨士休息；想吃再去", "pr": "c", "kind": "meal", "meal": [["丸屋", "岡山站 3 分，瀨戶內刺身與地酒，17:00–23:00", "丸屋 岡山 本町"], ["大衆居酒屋 魚炉八", "岡山站 5 分，一個人坐一樓吧台；鰆魚炙燒、ままかり", "魚炉八 岡山駅前"], ["鳥好 駅前本店", "岡山站前的大眾居酒屋，ままかり握壽司、名物雞醋", "鳥好 駅前本店 岡山"]]}], "mini": [2, 4, 5, 7, 9, 13, 17, 18], "alts": [{"k": "rain", "label": "雨天版", "note": "後樂園縮短到 45 分（茶屋避雨）；岡山城天守內參觀。", "swap": {"5": {"short": "雨天只走主要園路＋茶屋，45 分"}}}], "tired": {"cut": "先刪站內伴手禮，再刪岡山城", "end": "看完後樂園、吃完甜點就入住", "home": "路面電車回岡山站，步行 5 分到飯店", "dinner": ["味司 野村（デミカツ丼）", "鳥好 駅前本店", "大衆居酒屋 魚炉八"]}, "shopIns": [{"after": 8, "p": "岡山城下的備前燒店", "why": "岡山的陶器，小杯子好帶", "time": "+20 分"}], "route": [["廣島站", "新幹線 40 分"], ["岡山站", "電車 10 分"], ["後樂園", "步行 10 分"], ["岡山城", "電車 15 分"], ["岡山站・飯店", ""]], "pick": "ばらずし與三月的草莓聖代。", "night": "飯店在站旁，晚上隨時回得去。", "tomorrow": "倉敷早上最安靜，9:15 出發。下午是完全沒有安排的自由散步。"}, {"n": 4, "full": "2029-03-15", "dateLabel": "3/15（四）", "mood": "FREE WALK", "theme": "倉敷：上午看白牆，下午什麼都不排", "line": "早上趁人少看倉敷川，進大原美術館；下午是自己的時間。", "slow": "下午整段是自由散步。不知道去哪，就沿著本町通り走到阿智神社，從石階上看整片屋瓦。", "stops": [{"t": "08:30", "p": "早餐", "a": "", "pr": "c", "kind": "meal", "stay": "40 分", "meal": [["岡山珈琲館 クラブラティエ", "07:00 開，早餐套餐到 11:00；岡山站 7 分", "岡山珈琲館 クラブラティエ"], ["おだ珈琲店", "地下室的老喫茶，07:30 開；第 2、4 週日休", "おだ珈琲店 岡山"], ["ザ・コーヒーバー", "岡山站西口 1 分，08:00 開，整天都有吐司早餐", "ザ・コーヒーバー 岡山"]], "go": "飯店|步行 5 分"}, {"t": "09:15", "p": "往倉敷", "a": "", "pr": "c", "kind": "move", "go": "岡山站|JR 山陽本線（往倉敷）|倉敷站|步行 10 分", "mv": "約 17 分＋步行 10 分"}, {"t": "09:32", "p": "緩衝 28 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "10:00", "p": "bikan", "a": "早上的倉敷川", "pr": "c", "kind": "sight", "go": "倉敷站南口|步行 10 分", "stay": "45 分", "why": "倉敷最美的時段是早上，人少、光線柔。", "rain": "雨中的白牆也好看，帶傘"}, {"t": "10:45", "p": "ohara", "a": "西洋名畫與倉敷川", "pr": "o", "kind": "sight", "go": "步行 2 分", "stay": "1–1.5 小時", "rain": "室內", "skip": "沿河散步到午餐", "short": "只看本館，45 分"}, {"t": "11:45", "p": "緩衝 30 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:15", "p": "午餐", "a": "美觀地區一帶", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["浜吉", "美觀地區旁的鄉土料理，瀨戶內魚、平價午餐定食", "浜吉 倉敷"], ["お食事処 カモ井", "倉敷川邊，ままかり壽司、ままかり定食；10:00–18:00", "カモ井 倉敷"], ["くらしき桃子（水果聖代）", "想吃輕一點", "くらしき桃子 倉敷"]]}, {"t": "13:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:30", "p": "kfree", "a": "自由散步（不排景點）", "pr": "c", "kind": "free", "stay": "13:30–17:00", "why": "一個人旅行的留白。這段沒有硬性景點，但有建議路線。", "rain": "雨天改走有屋簷的本町通り與常春藤廣場", "skip": "坐在咖啡店也算完成"}, {"t": "17:00", "p": "kshop", "a": "倉敷帆布與紙膠帶", "pr": "o", "kind": "shop", "stay": "30 分", "skip": "直接回車站"}, {"t": "17:30", "p": "回岡山", "a": "", "pr": "c", "kind": "move", "go": "步行 10 分|JR 山陽本線|岡山站", "mv": "約 30 分"}, {"t": "18:00", "p": "緩衝 30 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "18:30", "p": "晚餐", "a": "", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["割烹ままかり", "表町魚島橫丁，瀨戶內天然魚、ままかり；午 11:30–13:00 LO，晚 17:00–21:00 LO，週日休", "割烹ままかり 岡山"], ["和風居酒屋 あかり", "生鰆魚刺身、烤ままかり醋漬；18:00 起（週五六 17:00）", "和風居酒屋 あかり 岡山"], ["鳥好 駅前本店", "岡山站前的大眾居酒屋，ままかり握壽司、名物雞醋", "鳥好 駅前本店 岡山"]]}, {"t": "19:45", "p": "岡山站 さんすて伴手禮", "a": "吉備糰子、白桃點心", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "30 分"}, {"t": "20:20", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel", "go": "步行"}, {"t": "20:45", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["中華そば山冨士 本町店", "岡山站 5 分的老中華麵，滿滿青蔥；11:30–翌 2:00，週三休", "中華そば山冨士 本町店"], ["丸屋", "岡山站 3 分，瀨戶內刺身與地酒，17:00–23:00", "丸屋 岡山 本町"], ["大衆居酒屋 魚炉八", "岡山站 5 分，一個人坐一樓吧台；鰆魚炙燒、ままかり", "魚炉八 岡山駅前"]]}], "mini": [1, 3, 6, 8, 10, 12, 14, 15], "alts": [{"k": "rain", "label": "雨天版", "note": "大原美術館多待；自由散步改走有屋簷的本町通り、常春藤廣場與咖啡店。", "swap": {"8": {"a": "雨天：本町通り屋簷下的店、常春藤廣場、咖啡店", "rain": "室內為主"}}}], "tired": {"cut": "先刪大原美術館", "end": "自由散步縮短到一家咖啡", "home": "倉敷站 JR 17 分回岡山", "dinner": ["割烹ままかり", "和風居酒屋 あかり", "鳥好 駅前本店"]}, "shopIns": [{"after": 6, "p": "林源十郎商店", "why": "倉敷生活雜貨的選物店，頂樓陽台可以看屋頂", "time": "+30 分"}], "route": [["岡山站", "JR 17 分"], ["倉敷站", "步行 10 分"], ["美觀地區・大原", "步行"], ["自由散步", "步行・JR"], ["岡山站", ""]], "pick": "倉敷川邊的咖啡，配一份水果甜點。", "night": "岡山再住兩晚，行李不用整理。", "tomorrow": "去尾道：9:15 出發，新幹線到福山轉 JR，約 1 小時。坐纜車上千光寺，下坡走貓之細道。"}, {"n": 5, "full": "2029-03-16", "dateLabel": "3/16（五）", "mood": "SLOW TOWN", "theme": "尾道：坐纜車上山，沿著坡道走回海邊", "line": "上午從山上看尾道水道，下坡走石階小路；下午在海邊的倉庫咖啡坐很久。", "slow": "ONOMICHI U2 的窗邊，看渡船在水道上來回，五分鐘一班，不用趕。", "stops": [{"t": "08:30", "p": "早餐", "a": "", "pr": "c", "kind": "meal", "stay": "40 分", "meal": [["おだ珈琲店", "地下室的老喫茶，07:30 開；第 2、4 週日休", "おだ珈琲店 岡山"], ["ザ・コーヒーバー", "岡山站西口 1 分，08:00 開，整天都有吐司早餐", "ザ・コーヒーバー 岡山"], ["岡山珈琲館 クラブラティエ", "07:00 開，早餐套餐到 11:00；岡山站 7 分", "岡山珈琲館 クラブラティエ"]], "go": "飯店|步行 5 分"}, {"t": "09:15", "p": "往尾道", "a": "", "pr": "c", "kind": "move", "go": "岡山站|山陽新幹線（往廣島）|福山站|JR 山陽本線|尾道站", "mv": "約 1 小時（新幹線 15 分＋JR 20 分）"}, {"t": "10:30", "p": "senkoji", "a": "纜車上山，看尾道水道", "pr": "c", "kind": "sight", "go": "尾道站|步行 15 分|千光寺山纜車 3 分", "stay": "1 小時", "why": "整個尾道最好的視野，上午光線順。", "rain": "雨天看不遠，改直接去商店街", "short": "只坐纜車上展望台，不進寺院"}, {"t": "11:30", "p": "nekomichi", "a": "下坡走石階小路", "pr": "o", "kind": "sight", "go": "千光寺|文學小路（下坡）|貓之細道", "stay": "30 分", "skip": "坐纜車下山", "rain": "石階濕滑，雨天坐纜車下山"}, {"t": "12:00", "p": "緩衝 15 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "12:15", "p": "午餐", "a": "尾道拉麵三選一", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["つたふじ", "60 多年的尾道拉麵老店，11:00–16:00（賣完為止），週一二休", "つたふじ 尾道"], ["中華そば 朱", "傳說老店「朱華園」家人重開的味道，開門前就排隊", "中華そば 朱 尾道"], ["めん処みやち", "70 年以上的老店，雞骨、豬骨、小魚乾湯頭；商店街旁", "めん処みやち 尾道"]]}, {"t": "13:15", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:30", "p": "onohon", "a": "老舖、帆布、柑橘點心", "pr": "c", "kind": "shop", "stay": "45 分", "rain": "有屋頂", "skip": "直接去海邊"}, {"t": "14:30", "p": "onou2", "a": "海邊倉庫咖啡", "pr": "c", "kind": "free", "go": "海岸通|步行 10 分", "stay": "1–1.5 小時", "why": "這趟的第二段留白：看海、看渡船、什麼都不做。", "rain": "室內"}, {"t": "15:30", "p": "緩衝 45 分", "a": "提早到車站：找月台、買票、上廁所", "pr": "o", "kind": "rest", "buf": 1}, {"t": "16:15", "p": "回岡山", "a": "", "pr": "c", "kind": "move", "go": "尾道站|JR 山陽本線|福山站|山陽新幹線|岡山站", "mv": "約 1 小時"}, {"t": "17:15", "p": "緩衝 45 分", "a": "先上廁所、洗手；名店排隊就用這段時間排", "pr": "o", "kind": "rest", "buf": 1}, {"t": "18:00", "p": "晚餐", "a": "", "pr": "c", "kind": "meal", "stay": "1 小時", "meal": [["和風居酒屋 あかり", "生鰆魚刺身、烤ままかり醋漬；18:00 起（週五六 17:00）", "和風居酒屋 あかり 岡山"], ["割烹ままかり", "表町魚島橫丁，瀨戶內天然魚、ままかり；午 11:30–13:00 LO，晚 17:00–21:00 LO，週日休", "割烹ままかり 岡山"], ["鳥好 駅前本店", "岡山站前的大眾居酒屋，ままかり握壽司、名物雞醋", "鳥好 駅前本店 岡山"]]}, {"t": "19:15", "p": "AEON MALL 岡山", "a": "最後逛一圈", "pr": "o", "kind": "shop", "go": "步行 5 分", "stay": "45 分"}, {"t": "20:05", "p": "回飯店", "a": "", "pr": "c", "kind": "hotel", "go": "步行"}, {"t": "20:30", "p": "宵夜", "a": "想吃再去", "pr": "c", "kind": "meal", "meal": [["中華そば山冨士 本町店", "岡山站 5 分的老中華麵，滿滿青蔥；11:30–翌 2:00，週三休", "中華そば山冨士 本町店"], ["丸屋", "岡山站 3 分，瀨戶內刺身與地酒，17:00–23:00", "丸屋 岡山 本町"], ["大衆居酒屋 魚炉八", "岡山站 5 分，一個人坐一樓吧台；鰆魚炙燒、ままかり", "魚炉八 岡山駅前"]]}], "mini": [1, 2, 5, 8, 10, 12, 14, 15], "alts": [{"k": "rain", "label": "雨天版", "note": "不坐纜車看景（看不遠）；商店街有屋頂，ONOMICHI U2 多坐一會。", "swap": {"2": {"p": "尾道本通り商店街", "a": "雨天：先逛有屋頂的商店街", "rain": "室內"}}, "drop": [3]}], "tired": {"cut": "先刪貓之細道（坐纜車下山）", "end": "只去商店街和 ONOMICHI U2", "home": "尾道站 JR＋新幹線 1 小時回岡山", "dinner": ["和風居酒屋 あかり", "割烹ままかり", "鳥好 駅前本店"]}, "shopIns": [{"after": 7, "p": "尾道帆布", "why": "尾道的帆布工房，筆袋、托特包", "time": "+20 分"}], "route": [["岡山站", "新幹線＋JR 1h"], ["尾道站", "步行＋纜車"], ["千光寺", "下坡步行"], ["商店街・U2", "JR＋新幹線 1h"], ["岡山站", ""]], "pick": "尾道拉麵，和 U2 窗邊的一杯咖啡。", "night": "今晚把行李整理好，明天中午後就回福岡。", "tomorrow": "上午買水果伴手禮，13:15 新幹線往博多，16:00 前到福岡機場。"}, {"n": 6, "full": "2029-03-17", "dateLabel": "3/17（六）", "mood": "LAST DAY", "theme": "帶著岡山的水果回家", "line": "上午最後採買，中午坐新幹線一路往西，傍晚從福岡飛回台灣。", "slow": "新幹線靠窗，看瀨戶內海在隧道之間一閃而過。", "stops": [{"t": "08:30", "p": "早餐・退房", "a": "", "pr": "c", "kind": "meal", "stay": "40 分", "meal": [["ザ・コーヒーバー", "岡山站西口 1 分，08:00 開，整天都有吐司早餐", "ザ・コーヒーバー 岡山"], ["おだ珈琲店", "地下室的老喫茶，07:30 開；第 2、4 週日休", "おだ珈琲店 岡山"], ["岡山珈琲館 クラブラティエ", "07:00 開，早餐套餐到 11:00；岡山站 7 分", "岡山珈琲館 クラブラティエ"]], "go": "飯店|步行 5 分"}, {"t": "09:10", "p": "緩衝 50 分", "a": "坐下來喝東西、補防曬；太累就在這裡多休息", "pr": "o", "kind": "rest", "buf": 1}, {"t": "10:00", "p": "okstation", "a": "白桃、麝香葡萄加工品、きびだんご", "pr": "c", "kind": "shop", "stay": "1 小時", "why": "岡山才有的水果伴手禮。", "rain": "站內"}, {"t": "11:00", "p": "緩衝 15 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "11:15", "p": "岡山站周邊咖啡", "a": "最後一杯", "pr": "x", "kind": "free", "stay": "40 分"}, {"t": "12:00", "p": "午餐", "a": "13:15 新幹線前；祭りずし可以上車吃", "pr": "c", "kind": "meal", "stay": "45 分", "meal": [["中華そば 浅月 本店", "1948 年創業、岡山最老的中華麵；岡山站西口 3 分，週四休", "浅月 本店 岡山"], ["中華そば 冨士屋", "岡山拉麵的源流，奉還町；11:00–19:30，週三休", "冨士屋 奉還町 岡山"], ["三好野本店「祭りずし」（岡山散壽司）", "岡山站買，後樂園裡吃", "三好野本店 岡山駅"]]}, {"t": "12:45", "p": "緩衝 30 分", "a": "提早到車站：找月台、買票、上廁所", "pr": "o", "kind": "rest", "buf": 1}, {"t": "13:15", "p": "新幹線往博多", "a": "", "pr": "c", "kind": "move", "go": "岡山站|山陽新幹線|博多站", "mv": "約 1 小時 40 分–2 小時"}, {"t": "14:55", "p": "緩衝 20 分", "a": "補水、上廁所、拍照，或在前一站多待一下", "pr": "o", "kind": "rest", "buf": 1}, {"t": "15:15", "p": "hakata", "a": "明太子最後補貨", "pr": "x", "kind": "shop", "stay": "30 分", "skip": "直接去機場"}, {"t": "15:30", "p": "晚餐", "a": "18:30 起飛；在博多站先吃，或到機場出境後在美食區吃", "pr": "c", "kind": "meal", "meal": [["因幡うどん 博多デイトス店", "1951 年創業的博多烏龍麵，招牌牛蒡天烏龍；站內就到", "因幡うどん 博多デイトス店"], ["海鮮丼 日の出 博多デイトス店", "芝麻鯖魚丼、海鮮丼，可改茶泡飯", "海鮮丼 日の出 博多デイトス"], ["HAKATA フードホール（國際線出境後）", "烏龍麵、牛腸鍋、拉麵都有，約 300 席", "福岡空港 国際線 HAKATAフードホール"]]}, {"t": "15:45", "p": "機場：報到、安檢（15 分）", "a": "國內線起飛前 1 小時內完成報到、安檢；護照帶在身上", "pr": "c", "kind": "rest", "buf": 1}, {"t": "16:00", "p": "fuk", "a": "起飛前 2.5 小時到", "pr": "c", "kind": "move", "go": "地鐵空港線 5 分|國內線航廈|接駁巴士到國際線 約 15 分", "mv": "約 30 分"}, {"t": "16:30", "p": "機場：報到、安檢、出境（120 分）", "a": "國際線起飛前 2 小時開始報到；出境後再買伴手禮、吃點心", "pr": "c", "kind": "rest", "buf": 1}, {"t": "18:30", "p": "福岡起飛", "a": "華航（現有航線參考：CI129 18:30→20:10）或長榮 BR103 19:00→20:40", "pr": "c", "kind": "move", "st": "待確認"}, {"t": "20:10", "p": "抵達桃園", "a": "", "pr": "c", "kind": "move", "st": "待確認"}], "mini": [0, 2, 5, 7, 12, 14, 15, 10], "tired": {"cut": "刪咖啡與博多站", "end": "買完伴手禮就上新幹線", "home": "—", "dinner": ["因幡うどん 博多デイトス店", "海鮮丼 日の出 博多デイトス店", "HAKATA フードホール（國際線出境後）"]}, "route": [["岡山站", "新幹線 1h40"], ["博多站", "地鐵 5 分"], ["福岡機場", ""]], "pick": "岡山白桃的果凍或果汁。"}], "summary": {"feel": "這是一趟一個人沿著瀨戶內慢慢走的六天春天旅行：歷史、海上的鳥居、三名園、坡道小鎮尾道，和兩段沒有安排的時間。", "best": ["元安川邊看圓頂館的燈亮起", "宮島海邊咖啡看大鳥居", "倉敷整個下午的自由散步"], "tiring": ["D1 從福岡移動後馬上去和平紀念公園", "D2 宮島的坡道與石階；D5 尾道的石階"], "firstCut": "D2 的大聖院（坡道多）；再來是 D3 的岡山城。", "prep": ["福岡進出的航班（2029 開放後確認時段）", "宮島當天的潮汐時間", "新幹線 博多⇄廣島、岡山⇄博多的指定席"], "buy": ["宮島的刻字杓子", "もみじ饅頭", "倉敷帆布包", "mt 紙膠帶", "岡山白桃與麝香葡萄的加工品"], "photo": ["元安川對岸的圓頂館", "漲潮時的嚴島神社大鳥居", "千光寺山上的尾道水道"], "weather": ["和平紀念公園（戶外）", "宮島大聖院（石階雨天濕滑）", "後樂園（戶外）"]}, "food": {"label": "Setouchi Taste", "title": "瀨戶內的味道", "intro": "走到哪就吃那裡最適合的東西。三月是牡蠣與柑橘的季節，岡山則用水果甜點收尾。", "taste": [{"name": "廣島燒", "local": "お好み焼き", "why": "麵、高麗菜、蛋疊在鐵板上煎，和大阪燒完全不同。", "when": "D1 晚上"}, {"name": "宮島牡蠣", "local": "牡蠣", "why": "冬天到三月是牡蠣最肥的季節，燒牡蠣、牡蠣飯都好。", "when": "D2 午餐"}, {"name": "柑橘・檸檬", "local": "瀬戸内レモン", "why": "廣島是日本最大的檸檬產地，檸檬點心與飲料到處都有。", "when": "任何時候"}, {"name": "もみじ饅頭", "local": "もみじ饅頭", "why": "楓葉形狀的小蛋糕，宮島剛烤好的最好吃。", "when": "D2"}, {"name": "白桃・麝香葡萄", "local": "白桃・マスカット", "why": "岡山的水果，三月吃到的多是加工品；新鮮的是夏秋。", "when": "D3、D6"}, {"name": "尾道拉麵", "local": "尾道ラーメン", "why": "醬油湯頭浮著豬背油，扁平細麵。", "when": "D5 午餐"}, {"name": "ばらずし", "local": "岡山ばらずし", "why": "岡山的散壽司，瀨戶內海鮮鋪滿醋飯。", "when": "D3 午餐"}], "spots": []}, "shop": {"title": "一個人帶回家的東西", "intro": "不逛百貨，只買路上遇到的、這裡才有的。", "worth": [["宮島杓子", "飯杓的發源地，可以刻字"], ["倉敷帆布", "耐用的帆布包，倉敷是產地"], ["mt 紙膠帶", "倉敷出身的紙膠帶品牌"], ["岡山水果加工品", "白桃果凍、麝香葡萄果汁"], ["備前燒", "岡山的無釉陶器，小杯子好帶"]], "groups": [{"name": "宮島", "items": ["omotesando"]}, {"name": "倉敷", "items": ["kshop"]}, {"name": "尾道", "items": ["onohon"]}, {"name": "岡山", "items": ["okstation"]}]}, "stay": {"strategy": "2 nights + 3 nights / 2 hotels", "summary": "廣島兩晚、岡山三晚，只換一次。從每天的路線反推：前兩天在廣島與宮島，後面在岡山、倉敷與尾道，第三天中間移動 40 分鐘。", "compare": {"title": "為什麼不全住同一個城市", "options": [{"name": "全住廣島 5 晚", "pts": ["不用換飯店", "岡山、倉敷每天來回要 1.5–2 小時", "最後一天從廣島回福岡比較近"]}, {"name": "廣島 2 晚＋岡山 3 晚", "pick": 1, "pts": ["倉敷 17 分、尾道約 1 小時，都從岡山出發", "只換一次，第三天上午順路", "回程從岡山坐新幹線到博多 1h40"]}], "verdict": "一個人帶行李換一次飯店不難，但每天少坐兩小時車，就多出一整個下午的散步時間。"}, "legs": [{"nights": "2 NIGHTS · 3/12–3/14", "where": "廣島站周邊", "why": "為了宮島與市區移動。JR 到宮島口、路面電車到和平紀念公園、新幹線往岡山，都從這裡出發。", "cond": ["廣島站步行 5 分內", "一個人的單人房，乾淨安靜就好", "不需要早餐，站內與周邊很多選擇", "Google 評價 4.3 以上"], "hotels": [{"name": "ダイワロイネットホテル広島駅前 Daiwa Roynet Hotel Hiroshima-ekimae", "st": "備選", "f": [["位置", "廣島站北口（新幹線口）步行約 3 分"], ["Google 評價", "4.4（約 1,000 則）"], ["適合", "一個人；乾淨安靜，往宮島口的 JR 與新幹線都近"], ["價格", "2029 待確認"]], "map": "Daiwa Roynet Hotel Hiroshima-ekimae"}, {"name": "シェラトングランドホテル広島 Sheraton Grand Hiroshima", "st": "備選", "f": [["位置", "廣島站北口，車站直結約 1 分"], ["Google 評價", "4.3（約 2,800 則）"], ["適合", "想住好一點、雨天不用出站"], ["價格", "2029 待確認（較高）"]], "map": "Sheraton Grand Hiroshima Hotel"}]}, {"nights": "3 NIGHTS · 3/14–3/17", "where": "岡山站周邊", "why": "為了倉敷、尾道與返程。JR 17 分到倉敷、路面電車到後樂園，最後一天從這裡直接坐新幹線回博多。", "cond": ["岡山站步行 5 分內", "可以寄放行李到中午", "附近有咖啡店", "Google 評價 4.3 以上"], "hotels": [{"name": "VIA INN 岡山 VIA INN Okayama", "st": "備選", "f": [["位置", "岡山站直結"], ["Google 評價", "4.3（約 1,500 則）"], ["適合", "一個人；早出晚歸往倉敷、尾道最方便"], ["價格", "2029 待確認"]], "map": "VIA INN Okayama"}, {"name": "岡山後楽ホテル Okayama Koraku Hotel", "st": "備選", "f": [["位置", "岡山站東口步行約 5 分"], ["Google 評價", "4.3（約 1,700 則）"], ["適合", "往後樂園的路面電車就在附近"], ["價格", "2029 待確認"]], "map": "Okayama Koraku Hotel"}, {"name": "スーパーホテル岡山駅東口 Super Hotel Okayama Station East-Gate", "st": "備選", "f": [["位置", "岡山站東口附近"], ["Google 評價", "4.3（約 560 則）"], ["適合", "預算型，含早餐"], ["價格", "2029 待確認"]], "map": "Super Hotel Okayama Station East-Gate"}]}], "src": "2026/11 查詢，經 Wanderlog 轉載的 Google 評價"}, "flights": {"alert": "目前沒有完全符合原始時段的直飛傳統航空，因此採用替代方案：廣島機場的直飛時段不符合「08:00–12:00 出發、18:00–21:00 回台」，改由福岡進出，再搭新幹線。", "out": {"label": "去程 3/12（一）", "from": "TPE", "to": "FUK", "st": "待確認", "text": "桃園 08:00–12:00 出發的傳統航空直飛福岡，再坐新幹線到廣島（約 1 小時）。", "ref": "長榮 BR106 桃園 08:00 → 福岡 11:15"}, "back": {"label": "回程 3/17（六）", "from": "FUK", "to": "TPE", "st": "待確認", "text": "岡山坐新幹線到博多（約 1h40–2h），福岡傍晚起飛，18:00–21:00 抵達桃園。", "ref": "華航 CI129 福岡 18:30 → 桃園 20:10；長榮 BR103 19:00 → 20:40；星宇 JX841 19:10 → 20:50"}, "note": "2029 航班尚未開放，以上為現有航線參考；開放後再確認，不在這裡虛構未來航班。"}, "transport": {"title": "新幹線、JR、路面電車", "intro": "整趟都是大眾交通：長距離坐新幹線，城市裡坐路面電車，倉敷與宮島用 JR。", "routes": [{"name": "博多 → 廣島", "time": "約 1 小時 5 分", "go": "博多站|山陽新幹線|廣島站", "tip": "のぞみ最快；さくら也停。建議指定席。"}, {"name": "廣島站 → 和平紀念公園", "time": "約 20 分", "go": "廣島站|路面電車 2／6 號系統|原爆ドーム前", "tip": "路面電車是 IC 卡均一價，很方便。"}, {"name": "廣島 → 宮島", "time": "約 40 分", "go": "廣島站|JR 山陽本線|宮島口|步行 5 分|JR 渡輪 10 分", "tip": "JR 渡輪可用 IC 卡；入島要付宮島訪問稅。"}, {"name": "廣島 → 岡山", "time": "約 35–40 分", "go": "廣島站|山陽新幹線|岡山站", "tip": "一站直達。"}, {"name": "岡山 → 倉敷", "time": "約 17 分", "go": "岡山站|JR 山陽本線|倉敷站|步行 10 分", "tip": "班次多，不用查時刻。"}, {"name": "岡山 → 尾道", "time": "約 1 小時", "go": "岡山站|山陽新幹線|福山站|JR 山陽本線|尾道站", "tip": "福山轉車月台很近；也可以全程坐 JR 山陽本線（約 1.5 小時）。"}, {"name": "岡山 → 博多 → 機場", "time": "約 2.5 小時", "go": "岡山站|山陽新幹線|博多站|地鐵 5 分|福岡機場", "tip": "國際線航廈要從國內線轉接駁巴士約 15 分，要預留時間。"}], "car": "不需要。一個人旅行用新幹線、JR 與路面電車最輕鬆，宮島與倉敷老街也不適合開車。"}, "weather": {"title": "三月的瀨戶內", "intro": "早春：白天舒服、早晚還冷，偶有春雨。瀨戶內的雨比日本其他地方少。", "nums": [["14.5°", "3 月平均最高"], ["5.1°", "3 月平均最低"], ["118", "雨量 mm／月"]], "src": "廣島 1991–2020 年 3 月平年值（氣象廳資料）", "wear": [["白天", ["長袖＋薄針織", "好走的鞋（宮島坡道、倉敷石板路）"]], ["早晚與海邊", ["輕羽絨或風衣，渡輪上海風很冷", "圍巾"]], ["一個人的包", ["摺疊傘", "IC 卡", "可以放伴手禮的托特包"]]]}, "notes": {"checks": [["航班", "2029 福岡進出班表待確認。", "待確認"], ["廣島飯店", "3/12–3/14 兩晚。", "待確認"], ["岡山飯店", "3/14–3/17 三晚。", "待確認"], ["新幹線指定席", "博多⇄廣島、岡山⇄博多。", "待確認"], ["宮島潮汐", "出發前查 3/13 的潮汐時間。", "待確認"], ["日期", "2029/3/12（一）– 3/17（六），6 天 5 夜；週六回程。", "已確認"]], "tips": [["為什麼選三月上旬", "櫻花季之前的淡季，平日、人少；宮島牡蠣還在季節裡，後樂園梅花正開。週六回程，回台後還有週日休息。"], ["大原美術館週一休館", "所以倉敷排在週四。"], ["宮島訪問稅", "入島時每人 ¥100（目前資訊），在渡輪票口一起付。"]]}, "map": {"vb": "0 0 360 300", "deco": "<path d=\"M0 230 C 80 210, 160 250, 230 225 S 330 210, 360 230 L360 300 L0 300Z\" fill=\"rgba(44,106,134,.12)\"/><text x=\"200\" y=\"270\" font-size=\"10\" fill=\"#6E777B\">瀨戶內海</text>", "nodes": {"fuk": [26, 250, "福岡・博多", "機場", "a", 0, ["fuk", "hakata"]], "hiroshima": [150, 150, "廣島", "和平公園", "a", 1, ["peacepark", "pmuseum", "okonomimura"]], "miyajima": [118, 200, "宮島", "", "b", 0, ["itsukushima", "omotesando", "machiya", "daishoin"]], "okayama": [300, 110, "岡山", "後樂園・城", "a", 1, ["korakuen", "okayamajo", "fruit", "okstation"]], "kurashiki": [270, 150, "倉敷", "", "b", 0, ["bikan", "ohara", "kfree", "kshop"]], "onomichi": [225, 175, "尾道", "千光寺", "b", 0, ["senkoji", "nekomichi", "onohon", "onou2"]]}, "lines": [["#2C6A86", "M26 250 C 80 200, 110 170, 150 150 C 210 120, 250 110, 300 110", [1, 3, 6]], ["#93AE92", "M150 150 L118 200", [2]], ["#C98270", "M300 110 L270 150", [4]], ["#B08A5A", "M300 110 C 270 140, 245 160, 225 175", [5]]], "dayNodes": {"1": ["fuk", "hiroshima"], "2": ["hiroshima", "miyajima"], "3": ["hiroshima", "okayama"], "4": ["okayama", "kurashiki"], "5": ["okayama", "onomichi"], "6": ["okayama", "fuk"]}}, "sources": [["華航、長榮、星宇 福岡航線時刻（airportia）", "https://www.airportia.com/route/fukuoka-taipei-flights-fuk-tpe/"], ["廣島氣候平年值（time-j）", "https://weather.time-j.net/stations/jp/hiroshima/"], ["嚴島神社", "https://www.itsukushimajinja.jp/"], ["岡山後樂園", "https://okayama-korakuen.jp/"], ["大原美術館", "https://www.ohara.or.jp/"]], "home": {}, "ia": {}, "recs": {"intro": "一個人吃，吧台和站內的店最自在；行程裡已經排進去的會標 D 幾。", "eat": [["廣島", [["お好み村", "廣島市中區", "一棟樓二十多家廣島燒，坐鐵板前吧台", "D1 晚餐", "お好み村 広島"], ["みっちゃん総本店", "八丁堀", "廣島燒的老店，麵條煎得香", "D1 備選", "みっちゃん総本店 八丁堀"], ["電光石火", "廣島站 ekie", "站內的廣島燒，蛋包得很蓬", "累了想在車站吃", "電光石火 広島駅"], ["中華そば くにまつ", "廣島市八丁堀", "廣島汁なし担担麵，一個人吃很方便", "D1・D2 宵夜備選", "中華そば くにまつ 広島"]]], ["宮島", [["牡蠣屋", "宮島表參道", "烤牡蠣、牡蠣飯定食", "D2 午餐｜三月還是牡蠣季", "牡蠣屋 宮島"], ["あなごめし うえの", "宮島口", "星鰻飯的名店，也可以買便當", "D2 不吃牡蠣時", "あなごめし うえの"], ["紅葉堂", "宮島表參道", "炸もみじ饅頭（揚げもみじ）", "D2 邊走邊吃", "紅葉堂 宮島"]]], ["岡山・倉敷・尾道", [["三好野本店「祭りずし」", "岡山站", "岡山散壽司（ばらずし）的駅弁", "D3 午餐｜或上車吃", "三好野本店 岡山駅"], ["味司 野村", "岡山市", "デミカツ丼：豬排丼淋多蜜醬", "D3 晚餐", "味司 野村"], ["くらしき桃子", "倉敷美觀地區", "岡山白桃、麝香葡萄的水果聖代", "D4 下午", "くらしき桃子 倉敷"], ["倉敷珈琲館", "倉敷美觀地區", "1971 年開的老咖啡館，只賣咖啡", "D4", "倉敷珈琲館"], ["つたふじ", "尾道海岸通", "60 多年的尾道拉麵老店，醬油湯頭、豬背油；週一二休", "D5 午餐", "つたふじ 尾道"], ["からさわ", "尾道海邊", "冰淇淋最中（アイスモナカ）", "D5", "からさわ 尾道"], ["Butti Bakery", "ONOMICHI U2", "海邊倉庫改的麵包店", "D5 趕時間", "ONOMICHI U2"]]]], "buy": [["もみじ饅頭", "藤い屋・にしき堂", "紅豆、卡士達、檸檬口味，宮島與廣島站", "D2", "藤い屋 宮島本店"], ["宮島杓子", "表參道的杓子店", "飯杓的發源地，可以請店家刻字", "D2", "宮島表参道商店街"], ["瀨戶內檸檬", "廣島站 ekie", "檸檬蛋糕、レモスコ（檸檬辣醬）", "D1、D2", "ekie 広島"], ["吉備糰子", "廣榮堂", "桃太郎的糰子，岡山站有門市", "D3、D6", "廣榮堂 岡山駅"], ["倉敷帆布", "倉敷帆布 美觀地區店", "耐用的帆布托特包、筆袋", "D4", "倉敷帆布 美観地区店"], ["mt 紙膠帶", "如竹堂（美觀地區）", "倉敷出身的 mt，有地區限定款", "D4", "如竹堂 倉敷"], ["尾道帆布", "工房尾道帆布", "手工帆布包，商店街裡", "D5", "工房尾道帆布"], ["白桃・麝香葡萄加工品", "岡山站 さんすて", "果凍、果汁、果乾", "D6", "さんすて岡山"]], "note": "店名與招牌菜以 2026 年現況整理；營業時間、公休日與價格出發前再查一次。"}};
+/* ===== 旅行資料與執行元件（不含版面）：高精度規劃 × 高容錯率執行 =====
+   核心原則：可以刪景點，但不能刪掉下一步。
+   每個網站提供 TRIP（資料）與 SKIN（首頁、主視覺動畫），版面與配色由各站 CSS 決定。 */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={'待確認':'chk','歷史班表參考':'hist','歷史參考':'hist','歷年同期參考':'hist','現有航線參考':'cur','目前資訊':'cur','已確認':'ok','備選':'alt','替代方案':'chk'};
+const chip=s=>s?`<span class="st st-${ST[s]||'alt'}">${esc(s)}</span>`:'';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const WD0={now:'現在',next:'下一步',after:'接下來',arrive:'到了',skip:'跳過這站',done:'今天的行程走完了'};const WD=new Proxy({},{get:(o,k)=>((typeof LAYOUT!=='undefined'&&LAYOUT.words)||{})[k]||WD0[k]});
+const PR={c:['核心','pr-c'],o:['可放棄','pr-o'],x:['有時間再去','pr-x']};
+const prTag=s=>s.kind==='sight'||s.kind==='shop'||s.kind==='free'?`<span class="pr ${PR[s.pr][1]}">${PR[s.pr][0]}</span>`:'';
+
+/* ---- 時間 ---- */
+function localNow(){const d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+TRIP.tz*60)*60000)}
+const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+function liveIdx(){const k=ymd(localNow());return TRIP.days.findIndex(d=>+d.full.replace(/-/g,'')===k)}
+function daysToGo(){const [y,m,dd]=TRIP.days[0].full.split('-').map(Number);return Math.ceil((new Date(y,m-1,dd)-localNow())/864e5)}
+function countdown(){const i=liveIdx();if(i>=0)return `旅行中 · Day ${i+1}`;const n=daysToGo();return n>0?`距離出發 ${n} 天`:'旅程已結束'}
+let CUR=(()=>{const i=liveIdx();return i>=0?i:Math.min(+(store.get(TRIP.id+'-day')||0),TRIP.days.length-1)})();
+const mins=t=>{const r=/^(\d{1,2}):(\d{2})/.exec(t||'');return r?+r[1]*60+ +r[2]:null};
+const P=id=>TRIP.places[id];
+const pid=s=>s.p&&TRIP.places[s.p]?s.p:null;
+const stopName=s=>pid(s)?P(s.p).name:s.p;
+const tLabel=t=>mins(t)!=null?`${t} 左右`:(t||'');
+
+/* ---- 每天的執行狀態：現在在哪、跳過哪些、版本、天候、插入的購物 ---- */
+const DS={};
+function ds(d){if(!DS[d.n]){let s={};try{s=JSON.parse(store.get(TRIP.id+'-ds-'+d.n)||'{}')}catch(e){}
+  DS[d.n]={cur:s.cur??null,skip:new Set(s.skip||[]),mode:s.mode||'full',alt:s.alt||null,ins:new Set(s.ins||[]),adj:null}}return DS[d.n]}
+function save(d){const s=ds(d);store.set(TRIP.id+'-ds-'+d.n,JSON.stringify({cur:s.cur,skip:[...s.skip],mode:s.mode,alt:s.alt,ins:[...s.ins]}))}
+/* 依版本、天候、跳過、插入算出今天實際要走的節點 */
+function active(d){
+  const s=ds(d);const alt=s.alt?(d.alts||[]).find(a=>a.k===s.alt):null;
+  let L=d.stops.map((x,i)=>{let y=x;if(alt&&alt.swap&&alt.swap[i])y=Object.assign({},x,alt.swap[i],{altOn:alt.label});return {i:String(i),s:y}});
+  if(alt&&alt.drop)L=L.filter(o=>!alt.drop.includes(+o.i));
+  (d.shopIns||[]).forEach((x,k)=>{if(s.ins.has(k)){const at=L.findIndex(o=>o.i===String(x.after));L.splice(at+1,0,{i:'ins'+k,s:S(x.t||'',x.p,x.why,{pr:'x',kind:'shop',go:x.go,mv:x.mv,stay:x.time,inserted:1})})}});
+  if(s.mode==='lite')L=L.filter(o=>o.s.pr==='c'||['meal','move','hotel','rest'].includes(o.s.kind));
+  if(s.mode==='mini'&&d.mini)L=L.filter(o=>d.mini.includes(+o.i)||o.s.kind==='hotel');
+  return L.filter(o=>!s.skip.has(o.i));
+}
+function curIdx(d,L){const s=ds(d);if(s.cur!=null&&L.some(o=>o.i===s.cur))return L.findIndex(o=>o.i===s.cur);
+  if(liveIdx()===TRIP.days.indexOf(d)){const n=localNow(),m=n.getHours()*60+n.getMinutes();let k=0;L.forEach((o,j)=>{const t=mins(o.s.t);if(t!=null&&t<=m)k=j});return k}
+  return 0}
+function nextOf(d){const L=active(d),c=curIdx(d,L);return {L,c,cur:L[c],nx:L[c+1]||null,after:L[c+2]||null,live:liveIdx()===TRIP.days.indexOf(d)}}
+
+/* ---- 小元件 ---- */
+function steps(go,mv){if(!go)return mv?`<p class="go1">${esc(mv)}</p>`:'';return `<div class="steps">${go.split('|').map(x=>`<span>${esc(x)}</span>`).join('<i aria-hidden="true">↓</i>')}${mv?`<em>移動 ${esc(mv)}</em>`:''}</div>`}
+function mealHTML(m){if(!m)return '';return `<div class="meal"><div class="ml-h">${m.length>1?m.length+' 選 1':''}</div>${m.map((x,k)=>`<div><span class="ml-k">${m.length>1?'ABCDE'[k]:'推薦'}</span><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}${x[2]?`<small><a href="${GM(x[2])}" target="_blank" rel="noopener">地圖</a></small>`:''}</div>`).join('')}</div>`}
+function stopDetail(s){
+  const P2=pid(s)?P(s.p):null;const sg=['sight','shop','free'].includes(s.kind);const rows=[['為什麼',s.why],['建議停留',s.stay],['值得專程？',sg?(s.worth||(s.pr==='c'?'值得，這是今天的核心':s.pr==='o'?'順路就去，不必專程':'有時間才去')):null],['天氣影響',s.rain],['適合旅伴',sg?(s.who||TRIP.who):s.who],['如果不去',s.skip],['縮短版',s.short],['什麼時候放棄',s.drop]].filter(r=>r[1]);
+  return `${s.go||s.mv?`<div class="dt-go"><span class="k">怎麼去</span>${steps(s.go,s.mv)}</div>`:''}
+   ${mealHTML(s.meal)}
+   <dl class="fields">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+   ${P2?`<button class="lnk" data-place="${s.p}">地點介紹、地址、地圖 ›</button>`:''}`;
+}
+function stopRow(o,d,ci){
+  const s=o.s,k=o.i;const past=ci!=null&&d&&active(d).findIndex(x=>x.i===k)<ci;
+  return `<li class="sp k-${s.kind}${s.key?' key':''}${past?' past':''}${s.inserted?' ins':''}${s.altOn?' alt':''}">
+   <details><summary><span class="tm">${esc(s.t||'')}</span><span class="nm"><b>${esc(stopName(s))}</b>${prTag(s)}${s.st?chip(s.st):''}${s.altOn?`<span class="alt-t">${esc(s.altOn)}</span>`:''}<small>${esc(s.a||'')}</small></span><span class="pm" aria-hidden="true">＋</span></summary>
+   <div class="sd">${stopDetail(s)}</div></details></li>`;
+}
+/* 現在 → 下一步 */
+function nowNext(d){
+  const {L,c,cur,nx,after,live}=nextOf(d);const s=ds(d);
+  const opts=L.map((o,j)=>`<option value="${o.i}"${j===c?' selected':''}>${esc(o.s.t?o.s.t+' ':'')}${esc(stopName(o.s))}</option>`).join('');
+  const n=nx?nx.s:null;
+  return `<div class="nn" data-nn="${d.n}">
+   <label class="nn-now"><span>${WD.now}</span><select data-cur="${d.n}" aria-label="現在在哪裡">${opts}</select></label>
+   ${n?`<div class="nn-next"><span class="k">${WD.next}</span><b>${esc(stopName(n))}</b>${prTag(n)}<span class="nn-t">${n.t?esc(tLabel(n.t)):''}${n.stay?' · 停留 '+esc(n.stay):''}</span>
+     ${steps(n.go,n.mv)}${n.a?`<p class="nn-do">到了之後：${esc(n.a)}</p>`:''}
+     ${after?`<p class="nn-after">${WD.after}：${esc(stopName(after.s))}</p>`:''}
+     ${n.skip?`<p class="nn-skip">不想去：${esc(n.skip)}</p>`:''}
+     <div class="nn-btn"><button data-arrive="${d.n}">${WD.arrive}</button><button data-skip="${d.n}">${WD.skip}</button>${pid(n)?`<button data-place="${n.p}">介紹</button>`:''}</div></div>`
+    :`<div class="nn-next"><span class="k">${WD.next}</span><b>${WD.done}</b><p class="nn-do">${esc(d.night||'回飯店休息。')}</p></div>`}
+   <div class="adj"><span>進度</span><button data-adj="early" class="${s.adj==='early'?'on':''}">早 40 分</button><button data-adj="late30" class="${s.adj==='late30'?'on':''}">晚 30 分</button><button data-adj="late60" class="${s.adj==='late60'?'on':''}">晚 1 小時</button></div>
+   ${s.adj?adjHTML(d,L,c,s.adj):''}
+   ${s.skip.size?`<button class="lnk" data-unskip="${d.n}">恢復跳過的 ${s.skip.size} 站</button>`:''}
+  </div>`;
+}
+/* 進度落後／提前時，直接決定保留、縮短、放棄 */
+function adjHTML(d,L,c,a){
+  const rest=L.slice(c+1);
+  if(a==='early'){const n=rest[0]&&rest[0].s;return `<div class="adj-r"><b>提前 40 分：</b>${esc((n&&n.early)||d.early||'附近找咖啡或小店坐一下，或直接提早進下一站。')}</div>`}
+  const res=rest.map(o=>{const s=o.s;let v;
+    if(['hotel','move','rest'].includes(s.kind))v=['維持','keep'];
+    else if(s.kind==='meal')v=a==='late30'?['延後','keep']:['延後，或改附近替代'+(s.meal&&s.meal[1]?'：'+s.meal[1][0]:''),'short'];
+    else if(s.pr==='c')v=a==='late60'&&s.stay?['保留，停留縮短','short']:['保留','keep'];
+    else if(s.pr==='o')v=a==='late30'?['縮短','short']:['放棄','drop'];
+    else v=['放棄','drop'];
+    return {o,v}});
+  const drops=res.filter(r=>r.v[1]==='drop').map(r=>r.o.i);
+  return `<div class="adj-r"><b>${a==='late30'?'晚了 30 分':'晚了 1 小時'}，建議這樣調整：</b><ol class="adj-l">${res.map(r=>`<li class="${r.v[1]}"><span>${esc(stopName(r.o.s))}</span><em>${esc(r.v[0])}</em></li>`).join('')}</ol>
+   ${drops.length?`<button class="lnk" data-apply="${d.n}" data-ids="${drops.join(',')}">照這樣調整（跳過放棄的 ${drops.length} 站）</button>`:''}</div>`;
+}
+function modeBar(d){const s=ds(d);
+  return `<div class="modes"><div class="seg" role="tablist" aria-label="版本">${[['full','原本'],['lite','精簡'],['mini','極簡']].map(m=>`<button role="tab" data-mode="${m[0]}" aria-selected="${s.mode===m[0]}" class="${s.mode===m[0]?'on':''}">${m[1]}</button>`).join('')}</div>
+   ${(d.alts||[]).length?`<div class="seg wx-seg">${[{k:'',label:TRIP.normalLabel||'晴天版'}].concat(d.alts).map(a=>`<button data-alt="${a.k}" class="${(s.alt||'')===a.k?'on':''}">${esc(a.label)}</button>`).join('')}</div>`:''}
+   <p class="mode-h">${s.mode==='full'?'完整行程，照原本規劃走。':s.mode==='lite'?'只保留核心景點、吃飯與移動。':'只留吃飯、一個主要景點、購物或咖啡、回飯店。'}${s.alt?' '+esc(((d.alts||[]).find(a=>a.k===s.alt)||{}).note||''):''}</p></div>`}
+function tiredHTML(d){const t=d.tired;if(!t)return '';
+  return `<div class="tired"><h5>太累了怎麼辦</h5><dl class="fields"><dt>先刪</dt><dd>${esc(t.cut)}</dd><dt>提早結束</dt><dd>${esc(t.end)}</dd><dt>從哪回飯店</dt><dd>${esc(t.home)}</dd><dt>飯店附近吃</dt><dd>${esc((t.dinner||[]).join('、'))}</dd></dl><button class="lnk" data-mode="mini" data-d="${d.n}">切換成極簡版 ›</button></div>`}
+function shopInsHTML(d){if(!d.shopIns)return '';const s=ds(d);
+  return `<div class="shopins"><h5>突然想逛街</h5>${d.shopIns.map((x,k)=>`<div class="si2"><span><b>${esc(pid({p:x.p})?P(x.p).name:x.p)}</b><small>${esc(x.why)}${x.time?' · '+esc(x.time):''}</small></span><button data-ins="${k}" data-d="${d.n}" class="${s.ins.has(k)?'on':''}">${s.ins.has(k)?'已插入':'插入'}</button></div>`).join('')}<p class="sub">插入的店都標「有時間再去」，晚了會自動先放棄。</p></div>`}
+function derived(d,pr){return d.stops.filter(s=>s.pr===pr&&['sight','shop','free'].includes(s.kind)).map(stopName)}
+function mfc(d){const m=derived(d,'c'),f=derived(d,'o'),x=derived(d,'x');
+  return `<div class="mfc"><div class="m"><i>MUST DO</i><span>${esc(m.join('、')||'—')}</span></div><div class="f"><i>FLEXIBLE</i><span>${esc(f.join('、')||'—')}</span></div><div class="c"><i>CUT FIRST</i><span>${esc(x.join('、')||'—')}</span></div></div>`}
+function skeleton(d){const L=active(d);return `<ol class="skel">${L.map(o=>`<li class="k-${o.s.kind} sk-${o.s.pr}"><span>${esc(o.s.t||'')}</span>${esc(stopName(o.s))}</li>`).join('')}</ol>`}
+function bandsHTML(d,L,ci){const B=TRIP.bands;let h='',last=null;L.forEach(o=>{const b=o.s.band||last;if(b!==last){if(last)h+='</ol></div>';h+=`<div class="band b-${b}"><span class="band-l">${esc(B[b]||b)}</span><ol class="stops">`;last=b}h+=stopRow(o,d,ci)});if(last)h+='</ol></div>';return h}
+function dayBody(d){const L=active(d);const ci=curIdx(d,L);
+  return `${modeBar(d)}
+   <section><h4>完整時間軸 <small>點開看怎麼去、為什麼、不去怎麼辦</small></h4>${TRIP.bands?bandsHTML(d,L,ci):`<ol class="stops">${L.map(o=>stopRow(o,d,ci)).join('')}</ol>`}</section>
+   ${LAYOUT.dayExtra?LAYOUT.dayExtra(d):''}
+   ${tiredHTML(d)}${shopInsHTML(d)}
+   ${d.route?`<section><h4>今天的路線</h4>${routeChain(d)}<div class="mwrap">${mapSVG(d.n)}</div></section>`:''}
+   ${d.pick?`<div class="pick"><span class="pk-l">${esc(TRIP.pickLabel||'LOCAL PICK')}</span><span>${esc(d.pick)}</span></div>`:''}
+   ${d.night?`<section><h4>晚上回飯店</h4><p class="txt">${esc(d.night)}</p></section>`:''}
+   ${d.tomorrow?`<section><h4>明天注意</h4><p class="txt">${esc(d.tomorrow)}</p></section>`:''}`}
+function dayHTML(d){
+  return `<article class="day" id="day-${d.n}" data-day="${d.n}">
+   <header class="dh"><div class="dh-n"><span>DAY</span><b>${String(d.n).padStart(2,'0')}</b></div>
+     <div class="dh-t"><span class="dh-d">${esc(d.dateLabel)}</span><span class="mood">${esc(d.mood)}</span><h3>${esc(d.theme)}</h3><p class="line">${esc(d.line)}</p></div></header>
+   ${LAYOUT.dayTop?LAYOUT.dayTop(d):''}
+   <div class="nn-wrap">${nowNext(d)}</div>
+   <div class="today-list"><span class="lbl">TODAY</span>${skeleton(d)}</div>
+   ${mfc(d)}
+   <button class="more-btn" data-toggle="${d.n}" aria-expanded="false"><span>完整時間軸、天氣版本、太累怎麼辦</span><span class="pm">＋</span></button>
+   <div class="dbody" hidden></div></article>`;
+}
+function refreshDay(d,keepOpen){$$('#day-'+d.n).forEach(el=>{const b=el.querySelector('.dbody');const open=b&&!b.hidden;el.outerHTML=dayHTML(d);if(open||keepOpen)openDay(d.n,null,true)});if(LAYOUT.onState)LAYOUT.onState(d)}
+function routeChain(d){if(!d.route)return '';return `<div class="chain">${d.route.map((r,i)=>`<span class="cn${i===0||i===d.route.length-1?' end':''}"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span>`).join('<span class="cl" aria-hidden="true"></span>')}</div>`}
+/* 旅行摘要 */
+function summaryHTML(){const S2=TRIP.summary;if(!S2)return '';const L=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const lite=typeof LAYOUT!=='undefined'&&LAYOUT.ov;
+  return `<div class="summary">${lite?'':`<p class="sm-feel">${esc(S2.feel)}</p>`}<div class="sm-grid">
+   ${lite?'':`<div><h5>最值得期待</h5>${L(S2.best)}</div><div><h5>最容易累</h5>${L(S2.tiring)}</div><div><h5>如果刪行程，先刪</h5><p>${esc(S2.firstCut)}</p></div>`}
+   <div><h5>最值得提前準備</h5>${L(S2.prep)}</div><div><h5>最適合買</h5>${L(S2.buy)}</div><div><h5>最適合拍照</h5>${L(S2.photo)}</div><div><h5>最容易受天氣影響</h5>${L(S2.weather)}</div></div></div>`}
+
+/* ---- 地圖 ---- */
+function mapSVG(day){
+  const M=TRIP.map;const dn=day?M.dayNodes[day]||[]:null;
+  return `<svg class="msvg${day?' dim':''}" viewBox="${M.vb}" role="img" aria-label="路線示意圖">${M.deco||''}
+   ${M.lines.map(l=>`<path class="ml${day&&l[2].includes(+day)?' hl':''}" d="${l[1]}" stroke="${l[0]}"/>`).join('')}
+   ${Object.entries(M.nodes).map(([k,v])=>{const pos=v[4]||'r';const lx=pos==='l'?-10:pos==='r'?10:0,anc=pos==='l'?'end':pos==='r'?'start':'middle',ty=pos==='b'?v[1]+17:pos==='a'?v[1]-12:v[1]+4;
+     const hl=day&&dn.includes(k);return `<g class="mn${hl?' hl':''}${v[5]?' base':''}" data-node="${k}" tabindex="0" role="button" aria-label="${esc(v[2])}"><circle cx="${v[0]}" cy="${v[1]}" r="${v[5]?7:5}"/><text x="${v[0]+lx}" y="${ty}" text-anchor="${anc}">${esc(v[2])}</text>${v[3]?`<text class="sub" x="${v[0]+lx}" y="${ty+11}" text-anchor="${anc}">${esc(v[3])}</text>`:''}</g>`}).join('')}</svg>`;
+}
+function nodeSheet(k){const v=TRIP.map.nodes[k];const ids=v[6]||[];
+  openSheet(`<span class="eyebrow">Area</span><h2>${esc(v[2])}</h2><p class="jp">${esc(v[3]||'')}</p>${ids.length?`<div class="list">${ids.map(id=>P(id)?`<button class="item" data-place="${id}"><span><b>${esc(P(id).name)}</b><small>${esc((P(id).brief||'').slice(0,42))}…</small></span><span class="ar">›</span></button>`:'').join('')}</div>`:`<p class="txt">${esc(v[7]||'轉乘點。')}</p>`}`)}
+
+/* ---- 美食：走到哪吃到哪 ---- */
+function foodHTML(){const F=TRIP.food;
+  return `
+  <div class="taste">${F.taste.map(t=>`<div class="tst"><b>${esc(t.name)}</b><span class="loc">${esc(t.local||'')}</span><p>${esc(t.why)}</p>${t.when?`<span class="when">${esc(t.when)}</span>`:''}</div>`).join('')}</div>
+  <h3 class="sec">沿著行程吃 <small>Meals on the Route</small></h3>
+  ${TRIP.days.map(d=>{const M=d.stops.filter(s=>s.kind==='meal'&&s.meal);return M.length?`<div class="fday"><span class="fd-n">Day ${d.n}</span>${M.map(s=>`<div class="fm"><span class="fm-t">${esc(s.t)} · ${esc(stopName(s))}</span>${mealHTML(s.meal)}</div>`).join('')}</div>`:''}).join('')}`}
+/* ---- 購物 ---- */
+function shopHTML(){const S2=TRIP.shop;
+  return `
+  ${S2.worth?`<h3 class="sec">這趟旅行值得買什麼</h3><div class="worth">${S2.worth.map(w=>`<div class="wt"><b>${esc(w[0])}</b><p>${esc(w[1])}</p></div>`).join('')}</div>`:''}
+  ${S2.groups.map(g=>`<h3 class="sec">${esc(g.name)}</h3><div class="slist">${g.items.map(it=>`<button class="si" data-place="${it}"><span><b>${esc(P(it).name)}</b><small>${esc(P(it).area||'')}${P(it).kind?' · '+esc(P(it).kind):''}</small></span><span class="ar">›</span></button>`).join('')}</div>`).join('')}`}
+/* ---- 住宿 ---- */
+function stayHTML(){const S2=TRIP.stay;
+  return `
+  ${S2.compare?`<div class="cmp"><h3 class="sec">${esc(S2.compare.title)}</h3><div class="cmp-g">${S2.compare.options.map(o=>`<div class="cmp-o${o.pick?' pick':''}"><b>${esc(o.name)}</b>${o.pick?'<span class="pk">採用</span>':''}<ul>${o.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div><p class="txt">${esc(S2.compare.verdict)}</p></div>`:''}
+  ${S2.src&&!(typeof LAYOUT!=='undefined'&&LAYOUT.hotelsInline)?`<p class="sub">候選飯店的 Google 評價：${esc(S2.src)}，評價會變動，訂房前再看一次。</p>`:''}
+  <div class="stays">${S2.legs.map(l=>`<section class="leg"><div class="leg-h"><span class="nights">${esc(l.nights)}</span><h3>${esc(l.where)}</h3></div>
+   <p class="why"><span>WHY HERE?</span>${esc(l.why)}</p><ul class="cond">${l.cond.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+   ${(typeof LAYOUT!=='undefined'&&LAYOUT.hotelsInline)?'':l.hotels.map((h,hi)=>`<details class="hotel"${hi===0?" open":""}><summary><b>${esc(h.name)}</b>${chip(h.st||'備選')}</summary><dl class="fields">${h.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><div class="links"><a href="${GM(h.map||h.name)}" target="_blank" rel="noopener">地圖</a></div></details>`).join('')}</section>`).join('')}</div>`}
+/* ---- 交通 ---- */
+function flightHTML(){const F=TRIP.flights;
+  const leg=x=>`<div class="fl"><div class="fl-h"><b>${esc(x.label)}</b>${chip(x.st)}</div><div class="fl-r"><span class="ap">${esc(x.from)}</span><span class="fl-l"></span><span class="ap">${esc(x.to)}</span></div><p class="txt">${esc(x.text)}</p>${x.ref?`<p class="ref">${chip(x.refSt||'現有航線參考')} ${esc(x.ref)}</p>`:''}</div>`;
+  return `<section class="flights"><h3 class="sec">航班 <small>Flights</small></h3>${F.alert?`<p class="alert">${esc(F.alert)}</p>`:''}${leg(F.out)}${leg(F.back)}<p class="sub">${esc(F.note||'')}</p></section>`}
+function transportHTML(){const T=TRIP.transport;
+  return `${flightHTML()}
+  <h3 class="sec">下一步怎麼走 <small>Routes</small></h3>
+  <div class="routes">${T.routes.map(r=>`<details class="rt"><summary><span class="rt-h"><b>${esc(r.name)}</b><span>${esc(r.time||'')}</span></span>${r.go?steps(r.go):''}</summary><p class="txt">${esc(r.tip)}</p></details>`).join('')}</div>
+  ${T.car?`<div class="note-box"><b>要不要租車？</b>${esc(T.car)}</div>`:''}`}
+/* ---- 天氣 ---- */
+function weatherHTML(){const W=TRIP.weather;
+  return `
+  <div class="wx">${W.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><p class="src">${chip('歷史參考')} ${esc(W.src)}</p>
+  <h3 class="sec">穿什麼</h3><div class="wear">${W.wear.map(w=>`<div class="wr"><b>${esc(w[0])}</b><ul>${w[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <h3 class="sec">真的受天氣影響的行程</h3><div class="bklist">${TRIP.days.map(d=>(d.alts||[]).map(a=>`<div class="bkl"><b>Day ${d.n}</b><span><i>${esc(a.label)}</i>${esc(a.note)}</span><button class="lnk" data-open="${d.n}">看 Day ${d.n} ›</button></div>`).join('')).join('')||'<p class="sub">這趟沒有特別受天氣影響的行程。</p>'}</div>`}
+/* ---- 備忘 ---- */
+function notesHTML(){const N=TRIP.notes;
+  return `
+  <div class="checks">${N.checks.map(c=>`<div class="ck"><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span>${chip(c[2])}</div>`).join('')}</div>
+  ${N.tips?`<h3 class="sec">小提醒</h3>${N.tips.map((t,i)=>`<details class="acc"${i===0?' open':''}><summary>${esc(t[0])}</summary><p class="txt">${esc(t[1])}</p></details>`).join('')}`:''}
+  <h3 class="sec">${typeof LAYOUT!=='undefined'&&LAYOUT.ov?'準備、買、拍、天氣':'旅行摘要'}</h3>${summaryHTML()}
+  <h3 class="sec">資料來源</h3><ul class="srcs">${TRIP.sources.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>`}
+
+/* ---- 跳出卡 ---- */
+let lastFocus=null;
+function openSheet(h){lastFocus=document.activeElement;$('#sheetBody').innerHTML=h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#closeSheet').focus(),40)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function placeSheet(id){const p=P(id);const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const f=[['地址',p.addr],['交通',p.access],['停留',p.stay],['營業時間',p.hours],['門票・價格',p.ticket],['預約',p.reserve],['注意',p.note]].filter(x=>x[1]);
+  openSheet(`<span class="eyebrow">${esc(p.area||'')}</span><h2>${esc(p.name)} ${chip(p.st)}</h2>${p.local?`<p class="jp">${esc(p.local)}</p>`:''}
+   <p class="txt">${esc(p.brief)}</p>${p.high?`<h5>看什麼</h5>${li(p.high)}`:''}${p.tips?`<h5>${esc(TRIP.tipLabel||'小提醒')}</h5>${li(p.tips)}`:''}
+   ${f.length?`<h5>資訊</h5><dl class="fields">${f.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}
+   <div class="links"><a class="pri" href="${GM(p.map||p.local||p.name)}" target="_blank" rel="noopener">開地圖</a>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">官網</a>`:`<a href="${GS((p.local||p.name)+' 公式')}" target="_blank" rel="noopener">搜尋官網</a>`}</div>`)}
+
+
+/* ---- 搜尋 ---- */
+let IDX=null;
+function buildIdx(){const I=[];
+  Object.entries(TRIP.places).forEach(([k,p])=>I.push({g:p.cat||'地點',t:p.name,s:(p.area||'')+' · '+(p.brief||''),a:`data-place="${k}"`,x:[p.name,p.local,p.area,p.brief,p.kind].join(' ')}));
+  TRIP.days.forEach(d=>I.push({g:'行程',t:`Day ${d.n} ${d.theme}`,s:d.line,a:`data-open="${d.n}"`,x:[d.theme,d.line,d.mood,d.stops.map(s=>stopName(s)+' '+(s.a||'')+' '+(s.meal?s.meal.map(m=>m[0]).join(' '):'')).join(' ')].join(' ')}));
+  TRIP.food.taste.forEach(t=>I.push({g:'在地味道',t:t.name,s:t.why,a:'data-go="food"',x:[t.name,t.local,t.why].join(' ')}));
+  TRIP.stay.legs.forEach(l=>I.push({g:'住宿',t:l.where,s:l.why,a:'data-go="stay"',x:[l.where,l.why,'飯店 住宿 hotel'].join(' ')}));
+  TRIP.transport.routes.forEach(r=>I.push({g:'交通',t:r.name,s:r.tip,a:'data-go="transport"',x:[r.name,r.tip,'交通 電車 巴士'].join(' ')}));
+  I.push({g:'天氣',t:TRIP.weather.title,s:'氣溫、穿著、受天氣影響的行程',a:'data-go="weather"',x:'天氣 氣溫 穿 衣服 雨 雪 冷 熱 備案'});
+  I.push({g:'航班',t:'航班',s:'去程、回程與狀態',a:'data-go="transport"',x:'航班 飛機 機票 flight 機場'});
+  return I}
+function doSearch(q){IDX=IDX||buildIdx();q=q.trim().toLowerCase();const R2=$('#res');
+  if(!q){R2.innerHTML=`<p class="hint">試試：${(TRIP.searchHints||[]).map(h=>`<button class="qh" data-q="${esc(h)}">${esc(h)}</button>`).join('')}</p>`;return}
+  const syn=(TRIP.syn||[]).filter(s=>{try{return (s[0] instanceof RegExp?s[0]:new RegExp(typeof s[0]==='string'?s[0]:'(?!)','i')).test(q)}catch(e){return false}}).flatMap(s=>s[1]);
+  const hit=IDX.filter(it=>{const x=(it.t+' '+it.x).toLowerCase();return x.includes(q)||syn.some(w=>x.includes(w.toLowerCase()))});
+  if(!hit.length){R2.innerHTML='<p class="hint">找不到，換個關鍵字試試。</p>';return}
+  const G={};hit.forEach(h=>(G[h.g]=G[h.g]||[]).push(h));
+  R2.innerHTML=Object.entries(G).map(([g,L])=>`<div class="grp">${esc(g)}</div>${L.slice(0,8).map(h=>`<button class="item" ${h.a} data-cs="1"><span><b>${esc(h.t)}</b><small>${esc((h.s||'').slice(0,54))}</small></span><span class="ar">›</span></button>`).join('')}`).join('')}
+function openSearch(){$('#srch').classList.add('on');doSearch($('#q').value);setTimeout(()=>$('#q').focus(),30)}
+function closeSearch(){$('#srch').classList.remove('on')}
+
+/* ---- 路由：版面由每趟旅行自己的 LAYOUT 決定 ---- */
+function route(){const h=(location.hash||'').slice(1);if(LAYOUT.ov){if(h===''||h==='home'){ovShow();return}ovHide()}LAYOUT.route(h==='trip'?'':h);if(LAYOUT.ov)ovLink()}
+function fillBody(el){const b=el.querySelector('.dbody');if(b&&!b.dataset.f){b.innerHTML=dayBody(dayOf(el.dataset.day));b.dataset.f='1'}return b}
+function openDay(n,sel,quiet){const el=$('#day-'+n);if(!el)return false;const b=fillBody(el);if(b)b.hidden=false;const t=el.querySelector('[data-toggle]');if(t)t.setAttribute('aria-expanded','true');el.classList.add('open');if(!quiet)setTimeout(()=>(sel?$(sel):el).scrollIntoView({behavior:'smooth',block:'start'}),40);return true}
+function goDay(n){closeSheet();closeSearch();LAYOUT.openDay(n)}
+/* 預設：把一天的完整內容放進跳出卡 */
+function daySheet(n){const d=dayOf(n);openSheet(dayHTML(d));openDay(n,null,true)}
+const dayOf=n=>TRIP.days[+n-1];
+
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cur){const d=dayOf(t.dataset.cur);const s=ds(d);s.cur=t.value;s.adj=null;save(d);refreshDay(d)}});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-cs]'))closeSearch();if(e.target.closest('[data-search]')){openSearch();return}
+  const t=e.target.closest('[data-place],[data-open],[data-pick],[data-toggle],[data-md],[data-node],[data-go],[data-q],[data-nav-open],[data-arrive],[data-skip],[data-unskip],[data-adj],[data-apply],[data-mode],[data-alt],[data-ins]');
+  if(!t)return;const a=t.dataset;
+  if(a.place){e.preventDefault();placeSheet(a.place);return}
+  if(a.open){e.preventDefault();goDay(+a.open);return}
+  if(a.pick!==undefined){CUR=+a.pick;store.set(TRIP.id+'-day',CUR);if(LAYOUT.onPick)LAYOUT.onPick(CUR);return}
+  if(a.toggle){const el=t.closest('.day'),b=fillBody(el),on=b.hidden;b.hidden=!on;t.setAttribute('aria-expanded',on);el.classList.toggle('open',on);return}
+  const dEl=t.closest('[data-day]');const d=a.d?dayOf(a.d):dEl?dayOf(dEl.dataset.day):null;
+  if(a.arrive){const x=nextOf(d);if(x.nx){ds(d).cur=x.nx.i;ds(d).adj=null;save(d);refreshDay(d)}return}
+  if(a.skip){const x=nextOf(d);if(x.nx){ds(d).skip.add(x.nx.i);save(d);refreshDay(d)}return}
+  if(a.unskip){ds(d).skip.clear();save(d);refreshDay(d);return}
+  if(a.adj){const s=ds(d);s.adj=s.adj===a.adj?null:a.adj;refreshDay(d);return}
+  if(a.apply){const s=ds(d);a.ids.split(',').forEach(i=>s.skip.add(i));s.adj=null;save(d);refreshDay(d);return}
+  if(a.mode&&d){ds(d).mode=a.mode;save(d);refreshDay(d,true);return}
+  if(a.alt!==undefined&&d){ds(d).alt=a.alt||null;save(d);refreshDay(d,true);return}
+  if(a.ins!==undefined&&d){const s=ds(d),k=+a.ins;s.ins.has(k)?s.ins.delete(k):s.ins.add(k);save(d);refreshDay(d,true);return}
+  if(a.md!==undefined){if(LAYOUT.onMapDay)LAYOUT.onMapDay(+a.md);return}
+  if(a.node){nodeSheet(a.node);return}
+  if(a.go){e.preventDefault();closeSheet();closeSearch();LAYOUT.go(a.go,a);return}
+  if(a.q){$('#q').value=a.q;doSearch(a.q);return}
+  if(a.navOpen!==undefined){if(LAYOUT.toc)LAYOUT.toc();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeSearch()}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mn')){e.preventDefault();nodeSheet(e.target.dataset.node)}});
+$('#scrim').onclick=closeSheet;$('#closeSheet').onclick=closeSheet;
+$('#sheetBody').addEventListener('click',e=>{if(e.target.closest('.toc a,a[href^="#"]'))closeSheet()});
+$('#closeSearch').onclick=closeSearch;
+$('#q').addEventListener('input',e=>doSearch(e.target.value));
+window.addEventListener('hashchange',route);
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LOOP=null; /* 同時只有一個主視覺動畫；換頁回來時先釋放上一個（觀察器、動畫） */
+function canvasLoop(cv,draw){
+  if(LOOP){cancelAnimationFrame(LOOP.raf());if(LOOP.ro)LOOP.ro.disconnect();LOOP=null}
+  const ctx=cv.getContext('2d');let W=0,H=0,raf=0;const t0=performance.now();
+  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);frame(performance.now(),true)}
+  function frame(now,once){if(!W)return;draw(ctx,W,H,(now-t0)/1000);if(!REDUCE&&!once&&document.contains(cv)&&!document.hidden)raf=requestAnimationFrame(frame)}
+  const ro=window.ResizeObserver?new ResizeObserver(size):null;if(ro)ro.observe(cv);LOOP={ro,raf:()=>raf};size();cancelAnimationFrame(raf);if(!REDUCE)raf=requestAnimationFrame(frame);
+}
+
+
+/* ===== 共用小元件：只產生內容片段，不決定頁面結構 ===== */
+const backLink=(c='')=>`<a class="mytrips ${c}" href="my-portal-999.html">‹ 我的旅行</a>`;
+const srchBtn=(c='',t='搜尋')=>`<button class="${c}" data-search aria-label="搜尋">${t}</button>`;
+const pad2=n=>String(n).padStart(2,'0');
+const coreOf=d=>derived(d,'c');
+const areasOf=d=>(TRIP.map.dayNodes[d.n]||[]).map(k=>TRIP.map.nodes[k][2]);
+const H=TRIP.home||{};
+function kidLoad(d){const mv=d.stops.filter(s=>s.kind==='move'||(s.go&&s.kind!=='meal')).length,rest=d.stops.filter(s=>s.kind==='rest'&&!s.buf).length,see=d.stops.filter(s=>['sight','shop','free'].includes(s.kind)&&s.pr!=='x').length;
+ const v=Math.max(1,Math.min(5,Math.round(mv*0.6+see*0.7-rest*1.2)));return {v,mv,rest,see,lab:v<=2?'輕鬆':v===3?'普通':'較累'}}
+function legMap(){const S2=TRIP.stay,ia=TRIP.ia||{},off=ia.legStart||1;let n=off;
+ return S2.legs.map((l,i)=>{const k=parseInt(l.nights)||0;const days=[];for(let j=0;j<k;j++)if(n+j<=TRIP.days.length)days.push(n+j);n+=k;return {nights:l.nights,where:l.where,why:l.why,days,move:(ia.legMoves||[])[i]||''}})}
+function legOf(n){return legMap().find(l=>l.days.includes(n))}
+function startHero(){const cv=$('#cv');if(cv&&typeof drawHero==='function')canvasLoop(cv,drawHero)}
+const SEC={food:['吃',()=>foodHTML()],shop:['買',()=>shopHTML()],stay:['住',()=>stayHTML()],transport:['交通與航班',()=>transportHTML()],weather:['天氣與穿著',()=>weatherHTML()],notes:['出發前',()=>notesHTML()],map:['整趟地圖',()=>`<div class="mwrap">${mapSVG(0)}</div><p class="sub">不是比例地圖。點地名看那一區的地點。</p>`],summary:['這趟旅行',()=>summaryHTML()]};
+function secSheet(k){const s=SEC[k];if(!s)return false;openSheet(`<h2>${esc(s[0])}</h2>${s[1]()}`);if(k==='weather'||k==='stay'||k==='transport'||k==='food'||k==='shop'||k==='notes'){}return true}
+/* 頁內畫面切換（有些旅行用，有些不用） */
+function mkScreens(o){return function(h){const m=/^day(\d+)$/.exec(h);if(m&&o.day){o.day(+m[1]);return}
+  const id=o.screens[h]?h:o.def;$(o.el).innerHTML=o.screens[id]();$$('[data-scr]').forEach(a=>a.setAttribute('aria-current',a.dataset.scr===id?'page':'false'));document.body.dataset.scr=id;if(o.after)o.after(id);if(!o.keepScroll)window.scrollTo(0,0)}}
+function goHash(v){if(location.hash==='#'+v)route();else location.hash=v}
+const daysWord=['','一','二','三','四','五','六','七','八','九','十','十一'][TRIP.days.length]||TRIP.days.length;
+const plan=()=>H.plan?`<p class="planned">${chip('待確認')} ${esc(H.plan)}</p>`:'';
+
+function hotelsInline(){return TRIP.stay.legs.map(l=>`<section class="hx"><h3>${esc(l.where)}<small>${esc(l.nights)}</small></h3>${l.hotels.map((h,i)=>`<details${i===0?' open':''}><summary><b>${esc(h.name)}</b>${chip(h.st||'備選')}</summary><dl>${h.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl><a href="${GM(h.map||h.name)}" target="_blank" rel="noopener">地圖</a></details>`).join('')}</section>`).join('')+(TRIP.stay.src?`<p class="hx-src">Google 評價：${esc(TRIP.stay.src)}，訂房前再看一次。</p>`:'')}
+
+/* 推薦店家與特產（TRIP.recs）：去哪吃、特產去哪買；每一家都連到 Google 地圖 */
+function recsHTML(){const R=TRIP.recs;if(!R)return '';
+ const it=x=>`<li><a href="${GM(x[4]||x[0])}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><i>${esc(x[1]||'')}</i></a><span>${esc(x[2])}</span>${x[3]?`<small>${esc(x[3])}</small>`:''}</li>`;
+ return `${R.intro?`<p class="rx-in">${esc(R.intro)}</p>`:''}${R.sets?`<h3>特色套餐</h3><section class="rx rx-set"><ul>${R.sets.map(it).join('')}</ul></section>`:''}${R.season?`<h3>季節限定</h3><section class="rx rx-season"><ul>${R.season.map(it).join('')}</ul></section>`:''}<h3>去哪吃</h3>${R.eat.map(g=>`<section class="rx"><h4>${esc(g[0])}</h4><ul>${g[1].map(it).join('')}</ul></section>`).join('')}
+ <h3>特產去哪買</h3><section class="rx rx-buy"><ul>${R.buy.map(it).join('')}</ul></section>${R.note?`<p class="rx-src">${esc(R.note)}</p>`:''}`}
+
+/* ---- 首頁（統整與介紹）：LAYOUT.ov 有設定的網站，打開先看這頁；「看行程」才進到原本的每日版面 ---- */
+function ovDays(){const t=new Date(TRIP.days[0].full+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+function ovHTML(){const O=LAYOUT.ov,T=TRIP,S=T.summary||{},H=T.home||{},W=T.weather,D=T.days,L=(T.stay&&T.stay.legs)||[],F=T.flights||{};
+ const left=ovDays(),last=D[D.length-1],dl=d=>/\//.test(d.dateLabel)?d.dateLabel:d.full.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');
+ const hero=O.hero?O.hero():`<p class="ov-eb">${esc(H.eyebrow||T.short||'')}</p><h1>${(H.h1||esc(T.short||'')).replace(/<span>(.{1,2})<\/span>/,' $1 ')}</h1>`;
+ const leg=L.map(l=>`<li><b>${esc(l.where||'')}</b><small>${esc((l.nights||'').replace(/NIGHTS?/,'晚').replace(/^(\d+) 晚/,'$1 晚'))}</small></li>`).join('<li class="ar" aria-hidden="true">→</li>');
+ const fl=F.out?`<p class="ov-fl"><b>${esc(F.out.from||'')} → ${esc(F.out.to||'')}</b>${esc(F.out.label||'')}${F.back?`　<b>${esc(F.back.from||'')} → ${esc(F.back.to||'')}</b>${esc(F.back.label||'')}`:''} ${chip('待確認')}</p>`:'';
+ const ul=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ return `<div class="ov-top">${backLink()}<b>${esc(O.name||T.short||'')}</b>${srchBtn('ov-s','⌕')}</div>
+ <header class="ov-hero">${hero}</header>
+ <section class="ov-cd"><p><b>${left>0?left:left===0?'今天':'已出發'}</b>${left>0?'<small>天後出發</small>':''}</p><div><span>${esc(dl(D[0]))} — ${esc(dl(last))}　${D.length} 天</span><span>${esc(T.who||'')}</span>${O.note?`<span>${esc(O.note)}</span>`:''}</div></section>
+ <section class="ov-in"><h2>${esc(O.title||'這一趟')}</h2><p class="ov-feel">${esc(S.feel||T.mainline||'')}</p>${O.intro?`<p>${esc(O.intro)}</p>`:''}</section>
+ ${L.length||fl?`<section class="ov-rt"><h2>住哪、怎麼去</h2>${L.length?`<ol>${leg}</ol>`:''}${T.stay&&T.stay.summary?`<p>${esc(T.stay.summary)}</p>`:''}${fl}</section>`:''}
+ <section class="ov-dy"><h2>${D.length} 天，一天一句</h2><ol>${D.map(d=>`<li><a href="#day${d.n}"><i>${d.n}</i><span><small>${esc(dl(d))}</small><b>${esc(d.theme)}</b></span></a></li>`).join('')}</ol></section>
+ ${O.wx!==false&&W?`<section class="ov-wx"><h2>${esc(W.title||'天氣')}</h2><div>${(W.nums||[]).map(n=>`<p><b>${esc(n[0])}</b><small>${esc(n[1])}</small></p>`).join('')}</div><p>${esc(W.intro||'')} ${chip('歷史參考')}</p>${W.wear?`<dl>${W.wear.map(w=>`<dt>${esc(w[0])}</dt><dd>${w[1].map(esc).join('、')}</dd>`).join('')}</dl>`:''}</section>`:''}
+ ${O.season&&O.season.length?`<section class="ov-ss"><h2>${esc(O.seasonTitle||'這時候在當地')}</h2><ul>${O.season.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}${x[2]?' '+chip(x[2]):''}</li>`).join('')}</ul></section>`:''}
+ ${S.best?`<section class="ov-tr"><h2>這趟的取捨</h2><div><h3>最值得期待</h3>${ul(S.best)}</div><div><h3>最容易累</h3>${ul(S.tiring)}</div>${S.firstCut?`<div><h3>來不及，先刪</h3><p>${esc(S.firstCut)}</p></div>`:''}</section>`:''}
+ <a class="ov-go" href="#trip">${esc(O.go||'看每天的行程')}</a>
+ ${O.links&&O.links.length?`<nav class="ov-more" aria-label="其他頁">${O.links.map(x=>x[0].startsWith('go:')?`<button data-go="${x[0].slice(3)}">${esc(x[1])}</button>`:`<a href="#${x[0]}">${esc(x[1])}</a>`).join('')}</nav>`:''}`}
+function ovShow(){if(LAYOUT.ovClose)LAYOUT.ovClose();if(typeof closeSheet==='function')closeSheet();let o=$('#ov');if(!o){o=document.createElement('main');o.id='ov';o.className='ov';document.body.insertBefore(o,$('#app').nextSibling)}o.innerHTML=ovHTML();o.hidden=false;$('#app').hidden=true;window.scrollTo(0,0)}
+function ovHide(){const o=$('#ov');if(o)o.hidden=true;$('#app').hidden=false}
+function ovLink(){const a=$('#app');if(!a)return;const m=a.querySelector('.mytrips');if(!m||m.parentElement.querySelector('.ov-tl,.ov-home'))return;
+ const t=[...m.parentElement.children].find(e=>e!==m&&/^(B|STRONG|H1|SPAN)$/.test(e.tagName)&&!e.querySelector('a,button')&&e.textContent.trim());
+ if(t){t.classList.add('ov-tl');t.setAttribute('role','link');t.tabIndex=0;t.setAttribute('aria-label','回到首頁：'+t.textContent.trim())}
+ else m.insertAdjacentHTML('afterend',`<a class="ov-home" href="#home">${esc(LAYOUT.ov.name||TRIP.short||'')}</a>`)}
+document.addEventListener('click',e=>{if(e.target.closest('.ov-tl')){location.hash='home'}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.ov-tl')){e.preventDefault();location.hash='home'}});
+
+/* 廣島→岡山（獨旅）：瀨戶內的早春。霧裡一層一層的島、海上的朱紅鳥居；下面是一條沿著海岸往東的路線，點一個地方看那一天 */
+const SPOT=[[1,'廣島',96,64,'l'],[2,'宮島',58,112,'b'],[3,'岡山',356,52,'r'],[4,'倉敷',312,78,'b'],[5,'尾道',228,96,'b'],[6,'回博多',22,40,'r']];
+function seto(){return `<svg class="ho-art" viewBox="0 0 390 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="hoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8DF"/><stop offset=".55" stop-color="#E9DCD3"/><stop offset="1" stop-color="#F3E3D6"/></linearGradient>
+<linearGradient id="hoSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4BF"/><stop offset="1" stop-color="#5C7C8E"/></linearGradient></defs>
+<rect width="390" height="520" fill="url(#hoSky)"/><circle cx="262" cy="232" r="34" fill="#F6C7A8" opacity=".9"/>
+<path d="M0 286 C40 270 70 262 110 270 C150 252 190 258 230 268 C270 250 320 256 390 272 V320 H0Z" fill="#B7C7CF"/>
+<path d="M0 304 C30 290 60 286 96 296 C120 280 160 282 186 298 L230 300 C262 284 300 290 330 302 C350 294 372 292 390 298 V340 H0Z" fill="#94AAB6"/>
+<path d="M-10 326 C30 300 70 298 104 320 C130 306 150 308 168 326Z M220 330 C250 304 300 300 340 318 C360 312 380 314 400 322 V340 H220Z" fill="#6F8796"/>
+<rect y="326" width="390" height="194" fill="url(#hoSea)"/>
+<g stroke="#E8EEF0" stroke-width="1.2" opacity=".55">${Array.from({length:14},(_,i)=>`<path d="M${(i*53)%390-20} ${346+i*12} h${40+(i*17)%50}"/>`).join('')}</g>
+<ellipse cx="262" cy="352" rx="26" ry="3" fill="#F6C7A8" opacity=".45"/><ellipse cx="262" cy="368" rx="16" ry="2" fill="#F6C7A8" opacity=".35"/><ellipse cx="262" cy="382" rx="9" ry="1.6" fill="#F6C7A8" opacity=".3"/>
+<g transform="translate(112 352)"><path d="M-46 0 C-20 6 20 6 46 0 L44 9 C20 14 -20 14 -44 9Z" fill="#DD4B2C"/><rect x="-38" y="16" width="76" height="7" fill="#DD4B2C"/>
+<rect x="-30" y="8" width="8" height="92" fill="#DD4B2C"/><rect x="22" y="8" width="8" height="92" fill="#DD4B2C"/><rect x="-4" y="23" width="8" height="12" fill="#DD4B2C"/>
+<path d="M-46 0 C-20 6 20 6 46 0 L46 -4 C20 2 -20 2 -46 -4Z" fill="#2A2A2A"/><path d="M-40 100 h20 M20 100 h20" stroke="#4F6B7B" stroke-width="3" opacity=".7"/></g>
+<g transform="translate(112 452) scale(1 -.5)" opacity=".28"><rect x="-30" y="8" width="8" height="92" fill="#DD4B2C"/><rect x="22" y="8" width="8" height="92" fill="#DD4B2C"/></g>
+<path d="M210 404 l16 -6 l16 6 h-32Z M214 404 h24 l-3 5 h-18Z" fill="#2E4756" opacity=".7"/>
+</svg>`}
+function coast(){let g=`<path d="M0 30 C40 26 70 44 96 56 C130 70 170 62 200 78 C230 92 260 74 290 70 C320 66 340 44 400 38" fill="none" stroke="#1E3442" stroke-width="1.4"/>
+ <path d="M0 22 C70 20 120 40 200 52 C260 60 320 40 400 30" fill="none" stroke="#DD4B2C" stroke-width="2.4" stroke-dasharray="1 0"/><text x="384" y="24" text-anchor="end" class="lab">山陽新幹線</text>
+ <path d="M40 200 C120 186 220 196 400 176" fill="none" stroke="#1E3442" stroke-width="1" opacity=".4"/><text x="300" y="206" class="lab">四國</text>
+ ${[[60,118,14,7],[90,140,10,5],[140,120,18,8],[180,140,12,6],[210,122,16,7],[250,140,22,9],[270,116,10,5],[300,136,14,6],[340,120,12,6],[120,160,20,7],[200,166,14,6],[290,160,18,6],[160,104,8,4],[240,112,8,4]].map(i=>`<ellipse cx="${i[0]}" cy="${i[1]}" rx="${i[2]}" ry="${i[3]}" class="isl"/>`).join('')}`;
+ SPOT.forEach(([n,name,x,y,a])=>{const dx=a==='l'?-14:a==='r'?14:0,dy=a==='b'?24:5;g+=`<g class="sp" data-pick="${n-1}" role="button" tabindex="0" aria-label="Day ${n} ${name}"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4}" class="n">${n}</text><text x="${x+dx}" y="${y+dy}" text-anchor="${a==='l'?'end':a==='r'?'start':'middle'}" class="nm">${name}</text></g>`});
+ return `<svg class="ho-map" viewBox="0 0 400 216" role="img" aria-label="沿瀨戶內海往東的路線">${g}</svg>`}
+function cal(){const days=[];for(let i=0;i<4;i++)days.push('');for(let d=1;d<=31;d++)days.push(d);
+ const note={5:'出發',6:'宮島',7:'岡山',8:'倉敷',9:'尾道',10:'回程',20:'春分',};
+ return `<div class="ho-cal" aria-label="2029 年 3 月"><b>2029 · 三月</b><div class="ho-wd">${'日一二三四五六'.split('').map(w=>`<span>${w}</span>`).join('')}</div><div class="ho-g">${days.map(d=>`<span class="${d>=5&&d<=10?'on':''}">${d}${note[d]?`<small>${note[d]}</small>`:''}</span>`).join('')}</div></div>`}
+const HOP=[['route','路線'],['march','出發'],['land','風土'],['eat','吃・買'],['solo','一個人']];
+function landHO(){
+ const C=[['廣島','安藝・備後','海上的嚴島神社、和平紀念公園，瀨戶內的島和柑橘。尾道在東邊，是坡道和貓的港町。',
+   [['牡蠣','全國產量約六成，三月還在季節'],['廣島燒','麵和高麗菜一層層疊起來'],['もみじ饅頭','宮島的楓葉形紅豆燒'],['瀨戶田檸檬','國產檸檬的大產地'],['尾道拉麵','醬油湯頭浮著背脂']],
+   [['宮島杓子','飯杓，宮島的老工藝'],['熊野筆','化妝刷、書法筆'],['帆布','尾道的帆布包'],['柑橘製品','檸檬醬、果汁']]],
+  ['岡山','備前・備中','「晴れの国」，晴天多、雨少。桃太郎的故鄉，後樂園與烏城，倉敷的白牆運河。',
+   [['ばらずし','鋪滿海鮮的祭典壽司'],['ままかり','醋漬小魚，配壽司'],['吉備糰子','桃太郎的糰子'],['デミカツ丼','岡山特有的炸豬排丼'],['白桃・麝香葡萄','產季在夏秋，三月吃加工品']],
+   [['倉敷帆布','厚實的帆布包'],['兒島牛仔','日本國產牛仔褲的起點'],['備前燒','不上釉的燒締陶器'],['mt 紙膠帶','倉敷出身的紙膠帶']]]];
+ return `<section class="ho-land"><h2>瀨戶內兩縣</h2>
+ <div class="ho-two">${C.map(c=>`<article><h3>${c[0]}<small>${c[1]}</small></h3><p>${c[2]}</p><h4>吃</h4><ul>${c[3].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul><h4>帶回家</h4><ul>${c[4].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></article>`).join('')}</div>
+</section>`}
+/* 一天的時間表直接攤開：分上午／下午／晚上三段；移動只寫成一行細字，餐點寫出第一個選擇 */
+function hoTT(d){const L=active(d).map(o=>o.s).filter(s=>mins(s.t)!=null);const G=[['上午',0,12*60],['下午',12*60,17*60+30],['晚上',17*60+30,99*60]];
+ return `<div class="ho-tt">${G.map(g=>{const R=L.filter(s=>{const m=mins(s.t);return m>=g[1]&&m<g[2]});if(!R.length)return '';
+  return `<section><h4>${g[0]}</h4><ol>${R.map(s=>{const mv=s.kind==='move';const nm=stopName(s);const meal=s.kind==='meal'&&s.meal&&s.meal[0]&&s.meal[0][0];
+   if(mv)return `<li class="mv"><time>${esc(s.t)}</time><span>${esc(nm)}${s.go?`　<small>${esc(String(s.go).split('|').join(' → '))}</small>`:''}${s.mv?`<small>（${esc(s.mv)}）</small>`:''}</span></li>`;
+   return `<li class="k-${s.kind||'sight'}"><time>${esc(s.t)}</time><div><b ${pid(s)?`data-place="${s.p}" role="button" tabindex="0"`:''}>${esc(meal?nm+'：'+s.meal[0][0]:nm)}</b>${meal&&s.meal[0][1]?`<small>${esc(s.meal[0][1])}</small>`:''}${s.a&&!meal?`<small>${esc(s.a)}</small>`:''}${s.stay?`<em>停留 ${esc(s.stay)}</em>`:''}</div></li>`}).join('')}</ol></section>`}).join('')}</div>`}
+function HODQ(d){return `<nav class="ho-dq" aria-label="切換天數">${TRIP.days.map(x=>`<button type="button" class="ho-dq-b" aria-current="${x.n===d.n?'true':'false'}" onclick="LAYOUT.openDay(${x.n})"><b>${x.n}</b><small>${esc(x.dateLabel.split('（')[0])}</small></button>`).join('')}</nav>`}
+const LAYOUT={
+  dayTop:d=>HODQ(d),
+ ov:{name:'瀨戶內',title:'瀨戶內，沿著海往東走',go:'看路線，點地名看那一天',
+  hero:()=>`<div class="ho-hero">${seto()}<h1>瀨戶內<br>一個人</h1><p class="ho-sub">廣島・宮島・岡山・倉敷・尾道<br>2029 年 3 月 12 日—17 日</p></div>`,
+  intro:'瀨戶內海被本州和四國圍住，浪小、雨少、島多。這趟從西邊的廣島走到東邊的岡山：前兩晚住廣島站，去宮島與和平紀念公園；後三晚住岡山站，去後樂園、倉敷的白牆運河和坡道港町尾道。',
+  seasonTitle:'三月上旬，這幾天有的',season:[['後樂園的梅林','三月上旬正開，Day 3 在梅林與草坪之間坐一個下午'],['宮島的牡蠣','產季到三月，Day 2 午餐在表參道吃現烤'],['倉敷雛めぐり','美觀地區的店家擺出女兒節人偶，近年約 2 月下旬到 3 月上旬，Day 4（3/15）可能是最後幾天','待確認'],['櫻花之前的淡季','平日人少；櫻花例年要到三月下旬'],['寺社與坡道','宮島、尾道千光寺的石階多，鞋底要防滑'],['天黑','日落約 18:05–18:10','歷史參考']],
+  links:[['march','出發'],['land','風土'],['eat','吃・買'],['solo','一個人']]},
+ hotelsInline:true,
+ words:{next:'接著',skip:'今天不去了'},
+ mount(){$('#app').innerHTML=`<nav class="ho-nav">${backLink()}<span>${HOP.map(x=>`<a href="#${x[0]}" data-p="${x[0]}">${x[1]}</a>`).join('')}</span><button data-search aria-label="搜尋">⌕</button></nav><main id="hoPg"></main>`;
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sp')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})},
+ page(k){const F=TRIP.flights,W=TRIP.weather,S=TRIP.summary;
+  if(k==='land')return landHO();
+  if(k==='march')return `<section class="ho-alm"><h2>出發的時候</h2>${cal()}
+   <h3 class="ho-h3">去程與回程</h3>
+   <div class="ho-fl"><div><span>去</span><b>3/12（一）桃園 → 福岡</b><small>${esc(F.out.ref)} ${chip('現有航線參考')}<br>博多站坐新幹線到廣島約 1 小時 5 分</small></div>
+   <div><span>回</span><b>3/17（六）福岡 → 桃園</b><small>${esc(F.back.ref)} ${chip('現有航線參考')}<br>岡山到博多新幹線約 2 小時，國際線航廈要再轉接駁</small></div></div></section>`;
+  if(k==='eat')return `<section class="ho-land ho-eat"><h2>一個人吃、一個人買</h2><p class="ho-li0">各地吃什麼在「風土」；這裡是具體的店，點店名開地圖。</p>${recsHTML()}<nav class="ho-more"><button data-go="food">每天每一餐的主選與備案</button></nav></section>`;
+  if(k==='solo')return `<section class="ho-solo"><h2>一個人走，留意的事</h2><p>兩間飯店都在車站旁，晚上不必走暗路，天黑前回到車站附近。宮島要先查 3/13 的潮汐，退潮才能走到鳥居下。雨天石階濕滑，就留在平地的美術館與商店街。一個人吃飯：廣島燒和尾道拉麵都有吧台座。</p>
+   <h3>候選飯店</h3>${hotelsInline()}
+   <nav class="ho-more"><button data-go="stay">為什麼住兩個車站</button><button data-go="transport">新幹線與路面電車</button><button data-go="food">每天吃哪裡</button><button data-go="notes">出發前清單</button></nav></section>`;
+  return `  <section class="ho-route"><h2>沿著海，往東走</h2><p>點地名看那一天。前兩晚住廣島站，後三晚住岡山站。</p>${coast()}<div id="hd"></div></section>`},
+ draw(){const el=$('#hd');if(!el)return;const d=TRIP.days[CUR];$$('.ho-map .sp').forEach(g=>g.classList.toggle('on',+g.dataset.pick===CUR));
+  el.innerHTML=`<article class="ho-d"><p class="ho-dd">${esc(d.dateLabel)}　${esc(SPOT[CUR][1])}</p><blockquote>${esc(d.slow||d.line)}</blockquote><h3>${esc(d.theme)}</h3>
+   ${hoTT(d)}
+   <button class="ho-adj" data-open="${d.n}">晚了、跳過、改雨天版</button>
+   <nav class="ho-step">${CUR>0?`<button data-pick="${CUR-1}">‹ ${esc(SPOT[CUR-1][1])}</button>`:'<span></span>'}${CUR<TRIP.days.length-1?`<button data-pick="${CUR+1}">${esc(SPOT[CUR+1][1])} ›</button>`:'<span></span>'}</nav></article>`},
+ route(h){const m=/^day(\d+)$/.exec(h);const k=HOP.some(x=>x[0]===h)?h:'route';if(m)CUR=+m[1]-1;
+  $('#hoPg').innerHTML=this.page(k);$$('.ho-nav a[data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===k?'page':'false'));document.body.dataset.p=k;
+  if(k==='route')this.draw();window.scrollTo(0,0);if(m)daySheet(+m[1])},
+ openDay(n){CUR=n-1;this.draw();daySheet(n)},onPick(){this.draw()},onState(){this.draw()},go(v){secSheet(v)}
+};
+
+if(LAYOUT.mount)LAYOUT.mount();route();
+</script>
+<!--mt-hd--><style>.mtj{position:sticky;z-index:24;display:flex;align-items:stretch;background:var(--j-bg,#fff);color:var(--j-fg,#222);border-bottom:var(--j-bd,1px solid rgba(0,0,0,.08));box-shadow:0 10px 14px -14px rgba(0,0,0,.45)}.mtj-s{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 8px;flex:1;min-width:0}.mtj-s::-webkit-scrollbar{display:none}.mtj-s button{flex:none;font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;padding:7px 12px;cursor:pointer;color:inherit;background:none;border:0}.mtj-a{display:none;flex:none;width:30px;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}.mtj.mtj-ov .mtj-a{display:grid;place-items:center}.mtj-a:disabled{opacity:.22;cursor:default}.mt-meta{font-style:normal;white-space:nowrap;flex:none}.ov-top{background:#F6F8F8!important;color:#1E3442!important;border-bottom:1px solid #C9D5DA;position:sticky;top:0;z-index:30}.ov-top::after,.ho-nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;pointer-events:none;background:radial-gradient(ellipse 12px 4px at 12px 0,#2C5873 60%,transparent 62%) 0 0/24px 6px repeat-x;opacity:.35}.ov-top b,.ho-nav .ov-home{font:800 19px "Shippori Mincho B1",serif!important;color:#1E3442!important;letter-spacing:.12em}.ov-top b::after,.ho-nav .ov-home::after{content:"一";display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;font:700 12px "Shippori Mincho B1",serif;color:#fff;background:#B8442E;border-radius:3px;vertical-align:2px;letter-spacing:0}.ov-top .ov-s{background:none!important;color:#2C5873!important;border:1.5px solid #2C5873!important;border-radius:4px!important}.ov-top a.mt-back,.ho-nav a.mt-back{color:#2C5873;border-right:1px solid #C9D5DA;opacity:1;font-family:"Shippori Mincho B1",serif}.ov-top .mt-meta{font:500 11.5px "Shippori Mincho B1",serif;color:#5E7380;margin-left:auto}.mtj{--j-bg:#F6F8F8;--j-fg:#1E3442;--j-bd:1px solid #C9D5DA}.mtj-s button{font-family:"Shippori Mincho B1",serif;border-bottom:2px solid transparent!important;border-radius:0}.mtj-s button.on{border-bottom-color:#2C5873!important;color:#2C5873}.ov-top{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important}.ov-top b{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.ov-top [data-search]{flex:none!important;white-space:nowrap!important}</style><script>window.__MTHD={"meta": "一人旅 · 3 月", "metaIn": ".ov-top"};(function(){var C=window.__MTHD||{};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function vis(e){if(!e||e.offsetParent===null&&getComputedStyle(e).position!=='fixed')return false;var r=e.getBoundingClientRect();return r.height>0&&r.width>0}function hdr(){var c=[].slice.call(document.querySelectorAll('header,nav,div')).filter(function(e){if(e.classList.contains('mtj'))return false;var cs=getComputedStyle(e);if(!(cs.position==='sticky'||cs.position==='fixed'))return false;var r=e.getBoundingClientRect();return vis(e)&&r.top<=1&&r.height<=140&&r.width>innerWidth*.8});return c[0]||null}var M={'住哪、怎麼去':'住與交通','這趟的取捨':'取捨','簡單介紹':'介紹','注意事項':'注意','出發前想查的':'章節','翻到想看的章節':'章節','旅程地圖':'地圖','這次的海岸線':'地圖','路線圖':'地圖','一個人的三條規則':'三條規則','四天，一天一句':'每天'};function lab(t){t=t.replace(/\s+/g,' ').trim();if(C.map&&C.map[t])return C.map[t];if(M[t])return M[t];if(/天，一天一句$/.test(t))return '每天';t=t.split(/[，,：:]/)[0];return t.length>7?t.slice(0,7):t}/* 頁首的小資訊（日期、期數） */function meta(){if(!C.meta)return;[].slice.call(document.querySelectorAll(C.metaIn||'header')).forEach(function(h){if(!vis(h)||h.querySelector('.mt-meta'))return;var s=document.createElement('i');s.className='mt-meta';s.textContent=C.meta;var b=h.querySelector('[data-search]');if(b&&b.parentNode===h)h.insertBefore(s,b);else h.appendChild(s)})}/* 長頁面的跳段列：只在這個畫面沒有其他固定列時出現 */var bar=null,H=[],sig='',hh=0,ticking=false;function off(){return hh+(bar?bar.offsetHeight:0)+8}function build(){if(bar){bar.remove();bar=null}H=[]; var hs=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return vis(h)&&!h.closest('#sheet,.sheet,.srch,[role=dialog],.mtj')}); if(hs.length<3||document.documentElement.scrollHeight<innerHeight*2)return; var h=hdr();var oth=[].slice.call(document.querySelectorAll('body *')).filter(function(e){if(h&&(e===h||h.contains(e)))return false;if(e.closest('#sheet,.sheet,.srch'))return false;return getComputedStyle(e).position==='sticky'&&vis(e)&&e.getBoundingClientRect().height<130}); if(oth.length)return; H=hs;hh=h?h.getBoundingClientRect().height:0; bar=document.createElement('nav');bar.className='mtj';bar.setAttribute('aria-label','跳到段落'); bar.innerHTML='<button type="button" class="mtj-a mtj-l" aria-label="往左">‹</button><div class="mtj-s">'+hs.map(function(x,i){return '<button type="button" data-j="'+i+'"><span>'+esc(lab(x.textContent))+'</span></button>'}).join('')+'</div><button type="button" class="mtj-a mtj-r" aria-label="往右">›</button>'; if(h){h.parentNode.insertBefore(bar,h.nextSibling)}else{var r=[].slice.call(document.querySelectorAll('#ov,#app,main')).filter(vis)[0]||document.body;r.insertBefore(bar,r.firstChild)} bar.style.top=hh+'px'; var s=bar.querySelector('.mtj-s'); bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();  if(b.classList.contains('mtj-a')){s.scrollBy({left:(b.classList.contains('mtj-l')?-1:1)*s.clientWidth*.7,behavior:'smooth'});return}  var t=H[+b.getAttribute('data-j')];if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off(),behavior:'smooth'})}); s.addEventListener('scroll',arrows,{passive:true});arrows();spy()}function arrows(){if(!bar)return;var s=bar.querySelector('.mtj-s');var o=s.scrollWidth>s.clientWidth+2;bar.classList.toggle('mtj-ov',o);bar.querySelector('.mtj-l').disabled=!o||s.scrollLeft<4;bar.querySelector('.mtj-r').disabled=!o||s.scrollLeft+s.clientWidth>=s.scrollWidth-4}function spy(){if(!bar)return;var k=0,y=off()+6;H.forEach(function(h,i){if(h.getBoundingClientRect().top<=y)k=i}); if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1; [].forEach.call(bar.querySelectorAll('[data-j]'),function(b,i){var on=i===k;if(b.classList.contains('on')!==on){b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','true');var s=bar.querySelector('.mtj-s');var l=b.offsetLeft-(s.clientWidth-b.offsetWidth)/2;s.scrollTo({left:l,behavior:'smooth'})}else b.removeAttribute('aria-current')}})}function check(){meta();var hs=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return vis(h)&&!h.closest('#sheet,.sheet,.srch,[role=dialog],.mtj')});var g=hs.map(function(h){return h.textContent}).join('|')+'#'+location.hash;if(g!==sig||(bar&&!bar.isConnected)){sig=g;build()}}function later(t){setTimeout(check,t)}addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;spy()})},{passive:true});addEventListener('resize',function(){sig='';later(100)});addEventListener('hashchange',function(){later(150);later(600)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mtj'))return;later(300)},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){later(200);later(900)});else{later(200);later(900)}})();</script><!--/mt-hd--><!--mt-an--><style>@media (prefers-reduced-motion:no-preference){@keyframes mtSway{0%,100%{transform:rotate(-1.8deg) skewX(1.4deg)}50%{transform:rotate(1.8deg) skewX(-1.4deg)}}@keyframes mtTw{0%,100%{transform:scale(.55);opacity:.5}50%{transform:scale(1.5);opacity:1}}@keyframes mtTwL{0%,100%{transform:scale(.82)}50%{transform:scale(1.18)}}@keyframes mtOp{0%,100%{opacity:1}50%{opacity:.3}}@keyframes mtGl{0%,100%{opacity:1}50%{opacity:.8}}@keyframes mtBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes mtWave{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}@keyframes mtBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}@keyframes mtDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,7px)}}@keyframes mtSpin{to{transform:rotate(360deg)}}@keyframes mtCloud{from{transform:translateX(-90px)}to{transform:translateX(440px)}}@keyframes mtFall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(-50px,330px) rotate(330deg);opacity:0}}@keyframes mtRock{0%,100%{transform:rotate(-.7deg) translateY(0)}50%{transform:rotate(.7deg) translateY(-2px)}}@keyframes mtSmoke{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:.7}100%{transform:translate(-26px,-30px) scale(1.8);opacity:0}}@keyframes mtSail{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(0,-60px) rotate(3deg)}}@keyframes mtFerry{0%,100%{transform:translate(0,0)}25%{transform:translate(18px,-2px)}50%{transform:translate(36px,0)}75%{transform:translate(18px,-2px)}}@keyframes mtSwing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}.ho-art>g[stroke="#E8EEF0"]{animation:mtWave 8s ease-in-out infinite}.ho-art>ellipse{animation:mtOp 3.6s ease-in-out infinite}.ho-art>ellipse:nth-of-type(2){animation-delay:-1.2s}.ho-art>circle{transform-box:fill-box;transform-origin:center; animation:mtBreath 8s ease-in-out infinite}.ho-art>path[fill="#2E4756"]{transform-box:fill-box;transform-origin:center bottom;animation:mtBob 4.5s ease-in-out infinite}}</style><!--/mt-an--><!--mt-mapan--><style>@media (prefers-reduced-motion:no-preference){@keyframes mtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}@keyframes mtDashF{to{stroke-dashoffset:-16}}@keyframes mtSwayB{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}.msvg .ml.hl{stroke-dasharray:10 6;animation:mtDashF 1.4s linear infinite}.msvg .mn.base>circle,svg g.home>:first-child{transform-box:fill-box;transform-origin:center;animation:mtPulse 2.8s ease-in-out infinite}.msvg .mn.hl:not(.base)>circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3.6s ease-in-out infinite}.sd-arc .pt circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3s ease-in-out infinite}.sd-arc .pt:nth-of-type(2n) circle{animation-delay:-1s}.sd-arc .pt:nth-of-type(3n) circle{animation-delay:-2s}.ms-chart .leg{stroke-dasharray:8 8;animation:mtDashF 1.8s linear infinite}.ms-chart .pt circle{transform-box:fill-box;transform-origin:center;animation:mtPulse 3.2s ease-in-out infinite}.ms-chart .pt:nth-of-type(2n) circle{animation-delay:-1.4s}.ms-chart .rose path{transform-box:fill-box;transform-origin:center;animation:mtNeedle 5s ease-in-out infinite}@keyframes mtNeedle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}.pq-scn>:not(rect):not(:nth-child(2)){transform-box:fill-box;transform-origin:50% 100%;animation:mtSwayB 5s ease-in-out infinite}}</style><script>(function(){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function run(){[].forEach.call(document.querySelectorAll('svg[class*="map"],svg.mb-svg,svg.sd-arc'),function(s){[].forEach.call(s.querySelectorAll('polyline,path,line'),function(e){if(e.__mtd||!e.animate)return;var d=e.getAttribute('stroke-dasharray')||getComputedStyle(e).strokeDasharray;if(!d||d==='none')return;var a=d.split(/[ ,]+/).map(parseFloat).filter(function(x){return x>0});if(!a.length)return;var per=a.reduce(function(t,x){return t+x},0)*(a.length%2?2:1);e.__mtd=1;e.animate([{strokeDashoffset:0},{strokeDashoffset:-per}],{duration:per*110,iterations:Infinity})})})}var t=0;function soon(){clearTimeout(t);t=setTimeout(run,150)}run();new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true})})();</script><!--/mt-mapan--><!--mt-back--><style>a[href="my-portal-999.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){if(e.classList.contains("mt-back"))return false;var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){var r=e.getBoundingClientRect();return r.top<=1&&r.height>0});return hd[0]||null}var PIN={position:"absolute",top:"10px",left:"10px",zIndex:"60",background:"rgba(30,30,30,.82)",color:"#fff",borderRadius:"999px",padding:"6px 11px",minHeight:"0",border:"0",opacity:"1"};function style(a,pin){for(var k in PIN)a.style[k]=pin?PIN[k]:"";if(pin)a.setAttribute("data-pin","1");else a.removeAttribute("data-pin")}function hidden(a){return !a.isConnected||a.offsetParent===null&&getComputedStyle(a).position!=="fixed"||a.getBoundingClientRect().width===0}function place(){if(!document.documentElement.classList.contains("mt-owner"))return;var a=document.querySelector("a.mt-back"); if(a&&!hidden(a)&&!a.hasAttribute("data-pin"))return;var h=header(); if(a&&!h&&!hidden(a))return; if(!a){a=document.createElement("a");a.className="mt-back";a.href="my-portal-999.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行"} if(!h){style(a,true);if(a.parentElement!==document.body)document.body.insertBefore(a,document.body.firstChild);return} var inner=h;var f=h.firstElementChild;if(f&&f!==a){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f} if(inner.firstElementChild!==a)inner.insertBefore(a,inner.firstChild);style(a,!/flex|grid/.test(getComputedStyle(inner).display))}function later(t){setTimeout(place,t)}function on(){document.documentElement.classList.add("mt-owner");place();later(300);later(1000);addEventListener("hashchange",function(){later(80);later(400)});document.addEventListener("click",function(){later(150)},true)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back--><!--gn--><style>#gn-b{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;z-index:99998;padding:7px 13px;border-radius:999px;border:0;background:#2F5D50;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}#gn-s{position:fixed;left:0;right:0;bottom:0;max-height:74vh;overflow:auto;z-index:99999;background:#fff;color:#222;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:14px 16px calc(22px + env(safe-area-inset-bottom));font:14px/1.6 system-ui,sans-serif;display:none;box-sizing:border-box}#gn-s.on{display:block}#gn-s h3{margin:0 0 10px;font-size:16px}#gn-s .gn-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#gn-s .gn-t button{padding:9px 6px;border:1px solid #cfd8d4;border-radius:10px;background:#f5f8f6;font:600 13px system-ui;cursor:pointer}#gn-s .gn-t button[aria-pressed=true]{background:#2F5D50;color:#fff;border-color:#2F5D50}#gn-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}#gn-l li{margin:0;padding:11px 13px;border-radius:10px;background:#f5f8f6;border-left:4px solid #2F5D50;width:100%;box-sizing:border-box}#gn-l li b{display:block;font-size:14px;margin-bottom:2px}#gn-l li span{display:block;color:#444}#gn-x{float:right;border:0;background:none;font-size:18px;cursor:pointer;padding:0 2px}</style><button id="gn-b" type="button">注意事項</button><div id="gn-s" role="dialog" aria-label="注意事項"><button id="gn-x" type="button" aria-label="關閉">✕</button><h3>注意事項</h3><div class="gn-t"><button type="button" data-k="n" aria-pressed="true">常識注意事項</button><button type="button" data-k="e" aria-pressed="false">當時的特色活動</button></div><ul id="gn-l"></ul></div><script type="application/json" id="gn-d">{"n": [["天氣", "3 月早晚仍涼，白天回暖，帶可以穿脫的外套。"], ["交通", "宮島渡輪有時刻，回程別趕太晚。"], ["禮儀", "宮島神社與和平公園請保持安靜，不踩草地。"], ["IC 卡", "ICOCA 與 Suica 在區域內是否通用，出發前確認（待確認）。"], ["牡蠣", "宮島與廣島的牡蠣料理，供應季節與店家以現場為準。"]], "e": [["岡山後樂園梅花", "約 2 月中至 3 月初（待確認）。"], ["廣島櫻花", "約 3 月底至 4 月初，這趟可能還沒開（待確認）。"], ["宮島春季活動", "年度不一（待確認）。"]]}</script><script>(function(){var d=JSON.parse(document.getElementById("gn-d").textContent),S=document.getElementById("gn-s"),L=document.getElementById("gn-l"),cur="n";function render(){L.textContent="";d[cur].forEach(function(t){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=t[0];s.textContent=t[1];li.appendChild(b);li.appendChild(s);L.appendChild(li)});S.querySelectorAll("[data-k]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===cur)})}document.getElementById("gn-b").onclick=function(){S.classList.add("on");render()};document.getElementById("gn-x").onclick=function(){S.classList.remove("on")};S.querySelectorAll("[data-k]").forEach(function(x){x.onclick=function(){cur=x.dataset.k;render()}})})()</script><!--/gn-->
+
+
+
+
+
+<script id="mp-cfg">window.MPF_NAV=".ho-nav"</script><!--mp-fix--><style id="mpf-css">
+.mtj{display:none!important}
+#gn-b,#gn-s{display:none!important}
+.gn-in{margin:12px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(255,255,255,.9);color:#262b31;font:14px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.gn-in summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;font-weight:700;cursor:pointer}
+.gn-in summary::-webkit-details-marker{display:none}
+.gn-in summary small{font-weight:500;color:#6b7178;flex:1;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn-in summary::after{content:"＋";color:#6b7178}
+.gn-in[open] summary::after{content:"－"}
+.gn-in .gn-tabs{display:flex;gap:6px;padding:0 14px 6px;flex-wrap:wrap}
+.gn-in .gn-tabs button{border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.gn-in .gn-tabs button[aria-pressed=true]{background:#262b31;color:#fff;border-color:#262b31}
+.gn-in ul{margin:0;padding:0 14px 12px 30px}
+.gn-in li{margin:6px 0}
+.gn-in li b{display:block}
+[data-mpf-row]{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;scrollbar-width:none}
+[data-mpf-row]>*{flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0 2px!important;white-space:nowrap}
+.mpo-nav-on{position:fixed!important;left:0;right:0;bottom:0;z-index:70}
+</style><script id="mpf-js">
+(function(){
+/* 1. 注意事項：拿掉浮動按鈕，內容改成可展開的一行，放在頁面內 */
+var gd=document.getElementById('gn-d');var GN=null;try{GN=gd?JSON.parse(gd.textContent):null}catch(e){}
+var LAB={n:'注意',t:'交通',m:'錢',w:'天氣',s:'安全',h:'健康',e:'緊急',c:'文化'};
+window.MPF_GN=function(open){if(!GN)return '';var ks=Object.keys(GN);var first=(GN[ks[0]]&&GN[ks[0]][0])?GN[ks[0]][0][0]:'';
+ return '<details class="gn-in"'+(open?' open':'')+'><summary>注意事項<small>'+first.replace(/[<>&]/g,'')+'…</small></summary>'+(ks.length>1?'<div class="gn-tabs">'+ks.map(function(k,i){return '<button type="button" data-gnk="'+k+'" aria-pressed="'+(i===0)+'">'+(LAB[k]||k)+'</button>'}).join('')+'</div>':'')+'<ul data-gnl>'+li(ks[0])+'</ul></details>'};
+function li(k){return (GN[k]||[]).map(function(t){return '<li><b>'+esc2(t[0])+'</b>'+esc2(t[1])+'</li>'}).join('')}
+function esc2(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-gnk]');if(!b)return;var d=b.closest('.gn-in');[].forEach.call(d.querySelectorAll('[data-gnk]'),function(x){x.setAttribute('aria-pressed',x===b)});d.querySelector('[data-gnl]').innerHTML=li(b.dataset.gnk)});
+function host(){if(window.MP_SHELL)return null;var ov=document.getElementById('ov');if(ov&&!ov.hidden)return ov;var app=document.getElementById('app')||document.querySelector('main')||document.body;return app}
+function placeGN(){if(!GN||window.MP_SHELL)return;var h=host();if(!h||h.querySelector('.gn-in'))return;var w=document.createElement('div');w.innerHTML=MPF_GN(false);var el=w.firstChild;
+ var h2=h.querySelector('h2');var at=h2;while(at&&at.parentNode!==h&&at.parentNode!==h.querySelector('main'))at=at.parentNode;if(at&&h2){at.insertAdjacentElement('beforebegin',el)}else{var f=h.firstElementChild;if(f)f.insertAdjacentElement('afterend',el);else h.appendChild(el)}}
+/* 2. 總覽（ov）頁也看得到同一條分頁導覽，並在導覽裡加「總覽」 */
+var NAV=window.MPF_NAV;
+function navFix(){if(!NAV)return;var app=document.getElementById('app'),ov=document.getElementById('ov');var n=app&&app.querySelector(NAV);if(!n)return;
+ if(!n.querySelector('[data-mpf-home]')){var f=[].filter.call(n.querySelectorAll('a,button'),function(a){return !/我的旅行|⌕|搜尋/.test(a.textContent)})[0];if(f){var c=f.cloneNode(false);c.setAttribute('data-mpf-home','');c.removeAttribute('data-p');c.removeAttribute('aria-current');c.classList.remove('on');if(c.tagName==='A')c.setAttribute('href','#home');else c.addEventListener('click',function(){location.hash='home'});c.textContent='總覽';f.parentNode.insertBefore(c,f);f.parentNode.setAttribute('data-mpf-row','')}}
+ if(ov&&!ov.hidden&&!ov.querySelector('.mpf-ovnav')){var k=n.cloneNode(true);k.classList.add('mpf-ovnav');[].forEach.call(k.querySelectorAll('a,button'),function(a){a.removeAttribute('aria-current');a.classList.remove('on');if(a.hasAttribute('data-mpf-home')){a.setAttribute('aria-current','page');a.classList.add('on')}else if(a.tagName==='BUTTON'){var orig=null;}});
+  var cs=getComputedStyle(n);if(cs.position==='fixed'){ov.appendChild(k)}else{ov.insertAdjacentElement('afterbegin',k)}}}
+function tick(){placeGN();navFix()}
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});setTimeout(tick,300);addEventListener('hashchange',function(){setTimeout(tick,60)});
+})();
+</script><!--/mp-fix-->
+
+</body></html>
