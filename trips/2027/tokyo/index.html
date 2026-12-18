@@ -24,8 +24,6 @@ button{font:inherit;color:inherit}
 /* top bar: station-sign style */
 .bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#F2F4EF}
 .bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:52px}
-.mt-back{display:none;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:0 10px 0 0;margin-right:2px;border-right:1px solid rgba(255,255,255,.35);opacity:.9}
-html.mt-owner .mt-back{display:inline-flex}
 .logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;white-space:nowrap}
 .logo b{font:600 22px/1 var(--num);letter-spacing:.06em}
 .logo span{font-size:12px;opacity:.7}
@@ -371,7 +369,6 @@ th{color:var(--mute)}tr.tot td{border-bottom-color:var(--ink)}
 <body>
 <header class="bar">
   <div class="bar-in">
-    <a class="mt-back" href="../../../index.html" aria-label="回到我的旅行">‹ 我的旅行</a>
     <a class="logo" href="#home"><b>TOKYO</b><span>2027.05</span></a>
   </div>
   <nav class="tabs" aria-label="頁面">
