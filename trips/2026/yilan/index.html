@@ -513,7 +513,7 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
     </div>
     <div class="cal-info">
       <div class="cal-time" id="cd-t">00<small>時</small> 00<small>分</small> 00<small>秒</small></div>
-      <div class="cal-msg" id="cd-msg">12/24 早上 9:00 從新竹新埔出發</div>
+      <div class="cal-msg" id="cd-msg">12/24 中午 12:00 從科大一路托嬰接寶寶出發</div>
       <div class="yiji">
         <div class="y"><em>宜</em>泡湯、吃鴨、逛夜市</div>
         <div class="j"><em>忌</em>遲到、空腹出門</div>
@@ -731,7 +731,7 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
   const $ = id => document.getElementById(id);
 
   /* ===== 撕日曆倒數 ===== */
-  const start = new Date('2026-12-24T09:00:00+08:00').getTime();
+  const start = new Date('2026-12-24T12:00:00+08:00').getTime();
   const end   = new Date('2026-12-26T23:59:59+08:00').getTime();
   const p2 = n => String(n).padStart(2,'0');
   function tick(){
@@ -1231,7 +1231,7 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
       html = `<p class="n-title">明天就出發了！</p>`
         + (pend.length
           ? `<p>睡前再檢查一次要帶的東西，還有 ${pend.length} 項沒勾：</p><ul>${pend.slice(0,6).map(x=>`<li>${esc(x.t)}</li>`).join('')}${pend.length>6?`<li class="more">⋯還有 ${pend.length-6} 項</li>`:''}</ul>`
-          : `<p>個人物品和寶寶用品都勾完了，明天早上 9:00 新埔出發，早點休息！</p>`)
+          : `<p>個人物品和寶寶用品都勾完了，明天中午 12:00 到科大一路托嬰接寶寶出發，早點休息！</p>`)
         + `<div class="n-btns"><button type="button" data-go="todo">打開待辦清單</button></div>`;
     } else if(now >= start && now <= end){
       const di = Math.min(2, Math.max(0, Math.floor((now - new Date('2026-12-24T00:00:00+08:00').getTime())/864e5)));
