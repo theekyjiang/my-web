@@ -400,7 +400,7 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
 
 <nav class="nav" aria-label="主選單">
   <div class="nav-in">
-    <script>(function(){var n=0;function go(){var c=window.claude;if(!c||!c.use){if(n++<40)return setTimeout(go,150);return}c.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())document.querySelectorAll("a.mt-back").forEach(function(a){a.style.display="inline-flex"})}).catch(function(){})}go()})()</script><a class="logo" href="#home"><i aria-hidden="true"><span>遊</span></i>宜蘭行</a>
+    <a class="mt-back" data-b="1" href="../../../index.html" aria-label="回到我的旅行" style="display:inline-flex;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8">‹ 我的旅行</a><script>(function(){var n=0;function go(){var c=window.claude;if(!c||!c.use){if(n++<40)return setTimeout(go,150);return}c.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())document.querySelectorAll("a.mt-back").forEach(function(a){a.style.display="inline-flex"})}).catch(function(){})}go()})()</script><a class="logo" href="#home"><i aria-hidden="true"><span>遊</span></i>宜蘭行</a>
     <a class="pill" href="#home">首頁</a>
     <a class="pill" href="#plan">行程</a>
     <a class="pill" href="#todo">待辦</a>
@@ -762,43 +762,30 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
 
   /* ===== 行程資料（依 PDF） ===== */
   const days = [
-    { d:'12/24', w:'四', route:'新埔 → 礁溪', title:'新竹出發，一路玩到礁溪', sub:'服務區 → 蘭陽博物館 → 午餐 → 甜點 → 入住 → 下午二選一',
+    { d:'12/24', w:'四', route:'竹北 → 礁溪', title:'新竹出發，一路玩到礁溪', sub:'接寶寶 → 服務區 → 寄放行李 → 入住 → 甜點 → 下午二選一',
       items:[
-        {t:'09:00', name:'清新福田（新竹新埔）出發', type:'集合', stay:'出發', desc:'兩台車走國道 3 號接國道 5 號往宜蘭，用 LINE 群組保持聯絡。', cost:null},
-        {move:'開車', dur:'約 55 分（國 3 → 國 5）'},
-        {t:'09:55', name:'國道 5 號 石碇服務區', type:'休息', stay:'20 分', desc:'進雪山隧道前最後一個服務區，兩台車在這裡會合，設有哺乳室與親子廁所。', park:'服務區停車場，車位多', cost:null},
-        {move:'開車', dur:'約 35 分（過雪隧，頭城下）'},
-        {t:'10:50', name:'蘭陽博物館', type:'景點', must:true, stay:'1.5 小時', desc:'烏石港旁的單面山造型建築，展出宜蘭從山到海的自然與人文；「兒童考古探索廳」可以玩沙、看模型。', tip:'09:00–17:00，<b>週三休館</b>（12/24 週四開放）。', park:'博物館停車場', cost:[100,100], note:'大人全票預估；寶寶免費'},
+        {t:'12:00', name:'科大一路托嬰：接寶寶、行李', type:'集合', stay:'15 分', desc:'高雄出發的車 12:00 到科大一路托嬰接寶寶和行李，接著走國道 3 號接國道 5 號往宜蘭。', tip:'備註：另一台車出發前先把行李和寶寶送到托嬰，再去台北開會，結束後自行前往礁溪，行程不用等他。', cost:null},
+        {move:'開車', dur:'約 1 小時（國 3 → 國 5）'},
+        {t:'13:15', name:'國道 5 號 石碇服務區', type:'休息', stay:'20 分', desc:'進雪山隧道前最後一個服務區，設有哺乳室與親子廁所，先幫寶寶換尿布、上廁所再過雪隧。', park:'服務區停車場，車位多', cost:null},
+        {move:'開車', dur:'約 35 分（過雪隧，礁溪下；平安夜下午可能塞車）'},
+        {t:'14:10', name:'飯店停車・寄放行李', type:'住宿', stay:'約 50 分', desc:'車停進地下停車場、寄放行李，在大廳休息等 15:00 入住。', park:'飯店地下停車場，住客免費（進場取票，離開前櫃檯蓋章）', cost:null},
+        {t:'15:00', name:'飯店入住', type:'住宿', stay:'約 20 分', desc:'15:00 辦入住，放好東西再走路去吃甜點。', cost:null},
         {dyn:'to'},
-        {t:'12:35', name:'午餐', type:'美食', stay:'1 小時 10 分', meal:true,
-          opts:[
-            {n:'WooS Bar', r:'4.9・846 則', c:[250,400], d:'頭城在地小店，手工粗麵牛肉麵、咖哩飯、蛤蜊湯，家常風味。', a:'頭城鎮文化路 205 巷 38-1 號', h:'11:30–15:00、17:00–21:00，週一休', p:'$250～400', go:'', to:['開車','約 7 分（頭城市區）',7], from:['開車','約 15 分，回飯店停車',15], baby:'可點白飯，牛肉麵湯有調味，建議自備副食品。'},
-            {n:'蟹老闆活海鮮', r:'4.8・15,037 則', c:[400,600], d:'烏石港人氣活海鮮熱炒，現撈現煮；點熱炒小盤，人均可控制在 $600 內。', a:'頭城鎮烏石港路 67 號', h:'10:30–20:30', p:'$400～600', go:'', to:['開車','約 5 分（烏石港）',5], from:['開車','約 20 分，回飯店停車',20], baby:'可點清蒸魚、燙青菜（請店家不加醬），白飯配魚肉。'},
-            {n:'極喀食堂', r:'4.8・1,181 則', c:[250,450], d:'頭城老街附近的台式熱炒，蛤蜊湯、清蒸魚、蝦仁炒蛋都受好評。', a:'頭城鎮青雲路三段 145 號', h:'11:00–14:00、17:00–21:00，週三休', p:'$250～450', go:'', to:['開車','約 5 分（頭城市區）',5], from:['開車','約 15 分，回飯店停車',15], baby:'可點清蒸魚、蝦仁炒蛋（請少調味），白飯配魚肉。'},
-            {n:'伍参港．熱炒．定食', r:'4.6・2,403 則', c:[400,600], d:'外澳沙灘旁的海鮮定食，烤魚、蝦餅、櫻花蝦炒飯，附小菜、湯、水果和甜點。', a:'頭城鎮濱海路二段 70 號（外澳）', h:'11:30–16:00、17:30–19:50，週二、三休', p:'$400～600', go:'', to:['開車','約 8 分（外澳）',8], from:['開車','約 20 分，回飯店停車',20], baby:'可點烤魚取魚肉，配白飯；吃完可以到外澳沙灘走走。'},
-            {n:'鼎福小館', r:'4.3・228 則', c:[200,350], d:'頭城在地台式小館，白斬雞、炒飯、清蒸魚，價格實惠。', a:'頭城鎮青雲路三段 202 號', h:'11:00–14:00、17:00–21:00，週二休', p:'$200～350', go:'', to:['開車','約 5 分（頭城市區）',5], from:['開車','約 15 分，回飯店停車',15], baby:'白斬雞取雞胸去皮剝碎、配白飯，最適合原型無調味。'},
-          ]},
-        {dyn:'from'},
-        {t:'14:00', name:'飯店停車・寄放行李', type:'住宿', stay:'10 分', desc:'兩台車停進地下停車場，走路去吃甜點。', park:'飯店地下停車場，住客免費（進場取票，離開前櫃檯蓋章）', cost:null},
-        {dyn:'to'},
-        {t:'14:20', name:'甜點・小吃', type:'美食', stay:'40 分', meal:true,
+        {t:'15:35', name:'甜點・小吃', type:'美食', stay:'30 分', meal:true,
           opts:[
             {n:'慕嶼商行 焦糖布丁專門店', r:'4.5・592 則', c:[100,200], d:'湯圍溝附近巷弄裡的文青布丁店，多種口味手工布丁。從中山路二段小巷進入。', a:'中山路二段 117-1 號', h:'12:00–18:00，週一～三休', p:'$100～200', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'布丁含糖，1 歲寶寶不吃；可帶寶寶自己的點心。'},
             {n:'古早味豆花', r:'4.6・491 則', c:[50,100], d:'傳統豆花，就在慕嶼商行附近。', a:'中山路二段 113 號', h:'07:00–18:30', p:'$50～100', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'豆花糖水有糖，寶寶可吃少量原味豆花（不加糖水）。'},
             {n:'礁溪卜肉糕渣', r:'4.5・86 則', c:[100,100], d:'宜蘭特色小吃糕渣（外酥內滑的高湯凍）和卜肉，下午兩點開賣。', a:'德陽街 8 號', h:'14:00–21:00，週二休', p:'$100', go:'', to:['步行','約 11 分',11], from:['步行','約 11 分走回飯店',11], baby:'油炸、有調味，寶寶不吃。'},
-            {n:'柯氏蔥油餅', r:'4.2・19,319 則', c:[50,100], d:'民國 59 年創立的老店，現點現做，常排隊。', a:'礁溪路四段 128 號', h:'09:00–18:00，週三休', p:'$45～50／個', go:'', to:['步行','約 23 分',23], from:['步行','約 23 分走回飯店',23], baby:'油炸、有調味，寶寶不吃。'},
-            {n:'吳記花生捲冰淇淋', r:'4.5・2,623 則', c:[50,100], d:'柯氏蔥油餅隔壁，現刨花生糖粉包冰淇淋。', a:'礁溪路四段 128 號', h:'10:30–18:00，週二休', p:'$50～100', go:'', to:['步行','約 23 分',23], from:['步行','約 23 分走回飯店',23], baby:'含糖，寶寶不吃。'},
           ]},
         {dyn:'from'},
-        {t:'15:10', name:'飯店入住・寶寶午睡', type:'住宿', stay:'約 50 分', desc:'15:00 辦入住。', cost:null},
         {sw:'d1pm', title:'下午到晚上，二選一', choices:{
           A:{label:'空ㄟ農場看夕陽', sub:'開車 6 分', desc:'到礁溪半山腰看龜山島夕陽和礁溪夜景，晚餐可以直接在山上吃窯烤披薩。'},
           B:{label:'礁溪走走看聖誕燈', sub:'不用開車', desc:'車留在飯店，走路去溫泉公園泡腳，晚餐後看湯圍溝的聖誕燈飾。'}}},
         {v:'A', move:'開車', dur:'約 6 分'},
-        {v:'A', t:'16:00', name:'空ㄟ農場（看夕陽）', type:'景點', must:true, stay:'1 小時 20 分', desc:'礁溪半山腰的景觀餐廳，遠眺龜山島與蘭陽平原；12 月約 17:10 日落，接著看礁溪夜景。', shuttle:true,
-          tip:'15:00 開門，低消<b>只收現金</b>。山上風大，寶寶多穿一件外套、戴帽子。', park:'兩台車停山腳停車場，搭接駁車上山（約 10 分鐘一班）', cost:[300,300], note:'低消／人'},
+        {v:'A', t:'16:25', name:'空ㄟ農場（看夕陽）', type:'景點', must:true, stay:'1 小時 20 分', desc:'礁溪半山腰的景觀餐廳，遠眺龜山島與蘭陽平原；12 月約 17:10 日落，接著看礁溪夜景。', shuttle:true,
+          tip:'15:00 開門，低消<b>只收現金</b>。山上風大，寶寶多穿一件外套、戴帽子。', park:'車停山腳停車場，搭接駁車上山（約 10 分鐘一班）', cost:[300,300], note:'低消／人'},
         {v:'A', dyn:'to'},
-        {v:'A', t:'17:30', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
+        {v:'A', t:'17:45', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
           opts:[
             {n:'空ㄟ農場 窯烤披薩', r:'山上景觀餐廳', c:[300,300], d:'看完夜景直接在農場吃，低消可以抵餐費。', a:'礁溪鄉白石腳路 157 巷 31 號', h:'15:00–23:00', p:'約 $300（低消可抵）', go:'', to:['原地','留在農場',0], from:['開車','約 6 分回飯店',6], baby:'披薩調味重，建議自備副食品。'},
             {n:'告春食彩海鮮鍋物', r:'4.8・1,899 則', c:[399,799], d:'礁溪在地的海鮮、龍蝦火鍋吃到飽，人多要先訂位（03-9880717）。', a:'中山路一段 67 號', h:'17:30–21:30', p:'$399 起', go:'', to:['開車','約 12 分',12], from:['開車','約 5 分回飯店',5], baby:'用清湯涮蔬菜、豆腐、魚肉，先撈起來不沾醬，最適合原型無調味。'},
@@ -807,22 +794,22 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
             {n:'甕窯雞（礁溪總店）', r:'4.3・23,741 則', c:[250,400], d:'礁溪起家的甕窯雞總店，附免費筍湯。', a:'礁溪路七段 7 之 7 號', h:'09:00–21:00', p:'$250～400', go:'', to:['開車','下山約 10 分',10], from:['開車','約 10 分回飯店',10], baby:'取雞胸內層、去皮的肉剝碎，搭白飯；筍湯有鹽，不給寶寶喝。'},
           ]},
         {v:'A', dyn:'from'},
-        {v:'A', t:'18:45', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', park:'飯店地下停車場', cost:null},
+        {v:'A', t:'19:00', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', park:'飯店地下停車場', cost:null},
         {v:'B', move:'步行', dur:'飯店附近'},
-        {v:'B', t:'16:00', name:'礁溪溫泉公園・泡腳步道', type:'景點', stay:'1 小時 15 分', desc:'森林步道走一圈，沿途有泡腳區；推車走步道、大人輪流泡腳。地址：公園路（湯圍溝公園旁）。', tip:'24 小時開放，每月 5 日維修。', cost:null},
+        {v:'B', t:'16:10', name:'礁溪溫泉公園・泡腳步道', type:'景點', stay:'1 小時 30 分', desc:'森林步道走一圈，沿途有泡腳區；推車走步道、大人輪流泡腳。地址：公園路（湯圍溝公園旁）。', tip:'24 小時開放，每月 5 日維修。', cost:null},
         {v:'B', dyn:'to'},
-        {v:'B', t:'17:30', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
+        {v:'B', t:'17:50', name:'晚餐', type:'美食', stay:'1 小時', meal:true,
           opts:[
-            {n:'龍爺鳳娘湯品（礁溪總店）', r:'4.6・2,291 則', c:[200,350], d:'藥膳雞湯、麵線、明太子炒飯；湯品不先加鹽，桌上自己調味。', a:'德陽路 30 號', h:'11:00–20:30', p:'$200～350', go:'', to:['步行','約 8 分',8], from:['步行','走到湯圍溝約 3 分',3], baby:'湯品不加鹽，撈雞肉剝碎給寶寶，最適合原型無調味。'},
+            {n:'時光粥（黑海時光館一樓）', r:'4.8', c:[150,300], d:'湯圍溝旁的海鮮粥店，個人份鮮蝦粥、海鮮粥，也有炒飯、熱炒小菜；大鍋海鮮粥要 4–6 人分。白水豆花就在隔壁。', a:'德陽路 58 號', h:'11:00–14:00、17:00 起（收店 20:00～21:00，各資料不一）；公休日各資料寫週二或週三，週四有開', p:'$150～300', go:'', to:['步行','約 5 分',5], from:['步行','走到湯圍溝約 3 分',3], baby:'粥軟好入口；海鮮粥有調味，可問店家能否給一碗白粥，撈蝦肉、魚肉剪碎給寶寶。'},
             {n:'亓記小卷米粉', r:'4.4・757 則', c:[200,300], d:'宜蘭特色小卷米粉，雞湯湯頭清爽、小卷新鮮。', a:'德陽路 83 之 1 號', h:'17:00–21:00', p:'$200～300', go:'', to:['步行','約 9 分',9], from:['步行','走到湯圍溝約 5 分',5], baby:'湯頭清淡，可撈米粉和小卷剪碎給寶寶，湯少喝。'},
             {n:'合鴨米灶腳', r:'4.2・1,724 則', c:[250,400], d:'宜蘭合鴨農法的鴨肉料理，剝骨鴨肉、鴨肉飯。', a:'信義路 23 號', h:'17:00–20:00，週二休', p:'$250～400', go:'', to:['步行','約 13 分',13], from:['步行','走到湯圍溝約 4 分',4], baby:'可點白飯和荷包蛋，鴨肉有調味不建議。'},
             {n:'如意小館', r:'4.5・631 則', c:[150,300], d:'手工水餃、炒飯、酸辣湯，在地家常小館。', a:'德陽路 151 號', h:'17:00–20:30（週四）', p:'$150～300', go:'', to:['步行','約 16 分',16], from:['步行','走到湯圍溝約 10 分',10], baby:'水餃有調味，可點白飯；建議自備副食品。'},
             {n:'陽光田園（礁溪店）', r:'4.6・1,748 則', c:[300,500], d:'礁溪的平價牛排館，牛排、義大利麵、蒜香麵包，附濃湯；評論提到帶小孩很友善。', a:'仁愛路 158 號', h:'11:00–14:00、16:30–20:30，週三休', p:'$300～500', go:'', to:['步行','約 20 分',20], from:['步行','走到湯圍溝約 12 分',12], baby:'可點牛排取中間沒調味的部分剪碎，或義大利麵白麵；建議自備副食品。'},
           ]},
         {v:'B', dyn:'from'},
-        {v:'B', t:'18:30', name:'湯圍溝 聖誕燈飾', type:'景點', must:true, stay:'40 分', desc:'冬季的礁溪溫泉燈花季，湯圍溝公園一帶點燈，主燈在溫泉廣場；平安夜正好來看。地址：德陽路 99-11 號。', tip:'2025 年那屆是 11/28 起、每天 18:00–23:00 點燈；2026 年的日期還沒公布。', cost:null},
+        {v:'B', t:'19:10', name:'湯圍溝 聖誕燈飾', type:'景點', must:true, stay:'40 分', desc:'冬季的礁溪溫泉燈花季，湯圍溝公園一帶點燈，主燈在溫泉廣場；平安夜正好來看。地址：德陽路 99-11 號。', tip:'2025 年那屆是 11/28 起、每天 18:00–23:00 點燈；2026 年的日期還沒公布。', cost:null},
         {v:'B', move:'步行', dur:'約 9 分走回飯店'},
-        {v:'B', t:'19:20', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', cost:null}
+        {v:'B', t:'20:00', name:'回飯店・寶寶準備睡覺', type:'住宿', stay:'過夜', desc:'寶寶 20:00–21:00 睡覺，先洗澡；大人輪流去泡湯。', cost:null}
       ]},
     { d:'12/25', w:'五', route:'礁溪 → 羅東', title:'早上飯店玩水，下午往南逛到夜市', sub:'早上放電 → 早餐 → 湯圍溝散步 → 午餐 → 午睡 → 虎牌米粉 → 溪和水產 → 羅東夜市',
       items:[
@@ -1230,7 +1217,7 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
 
   /* ===== 出發前提醒・歡迎詞 ===== */
   const welcomes = [
-    {t:'平安夜快樂，歡迎來到宜蘭！', p:'第一天先過雪隧到蘭陽博物館，中午吃頭城海鮮，下午入住礁溪長榮鳳凰酒店。兩台車保持聯絡，一路平安、玩得開心！'},
+    {t:'平安夜快樂，歡迎來到宜蘭！', p:'中午出發，過雪隧到礁溪長榮鳳凰酒店，入住後去吃甜點，傍晚看夕陽或聖誕燈。兩台車保持聯絡，一路平安、玩得開心！'},
     {t:'聖誕快樂！宜蘭第二天', p:'早上先帶寶寶玩水、逛遊戲室，中午吃午餐，下午往南逛觀光工廠，晚上羅東夜市。'},
     {t:'最後一天，玩好玩滿再回家', p:'退房後還能在飯店玩水，回程順路去金車蘭花園，晚餐在深坑老街邊走邊吃。週六北上雪隧容易塞車，回家路上慢慢開。'}
   ];
@@ -1380,4 +1367,4 @@ footer small{display:block;font-family:var(--body);font-size:12px;color:var(--in
 
 <dialog id="stallDlg" aria-labelledby="stallDlgT"><h5 id="stallDlgT"></h5><p class="sd-d"></p><p class="sd-d" style="margin:-4px 0 8px;font-weight:700;color:var(--ink)">推薦菜色</p><ul></ul><button type="button" class="sd-close">關閉</button></dialog>
 <script>(function(){var d=document.getElementById('stallDlg');if(!d)return;function c(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.sd-close').addEventListener('click',c);d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)c()});d.addEventListener('close',function(){if(d._from)d._from.focus()})})()</script>
-</body></html>
+<!--mt-back--><style>a[href="../../../index.html"]:not(.mt-back){display:none!important}a.mt-back{display:none;align-items:center;flex:none;min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;font-size:12.5px;padding:0 8px 0 2px;margin-right:6px;border-right:1px solid currentColor;opacity:.8}html.mt-owner a.mt-back{display:inline-flex}</style><script>(function(){function header(){var c=[].slice.call(document.querySelectorAll("body *")).filter(function(e){var cs=getComputedStyle(e);if(cs.display==="none"||!(cs.position==="fixed"||cs.position==="sticky"||e.tagName==="HEADER"))return false;var r=e.getBoundingClientRect();return r.top<=1&&r.height>0&&r.height<=130&&r.width>innerWidth*0.8&&r.left<=1});if(c[0])return c[0];var hd=[].slice.call(document.querySelectorAll("header")).filter(function(e){return e.getBoundingClientRect().top<=1});return hd[0]||null}function add(){if(document.querySelector("a.mt-back"))return;var h=header();if(!h)return;var inner=h;var f=h.firstElementChild;if(f){var d=getComputedStyle(f).display;if(/flex|grid/.test(d)&&h.children.length===1)inner=f}var a=document.createElement("a");a.className="mt-back";a.href="../../../index.html";a.setAttribute("aria-label","回到我的旅行");a.textContent="‹ 我的旅行";inner.insertBefore(a,inner.firstChild);if(!/flex|grid/.test(getComputedStyle(inner).display)){a.style.position="absolute";a.style.top="10px";a.style.left="10px";a.style.zIndex="50";a.style.background="rgba(30,30,30,.82)";a.style.color="#fff";a.style.borderRadius="999px";a.style.padding="6px 11px";a.style.minHeight="0";a.style.border="0";a.style.opacity="1"}}function on(){document.documentElement.classList.add("mt-owner");add();setTimeout(add,300)}try{if(window.claude&&window.claude.use){window.claude.use("user").then(function(u){if(u&&u.isOwner&&u.isOwner())on()}).catch(function(){})}}catch(e){}})()</script><!--/mt-back--></body></html>

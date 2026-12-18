@@ -48,8 +48,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -60,7 +60,7 @@
    "age": "young",
    "sortOrder": 1,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -74,8 +74,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -86,7 +86,7 @@
    "age": "young",
    "sortOrder": 2,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -100,8 +100,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -112,7 +112,7 @@
    "age": "young",
    "sortOrder": 3,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -126,8 +126,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -138,7 +138,7 @@
    "age": "young",
    "sortOrder": 4,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -152,8 +152,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -164,7 +164,7 @@
    "age": "young",
    "sortOrder": 5,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -178,8 +178,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -190,7 +190,7 @@
    "age": "young",
    "sortOrder": 6,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -204,8 +204,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -216,7 +216,7 @@
    "age": "young",
    "sortOrder": 7,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -230,8 +230,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -242,7 +242,7 @@
    "age": "young",
    "sortOrder": 8,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -256,8 +256,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -268,7 +268,7 @@
    "age": "young",
    "sortOrder": 9,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -282,8 +282,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -294,7 +294,7 @@
    "age": "young",
    "sortOrder": 10,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -308,8 +308,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -320,7 +320,7 @@
    "age": "young",
    "sortOrder": 11,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -334,8 +334,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -346,7 +346,7 @@
    "age": "young",
    "sortOrder": 12,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -360,8 +360,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -372,7 +372,7 @@
    "age": "young",
    "sortOrder": 13,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -386,8 +386,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -398,7 +398,7 @@
    "age": "young",
    "sortOrder": 14,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -412,8 +412,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -424,7 +424,7 @@
    "age": "young",
    "sortOrder": 15,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -438,8 +438,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -450,7 +450,7 @@
    "age": "young",
    "sortOrder": 16,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -464,8 +464,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -476,7 +476,7 @@
    "age": "young",
    "sortOrder": 17,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -490,8 +490,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -502,7 +502,7 @@
    "age": "young",
    "sortOrder": 18,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -516,8 +516,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -528,7 +528,7 @@
    "age": "young",
    "sortOrder": 19,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -542,8 +542,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -554,7 +554,7 @@
    "age": "young",
    "sortOrder": 20,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -568,8 +568,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -580,7 +580,7 @@
    "age": "young",
    "sortOrder": 21,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -594,8 +594,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -606,7 +606,7 @@
    "age": "young",
    "sortOrder": 22,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -620,8 +620,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -632,7 +632,7 @@
    "age": "young",
    "sortOrder": 23,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -646,8 +646,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -658,7 +658,7 @@
    "age": "young",
    "sortOrder": 24,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -672,8 +672,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-01.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-01.webp",
+   "imageUrl": "avatars/sp/sp-01.webp",
+   "thumbnailUrl": "avatars/sp/sp-01.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -684,7 +684,7 @@
    "age": "young",
    "sortOrder": 25,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-01.webp",
+    "u": "avatars/sp/sp-01.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -698,8 +698,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -710,7 +710,7 @@
    "age": "young",
    "sortOrder": 26,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -724,8 +724,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -736,7 +736,7 @@
    "age": "young",
    "sortOrder": 27,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -750,8 +750,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -762,7 +762,7 @@
    "age": "young",
    "sortOrder": 28,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -776,8 +776,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -788,7 +788,7 @@
    "age": "young",
    "sortOrder": 29,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -802,8 +802,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -814,7 +814,7 @@
    "age": "young",
    "sortOrder": 30,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -828,8 +828,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -840,7 +840,7 @@
    "age": "young",
    "sortOrder": 31,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -854,8 +854,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -866,7 +866,7 @@
    "age": "young",
    "sortOrder": 32,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -880,8 +880,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -892,7 +892,7 @@
    "age": "young",
    "sortOrder": 33,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -906,8 +906,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -918,7 +918,7 @@
    "age": "young",
    "sortOrder": 34,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -932,8 +932,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -944,7 +944,7 @@
    "age": "young",
    "sortOrder": 35,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -958,8 +958,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -970,7 +970,7 @@
    "age": "young",
    "sortOrder": 36,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -984,8 +984,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -996,7 +996,7 @@
    "age": "young",
    "sortOrder": 37,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -1010,8 +1010,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1022,7 +1022,7 @@
    "age": "young",
    "sortOrder": 38,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -1036,8 +1036,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1048,7 +1048,7 @@
    "age": "young",
    "sortOrder": 39,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -1062,8 +1062,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1074,7 +1074,7 @@
    "age": "young",
    "sortOrder": 40,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -1088,8 +1088,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1100,7 +1100,7 @@
    "age": "young",
    "sortOrder": 41,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -1114,8 +1114,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1126,7 +1126,7 @@
    "age": "young",
    "sortOrder": 42,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -1140,8 +1140,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1152,7 +1152,7 @@
    "age": "young",
    "sortOrder": 43,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -1166,8 +1166,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1178,7 +1178,7 @@
    "age": "young",
    "sortOrder": 44,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -1192,8 +1192,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1204,7 +1204,7 @@
    "age": "young",
    "sortOrder": 45,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -1218,8 +1218,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1230,7 +1230,7 @@
    "age": "young",
    "sortOrder": 46,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -1244,8 +1244,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1256,7 +1256,7 @@
    "age": "young",
    "sortOrder": 47,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -1270,8 +1270,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1282,7 +1282,7 @@
    "age": "young",
    "sortOrder": 48,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -1296,8 +1296,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1308,7 +1308,7 @@
    "age": "young",
    "sortOrder": 49,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -1322,8 +1322,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-02.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-02.webp",
+   "imageUrl": "avatars/sp/sp-02.webp",
+   "thumbnailUrl": "avatars/sp/sp-02.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1334,7 +1334,7 @@
    "age": "young",
    "sortOrder": 50,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-02.webp",
+    "u": "avatars/sp/sp-02.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -1348,8 +1348,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1360,7 +1360,7 @@
    "age": "young",
    "sortOrder": 51,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -1374,8 +1374,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1386,7 +1386,7 @@
    "age": "young",
    "sortOrder": 52,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -1400,8 +1400,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1412,7 +1412,7 @@
    "age": "young",
    "sortOrder": 53,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -1426,8 +1426,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1438,7 +1438,7 @@
    "age": "young",
    "sortOrder": 54,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -1452,8 +1452,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1464,7 +1464,7 @@
    "age": "young",
    "sortOrder": 55,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -1478,8 +1478,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1490,7 +1490,7 @@
    "age": "young",
    "sortOrder": 56,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -1504,8 +1504,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1516,7 +1516,7 @@
    "age": "young",
    "sortOrder": 57,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -1530,8 +1530,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1542,7 +1542,7 @@
    "age": "young",
    "sortOrder": 58,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -1556,8 +1556,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1568,7 +1568,7 @@
    "age": "young",
    "sortOrder": 59,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -1582,8 +1582,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1594,7 +1594,7 @@
    "age": "young",
    "sortOrder": 60,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -1608,8 +1608,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1620,7 +1620,7 @@
    "age": "young",
    "sortOrder": 61,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -1634,8 +1634,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1646,7 +1646,7 @@
    "age": "young",
    "sortOrder": 62,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -1660,8 +1660,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1672,7 +1672,7 @@
    "age": "young",
    "sortOrder": 63,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -1686,8 +1686,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1698,7 +1698,7 @@
    "age": "young",
    "sortOrder": 64,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -1712,8 +1712,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1724,7 +1724,7 @@
    "age": "young",
    "sortOrder": 65,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -1738,8 +1738,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1750,7 +1750,7 @@
    "age": "young",
    "sortOrder": 66,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -1764,8 +1764,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1776,7 +1776,7 @@
    "age": "young",
    "sortOrder": 67,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -1790,8 +1790,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1802,7 +1802,7 @@
    "age": "young",
    "sortOrder": 68,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -1816,8 +1816,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1828,7 +1828,7 @@
    "age": "young",
    "sortOrder": 69,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -1842,8 +1842,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1854,7 +1854,7 @@
    "age": "young",
    "sortOrder": 70,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -1868,8 +1868,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1880,7 +1880,7 @@
    "age": "young",
    "sortOrder": 71,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -1894,8 +1894,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1906,7 +1906,7 @@
    "age": "young",
    "sortOrder": 72,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -1920,8 +1920,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1932,7 +1932,7 @@
    "age": "young",
    "sortOrder": 73,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -1946,8 +1946,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1958,7 +1958,7 @@
    "age": "young",
    "sortOrder": 74,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -1972,8 +1972,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-03.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-03.webp",
+   "imageUrl": "avatars/sp/sp-03.webp",
+   "thumbnailUrl": "avatars/sp/sp-03.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -1984,7 +1984,7 @@
    "age": "young",
    "sortOrder": 75,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-03.webp",
+    "u": "avatars/sp/sp-03.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -1998,8 +1998,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2010,7 +2010,7 @@
    "age": "young",
    "sortOrder": 76,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -2024,8 +2024,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2036,7 +2036,7 @@
    "age": "young",
    "sortOrder": 77,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -2050,8 +2050,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2062,7 +2062,7 @@
    "age": "young",
    "sortOrder": 78,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -2076,8 +2076,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2088,7 +2088,7 @@
    "age": "young",
    "sortOrder": 79,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -2102,8 +2102,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2114,7 +2114,7 @@
    "age": "young",
    "sortOrder": 80,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -2128,8 +2128,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2140,7 +2140,7 @@
    "age": "young",
    "sortOrder": 81,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -2154,8 +2154,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2166,7 +2166,7 @@
    "age": "young",
    "sortOrder": 82,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -2180,8 +2180,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2192,7 +2192,7 @@
    "age": "young",
    "sortOrder": 83,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -2206,8 +2206,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2218,7 +2218,7 @@
    "age": "young",
    "sortOrder": 84,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -2232,8 +2232,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2244,7 +2244,7 @@
    "age": "young",
    "sortOrder": 85,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -2258,8 +2258,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2270,7 +2270,7 @@
    "age": "young",
    "sortOrder": 86,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -2284,8 +2284,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2296,7 +2296,7 @@
    "age": "young",
    "sortOrder": 87,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -2310,8 +2310,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2322,7 +2322,7 @@
    "age": "young",
    "sortOrder": 88,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -2336,8 +2336,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2348,7 +2348,7 @@
    "age": "young",
    "sortOrder": 89,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -2362,8 +2362,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2374,7 +2374,7 @@
    "age": "young",
    "sortOrder": 90,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -2388,8 +2388,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2400,7 +2400,7 @@
    "age": "young",
    "sortOrder": 91,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -2414,8 +2414,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2426,7 +2426,7 @@
    "age": "young",
    "sortOrder": 92,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -2440,8 +2440,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2452,7 +2452,7 @@
    "age": "young",
    "sortOrder": 93,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -2466,8 +2466,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2478,7 +2478,7 @@
    "age": "young",
    "sortOrder": 94,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -2492,8 +2492,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2504,7 +2504,7 @@
    "age": "young",
    "sortOrder": 95,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -2518,8 +2518,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2530,7 +2530,7 @@
    "age": "young",
    "sortOrder": 96,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -2544,8 +2544,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2556,7 +2556,7 @@
    "age": "young",
    "sortOrder": 97,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -2570,8 +2570,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2582,7 +2582,7 @@
    "age": "adult",
    "sortOrder": 98,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -2596,8 +2596,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2608,7 +2608,7 @@
    "age": "adult",
    "sortOrder": 99,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -2622,8 +2622,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-04.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-04.webp",
+   "imageUrl": "avatars/sp/sp-04.webp",
+   "thumbnailUrl": "avatars/sp/sp-04.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2634,7 +2634,7 @@
    "age": "adult",
    "sortOrder": 100,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-04.webp",
+    "u": "avatars/sp/sp-04.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -2648,8 +2648,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2660,7 +2660,7 @@
    "age": "adult",
    "sortOrder": 101,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -2674,8 +2674,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2686,7 +2686,7 @@
    "age": "adult",
    "sortOrder": 102,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -2700,8 +2700,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2712,7 +2712,7 @@
    "age": "adult",
    "sortOrder": 103,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -2726,8 +2726,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2738,7 +2738,7 @@
    "age": "adult",
    "sortOrder": 104,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -2752,8 +2752,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2764,7 +2764,7 @@
    "age": "adult",
    "sortOrder": 105,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -2778,8 +2778,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2790,7 +2790,7 @@
    "age": "adult",
    "sortOrder": 106,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -2804,8 +2804,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2816,7 +2816,7 @@
    "age": "adult",
    "sortOrder": 107,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -2830,8 +2830,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2842,7 +2842,7 @@
    "age": "adult",
    "sortOrder": 108,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -2856,8 +2856,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2868,7 +2868,7 @@
    "age": "adult",
    "sortOrder": 109,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -2882,8 +2882,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2894,7 +2894,7 @@
    "age": "adult",
    "sortOrder": 110,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -2908,8 +2908,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2920,7 +2920,7 @@
    "age": "adult",
    "sortOrder": 111,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -2934,8 +2934,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2946,7 +2946,7 @@
    "age": "adult",
    "sortOrder": 112,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -2960,8 +2960,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2972,7 +2972,7 @@
    "age": "adult",
    "sortOrder": 113,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -2986,8 +2986,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -2998,7 +2998,7 @@
    "age": "elder",
    "sortOrder": 114,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -3012,8 +3012,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3024,7 +3024,7 @@
    "age": "elder",
    "sortOrder": 115,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -3038,8 +3038,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3050,7 +3050,7 @@
    "age": "elder",
    "sortOrder": 116,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -3064,8 +3064,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3076,7 +3076,7 @@
    "age": "elder",
    "sortOrder": 117,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -3090,8 +3090,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3102,7 +3102,7 @@
    "age": "elder",
    "sortOrder": 118,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -3116,8 +3116,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3128,7 +3128,7 @@
    "age": "elder",
    "sortOrder": 119,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -3142,8 +3142,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3154,7 +3154,7 @@
    "age": "elder",
    "sortOrder": 120,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -3168,8 +3168,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3180,7 +3180,7 @@
    "age": "elder",
    "sortOrder": 121,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -3194,8 +3194,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3206,7 +3206,7 @@
    "age": "elder",
    "sortOrder": 122,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -3220,8 +3220,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3232,7 +3232,7 @@
    "age": "elder",
    "sortOrder": 123,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -3246,8 +3246,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3258,7 +3258,7 @@
    "age": "elder",
    "sortOrder": 124,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -3272,8 +3272,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-05.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-05.webp",
+   "imageUrl": "avatars/sp/sp-05.webp",
+   "thumbnailUrl": "avatars/sp/sp-05.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3284,7 +3284,7 @@
    "age": "elder",
    "sortOrder": 125,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-05.webp",
+    "u": "avatars/sp/sp-05.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -3298,8 +3298,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3310,7 +3310,7 @@
    "age": "elder",
    "sortOrder": 126,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -3324,8 +3324,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3336,7 +3336,7 @@
    "age": "elder",
    "sortOrder": 127,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -3350,8 +3350,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3362,7 +3362,7 @@
    "age": "elder",
    "sortOrder": 128,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -3376,8 +3376,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3388,7 +3388,7 @@
    "age": "elder",
    "sortOrder": 129,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -3402,8 +3402,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3414,7 +3414,7 @@
    "age": "elder",
    "sortOrder": 130,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -3428,8 +3428,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3440,7 +3440,7 @@
    "age": "elder",
    "sortOrder": 131,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -3454,8 +3454,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3466,7 +3466,7 @@
    "age": "elder",
    "sortOrder": 132,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -3480,8 +3480,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3492,7 +3492,7 @@
    "age": "elder",
    "sortOrder": 133,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -3506,8 +3506,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3518,7 +3518,7 @@
    "age": "elder",
    "sortOrder": 134,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -3532,8 +3532,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3544,7 +3544,7 @@
    "age": "elder",
    "sortOrder": 135,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -3558,8 +3558,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3570,7 +3570,7 @@
    "age": "elder",
    "sortOrder": 136,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -3584,8 +3584,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3596,7 +3596,7 @@
    "age": "elder",
    "sortOrder": 137,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -3610,8 +3610,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3622,7 +3622,7 @@
    "age": "child",
    "sortOrder": 138,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -3636,8 +3636,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3648,7 +3648,7 @@
    "age": "child",
    "sortOrder": 139,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -3662,8 +3662,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3674,7 +3674,7 @@
    "age": "child",
    "sortOrder": 140,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -3688,8 +3688,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3700,7 +3700,7 @@
    "age": "child",
    "sortOrder": 141,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -3714,8 +3714,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3726,7 +3726,7 @@
    "age": "child",
    "sortOrder": 142,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -3740,8 +3740,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3752,7 +3752,7 @@
    "age": "child",
    "sortOrder": 143,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -3766,8 +3766,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3778,7 +3778,7 @@
    "age": "child",
    "sortOrder": 144,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -3792,8 +3792,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3804,7 +3804,7 @@
    "age": "child",
    "sortOrder": 145,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -3818,8 +3818,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3830,7 +3830,7 @@
    "age": "child",
    "sortOrder": 146,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -3844,8 +3844,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3856,7 +3856,7 @@
    "age": "child",
    "sortOrder": 147,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -3870,8 +3870,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3882,7 +3882,7 @@
    "age": "child",
    "sortOrder": 148,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -3896,8 +3896,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3908,7 +3908,7 @@
    "age": "child",
    "sortOrder": 149,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -3922,8 +3922,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-06.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-06.webp",
+   "imageUrl": "avatars/sp/sp-06.webp",
+   "thumbnailUrl": "avatars/sp/sp-06.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3934,7 +3934,7 @@
    "age": "child",
    "sortOrder": 150,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-06.webp",
+    "u": "avatars/sp/sp-06.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -3948,8 +3948,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3960,7 +3960,7 @@
    "age": "child",
    "sortOrder": 151,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -3974,8 +3974,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -3986,7 +3986,7 @@
    "age": "child",
    "sortOrder": 152,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -4000,8 +4000,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4012,7 +4012,7 @@
    "age": "child",
    "sortOrder": 153,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -4026,8 +4026,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4038,7 +4038,7 @@
    "age": "child",
    "sortOrder": 154,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -4052,8 +4052,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4064,7 +4064,7 @@
    "age": "child",
    "sortOrder": 155,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -4078,8 +4078,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4090,7 +4090,7 @@
    "age": "child",
    "sortOrder": 156,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -4104,8 +4104,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4116,7 +4116,7 @@
    "age": "child",
    "sortOrder": 157,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -4130,8 +4130,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4142,7 +4142,7 @@
    "age": "child",
    "sortOrder": 158,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -4156,8 +4156,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4168,7 +4168,7 @@
    "age": "child",
    "sortOrder": 159,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -4182,8 +4182,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4194,7 +4194,7 @@
    "age": "child",
    "sortOrder": 160,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -4208,8 +4208,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4220,7 +4220,7 @@
    "age": "child",
    "sortOrder": 161,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -4234,8 +4234,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4246,7 +4246,7 @@
    "age": "child",
    "sortOrder": 162,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -4260,8 +4260,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4272,7 +4272,7 @@
    "age": "child",
    "sortOrder": 163,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -4286,8 +4286,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4298,7 +4298,7 @@
    "age": "child",
    "sortOrder": 164,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -4312,8 +4312,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4324,7 +4324,7 @@
    "age": "child",
    "sortOrder": 165,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -4338,8 +4338,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4350,7 +4350,7 @@
    "age": "child",
    "sortOrder": 166,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -4364,8 +4364,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4376,7 +4376,7 @@
    "age": "child",
    "sortOrder": 167,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -4390,8 +4390,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4402,7 +4402,7 @@
    "age": "child",
    "sortOrder": 168,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -4416,8 +4416,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4428,7 +4428,7 @@
    "age": "child",
    "sortOrder": 169,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -4442,8 +4442,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4454,7 +4454,7 @@
    "age": "child",
    "sortOrder": 170,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -4468,8 +4468,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4480,7 +4480,7 @@
    "age": "child",
    "sortOrder": 171,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -4494,8 +4494,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4506,7 +4506,7 @@
    "age": "child",
    "sortOrder": 172,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -4520,8 +4520,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4532,7 +4532,7 @@
    "age": "child",
    "sortOrder": 173,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -4546,8 +4546,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4558,7 +4558,7 @@
    "age": "child",
    "sortOrder": 174,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -4572,8 +4572,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-07.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-07.webp",
+   "imageUrl": "avatars/sp/sp-07.webp",
+   "thumbnailUrl": "avatars/sp/sp-07.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4584,7 +4584,7 @@
    "age": "child",
    "sortOrder": 175,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-07.webp",
+    "u": "avatars/sp/sp-07.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -4598,8 +4598,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4610,7 +4610,7 @@
    "age": "child",
    "sortOrder": 176,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -4624,8 +4624,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4636,7 +4636,7 @@
    "age": "child",
    "sortOrder": 177,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -4650,8 +4650,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4662,7 +4662,7 @@
    "age": "child",
    "sortOrder": 178,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -4676,8 +4676,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4688,7 +4688,7 @@
    "age": "child",
    "sortOrder": 179,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -4702,8 +4702,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4714,7 +4714,7 @@
    "age": "child",
    "sortOrder": 180,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -4728,8 +4728,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4740,7 +4740,7 @@
    "age": "child",
    "sortOrder": 181,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -4754,8 +4754,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4766,7 +4766,7 @@
    "age": "child",
    "sortOrder": 182,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -4780,8 +4780,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4792,7 +4792,7 @@
    "age": "child",
    "sortOrder": 183,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -4806,8 +4806,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4818,7 +4818,7 @@
    "age": "child",
    "sortOrder": 184,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -4832,8 +4832,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4844,7 +4844,7 @@
    "age": "child",
    "sortOrder": 185,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -4858,8 +4858,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "isActive": true,
    "ownerId": null,
@@ -4870,7 +4870,7 @@
    "age": "child",
    "sortOrder": 186,
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -4884,8 +4884,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1000,
    "isActive": true,
@@ -4896,7 +4896,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -4910,8 +4910,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1010,
    "isActive": true,
@@ -4922,7 +4922,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -4936,8 +4936,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1020,
    "isActive": true,
@@ -4948,7 +4948,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -4962,8 +4962,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1030,
    "isActive": true,
@@ -4974,7 +4974,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -4988,8 +4988,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1040,
    "isActive": true,
@@ -5000,7 +5000,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -5014,8 +5014,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1050,
    "isActive": true,
@@ -5026,7 +5026,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -5040,8 +5040,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1060,
    "isActive": true,
@@ -5052,7 +5052,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -5066,8 +5066,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1070,
    "isActive": true,
@@ -5078,7 +5078,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -5092,8 +5092,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1080,
    "isActive": true,
@@ -5104,7 +5104,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -5118,8 +5118,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1090,
    "isActive": true,
@@ -5130,7 +5130,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -5144,8 +5144,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1100,
    "isActive": true,
@@ -5156,7 +5156,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -5170,8 +5170,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1110,
    "isActive": true,
@@ -5182,7 +5182,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -5196,8 +5196,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1120,
    "isActive": true,
@@ -5208,7 +5208,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -5222,8 +5222,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-08.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-08.webp",
+   "imageUrl": "avatars/sp/sp-08.webp",
+   "thumbnailUrl": "avatars/sp/sp-08.webp",
    "width": 192,
    "sortOrder": 1130,
    "isActive": true,
@@ -5234,7 +5234,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-08.webp",
+    "u": "avatars/sp/sp-08.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -5248,8 +5248,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1140,
    "isActive": true,
@@ -5260,7 +5260,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -5274,8 +5274,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1150,
    "isActive": true,
@@ -5286,7 +5286,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -5300,8 +5300,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1160,
    "isActive": true,
@@ -5312,7 +5312,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -5326,8 +5326,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1170,
    "isActive": true,
@@ -5338,7 +5338,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -5352,8 +5352,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1180,
    "isActive": true,
@@ -5364,7 +5364,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -5378,8 +5378,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1190,
    "isActive": true,
@@ -5390,7 +5390,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -5404,8 +5404,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1200,
    "isActive": true,
@@ -5416,7 +5416,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -5430,8 +5430,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1210,
    "isActive": true,
@@ -5442,7 +5442,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -5456,8 +5456,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1220,
    "isActive": true,
@@ -5468,7 +5468,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -5482,8 +5482,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1230,
    "isActive": true,
@@ -5494,7 +5494,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -5508,8 +5508,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1240,
    "isActive": true,
@@ -5520,7 +5520,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -5534,8 +5534,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1250,
    "isActive": true,
@@ -5546,7 +5546,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -5560,8 +5560,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1260,
    "isActive": true,
@@ -5572,7 +5572,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -5586,8 +5586,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1270,
    "isActive": true,
@@ -5598,7 +5598,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -5612,8 +5612,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1280,
    "isActive": true,
@@ -5624,7 +5624,7 @@
    "frame": "head",
    "age": "baby",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -5638,8 +5638,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1290,
    "isActive": true,
@@ -5650,7 +5650,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -5664,8 +5664,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1300,
    "isActive": true,
@@ -5676,7 +5676,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -5690,8 +5690,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1310,
    "isActive": true,
@@ -5702,7 +5702,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -5716,8 +5716,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1320,
    "isActive": true,
@@ -5728,7 +5728,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -5742,8 +5742,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1330,
    "isActive": true,
@@ -5754,7 +5754,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -5768,8 +5768,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1340,
    "isActive": true,
@@ -5780,7 +5780,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -5794,8 +5794,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1350,
    "isActive": true,
@@ -5806,7 +5806,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -5820,8 +5820,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1360,
    "isActive": true,
@@ -5832,7 +5832,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -5846,8 +5846,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1370,
    "isActive": true,
@@ -5858,7 +5858,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -5872,8 +5872,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-09.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-09.webp",
+   "imageUrl": "avatars/sp/sp-09.webp",
+   "thumbnailUrl": "avatars/sp/sp-09.webp",
    "width": 192,
    "sortOrder": 1380,
    "isActive": true,
@@ -5884,7 +5884,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-09.webp",
+    "u": "avatars/sp/sp-09.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -5898,8 +5898,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1390,
    "isActive": true,
@@ -5910,7 +5910,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -5924,8 +5924,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1400,
    "isActive": true,
@@ -5936,7 +5936,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -5950,8 +5950,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1410,
    "isActive": true,
@@ -5962,7 +5962,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -5976,8 +5976,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1420,
    "isActive": true,
@@ -5988,7 +5988,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -6002,8 +6002,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1430,
    "isActive": true,
@@ -6014,7 +6014,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -6028,8 +6028,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1440,
    "isActive": true,
@@ -6040,7 +6040,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -6054,8 +6054,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1450,
    "isActive": true,
@@ -6066,7 +6066,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -6080,8 +6080,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1460,
    "isActive": true,
@@ -6092,7 +6092,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -6106,8 +6106,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1470,
    "isActive": true,
@@ -6118,7 +6118,7 @@
    "frame": "head",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -6132,8 +6132,8 @@
    "categoryIds": [
     "family"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1480,
    "isActive": true,
@@ -6144,7 +6144,7 @@
    "frame": "head",
    "age": "adult",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -6158,8 +6158,8 @@
    "categoryIds": [
     "family"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1490,
    "isActive": true,
@@ -6170,7 +6170,7 @@
    "frame": "head",
    "age": "adult",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -6184,8 +6184,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1500,
    "isActive": true,
@@ -6196,7 +6196,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -6210,8 +6210,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1510,
    "isActive": true,
@@ -6222,7 +6222,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -6236,8 +6236,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1520,
    "isActive": true,
@@ -6248,7 +6248,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -6262,8 +6262,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1530,
    "isActive": true,
@@ -6274,7 +6274,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -6288,8 +6288,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1540,
    "isActive": true,
@@ -6300,7 +6300,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -6314,8 +6314,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1550,
    "isActive": true,
@@ -6326,7 +6326,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -6340,8 +6340,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1560,
    "isActive": true,
@@ -6352,7 +6352,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -6366,8 +6366,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1570,
    "isActive": true,
@@ -6378,7 +6378,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -6392,8 +6392,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1580,
    "isActive": true,
@@ -6404,7 +6404,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -6418,8 +6418,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1590,
    "isActive": true,
@@ -6430,7 +6430,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -6444,8 +6444,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1600,
    "isActive": true,
@@ -6456,7 +6456,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -6470,8 +6470,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1610,
    "isActive": true,
@@ -6482,7 +6482,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -6496,8 +6496,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1620,
    "isActive": true,
@@ -6508,7 +6508,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -6522,8 +6522,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-10.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-10.webp",
+   "imageUrl": "avatars/sp/sp-10.webp",
+   "thumbnailUrl": "avatars/sp/sp-10.webp",
    "width": 192,
    "sortOrder": 1630,
    "isActive": true,
@@ -6534,7 +6534,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-10.webp",
+    "u": "avatars/sp/sp-10.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -6548,8 +6548,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1640,
    "isActive": true,
@@ -6560,7 +6560,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -6574,8 +6574,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1650,
    "isActive": true,
@@ -6586,7 +6586,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -6600,8 +6600,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1660,
    "isActive": true,
@@ -6612,7 +6612,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -6626,8 +6626,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1670,
    "isActive": true,
@@ -6638,7 +6638,7 @@
    "frame": "head",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -6652,8 +6652,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1680,
    "isActive": true,
@@ -6664,7 +6664,7 @@
    "frame": "head",
    "age": "baby",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -6678,8 +6678,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1690,
    "isActive": true,
@@ -6690,7 +6690,7 @@
    "frame": "head",
    "age": "baby",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -6704,8 +6704,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1700,
    "isActive": true,
@@ -6716,7 +6716,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -6730,8 +6730,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1710,
    "isActive": true,
@@ -6742,7 +6742,7 @@
    "frame": "head",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -6756,8 +6756,8 @@
    "categoryIds": [
     "family"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1720,
    "isActive": true,
@@ -6768,7 +6768,7 @@
    "frame": "head",
    "age": "adult",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -6782,8 +6782,8 @@
    "categoryIds": [
     "family"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1730,
    "isActive": true,
@@ -6794,7 +6794,7 @@
    "frame": "head",
    "age": "adult",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -6808,8 +6808,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1740,
    "isActive": true,
@@ -6820,7 +6820,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -6834,8 +6834,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1750,
    "isActive": true,
@@ -6846,7 +6846,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -6860,8 +6860,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1760,
    "isActive": true,
@@ -6872,7 +6872,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -6886,8 +6886,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1770,
    "isActive": true,
@@ -6898,7 +6898,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -6912,8 +6912,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1780,
    "isActive": true,
@@ -6924,7 +6924,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -6938,8 +6938,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1790,
    "isActive": true,
@@ -6950,7 +6950,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -6964,8 +6964,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1800,
    "isActive": true,
@@ -6976,7 +6976,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -6990,8 +6990,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1810,
    "isActive": true,
@@ -7002,7 +7002,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -7016,8 +7016,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1820,
    "isActive": true,
@@ -7028,7 +7028,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -7042,8 +7042,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1830,
    "isActive": true,
@@ -7054,7 +7054,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -7068,8 +7068,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1840,
    "isActive": true,
@@ -7080,7 +7080,7 @@
    "frame": "half",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -7094,8 +7094,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1850,
    "isActive": true,
@@ -7106,7 +7106,7 @@
    "frame": "half",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -7120,8 +7120,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1860,
    "isActive": true,
@@ -7132,7 +7132,7 @@
    "frame": "half",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -7146,8 +7146,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1870,
    "isActive": true,
@@ -7158,7 +7158,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -7172,8 +7172,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-11.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-11.webp",
+   "imageUrl": "avatars/sp/sp-11.webp",
+   "thumbnailUrl": "avatars/sp/sp-11.webp",
    "width": 192,
    "sortOrder": 1880,
    "isActive": true,
@@ -7184,7 +7184,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-11.webp",
+    "u": "avatars/sp/sp-11.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -7198,8 +7198,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1890,
    "isActive": true,
@@ -7210,7 +7210,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -7224,8 +7224,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1900,
    "isActive": true,
@@ -7236,7 +7236,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -7250,8 +7250,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1910,
    "isActive": true,
@@ -7262,7 +7262,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -7276,8 +7276,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1920,
    "isActive": true,
@@ -7288,7 +7288,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -7302,8 +7302,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1930,
    "isActive": true,
@@ -7314,7 +7314,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -7328,8 +7328,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1940,
    "isActive": true,
@@ -7340,7 +7340,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -7354,8 +7354,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1950,
    "isActive": true,
@@ -7366,7 +7366,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -7380,8 +7380,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1960,
    "isActive": true,
@@ -7392,7 +7392,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -7406,8 +7406,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1970,
    "isActive": true,
@@ -7418,7 +7418,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -7432,8 +7432,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1980,
    "isActive": true,
@@ -7444,7 +7444,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -7458,8 +7458,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 1990,
    "isActive": true,
@@ -7470,7 +7470,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -7484,8 +7484,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2000,
    "isActive": true,
@@ -7496,7 +7496,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -7510,8 +7510,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2010,
    "isActive": true,
@@ -7522,7 +7522,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -7536,8 +7536,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2020,
    "isActive": true,
@@ -7548,7 +7548,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -7562,8 +7562,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2030,
    "isActive": true,
@@ -7574,7 +7574,7 @@
    "frame": "full",
    "age": "toddler",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -7588,8 +7588,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2040,
    "isActive": true,
@@ -7600,7 +7600,7 @@
    "frame": "full",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -7614,8 +7614,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2050,
    "isActive": true,
@@ -7626,7 +7626,7 @@
    "frame": "full",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -7640,8 +7640,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2060,
    "isActive": true,
@@ -7652,7 +7652,7 @@
    "frame": "full",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -7666,8 +7666,8 @@
    "categoryIds": [
     "kids"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2070,
    "isActive": true,
@@ -7678,7 +7678,7 @@
    "frame": "full",
    "age": "child",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -7692,8 +7692,8 @@
    "categoryIds": [
     "family"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2080,
    "isActive": true,
@@ -7704,7 +7704,7 @@
    "frame": "full",
    "age": "elder",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -7718,8 +7718,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2090,
    "isActive": true,
@@ -7730,7 +7730,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -7744,8 +7744,8 @@
    "categoryIds": [
     "female"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2100,
    "isActive": true,
@@ -7756,7 +7756,7 @@
    "frame": "full",
    "age": "young",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -7770,8 +7770,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2110,
    "isActive": true,
@@ -7781,7 +7781,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 2,
     "r": 4,
     "n": 5
@@ -7795,8 +7795,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2120,
    "isActive": true,
@@ -7806,7 +7806,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 3,
     "r": 4,
     "n": 5
@@ -7820,8 +7820,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-12.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-12.webp",
+   "imageUrl": "avatars/sp/sp-12.webp",
+   "thumbnailUrl": "avatars/sp/sp-12.webp",
    "width": 192,
    "sortOrder": 2130,
    "isActive": true,
@@ -7831,7 +7831,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-12.webp",
+    "u": "avatars/sp/sp-12.webp",
     "c": 4,
     "r": 4,
     "n": 5
@@ -7845,8 +7845,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2140,
    "isActive": true,
@@ -7856,7 +7856,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 0,
     "r": 0,
     "n": 5
@@ -7870,8 +7870,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2150,
    "isActive": true,
@@ -7881,7 +7881,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 1,
     "r": 0,
     "n": 5
@@ -7895,8 +7895,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2160,
    "isActive": true,
@@ -7906,7 +7906,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 2,
     "r": 0,
     "n": 5
@@ -7920,8 +7920,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2170,
    "isActive": true,
@@ -7931,7 +7931,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 3,
     "r": 0,
     "n": 5
@@ -7945,8 +7945,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2180,
    "isActive": true,
@@ -7956,7 +7956,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 4,
     "r": 0,
     "n": 5
@@ -7970,8 +7970,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2190,
    "isActive": true,
@@ -7981,7 +7981,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 0,
     "r": 1,
     "n": 5
@@ -7995,8 +7995,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2200,
    "isActive": true,
@@ -8006,7 +8006,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 1,
     "r": 1,
     "n": 5
@@ -8020,8 +8020,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2210,
    "isActive": true,
@@ -8031,7 +8031,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 2,
     "r": 1,
     "n": 5
@@ -8045,8 +8045,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2220,
    "isActive": true,
@@ -8056,7 +8056,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 3,
     "r": 1,
     "n": 5
@@ -8070,8 +8070,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2230,
    "isActive": true,
@@ -8081,7 +8081,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 4,
     "r": 1,
     "n": 5
@@ -8095,8 +8095,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2240,
    "isActive": true,
@@ -8106,7 +8106,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 0,
     "r": 2,
     "n": 5
@@ -8120,8 +8120,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2250,
    "isActive": true,
@@ -8131,7 +8131,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 1,
     "r": 2,
     "n": 5
@@ -8145,8 +8145,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2260,
    "isActive": true,
@@ -8156,7 +8156,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 2,
     "r": 2,
     "n": 5
@@ -8170,8 +8170,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2270,
    "isActive": true,
@@ -8181,7 +8181,7 @@
    "style": "pet",
    "frame": "head",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 3,
     "r": 2,
     "n": 5
@@ -8195,8 +8195,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2280,
    "isActive": true,
@@ -8206,7 +8206,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 4,
     "r": 2,
     "n": 5
@@ -8220,8 +8220,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2290,
    "isActive": true,
@@ -8231,7 +8231,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 0,
     "r": 3,
     "n": 5
@@ -8245,8 +8245,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2300,
    "isActive": true,
@@ -8256,7 +8256,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 1,
     "r": 3,
     "n": 5
@@ -8270,8 +8270,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2310,
    "isActive": true,
@@ -8281,7 +8281,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 2,
     "r": 3,
     "n": 5
@@ -8295,8 +8295,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2320,
    "isActive": true,
@@ -8306,7 +8306,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 3,
     "r": 3,
     "n": 5
@@ -8320,8 +8320,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2330,
    "isActive": true,
@@ -8331,7 +8331,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 4,
     "r": 3,
     "n": 5
@@ -8345,8 +8345,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2340,
    "isActive": true,
@@ -8356,7 +8356,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 0,
     "r": 4,
     "n": 5
@@ -8370,8 +8370,8 @@
    "categoryIds": [
     "other"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2350,
    "isActive": true,
@@ -8381,7 +8381,7 @@
    "style": "pet",
    "frame": "full",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 1,
     "r": 4,
     "n": 5
@@ -8395,8 +8395,8 @@
    "categoryIds": [
     "male"
    ],
-   "imageUrl": "../images/map/avatars/sp/sp-13.webp",
-   "thumbnailUrl": "../images/map/avatars/sp/sp-13.webp",
+   "imageUrl": "avatars/sp/sp-13.webp",
+   "thumbnailUrl": "avatars/sp/sp-13.webp",
    "width": 192,
    "sortOrder": 2360,
    "isActive": true,
@@ -8408,7 +8408,7 @@
    "age": "young",
    "role": "甜點師",
    "sprite": {
-    "u": "../images/map/avatars/sp/sp-13.webp",
+    "u": "avatars/sp/sp-13.webp",
     "c": 2,
     "r": 4,
     "n": 5
